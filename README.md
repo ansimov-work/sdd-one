@@ -24,14 +24,15 @@ after the code is written.
 
 ## Install
 
-**Claude Code** — native plugin:
+**Claude Code** — native plugin. Run inside a Claude Code session (these are slash commands, not shell commands):
 
 ```text
 /plugin marketplace add ansimov-work/sdd-one
 /plugin install sdd-one@sdd-one
+/reload-plugins
 ```
 
-After updating to a new release: re-run `/plugin install sdd-one@sdd-one`, then `/reload-plugins`.
+Check: type `/sdd-one:` — the skill list appears. To update, re-run the last two commands.
 
 **Codex CLI** — `cd` into your project first (installs into `.agents/skills/` + `.codex/agents/`
 of the current directory; `--global` for `~`, `--prefix DIR` for an arbitrary directory):
