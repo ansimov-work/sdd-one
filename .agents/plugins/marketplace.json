@@ -1,0 +1,16 @@
+{
+  "name": "sdd-one",
+  "interface": {
+    "displayName": "SDD — Spec-Driven Development"
+  },
+  "plugins": [
+    {
+      "name": "sdd-one",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/ansimov-work/sdd-one"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

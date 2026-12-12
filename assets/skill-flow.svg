@@ -1,0 +1,175 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1020" viewBox="0 0 1000 1020" font-family="Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">SDD-ONE skill flow</title>
+  <desc id="d">Foundation (interview, survey, roadmap, scaffold) feeds the backbone: specify, clarify, ux-flows, design, sequences, data-model, api, screens, tasks, plan-tests, implement; then review and ship close the loop. Utilities can be called anytime.</desc>
+  <defs>
+    <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#edf1f5" stroke-width="1"/>
+    </pattern>
+    <marker id="a" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1f2328"/>
+    </marker>
+    <marker id="ag" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#57606a"/>
+    </marker>
+    <style>
+      .box   { fill: #ffffff; stroke: #1f2328; stroke-width: 1.4; }
+      .bb    { fill: #ffffff; stroke: #0b5cad; stroke-width: 1.6; }
+      .name  { font-size: 16px; font-weight: 700; fill: #1f2328; }
+      .sub   { font-size: 12px; fill: #57606a; }
+      .file  { font-size: 11px; fill: #0b5cad; font-family: Menlo, Consolas, "DejaVu Sans Mono", monospace; }
+      .num   { font-size: 12px; fill: #0b5cad; font-family: Menlo, Consolas, "DejaVu Sans Mono", monospace; font-weight: 700; }
+      .sec   { font-size: 13px; font-weight: 700; fill: #1f2328; letter-spacing: 0.6px; }
+      .secs  { font-size: 12px; fill: #57606a; }
+      .lbl   { font-size: 11px; fill: #57606a; font-style: italic; }
+      .solid { fill: none; stroke: #1f2328; stroke-width: 1.4; }
+      .dash  { fill: none; stroke: #57606a; stroke-width: 1.4; stroke-dasharray: 5 4; }
+      .tag   { fill: #fff8e1; stroke: #9a6700; stroke-width: 1; }
+      .tagt  { font-size: 11px; font-weight: 700; fill: #9a6700; }
+    </style>
+  </defs>
+
+  <!-- sheet -->
+  <rect width="1000" height="1020" fill="#ffffff"/>
+  <rect width="1000" height="1020" fill="url(#grid)"/>
+  <rect x="12" y="12" width="976" height="996" fill="none" stroke="#1f2328" stroke-width="1.5"/>
+  <text x="40" y="50" font-size="22" font-weight="700" fill="#1f2328">SDD-ONE · Skill flow</text>
+  <text x="960" y="50" text-anchor="end" class="secs">idea → spec → design → tasks → code → shipped PR</text>
+  <line x1="12" y1="64" x2="988" y2="64" stroke="#1f2328" stroke-width="1"/>
+
+  <!-- ============ A · FOUNDATION ============ -->
+  <text x="40" y="92" class="sec">A  FOUNDATION <tspan class="secs" font-weight="400" letter-spacing="0">— per idea / once per repo</tspan></text>
+
+  <!-- greenfield, no brief: survey -> scaffold -->
+  <path class="dash" d="M 373 118 V 104 H 859 V 118" marker-end="url(#ag)"/>
+  <rect x="556" y="90" width="120" height="13" fill="#ffffff"/>
+  <text x="616" y="100" text-anchor="middle" class="lbl">greenfield, no brief</text>
+
+  <rect class="box" x="40"  y="118" width="180" height="74" rx="4"/>
+  <text x="130" y="144" text-anchor="middle" class="name">interview</text>
+  <text x="130" y="162" text-anchor="middle" class="sub">optional</text>
+  <text x="130" y="180" text-anchor="middle" class="file">docs/idea-brief.md</text>
+
+  <rect class="box" x="283" y="118" width="180" height="74" rx="4"/>
+  <text x="373" y="144" text-anchor="middle" class="name">survey</text>
+  <text x="373" y="162" text-anchor="middle" class="sub">once per repo</text>
+  <text x="373" y="180" text-anchor="middle" class="file">docs/architecture-map.md</text>
+
+  <rect class="box" x="526" y="118" width="180" height="74" rx="4"/>
+  <text x="616" y="144" text-anchor="middle" class="name">roadmap</text>
+  <text x="616" y="162" text-anchor="middle" class="sub">decomposition</text>
+  <text x="616" y="180" text-anchor="middle" class="file">docs/roadmap.md</text>
+
+  <rect class="box" x="769" y="118" width="180" height="74" rx="4"/>
+  <text x="859" y="144" text-anchor="middle" class="name">scaffold</text>
+  <text x="859" y="162" text-anchor="middle" class="sub">greenfield skeleton</text>
+
+  <path class="solid" d="M 220 155 H 283" marker-end="url(#a)"/>
+  <path class="solid" d="M 463 155 H 526" marker-end="url(#a)"/>
+  <path class="solid" d="M 706 155 H 769" marker-end="url(#a)"/>
+  <text x="737" y="147" text-anchor="middle" class="lbl" font-size="10.5">greenfield:</text>
+  <text x="737" y="171" text-anchor="middle" class="lbl" font-size="10.5">step 1</text>
+
+  <!-- entry bus into the backbone -->
+  <path class="dash"  d="M 130 192 V 244"/>
+  <path class="dash"  d="M 373 192 V 244"/>
+  <path class="dash"  d="M 616 192 V 244"/>
+  <path class="solid" d="M 859 192 V 244"/>
+  <text x="138" y="224" class="lbl">direct</text>
+  <text x="381" y="224" class="lbl">brownfield</text>
+  <text x="624" y="224" class="lbl">per step</text>
+  <path class="solid" d="M 130 244 H 859"/>
+  <path class="solid" d="M 500 244 V 282" marker-end="url(#a)"/>
+  <circle cx="500" cy="244" r="3" fill="#1f2328"/>
+
+  <!-- ============ B · BACKBONE ============ -->
+  <text x="374" y="292" text-anchor="end" class="sec">B  BACKBONE</text>
+  <text x="374" y="309" text-anchor="end" class="secs">run in order</text>
+  <rect x="388" y="268" width="224" height="652" rx="4" fill="#f7fbff" stroke="#8c959f" stroke-width="1"/>
+
+  <g>
+    <rect class="bb" x="400" y="282" width="200" height="44" rx="4"/>
+    <text x="414" y="309" class="num">01</text><text x="446" y="310" class="name">specify</text>
+    <rect class="bb" x="400" y="340" width="200" height="44" rx="4"/>
+    <text x="414" y="367" class="num">02</text><text x="446" y="368" class="name">clarify</text>
+    <rect class="bb" x="400" y="398" width="200" height="44" rx="4"/>
+    <text x="414" y="425" class="num">03</text><text x="446" y="426" class="name">ux-flows</text>
+    <rect class="tag" x="556" y="411" width="30" height="18" rx="3"/><text x="571" y="424" text-anchor="middle" class="tagt">UI</text>
+    <rect class="bb" x="400" y="456" width="200" height="44" rx="4"/>
+    <text x="414" y="483" class="num">04</text><text x="446" y="484" class="name">design</text>
+    <rect class="bb" x="400" y="514" width="200" height="44" rx="4"/>
+    <text x="414" y="541" class="num">05</text><text x="446" y="542" class="name">sequences</text>
+    <rect class="bb" x="400" y="572" width="200" height="44" rx="4"/>
+    <text x="414" y="599" class="num">06</text><text x="446" y="600" class="name">data-model</text>
+    <rect class="bb" x="400" y="630" width="200" height="44" rx="4"/>
+    <text x="414" y="657" class="num">07</text><text x="446" y="658" class="name">api</text>
+    <rect class="bb" x="400" y="688" width="200" height="44" rx="4"/>
+    <text x="414" y="715" class="num">08</text><text x="446" y="716" class="name">screens</text>
+    <rect class="tag" x="556" y="701" width="30" height="18" rx="3"/><text x="571" y="714" text-anchor="middle" class="tagt">UI</text>
+    <rect class="bb" x="400" y="746" width="200" height="44" rx="4"/>
+    <text x="414" y="773" class="num">09</text><text x="446" y="774" class="name">tasks</text>
+    <rect class="bb" x="400" y="804" width="200" height="44" rx="4"/>
+    <text x="414" y="831" class="num">10</text><text x="446" y="832" class="name">plan-tests</text>
+    <rect class="bb" x="400" y="862" width="200" height="44" rx="4"/>
+    <text x="414" y="889" class="num">11</text><text x="446" y="890" class="name">implement</text>
+  </g>
+  <g class="solid" marker-end="url(#a)">
+    <path d="M 500 326 V 340"/><path d="M 500 384 V 398"/><path d="M 500 442 V 456"/>
+    <path d="M 500 500 V 514"/><path d="M 500 558 V 572"/><path d="M 500 616 V 630"/>
+    <path d="M 500 674 V 688"/><path d="M 500 732 V 746"/><path d="M 500 790 V 804"/>
+    <path d="M 500 848 V 862"/>
+  </g>
+
+  <!-- no-UI skips -->
+  <path class="dash" d="M 600 362 H 644 V 478 H 600" marker-end="url(#ag)"/>
+  <text x="650" y="424" class="lbl">no UI</text>
+  <path class="dash" d="M 600 652 H 644 V 768 H 600" marker-end="url(#ag)"/>
+  <text x="650" y="714" class="lbl">no UI</text>
+
+  <!-- design-system feeds ux-flows -->
+  <rect class="box" x="150" y="398" width="200" height="44" rx="4"/>
+  <text x="164" y="426" class="name">design-system</text>
+  <rect class="tag" x="308" y="411" width="30" height="18" rx="3"/><text x="323" y="424" text-anchor="middle" class="tagt">UI</text>
+  <text x="250" y="460" text-anchor="middle" class="sub">once per repo</text>
+  <path class="dash" d="M 350 420 H 400" marker-end="url(#ag)"/>
+
+  <!-- ============ C · CLOSE THE LOOP ============ -->
+  <text x="650" y="850" class="sec">C  CLOSE THE LOOP</text>
+  <rect class="box" x="650" y="862" width="140" height="44" rx="4"/>
+  <text x="720" y="890" text-anchor="middle" class="name">review</text>
+  <rect class="box" x="820" y="862" width="140" height="44" rx="4"/>
+  <text x="890" y="890" text-anchor="middle" class="name">ship</text>
+  <path class="solid" d="M 600 884 H 650" marker-end="url(#a)"/>
+  <path class="solid" d="M 790 884 H 820" marker-end="url(#a)"/>
+  <path class="solid" d="M 890 906 V 946" marker-end="url(#a)"/>
+  <rect x="770" y="946" width="200" height="40" rx="20" fill="#eaf5ee" stroke="#1a7f37" stroke-width="1.4"/>
+  <text x="870" y="971" text-anchor="middle" font-size="14" font-weight="700" fill="#1a7f37">shipped: PR + changelog</text>
+
+  <!-- ============ D · UTILITIES ============ -->
+  <rect x="690" y="300" width="270" height="272" rx="4" fill="#ffffff" stroke="#1f2328" stroke-width="1.2"/>
+  <text x="704" y="324" class="sec">D  UTILITIES <tspan class="secs" font-weight="400" letter-spacing="0">— call anytime</tspan></text>
+  <line x1="690" y1="334" x2="960" y2="334" stroke="#8c959f" stroke-width="1"/>
+  <text x="704" y="358" font-size="14" font-weight="700" fill="#1f2328">config</text>
+  <text x="704" y="375" class="sub">per-project pipeline settings</text>
+  <text x="704" y="404" font-size="14" font-weight="700" fill="#1f2328">classify-size</text>
+  <text x="704" y="421" class="sub">XS–XL size → pipeline route</text>
+  <text x="704" y="450" font-size="14" font-weight="700" fill="#1f2328">glossary</text>
+  <text x="704" y="467" class="sub">domain terms · clarify → glossary → design</text>
+  <text x="704" y="496" font-size="14" font-weight="700" fill="#1f2328">decide-adr</text>
+  <text x="704" y="513" class="sub">record an architecture decision (ADR)</text>
+  <text x="704" y="542" font-size="14" font-weight="700" fill="#1f2328">fix</text>
+  <text x="704" y="559" class="sub">spec-first bug fix: RED test → GREEN</text>
+
+  <!-- ============ LEGEND ============ -->
+  <rect x="40" y="760" width="300" height="160" rx="4" fill="#ffffff" stroke="#1f2328" stroke-width="1.2"/>
+  <text x="54" y="782" class="sec">LEGEND</text>
+  <line x1="40" y1="792" x2="340" y2="792" stroke="#8c959f" stroke-width="1"/>
+  <path class="solid" d="M 56 812 H 104" marker-end="url(#a)"/>
+  <text x="118" y="816" font-size="13" fill="#1f2328">main path</text>
+  <path class="dash" d="M 56 838 H 104" marker-end="url(#ag)"/>
+  <text x="118" y="842" font-size="13" fill="#1f2328">optional / conditional</text>
+  <rect class="tag" x="65" y="853" width="30" height="18" rx="3"/><text x="80" y="866" text-anchor="middle" class="tagt">UI</text>
+  <text x="118" y="866" font-size="13" fill="#1f2328">UI features only — skipped</text>
+  <text x="118" y="882" font-size="13" fill="#1f2328">for backend-only work</text>
+  <text x="56" y="906" class="file">docs/…</text>
+  <text x="118" y="906" font-size="13" fill="#1f2328">artifact the stage writes</text>
+</svg>
