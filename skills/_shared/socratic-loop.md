@@ -4,15 +4,15 @@
 > Skills that run a Socratic validation pass (`specify`, `design`) read this file for the
 > canonical machine and keep only a short **delta** of their own decision-types and section list.
 
-## TL;DR (короткий вступ українською)
+## TL;DR
 
-«Сократичний цикл» — діалог із користувачем по кожній **секції/групі** артефакту. Логіка:
+«Socratic loop» — a dialogue with the user over each **section/group** of the artifact. The logic:
 
-1. Skill **малює всю секцію відразу** + нумерує рішення всередині (велика картина перед деталями).
-2. Питає **по одному рішенню** через `AskUserQuestion` (формулювання → [ask-style.md](./ask-style.md)).
-3. Користувач обирає одну з **4 дій**: **Прийняти** / **Виправити** / **Винести у відкрите питання** / **Викинути**.
-4. Skill **застосовує перехід**, веде **edits-log** і пише вирішену секцію на диск **одразу**; коміт — один на документ наприкінці кроку ([write-and-commit.md](./write-and-commit.md)).
-5. Внутрішні протиріччя між секціями ловить окремий clean-context критик ([critic.md](./critic.md)).
+1. The skill **renders the whole section at once** + numbers the decisions inside it (the big picture before the details).
+2. It asks **one decision at a time** via `AskUserQuestion` (wording → [ask-style.md](./ask-style.md)).
+3. The user picks one of **4 actions**: **Accept** / **Revise** / **Move to an open question** / **Discard**.
+4. The skill **applies the transition**, keeps the **edits-log** and writes the resolved section to disk **immediately**; one commit per document at the end of the step ([write-and-commit.md](./write-and-commit.md)).
+5. Internal contradictions between sections are caught by a separate clean-context critic ([critic.md](./critic.md)).
 
 ---
 
@@ -31,8 +31,8 @@ The artifact file was bootstrapped from its template at the first write point; e
 
 ## The 4-state machine (uniform across every decision-type)
 
-> **UA-перифраза.** 4 дії з кожним рішенням: **Прийняти** (Approve) / **Виправити** (Edit) /
-> **Винести у відкрите питання** (Save as OQ) / **Викинути** (Drop). `Cancel` і `Reject` — синоніми Drop.
+> **User-facing labels.** The 4 actions on each decision: **Accept** (Approve) / **Revise** (Edit) /
+> **Move to an open question** (Save as OQ) / **Discard** (Drop). `Cancel` and `Reject` are synonyms of Drop.
 
 - **`Approve`** → keep the decision verbatim. No edits-log entry (Approved is the baseline). Run the per-skill gate if any. Move on.
 - **`Edit`** → user supplies new wording / option / value in one go; skill regenerates the decision under the new constraint and asks **once more** (single-iteration cap — the second answer is final). Log entry `action: "edit"`.

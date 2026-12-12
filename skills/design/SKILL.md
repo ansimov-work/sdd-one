@@ -7,8 +7,7 @@ description: >
   Use to produce a Software Architecture Document for a feature — Arc42 12 sections + C4 L1/L2
   inline + ADRs spawned on a blast-radius gate — once spec.md exists. Triggers on
   "design {slug}", "architecture for {slug}", "SAD for {slug}", "arc42 for {slug}",
-  "C4 context+container for {slug}", "/sdd-one:design {slug}", "спроектуй архітектуру {slug}",
-  "SAD для {slug}", "архітектурний документ {slug}". Drafts §1–§12, batch-validates each
+  "C4 context+container for {slug}", "/sdd-one:design {slug}". Drafts §1–§12, batch-validates each
   section Socratically (4-state machine), spawns an ADR only when a decision crosses the
   blast-radius threshold (irreversible / multi-module / has legitimate alternatives), writes each
   resolved section + its ADRs to disk immediately, then runs a clean-context critic and commits
@@ -19,12 +18,10 @@ description: >
 
 # Skill: design
 
-Generator of the **Software Architecture Document** (`docs/features/<slug>/sad.md` — Arc42 12 sections, C4 Context inline in §3 and C4 Container inline in §5) plus supporting ADRs (`docs/features/<slug>/adr/NNNN-*.md`). It drafts all 12 sections in memory, walks them Socratically one section at a time, spawns an ADR only when a decision's *blast radius* (масштаб удару — how painful it is to reverse the decision later) crosses the gate, writes each resolved section and its ADRs to disk as soon as it resolves, runs a clean-context critic over the finished SAD, and then commits once per document — `sad.md` plus each ADR on its own — per [`../_shared/write-and-commit.md`](../_shared/write-and-commit.md). The document itself is the state — resuming after an interrupt is free. L3 Component / L4 Code are out of scope. This file is the spine; detail lives in `references/`.
+Generator of the **Software Architecture Document** (`docs/features/<slug>/sad.md` — Arc42 12 sections, C4 Context inline in §3 and C4 Container inline in §5) plus supporting ADRs (`docs/features/<slug>/adr/NNNN-*.md`). It drafts all 12 sections in memory, walks them Socratically one section at a time, spawns an ADR only when a decision's *blast radius* (how painful it is to reverse the decision later) crosses the gate, writes each resolved section and its ADRs to disk as soon as it resolves, runs a clean-context critic over the finished SAD, and then commits once per document — `sad.md` plus each ADR on its own — per [`../_shared/write-and-commit.md`](../_shared/write-and-commit.md). The document itself is the state — resuming after an interrupt is free. L3 Component / L4 Code are out of scope. This file is the spine; detail lives in `references/`.
 
 The Socratic machine, the critic, and the size matrix are **shared** — this skill keeps only its deltas:
 → [`../_shared/socratic-loop.md`](../_shared/socratic-loop.md) · [`../_shared/critic.md`](../_shared/critic.md) · [`../_shared/size-matrix.md`](../_shared/size-matrix.md) · [`../_shared/ask-style.md`](../_shared/ask-style.md)
-
-`sad.md` + ADR prose follow `artifact_language` — the Arc42 section headings, frontmatter, C4/Mermaid keywords and ADR `Status` values stay English → [`../_shared/artifact-language.md`](../_shared/artifact-language.md).
 
 Depth governs the per-section question volume + autonomy → [`../_shared/interview-depth.md`](../_shared/interview-depth.md). C4 diagrams are confirmed in prose, never as raw source → [`../_shared/diagram-presentation.md`](../_shared/diagram-presentation.md). design is also where the feature's **target surface(s)** are chosen — the first §4 decision, written to `sad.md` frontmatter `target_surfaces` and read (never re-derived) by every downstream stage → [`../_shared/surfaces.md`](../_shared/surfaces.md).
 

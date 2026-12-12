@@ -10,18 +10,18 @@
 Running under Codex CLI or Cursor? The `/clear` and `/sdd-one:<next>` forms map to the host tool's
 equivalents per [`tool-adapters.md`](./tool-adapters.md).
 
-## TL;DR (короткий вступ українською)
+## TL;DR
 
-Кожен крок (skill) наприкінці **завжди** друкує однаковий хендоф-блок із трьох секцій:
+Every step (skill) **always** ends by printing the same handoff block with three sections:
 
-1. **What I did** — що стадія зробила + які коміти зробила, з короткими SHA (не змушуй гортати вгору).
-2. **Review before continuing** — посилання на файли, які стадія створила/змінила і які треба
-   глянути на цьому геті (реальні `docs/features/<slug>/…` шляхи — клікабельні/копіювані).
-3. **Run next** — спершу `/clear` (обов'язково для forward-переходу — наступна стадія перечитує
-   все з диска), потім наступна команда `/sdd-one:<next> <slug>` у **fenced-блоці** (копіюється в один
-   клік) + альтернатива-пропуск, якщо вона є.
+1. **What I did** — what the stage did + which commits it made, with short SHAs (don't make the user scroll up).
+2. **Review before continuing** — links to the files the stage created/changed that need
+   a look at this gate (real `docs/features/<slug>/…` paths — clickable/copyable).
+3. **Run next** — first `/clear` (mandatory for a forward transition — the next stage re-reads
+   everything from disk), then the next command `/sdd-one:<next> <slug>` in a **fenced block** (copied in one
+   click) + the skip alternative, if there is one.
 
-Це прибирає головний біль: «погано виводить, незручно копіювати і перевіряти».
+This removes the main pain point: «bad output, awkward to copy and check».
 
 ---
 

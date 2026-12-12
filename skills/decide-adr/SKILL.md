@@ -8,8 +8,7 @@ description: >
   was NOT captured during the synchronous design pass — a choice made in code, in a chat,
   on a whiteboard, or one a tasks/review gate flagged as missing. Triggers on "ADR for
   {decision}", "adr for {slug}", "document the decision on {topic}", "lock in the decision
-  about {X}", "MADR for {topic}", "/sdd-one:decide-adr {slug} {title}", "створи ADR для рішення",
-  "задокументуй рішення", "ADR на {тему}". Confirms the decision is ADR-worthy via the
+  about {X}", "MADR for {topic}", "/sdd-one:decide-adr {slug} {title}". Confirms the decision is ADR-worthy via the
   blast-radius gate, picks the next 4-digit number, copies design's MADR template, and
   fills context / drivers / considered options / outcome / honest consequences. Supports a
   Proposed → Accepted review flow. Output: docs/features/{slug}/adr/NNNN-{title}.md.
@@ -22,8 +21,6 @@ The **post-hoc / asynchronous ADR path** (pipeline stage 8a). `design` spawns AD
 
 It is a recording utility, not a Socratic design stage — it does **not** run the shared Socratic loop or critic. The two shared dependencies are question phrasing and the worthiness gate:
 → [`../_shared/ask-style.md`](../_shared/ask-style.md) · [`../design/references/blast-radius.md`](../design/references/blast-radius.md)
-
-ADR prose (context / drivers / consequences) follows `artifact_language` — the MADR headings and `Status:` values (`Proposed` / `Accepted` / …) stay English → [`../_shared/artifact-language.md`](../_shared/artifact-language.md).
 
 ## Owner
 

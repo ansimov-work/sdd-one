@@ -35,8 +35,7 @@ updated_at: "<YYYY-MM-DD>"
 ## Flows
 
 <!-- instruction: ONE flow per UI-touching §4 user story — the happy path + the alt/error branches
-     its §5 ACs demand. Nodes reference SCR-NN ids from the inventory. Labels may translate per
-     artifact_language; mermaid keywords and SCR ids never do. Each flow is followed by its prose
+     its §5 ACs demand. Nodes reference SCR-NN ids from the inventory. Each flow is followed by its prose
      account (the confirmation channel per diagram-presentation). -->
 
 ### Flow: <US-n — name>

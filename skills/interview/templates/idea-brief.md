@@ -9,7 +9,7 @@ depth: "<easy | medium | hard — resolved question ceiling>"
 
 <!-- instruction: Eight short sections; keep these headings verbatim for roadmap/specify.
 Preserve the four frontmatter keys. Readiness belongs in §7, not in a new status/schema.
-Use artifact_language for prose. Evidence labels and readiness tokens stay as written.
+Evidence labels and readiness tokens stay as written.
 Material assertions distinguish owner-reported / source-verified / assumption / unknown.
 Preserve technical names in raw words, evidence, and existing/owner-required constraints;
 do not turn an interview into architecture design, a specification, or an implementation plan.

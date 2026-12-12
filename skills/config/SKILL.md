@@ -6,12 +6,11 @@ agents: []
 description: >
   Use to create and tune the per-project settings file `.claude/sdd-one.local.md` — the one place that
   decides how deeply the pipeline interviews you, which model tier its judgment agents run at, how
-  strict the TDD gates are, how tasks execute and commit, and what language your documents are
-  written in. Triggers on "config", "settings", "configure sdd", "tune the pipeline", "change the
-  judgment model", "set the interview depth", "write documents in Ukrainian", "/sdd-one:config",
-  "налаштування", "налаштуй sdd", "зміни модель", "глибина опитування", "мова документів".
+  strict the TDD gates are, and how tasks execute and
+  commit. Triggers on "config", "settings", "configure sdd", "tune the pipeline", "change the
+  judgment model", "set the interview depth", "/sdd-one:config".
   Creates the file with documented defaults FIRST (so you have a working config before answering
-  anything), reads what already differs from the defaults, then asks six grouped questions and
+  anything), reads what already differs from the defaults, then asks five grouped questions and
   patches only the keys you confirm — preserving your comments, key order and unknown keys.
   Never touches the pipeline's artifacts; the settings file is gitignored, only the .gitignore
   patch is committed.
@@ -66,10 +65,10 @@ Whoever owns the repo's setup — usually the lead who runs the pipeline first, 
    silently, and contradictory traces are reported as contradictory. Signals + the always-confirm
    rule → [`./references/detection.md`](./references/detection.md).
 
-5. **Ask the six grouped questions in three `AskUserQuestion` calls.** Questions are grouped by
-   **decision**, not by key — a person tunes «how strict are the gates», not `gate_vet`. The six:
-   host confirmation · model tier · strictness and gates · execution and commits · interview depth ·
-   document language. Together they cover **21 of the 25 keys**. The four `cmd_*` keys are **not
+5. **Ask the five grouped questions in three `AskUserQuestion` calls.** Questions are grouped by
+   **decision**, not by key — a person tunes «how strict are the gates», not `gate_vet`. The five:
+   host confirmation · model tier · strictness and gates · execution and commits · interview depth.
+   Together they cover **20 of the 24 keys**. The four `cmd_*` keys are **not
    asked**: empty means the detection cascade reads the repo's own Makefile / package scripts /
    manifests, which is the better answer than a pinned command that rots. Verbatim wording, the
    options, and the question → keys map → [`./references/interview.md`](./references/interview.md).
@@ -126,7 +125,7 @@ Whoever owns the repo's setup — usually the lead who runs the pipeline first, 
 
 - [`../_shared/settings-file.md`](../_shared/settings-file.md) — the canonical template, procedure and key semantics.
 - [`./references/detection.md`](./references/detection.md) — host signals, ranked, and the always-confirm rule.
-- [`./references/interview.md`](./references/interview.md) — the six questions verbatim + the question → keys map.
+- [`./references/interview.md`](./references/interview.md) — the five questions verbatim + the question → keys map.
 - [`../_shared/ask-style.md`](../_shared/ask-style.md) — how every question is phrased.
 - [`../_shared/tool-adapters.md`](../_shared/tool-adapters.md) — what each Claude mechanism maps to under Codex CLI / Cursor.
 - [`../_shared/agent-roster.md`](../_shared/agent-roster.md) — what the model tier actually changes.

@@ -8,7 +8,7 @@ description: >
   docs/features/{slug}/contracts/openapi.yaml plus a drift/sync report (and an events doc when
   the feature has async flows). Triggers on "api for {slug}", "openapi for {slug}",
   "API contract for {slug}", "lock the interface for {slug}", "events for {slug}",
-  "/sdd-one:api {slug}", "контракт API для {slug}", "OpenAPI для {slug}", "опиши ендпоінти".
+  "/sdd-one:api {slug}".
   The contract is never hand-written: it is a derived function of data-model.md (typed fields +
   constraints), the sad.md §6 sequence diagrams (error branches, async actors), and spec.md
   acceptance criteria. Runs an inline drift check (does the contract match the model and the
@@ -31,8 +31,6 @@ Projects the upstream artifacts into one **interface contract**. By default that
 Whatever the form, the contract is **derived from `data-model.md` — or, on a legal no-schema-change skip, the existing schema — plus the sad.md §6 sequences + the spec's AC, never typed by hand** — generation that diverges from the model or the sequences is the bug this skill exists to catch. The rest of this file details the HTTP path (the common case); the same derive → drift-check → reconcile loop applies to the other forms with the form-appropriate artifact.
 
 This skill keeps only its own machinery. Question phrasing is **shared** → [`../_shared/ask-style.md`](../_shared/ask-style.md). Depth (events doc only when async; one resource vs full surface) follows the **size matrix** → [`../_shared/size-matrix.md`](../_shared/size-matrix.md). The drift-resolution dialog reuses the shared 4-state actions — keep it short, point the machinery to `_shared`.
-
-Contract `summary`/`description` prose follows `artifact_language` — paths, `operationId`, status codes and schema names **never** translate → [`../_shared/artifact-language.md`](../_shared/artifact-language.md).
 
 ## Owner
 

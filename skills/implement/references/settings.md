@@ -23,11 +23,9 @@ jump-straight-to-implement path, not the usual one.
 | Git | `auto_commit`, `branch_strategy` | commit granularity; feature branch vs. current |
 | Dispatch | `model_test_author`, `model_implementer`, `model_reviewer`, `effort_test_author`, `effort_implementer`, `effort_reviewer`, `judgment_model` | the model + effort each spawned agent runs at |
 
-**Not engine keys, read elsewhere:** `interview_depth` (the Q&A skills' depth dial) and
-`artifact_language` (the prose language of every pipeline document —
-[`../../_shared/artifact-language.md`](../../_shared/artifact-language.md)). The engine neither
-reads nor writes them; they live in the same file because it is one per-project settings file, not
-an implement-only one.
+**Not an engine key, read elsewhere:** `interview_depth` (the Q&A skills' depth dial). The engine
+neither reads nor writes it; it lives in the same file because it is one per-project settings file,
+not an implement-only one.
 
 ## Model + effort at dispatch
 

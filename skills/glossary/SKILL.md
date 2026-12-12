@@ -8,8 +8,7 @@ description: >
   whenever a fuzzy word shows up in an interview, spec, or review and you want one
   canonical definition plus a NOT-reference so a homonym can't bite you in six months.
   Triggers on "add term {X}", "what is {X} in our domain", "add to CONTEXT", "fix the
-  glossary", "define {X}", "/sdd-one:glossary {term}", "додай термін", "онови глосарій",
-  "що означає {X}". Two-level contract: repo-root CONTEXT.md holds project-wide terms,
+  glossary", "define {X}", "/sdd-one:glossary {term}". Two-level contract: repo-root CONTEXT.md holds project-wide terms,
   docs/features/{slug}/CONTEXT.md holds feature-scoped ones; readers read both and the
   per-feature entry wins. Lazy-bootstraps the target from a template, checks BOTH levels
   for a conflicting existing entry, asks for a one-sentence definition + the concept it's
@@ -26,7 +25,7 @@ Lazy utility that fixes the meaning of a domain term in `CONTEXT.md` the moment 
 This is a capture utility, not a Socratic stage — it does **not** run the shared Socratic loop or critic. The one shared dependency is question phrasing:
 → [`../_shared/ask-style.md`](../_shared/ask-style.md)
 
-Term definitions follow `artifact_language` — the `## Glossary` heading and the other H2s stay English, the frontmatter stays the **template's** (`status: Living` + `updated_at:` — never write `artifact_language` or any other settings key into the file) → [`../_shared/artifact-language.md`](../_shared/artifact-language.md).
+The `## Glossary` heading and the other H2s stay verbatim from the template, and the frontmatter stays the **template's** (`status: Living` + `updated_at:` — never write a settings key into the file).
 
 ## Owner
 

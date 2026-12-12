@@ -8,7 +8,7 @@ description: >
   front (capture the idea, deep-dive the problem) merged with a full product spec (context,
   goals, user stories, acceptance criteria, NFRs, KPIs). Triggers on "specify {slug}",
   "spec for {slug}", "write the spec", "capture this idea", "draft requirements for {slug}",
-  "/sdd-one:specify {slug}", "напиши специфікацію {slug}", "опиши вимоги", "зафіксуй ідею".
+  "/sdd-one:specify {slug}".
   Opens by setting the interview-depth dial (easy/medium/hard), drafts from templates/spec.md,
   validates each acceptance criterion Socratically, runs a clean-context critic, then writes
   docs/features/{slug}/spec.md. The ideation analyses (competitive research, strategic approaches,
@@ -24,8 +24,6 @@ The Socratic machine, the critic, and the size matrix are **shared** — this sk
 → [`../_shared/socratic-loop.md`](../_shared/socratic-loop.md) · [`../_shared/critic.md`](../_shared/critic.md) · [`../_shared/size-matrix.md`](../_shared/size-matrix.md) · [`../_shared/ask-style.md`](../_shared/ask-style.md)
 
 Depth governs question volume + autonomy (and which ideation analyses run) → [`../_shared/interview-depth.md`](../_shared/interview-depth.md).
-
-Document prose follows the project's `artifact_language` setting — section headings, frontmatter and machine tokens stay English → [`../_shared/artifact-language.md`](../_shared/artifact-language.md).
 
 ## Owner
 
