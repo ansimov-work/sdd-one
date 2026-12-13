@@ -30,6 +30,14 @@ jobs:
         run: |
           bash -n install.sh
           shellcheck install.sh
+          # the documented path is `curl … | bash -s --`: no script file, $0 == "bash". A bad
+          # argument must still reach `die` with its message, not fail inside usage()
+          if out=$(bash -s -- bogus-tool < install.sh 2>&1); then
+            echo "FAIL: piped install.sh accepted a bogus tool"; exit 1
+          fi
+          echo "$out" | grep -q 'unknown argument: bogus-tool' \
+            || { echo "FAIL: piped install.sh lost the error message: $out"; exit 1; }
+          echo "OK: piped invocation reports bad arguments"
 
   # matrix incl. macos-latest: BSD sed/find/wc differ from GNU — a cheap guard against
   # installer regressions that only bite on a Mac.
