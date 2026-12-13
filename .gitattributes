@@ -1,0 +1,3 @@
+# Windows batch files must keep CRLF bytes exactly as committed: cmd.exe can miss goto labels in LF
+# files, and raw.githubusercontent.com serves the stored bytes. -text stops git normalising them to LF.
+*.cmd -text

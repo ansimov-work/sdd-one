@@ -29,6 +29,8 @@ after the code is written.
 
 ## Install
 
+### Claude Code
+
 **Claude Code** — native plugin. Run inside a Claude Code session (these are slash commands, not shell commands):
 
 ```text
@@ -38,6 +40,8 @@ after the code is written.
 ```
 
 Check: type `/sdd-one:` — the skill list appears. To update, re-run the last two commands.
+
+### Codex CLI
 
 **Codex CLI** — `cd` into your project first (installs into `.agents/skills/` + `.codex/agents/`
 of the current directory; `--global` for `~`, `--prefix DIR` for an arbitrary directory):
@@ -61,6 +65,8 @@ dot-directories it writes are hidden by default in Explorer.
 cd your-project
 curl -fsSL https://raw.githubusercontent.com/ansimov-work/sdd-one/main/install.sh | bash -s -- cursor
 ```
+
+### OpenCode
 
 **OpenCode** (2.5+) — a native plugin, installed once for every project:
 
@@ -89,7 +95,13 @@ cd your-project
 curl -fsSL https://raw.githubusercontent.com/ansimov-work/sdd-one/main/install.sh | bash -s -- opencode
 ```
 
-**GitHub Copilot** (CLI) — a native plugin, the same repo and the same `/sdd-one:` names as Claude Code:
+### GitHub Copilot
+
+**GitHub Copilot** has two routes. Pick **one** per machine or repo.
+
+#### Copilot CLI
+
+*Route A — Copilot CLI:* a native plugin, the same repo and the same `/sdd-one:` names as Claude Code:
 
 ```sh
 copilot plugin marketplace add ansimov-work/sdd-one
@@ -102,10 +114,38 @@ script and no Copilot-specific manifest: Copilot reads `.claude-plugin/plugin.js
 `marketplace.json` directly (see [`.copilot-plugin/`](./.copilot-plugin/README.md)). The 10 subagents
 appear as `sdd-one:<name>` in `/agent` (the 23 skills in `/skills`); their `model:` is advisory (an unavailable one falls back to
 the session's model). Copilot also reads `.agents/skills/`, where the Codex install goes, so use one
-route per repo. The **Copilot plugin for IntelliJ IDEA** lists the plugin's skills too (seen in its
-`/skills` list after the CLI install; it has no `/agents` command, so agents there are unverified). GitHub documents
-the same plugin format for the GitHub Copilot app and VS Code, but those are not verified here.
-Verified on the CLI: install from GitHub, `/skills`, `/agent`.
+route per repo. Verified on the CLI: install from GitHub, `/skills`, `/agent`. GitHub documents the
+same plugin format for the GitHub Copilot app and VS Code, but those are not verified here.
+
+#### Copilot in an IDE
+
+*Route B — Copilot in an IDE, no `copilot` CLI* (for example only the Copilot plugin for IntelliJ
+IDEA is allowed): plain files, no plugin machinery. **Install it once, globally, and every project
+sees it.** The installer copies the skills to `~/.copilot/skills/sdd-one/` and the agents to
+`~/.copilot/agents/`, prefixing every name `sdd-one-`:
+
+```sh
+# macOS / Linux — needs curl + tar only (no python3, no Copilot CLI); run it from any directory
+curl -fsSL https://raw.githubusercontent.com/ansimov-work/sdd-one/main/install.sh | bash -s -- copilot --global
+```
+
+```bat
+:: Windows — cmd.exe only (no PowerShell, no bash); needs the curl.exe and tar.exe that Windows 10 1803+ ships
+curl.exe -fsSL -o "%TEMP%\sdd-one-install.cmd" https://raw.githubusercontent.com/ansimov-work/sdd-one/main/install.cmd
+"%TEMP%\sdd-one-install.cmd" --global
+```
+
+Restart the IDE (or open a new Copilot chat), then type `/sdd-one-specify <slug>` in any project.
+Undo: `--global --uninstall` (`install.sh copilot --global --uninstall`, `install.cmd --global --uninstall`).
+On Windows the bundle comes from the GitHub **release** (`sdd-one-copilot.zip`, built by
+`scripts/build_copilot_bundle.sh`), because `cmd` cannot rewrite the skill names itself; with no
+release yet, build the zip on another machine and run `install.cmd --global --src <unzipped-dir>`.
+`install.cmd` also takes `--ref vX.Y.Z`.
+
+*Only for one project:* leave out `--global` and run the same command from the project's folder; it
+then installs into that project's `.github/skills` and `.github/agents` (commit them to share with
+your team). Don't combine route B with route A or with the Codex install on the same machine:
+Copilot also reads `.agents/skills`, and every skill would show twice.
 
 How every Claude-specific mechanism — `AskUserQuestion`, subagents, `/clear`, the implement
 engine modes — maps to Codex / Cursor / OpenCode / Copilot is one table:
@@ -357,10 +397,11 @@ skipped.
 .cursor-plugin/   Cursor plugin manifest (skills/ + agents/ auto-discovered from the root)
 .opencode-plugin/ OpenCode plugin code (registers skills, commands, subagents); its manifest is the root package.json
 .copilot-plugin/ GitHub Copilot note — no manifest of its own: Copilot CLI reads .claude-plugin/ directly
+install.cmd       Windows (cmd.exe only) installer for Copilot in an IDE — downloads the release bundle and copies it
 package.json      OpenCode plugin manifest — `opencode plugin add github:ansimov-work/sdd-one`
-install.sh        Codex CLI / Cursor / OpenCode installer — copies the subtree, prefixes skill names, generates functional agents (+ OpenCode commands)
+install.sh        Codex CLI / Cursor / OpenCode / Copilot installer — copies the subtree, prefixes skill names, generates functional agents (+ OpenCode commands)
 agents/           explorer, test-author, implementer, reviewer, critic, devils-advocate, researcher, strategist, analyst, pen-keeper
-scripts/          check_opencode_plugin.mjs (CI: what the OpenCode plugin registers) + check_copilot_plugin.sh (CI: Copilot CLI installs the plugin and finds every skill) + validate_plugin.py (CI gate: manifests + skill/agent frontmatter + the consistency invariants — links resolve, /sdd-one: form, handoff block, single-source taxonomy, no _shared orphans)
+scripts/          check_opencode_plugin.mjs (CI: what the OpenCode plugin registers) + check_copilot_plugin.sh (CI: Copilot CLI installs the plugin and finds every skill) + build_copilot_bundle.sh / check_install_cmd.cmd (the Windows bundle + its cmd.exe test) + validate_plugin.py (CI gate: manifests + skill/agent frontmatter + the consistency invariants — links resolve, /sdd-one: form, handoff block, single-source taxonomy, no _shared orphans)
 skills/_shared/   canonical agent-roster / ask-style / critic / diagram-presentation / handoff / interview-depth / mermaid-check / self-check / settings-file / size-matrix / socratic-loop / surfaces / tool-adapters (referenced, not duplicated)
 skills/<name>/    SKILL.md spine + references/ (heavy detail) + templates/ (output scaffolds)
 ```

@@ -50,7 +50,7 @@ is strictly better than a stage that discovers it is missing three commands late
 4. **Say one line** and move on — no question, no menu:
    «`.claude/sdd-one.local.md` created with documented defaults — `/sdd-one:config` to tune it».
    Substitute the host's own invocation form when you're not in Claude Code (`$sdd-one-config` under
-   Codex CLI, `sdd-one-config` from Cursor's `/` menu, `/sdd-one-config` under OpenCode, `/sdd-one:config` under Copilot) →
+   Codex CLI, `sdd-one-config` from Cursor's `/` menu, `/sdd-one-config` under OpenCode, `/sdd-one:config` under the Copilot plugin, `/sdd-one-config` under the Copilot file install) →
    [`tool-adapters.md`](./tool-adapters.md).
 
 The settings file itself is **never committed** (it's gitignored). The `.gitignore` patch is, and

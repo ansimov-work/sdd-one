@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# SDD installer for Codex CLI, Cursor and OpenCode (Claude Code installs natively via /plugin).
+# SDD installer for Codex CLI, Cursor, OpenCode and GitHub Copilot (Claude Code installs natively via /plugin).
 #
-# SKILL.md is the open Agent Skills format, so all three tools run the repo's skills unchanged.
+# SKILL.md is the open Agent Skills format, so all four tools run the repo's skills unchanged.
 # The script copies the skills/ + agents/ subtree VERBATIM under <skills-root>/sdd-one/ (the
 # relative cross-links between skills, _shared/ and agents/ keep resolving by construction),
 # prefixes every skill name with `sdd-one-` (the bare review/design/api would collide with
@@ -11,9 +11,11 @@
 # How each Claude-specific mechanism maps: skills/_shared/tool-adapters.md.
 #
 # Usage:
-#   install.sh <codex|cursor|opencode|claude> [--global] [--prefix DIR] [--ref REF] [--src DIR] [--uninstall]
+#   install.sh <codex|cursor|opencode|copilot|claude> [--global] [--prefix DIR] [--ref REF] [--src DIR] [--uninstall]
 #
-#   codex | cursor | opencode   target tool (claude just prints the native /plugin commands)
+#   codex | cursor | opencode | copilot   target tool (claude just prints the native /plugin commands)
+#                    copilot = the file route for the Copilot IDE plugins (IntelliJ, ...) that has no
+#                    `copilot` CLI: skills → .github/skills, agents → .github/agents (--global: ~/.copilot)
 #   --tool TOOL      the same target tool, named form — `--tool codex` == `codex`
 #   --global         install for the user instead of the current directory ($HOME; OpenCode:
 #                    ${XDG_CONFIG_HOME:-~/.config}/opencode)
@@ -24,6 +26,7 @@
 #
 # Dependencies: curl + tar (download mode); python3 only for the Codex / OpenCode custom agents
 # (optional — without it the skills still install and agent dispatch degrades to inline).
+# Windows (cmd, no PowerShell, no bash): install.cmd installs the Copilot bundle instead.
 
 set -euo pipefail
 
@@ -38,9 +41,9 @@ usage() {
   # file: $0 is just "bash" and BASH_SOURCE is empty. Reading "$0" then fails, and set -e kills
   # the script before `die` can say what was wrong. Fall back to the one-line synopsis.
   if [ -n "${BASH_SOURCE[0]:-}" ] && [ -f "${BASH_SOURCE[0]}" ]; then
-    sed -n '2,26p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'
+    sed -n '2,29p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'
   else
-    printf '%s\n' "usage: install.sh <codex|cursor|opencode|claude> [--global] [--prefix DIR] [--ref REF] [--src DIR] [--uninstall]" \
+    printf '%s\n' "usage: install.sh <codex|cursor|opencode|copilot|claude> [--global] [--prefix DIR] [--ref REF] [--src DIR] [--uninstall]" \
       "(full help: https://github.com/${REPO}/blob/main/install.sh)" >&2
   fi
 }
@@ -54,12 +57,12 @@ UNINSTALL=0
 
 while [ $# -gt 0 ]; do
   case "$1" in
-    codex|cursor|opencode|claude) TOOL="$1" ;;
+    codex|cursor|opencode|copilot|claude) TOOL="$1" ;;
     --tool)
       shift
-      case "${1:?--tool needs codex|cursor|opencode|claude}" in
-        codex|cursor|opencode|claude) TOOL="$1" ;;
-        *) usage; die "--tool must be codex, cursor, opencode or claude (got: $1)" ;;
+      case "${1:?--tool needs codex|cursor|opencode|copilot|claude}" in
+        codex|cursor|opencode|copilot|claude) TOOL="$1" ;;
+        *) usage; die "--tool must be codex, cursor, opencode, copilot or claude (got: $1)" ;;
       esac
       ;;
     --global)    GLOBAL=1 ;;
@@ -73,7 +76,7 @@ while [ $# -gt 0 ]; do
   shift
 done
 
-[ -n "$TOOL" ] || { usage; die "missing target tool: codex | cursor | opencode | claude"; }
+[ -n "$TOOL" ] || { usage; die "missing target tool: codex | cursor | opencode | copilot | claude"; }
 
 if [ "$TOOL" = "claude" ]; then
   cat <<'EOF'
@@ -94,6 +97,12 @@ COMMANDS_DIR=""   # OpenCode only — skills are not slash commands there
 case "$TOOL" in
   codex)  SKILLS_ROOT="$PREFIX/.agents/skills"; AGENTS_DIR="$PREFIX/.codex/agents" ;;
   cursor) SKILLS_ROOT="$PREFIX/.cursor/skills"; AGENTS_DIR="$PREFIX/.cursor/agents" ;;
+  copilot)
+    # Copilot reads skills/ and agents/ under .github (project) and ~/.copilot (personal) — the
+    # same two folder names in both, so one bundle layout serves both scopes (install.cmd too).
+    if [ "$USER_LEVEL" = 1 ]; then CP_ROOT="$HOME/.copilot"; else CP_ROOT="$PREFIX/.github"; fi
+    SKILLS_ROOT="$CP_ROOT/skills"; AGENTS_DIR="$CP_ROOT/agents"
+    ;;
   opencode)
     if [ "$USER_LEVEL" = 1 ]; then OC_ROOT="${XDG_CONFIG_HOME:-$HOME/.config}/opencode"
     else OC_ROOT="$PREFIX/.opencode"; fi
@@ -106,7 +115,7 @@ esac
 # from turning the glob into /sdd-one-*.md.
 remove_install() {
   rm -rf "${SKILLS_ROOT:?}/sdd-one"
-  rm -f "$AGENTS_DIR"/sdd-one-*.toml "$AGENTS_DIR"/sdd-one-*.md
+  rm -f "$AGENTS_DIR"/sdd-one-*.toml "$AGENTS_DIR"/sdd-one-*.md   # .md also matches *.agent.md
   if [ -n "$COMMANDS_DIR" ]; then rm -f "$COMMANDS_DIR"/sdd-one-*.md; fi
 }
 
@@ -170,6 +179,21 @@ elif [ "$TOOL" = "codex" ]; then
   done
 fi
 
+# Copilot reads .agents/skills and .claude/skills too, and a Copilot CLI plugin install lists the
+# same skills as sdd-one:<name>. Any second copy shows every skill twice — warn, don't block.
+if [ "$TOOL" = "copilot" ]; then
+  for dup in "$PREFIX/.agents/skills/sdd-one" "$HOME/.agents/skills/sdd-one"; do
+    if [ -d "$dup" ]; then
+      warn "a Codex install of sdd-one exists at $dup — Copilot reads .agents/skills too, so it will list each skill twice; remove it with 'install.sh codex --uninstall' if you don't use Codex here"
+    fi
+  done
+  if ls -d "$HOME"/.copilot/installed-plugins/*/sdd-one >/dev/null 2>&1; then
+    warn "the sdd-one plugin is installed in Copilot CLI (~/.copilot/installed-plugins) — this file install adds a second copy of every skill; pick one route (the plugin gives /sdd-one:<skill>, this gives /sdd-one-<skill>)"
+  fi
+elif [ "$TOOL" = "codex" ] && [ -d "$PREFIX/.github/skills/sdd-one" ]; then
+  warn "a Copilot install of sdd-one exists at $PREFIX/.github/skills/sdd-one — Copilot also reads the .agents/skills this Codex install writes, so it will list each skill twice"
+fi
+
 # --- copy the subtree verbatim: <skills-root>/sdd-one/{skills,agents} ------------------------
 mkdir -p "$SKILLS_ROOT/sdd-one"
 cp -R "$SRC/skills" "$SKILLS_ROOT/sdd-one/skills"
@@ -229,6 +253,23 @@ if [ "$TOOL" = "cursor" ]; then
     # rewrite two frontmatter lines only: the name (prefix) and the model (host-agnostic)
     sed -e "1,/^---\$/ s/^name: ${n}\$/name: sdd-one-${n}/" \
         -e "1,/^---\$/ s/^model: .*/model: inherit/" \
+        "$agent_md" > "$out"
+    grep -q "^name: sdd-one-${n}\$" "$out" \
+      || die "agent rewrite failed for $agent_md (expected the exact line 'name: ${n}')"
+    n_agents=$((n_agents + 1))
+  done
+elif [ "$TOOL" = "copilot" ]; then
+  # <agents>/sdd-one-<name>.agent.md — the .agent.md suffix is the form every Copilot surface
+  # reads (the CLI also takes a plain .md, the IDE plugins may not). Frontmatter only: prefix the
+  # name, and drop what Copilot has no field for or would resolve differently — `model:` (a
+  # pinned tier alias may not exist for the user's plan; unset = inherit the session's model),
+  # `effort:` and `color:` (Copilot ignores unknown fields with a warning). `tools:` stays: the
+  # Claude names (Read, Grep, Glob, Bash, Write, Edit, WebSearch, WebFetch) are Copilot aliases.
+  for agent_md in "$SRC"/agents/*.md; do
+    n="$(basename "$agent_md" .md)"
+    out="$AGENTS_DIR/sdd-one-${n}.agent.md"
+    sed -e "1,/^---\$/ s/^name: ${n}\$/name: sdd-one-${n}/" \
+        -e "1,/^---\$/ {/^model: /d;/^effort: /d;/^color: /d;}" \
         "$agent_md" > "$out"
     grep -q "^name: sdd-one-${n}\$" "$out" \
       || die "agent rewrite failed for $agent_md (expected the exact line 'name: ${n}')"
@@ -419,7 +460,7 @@ if [ "$PREFIX" != "$HOME" ]; then
       {
         printf -- '---\n%s\n---\n\n' "$fm"
         # shellcheck disable=SC2016  # `$sdd-one-config` is literal prose, not an expansion
-        printf '# SDD settings\n\nPer-project, per-developer, gitignored. Run `sdd-one-config` (Cursor) / `$sdd-one-config` (Codex) /\n`/sdd-one-config` (OpenCode) to change a value — it patches keys in place and keeps your comments.\n\n'
+        printf '# SDD settings\n\nPer-project, per-developer, gitignored. Run `sdd-one-config` (Cursor) / `$sdd-one-config` (Codex) /\n`/sdd-one-config` (OpenCode, Copilot) to change a value — it patches keys in place and keeps your comments.\n\n'
         printf '%s\n' "$body"
       } > "$settings_file" && SETTINGS_NOTE="created with documented defaults, ${TOOL}-clamped parallelism"
     fi
@@ -445,6 +486,10 @@ if [ "$n_agents" -gt 0 ]; then
   log "  agents  → $AGENTS_DIR  (${n_agents} agents, sdd-one-* prefixed)"
 fi
 case "$TOOL" in
+  copilot)
+    log "  invoke  → type /sdd-one-… in Copilot chat, e.g. /sdd-one-specify <slug>  (fresh context: a new chat / /new)"
+    log "  restart → restart the IDE (or start a new Copilot chat) so it re-reads the skills"
+    ;;
   codex)  log "  invoke  → type \$sdd-one-… in codex, e.g. \$sdd-one-specify <slug>" ;;
   cursor) log "  invoke  → type / in the chat and pick sdd-one-…, e.g. sdd-one-specify" ;;
   opencode)

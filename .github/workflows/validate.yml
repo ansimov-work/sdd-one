@@ -58,7 +58,7 @@ jobs:
         with:
           python-version: "3.x"   # tomllib needs 3.11+; macos system python can be older
 
-      - name: Smoke-install codex + cursor + opencode (install → assert → re-run → uninstall)
+      - name: Smoke-install codex + cursor + opencode + copilot (install → assert → re-run → uninstall)
         shell: bash
         run: |
           set -x
@@ -67,7 +67,7 @@ jobs:
           n_skills=$(find skills -mindepth 2 -maxdepth 2 -name SKILL.md | wc -l | tr -dc '0-9')
           n_agents=$(find agents -maxdepth 1 -name '*.md' | wc -l | tr -dc '0-9')
           test "$n_skills" -ge 16 && test "$n_agents" -ge 9
-          for tool in codex cursor opencode; do
+          for tool in codex cursor opencode copilot; do
             prefix=$(mktemp -d)
             ./install.sh "$tool" --src . --prefix "$prefix"
             # dp: the skill-dir prefix — OpenCode takes the ID from the dir, so only there the
@@ -79,6 +79,7 @@ jobs:
               opencode)
                 skills="$prefix/.opencode/skills"; agents="$prefix/.opencode/agents"
                 commands="$prefix/.opencode/commands"; dp="sdd-one-" ;;
+              copilot) skills="$prefix/.github/skills"; agents="$prefix/.github/agents" ;;
             esac
             # the subtree is verbatim: skills renamed sdd-one-*, _shared + agents docs intact
             grep -q '^name: sdd-one-specify$' "$skills/sdd-one/skills/${dp}specify/SKILL.md"
@@ -100,6 +101,19 @@ jobs:
               assert d["sandbox_mode"] == want, (f.name, d["sandbox_mode"])
           print(f"{len(files)} agent TOMLs OK")
           EOF
+            elif [ "$tool" = copilot ]; then
+              # <name>.agent.md, name prefixed, and nothing Copilot has no field for or that pins
+              # a model (model / effort / color are dropped); tools: kept (Claude names are aliases)
+              test "$(ls "$agents"/sdd-one-*.agent.md | wc -l | tr -dc '0-9')" -eq "$n_agents"
+              for f in "$agents"/sdd-one-*.agent.md; do
+                n=$(basename "$f" .agent.md)
+                grep -q "^name: $n$" "$f"
+                grep -q '^description: ' "$f"
+                if sed -n '1,/^---$/p;' "$f" | sed '1d' | grep -qE '^(model|effort|color):'; then
+                  echo "FAIL: $f kept a model/effort/color line"; exit 1
+                fi
+              done
+              grep -q '^tools: Read, Grep, Glob, Bash$' "$agents/sdd-one-explorer.agent.md"
             elif [ "$tool" = cursor ]; then
               grep -q '^name: sdd-one-reviewer$' "$agents/sdd-one-reviewer.md"
               grep -q '^model: inherit$' "$agents/sdd-one-reviewer.md"
@@ -194,3 +208,35 @@ jobs:
 
       - name: Copilot CLI installs sdd-one and discovers every skill
         run: bash scripts/check_copilot_plugin.sh
+
+  # The Copilot IDE plugins (IntelliJ, ...) can be the only Copilot surface a company allows, and
+  # on Windows PowerShell may be blocked: install.cmd must work in plain cmd.exe, from a bundle
+  # that install.sh built (the bundle is the one place the skill names / agent frontmatter are
+  # rewritten — cmd cannot do that). The same zip is attached to each release by release.yml.
+  copilot-bundle:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Build the Copilot bundle
+        run: bash scripts/build_copilot_bundle.sh dist/sdd-one-copilot.zip
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sdd-one-copilot
+          path: dist/sdd-one-copilot.zip
+
+  install-cmd-windows:
+    needs: copilot-bundle
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: sdd-one-copilot
+          path: dist
+
+      - name: install.cmd under cmd.exe (install, re-run, download, rollback, global, uninstall)
+        shell: cmd
+        run: scripts\check_install_cmd.cmd dist\sdd-one-copilot.zip
