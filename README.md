@@ -345,3 +345,11 @@ scripts/          check_opencode_plugin.mjs (CI: what the OpenCode plugin regist
 skills/_shared/   canonical agent-roster / ask-style / critic / diagram-presentation / handoff / interview-depth / mermaid-check / self-check / settings-file / size-matrix / socratic-loop / surfaces / tool-adapters (referenced, not duplicated)
 skills/<name>/    SKILL.md spine + references/ (heavy detail) + templates/ (output scaffolds)
 ```
+
+## License
+
+Copyright 2026 Oleksandr Ansimov. Licensed under the [Apache License, Version 2.0](LICENSE).
+
+sdd-one is derived from [sdd](https://github.com/genkovich/sdd) by Kyrylo Genkov, released under the
+MIT License. The original MIT notice is kept in [`third_party_license/sdd.MIT.txt`](third_party_license/sdd.MIT.txt);
+see [`NOTICE`](NOTICE) for attribution details.
