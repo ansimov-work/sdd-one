@@ -7,7 +7,7 @@
     "url": "https://github.com/ansimov-work"
   },
   "icon": "assets/brand/sdd-one-icon.png",
-  "license": "MIT",
+  "license": "Apache-2.0",
   "homepage": "https://github.com/ansimov-work/sdd-one",
   "repository": "https://github.com/ansimov-work/sdd-one.git",
   "keywords": [

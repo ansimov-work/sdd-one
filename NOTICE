@@ -1,0 +1,19 @@
+sdd-one
+Copyright 2026 Oleksandr Ansimov
+
+This product is licensed under the Apache License, Version 2.0
+(see the LICENSE file).
+
+--------------------------------------------------------------------------
+
+This project includes work derived from "sdd" by Kyrylo Genkov
+(https://github.com/genkovich/sdd), licensed under the MIT License.
+
+Copyright (c) 2026 Kyrylo Genkov
+
+The original license text is preserved in:
+  third_party_license/sdd.MIT.txt
+
+Portions derived from that work remain available under the terms of the
+MIT License; the MIT copyright and permission notice above must be retained
+in all copies or substantial portions of the Software.
