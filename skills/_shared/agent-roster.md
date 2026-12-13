@@ -33,8 +33,9 @@ So when a skill says «dispatch the `explorer` agent», the call is `subagent_ty
 
 ### Cross-tool dispatch
 
-The `subagent_type: "sdd-one:<name>"` form is **Claude Code-only** — it's the id the plugin loader
-registers. Under **Codex CLI / Cursor / OpenCode** the installer generates a custom agent named
+The `subagent_type: "sdd-one:<name>"` form is the id the plugin loader registers — **Claude Code** and
+**GitHub Copilot** (a plugin agent is `sdd-one:<name>`, dispatched by Copilot's `task` tool; installed
+as a plugin, so no generated copy) use it as written. Under **Codex CLI / Cursor / OpenCode** the installer generates a custom agent named
 `sdd-one-<name>` (into `.codex/agents/` / `.cursor/agents/` / `.opencode/agents/` — OpenCode
 dispatches it with its `subagent` tool); dispatch that, or — when the host has no agent
 mechanism in reach — run the agent file's instructions **inline** in the current context. Same
@@ -65,7 +66,7 @@ set `sonnet` for cost).
 
 - **`model`** env: `CLAUDE_CODE_SUBAGENT_MODEL`. Values: `haiku|sonnet|opus|inherit|<full-model-id>`.
 - **`effort`** env: `CLAUDE_CODE_EFFORT_LEVEL`. Values: `low|medium|high|xhigh|max|<number>` (`xhigh`/`max` exist only on the stronger tiers — current Opus/Sonnet/Fable generations, not Haiku; if the resolved model rejects the level, cap at `high`).
-- The `CLAUDE_CODE_*` env vars are **Claude Code-only** levers — Codex CLI / Cursor / OpenCode ignore them; pick the model in the host's own settings there.
+- The `CLAUDE_CODE_*` env vars are **Claude Code-only** levers — Codex CLI / Cursor / OpenCode / Copilot ignore them; pick the model in the host's own settings there.
 - Per-project overrides live in `.claude/sdd-one.local.md` as `model_<role>` / `effort_<role>` keys (see the implement settings).
 
 > **Caveat (verify on your build).** Some Claude Code builds have reported the `effort:` *frontmatter*

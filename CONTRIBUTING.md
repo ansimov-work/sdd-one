@@ -33,6 +33,15 @@ registers them, so a new skill or agent needs no plugin change. Keep it free of 
 (the validator checks this) and run `node scripts/check_opencode_plugin.mjs` after touching it.
 OpenCode's plugin API is still changing; the plugin was checked against OpenCode 2.5.1.
 
+**The Copilot plugin.** Copilot CLI installs the repo straight from `.claude-plugin/` (it reads
+`plugin.json` and `marketplace.json` there), so there is no Copilot manifest to maintain and a
+version bump covers it. Do **not** add `.github/plugin/plugin.json` or `.github/plugin/marketplace.json`:
+Copilot checks those locations before `.claude-plugin/`, so they would shadow the shared manifests.
+Run `bash scripts/check_copilot_plugin.sh` after changing a manifest, a skill folder or an agent's
+frontmatter (it needs the `copilot` binary; CI installs it from npm). Copilot reads an agent's
+`tools:` Claude names as aliases and falls back to the session model when `model:` can't be honored,
+so the agent files need no Copilot variant.
+
 **Cross-skill links and OpenCode.** OpenCode uses a skill's directory as its ID, so `install.sh`
 renames every skill dir to `sdd-one-<name>` and rewrites relative links into skill dirs
 (`../<skill>/…`, `../../<skill>/…`, `skills/<skill>/…`). Write cross-skill references in one of those
@@ -91,7 +100,7 @@ See [`evals/README.md`](./evals/README.md) for prerequisites and how to add a sc
 
 ## Releasing
 
-1. Bump the version in **all five** manifests — `.claude-plugin/plugin.json`,
+1. Bump the version in **all five** manifests (Copilot reads the two in `.claude-plugin/`; it has none of its own) — `.claude-plugin/plugin.json`,
    `.claude-plugin/marketplace.json`, `.codex-plugin/plugin.json`, `.cursor-plugin/plugin.json`,
    `package.json` (the OpenCode plugin) — the validator fails on any mismatch.
 2. `python3 scripts/validate_plugin.py` → exit 0; push to `main`; tag `vX.Y.Z`.
@@ -100,7 +109,8 @@ See [`evals/README.md`](./evals/README.md) for prerequisites and how to add a sc
    Cursor, OpenCode) always downloads `main` (or `--ref vX.Y.Z`). OpenCode has no marketplace:
    `opencode plugin add github:ansimov-work/sdd-one` installs the default branch and
    `opencode plugin update` refreshes it (`#vX.Y.Z` pins a tag). Only the Cursor **marketplace**
-   listing goes through a review — see below.
+   listing goes through a review — see below. Copilot CLI installs from the same `.claude-plugin/`
+   manifests (`copilot plugin marketplace add ansimov-work/sdd-one`, then `copilot plugin update sdd-one`).
 
 ### Publishing to the Cursor marketplace
 
