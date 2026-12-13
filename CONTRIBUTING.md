@@ -1,4 +1,4 @@
-# Contributing to SDD
+# Contributing to sdd-one project
 
 ## Adding or editing a skill
 
