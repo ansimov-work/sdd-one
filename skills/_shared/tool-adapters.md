@@ -9,15 +9,16 @@
 > names), so the Claude form `/sdd-one:specify` keeps its mapping: `sdd-one-specify`. OpenCode
 > takes a skill's ID from its **directory**, so there the installer also renames each skill
 > directory to `sdd-one-<name>` and rewrites the relative links into it — in an OpenCode install
-> a link into the `config` skill points at its `sdd-one-config` directory.
+> a link into the `config` skill points at its `sdd-one-config` directory. The OpenCode **plugin**
+> (`.opencode-plugin/`) sets the IDs itself, so with it the directories keep their names.
 
 ## The mapping
 
 | Mechanism (as written in the skills) | Claude Code | Codex CLI | Cursor | OpenCode |
 |---|---|---|---|---|
-| Invoke a stage | `/sdd-one:specify <slug>` | `$sdd-one-specify <slug>` | type `/`, pick `sdd-one-specify` | `/sdd-one-specify <slug>` — a command the installer generates per skill (`.opencode/commands/`); it loads the skill of the same ID through the `skill` tool |
+| Invoke a stage | `/sdd-one:specify <slug>` | `$sdd-one-specify <slug>` | type `/`, pick `sdd-one-specify` | `/sdd-one-specify <slug>` — one command per skill, registered by the plugin (`opencode plugin add github:ansimov-work/sdd-one`) or written by `install.sh opencode` into `.opencode/commands/`; it runs the skill of the same ID |
 | Ask the user (`AskUserQuestion`) | the native tool | numbered questions in plain text — **stop and wait** for the answer, never assume one | same as Codex | the native `question` tool — same question, same options with the same descriptions; plain text (as Codex) only when it is denied or absent |
-| Spawn a subagent (`subagent_type: "sdd-one:researcher"`) | the named plugin agent | custom agent `sdd-one-researcher` installed into `.codex/agents/` (dispatch via `/agent`), or run the agent file's instructions inline | subagent `sdd-one-researcher` installed into `.cursor/agents/`, or inline | subagent `sdd-one-researcher` (`mode: subagent`) installed into `.opencode/agents/`, dispatched with the `subagent` tool; or inline |
+| Spawn a subagent (`subagent_type: "sdd-one:researcher"`) | the named plugin agent | custom agent `sdd-one-researcher` installed into `.codex/agents/` (dispatch via `/agent`), or run the agent file's instructions inline | subagent `sdd-one-researcher` installed into `.cursor/agents/`, or inline | subagent `sdd-one-researcher` (`mode: subagent`), registered by the plugin or installed into `.opencode/agents/`, dispatched with the `subagent` tool; or inline |
 | `TeamCreate` / `Workflow` (the `implement` engine modes) | native | sequential single-agent TDD — already the documented fallback floor | same as Codex | same as Codex |
 | Fresh context between stages | `/clear` | `/new` | start a new chat | `/new` (or Ctrl+X N) |
 | `model:` / `effort:` frontmatter | honored | advisory — the installer rewrites the generated agents' `model:` to `inherit`; the frontmatter in the verbatim skill/agent copies stays as documentation | same as Codex | advisory — the generated agents carry **no** `model:`, so each inherits the session's model; the verbatim copies keep theirs as documentation |

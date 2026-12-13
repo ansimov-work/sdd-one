@@ -28,6 +28,11 @@ for execution, `opus` for judgment — overridable at dispatch (the `judgment_mo
 `model: inherit`; the generated OpenCode agents carry no `model:` at all (OpenCode then inherits the
 session's model) and turn `tools:` into `permissions` denies.
 
+**The OpenCode plugin.** `.opencode-plugin/index.js` reads `skills/` and `agents/` at startup and
+registers them, so a new skill or agent needs no plugin change. Keep it free of dependencies
+(the validator checks this) and run `node scripts/check_opencode_plugin.mjs` after touching it.
+OpenCode's plugin API is still changing; the plugin was checked against OpenCode 2.5.1.
+
 **Cross-skill links and OpenCode.** OpenCode uses a skill's directory as its ID, so `install.sh`
 renames every skill dir to `sdd-one-<name>` and rewrites relative links into skill dirs
 (`../<skill>/…`, `../../<skill>/…`, `skills/<skill>/…`). Write cross-skill references in one of those
@@ -86,14 +91,16 @@ See [`evals/README.md`](./evals/README.md) for prerequisites and how to add a sc
 
 ## Releasing
 
-1. Bump the version in **all four** manifests — `.claude-plugin/plugin.json`,
-   `.claude-plugin/marketplace.json`, `.codex-plugin/plugin.json`, `.cursor-plugin/plugin.json` —
-   the validator fails on any mismatch.
+1. Bump the version in **all five** manifests — `.claude-plugin/plugin.json`,
+   `.claude-plugin/marketplace.json`, `.codex-plugin/plugin.json`, `.cursor-plugin/plugin.json`,
+   `package.json` (the OpenCode plugin) — the validator fails on any mismatch.
 2. `python3 scripts/validate_plugin.py` → exit 0; push to `main`; tag `vX.Y.Z`.
 3. Claude Code and Codex pick the release up straight from git (`/plugin install sdd-one@sdd-one` +
    `/reload-plugins`; `codex plugin marketplace upgrade sdd-one`). The `install.sh` path (Codex,
-   Cursor, OpenCode) always downloads `main` (or `--ref vX.Y.Z`) — OpenCode has no marketplace. Only the Cursor **marketplace** listing goes through a
-   review — see below.
+   Cursor, OpenCode) always downloads `main` (or `--ref vX.Y.Z`). OpenCode has no marketplace:
+   `opencode plugin add github:ansimov-work/sdd-one` installs the default branch and
+   `opencode plugin update` refreshes it (`#vX.Y.Z` pins a tag). Only the Cursor **marketplace**
+   listing goes through a review — see below.
 
 ### Publishing to the Cursor marketplace
 

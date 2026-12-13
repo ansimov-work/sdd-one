@@ -19,6 +19,11 @@ jobs:
       - name: Validate plugin (name / version / description + skill & agent frontmatter)
         run: python3 scripts/validate_plugin.py
 
+      - name: OpenCode plugin registers every skill, command and subagent
+        # drives .opencode-plugin/index.js setup() with a recording host context and checks
+        # the npm-pack contents a git install would get (node is preinstalled on the runner)
+        run: node scripts/check_opencode_plugin.mjs
+
       - name: No references to excluded legacy dirs
         run: |
           if grep -REn '00-overview|document-templates|examples/|scripts/sdlc_lint|generate-gates' skills agents README.md 2>/dev/null; then
