@@ -1,4 +1,4 @@
-<h1 align="center">
+<h1 align="left">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/brand/sdd-one-logo-dark.svg">
     <img src="./assets/brand/sdd-one-logo-light.svg" width="400" alt="sdd-one — Spec-Driven Development, Agentic Framework">
