@@ -10,3 +10,6 @@
 *.swp
 .idea/
 .vscode/
+
+# Local agent working notes (session handoffs) — never committed
+.AGENTS-LOG/
