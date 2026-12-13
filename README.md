@@ -100,10 +100,12 @@ Start `copilot`, then type `/sdd-one:specify <slug>`, and `/new` between stages.
 `copilot plugin update sdd-one`; undo: `copilot plugin uninstall sdd-one`. There is no installer
 script and no Copilot-specific manifest: Copilot reads `.claude-plugin/plugin.json` and
 `marketplace.json` directly (see [`.copilot-plugin/`](./.copilot-plugin/README.md)). The 10 subagents
-appear as `sdd-one:<name>` in `/agent`; their `model:` is advisory (an unavailable one falls back to
+appear as `sdd-one:<name>` in `/agent` (the 23 skills in `/skills`); their `model:` is advisory (an unavailable one falls back to
 the session's model). Copilot also reads `.agents/skills/`, where the Codex install goes, so use one
-route per repo. GitHub documents the same plugin format for the GitHub Copilot app and VS Code, but
-only the CLI is verified here.
+route per repo. The **Copilot plugin for IntelliJ IDEA** lists the plugin's skills too (seen in its
+`/skills` list after the CLI install; it has no `/agents` command, so agents there are unverified). GitHub documents
+the same plugin format for the GitHub Copilot app and VS Code, but those are not verified here.
+Verified on the CLI: install from GitHub, `/skills`, `/agent`.
 
 How every Claude-specific mechanism — `AskUserQuestion`, subagents, `/clear`, the implement
 engine modes — maps to Codex / Cursor / OpenCode / Copilot is one table:

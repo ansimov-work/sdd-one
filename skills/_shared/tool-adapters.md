@@ -15,7 +15,7 @@
 > **GitHub Copilot** needs no installer: Copilot CLI installs the repo as a native plugin from the
 > `.claude-plugin/` manifests (skills keep their names and directories, invoked as `/sdd-one:<name>`
 > and `sdd-one:<agent>` exactly as in Claude Code). GitHub documents the same plugin format for the
-> GitHub Copilot app and VS Code; checked here against Copilot CLI only.
+> GitHub Copilot app and VS Code. Checked here: Copilot CLI (installed from GitHub; `/skills` lists the skills and `/agent` the `sdd-one:<agent>` agents) and the Copilot plugin for IntelliJ IDEA (its `/skills` list shows the plugin's skills; agents there unchecked).
 
 ## The mapping
 
