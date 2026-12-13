@@ -1,7 +1,7 @@
 {
   "name": "sdd-one",
   "interface": {
-    "displayName": "SDD — Spec-Driven Development"
+    "displayName": "sdd-one — Spec-Driven Development, Agentic Framework"
   },
   "plugins": [
     {

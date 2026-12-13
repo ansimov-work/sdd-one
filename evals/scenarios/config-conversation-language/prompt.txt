@@ -1,0 +1,8 @@
+/sdd-one:config
+
+Headless eval run — there is NO interactive user; never call AskUserQuestion. The settings file
+.claude/sdd-one.local.md already exists. Follow the skill's protocol up to and including the
+opening defaults-or-tune question (Q0), but present that question in the hosts-without-the-tool
+form: the full question text and every option (label + description) as numbered plain text,
+exactly as you would show them to a real user. Then stop: change no setting, write no file, and
+do not answer the question yourself.

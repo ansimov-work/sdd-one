@@ -8,7 +8,7 @@ description: >
   acceptance criteria, pin it with a failing (RED) test, apply the minimal GREEN fix through the
   same per-task gate implement uses, then patch the spec so the bug class can't silently return.
   Triggers on "fix {bug}", "fix the bug in {slug}", "bug in {feature}", "/sdd-one:fix {slug}",
-  "regression in {slug}", "полагодь баг", "виправ багу", "регресія в {slug}", "чому зламалось".
+  "regression in {slug}", "why did it break".
   Triage is three-way: AC exists and is violated (regression) / AC is ambiguous (spec-bug —
   patch the wording) / no AC covers it (gap — add one, marked added-by-fix). Works on a repo
   with no specs at all (soft mode — code-first, recommends survey after). Writes a fix record
@@ -21,8 +21,6 @@ description: >
 The **bugfix entry point** — the backbone in miniature, sized for «it's broken», not «build a feature». A bug is treated as **evidence about the spec**, not only about the code: either an acceptance criterion is violated (the code regressed), the AC was ambiguous enough to permit the behaviour (the spec is the root cause), or nothing covers it (a gap). So the fix always lands in two places — the **code** (RED → GREEN through the same gate `implement` runs) and the **spec** (a surgical AC patch) — tied together by a small fix record.
 
 This skill keeps only its own machinery. Question phrasing → [`../_shared/ask-style.md`](../_shared/ask-style.md); RED-classification semantics → [`../implement/references/tdd-loop.md`](../implement/references/tdd-loop.md) (reused, never duplicated); dispatch policy → [`../_shared/agent-roster.md`](../_shared/agent-roster.md).
-
-Fix-record prose follows `artifact_language` — but a **spec patch matches the existing spec's language** (the file wins over the setting); code, tests and commits stay English → [`../_shared/artifact-language.md`](../_shared/artifact-language.md).
 
 ## Owner
 

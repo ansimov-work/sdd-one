@@ -7,8 +7,7 @@ description: >
   Use to run an ambiguity sweep over a written spec.md and close every under-specified
   point before planning or design proceeds — so two engineers can't reasonably build
   different things from the same spec. Triggers on "clarify {slug}", "find ambiguities in
-  {slug}", "is the spec ready", "sharpen the spec", "/sdd-one:clarify {slug}",
-  "прояснити специфікацію", "знайди неоднозначності {slug}", "чи готова специфікація".
+  {slug}", "is the spec ready", "sharpen the spec", "/sdd-one:clarify {slug}".
   Re-reads the spec, dispatches a clean-context devil's-advocate subagent to list where the
   spec forks, then for each ambiguity runs AskUserQuestion to RESOLVE it (tighten §1/§5/§6
   in place) or DEFER it (→ §8 Open questions with owner+due). Output: an updated
@@ -24,8 +23,6 @@ This is a sweep, not a full authoring stage — it does **not** run the shared S
 → [`../_shared/critic.md`](../_shared/critic.md) (clean-context **dispatch discipline** only — the subagent here hunts AMBIGUITY, not coherence drift) · [`../_shared/ask-style.md`](../_shared/ask-style.md) (resolve/defer question phrasing).
 
 Depth governs how aggressively the sweep hunts + the per-finding question volume → [`../_shared/interview-depth.md`](../_shared/interview-depth.md). (Every surfaced ambiguity is still Resolved or Deferred at every level — that's a floor, not a dial.)
-
-Spec tightenings follow `artifact_language` — but the **existing spec's language wins** over the setting (never retro-translate mid-sweep); headings and machine tokens stay English → [`../_shared/artifact-language.md`](../_shared/artifact-language.md).
 
 ## Owner
 

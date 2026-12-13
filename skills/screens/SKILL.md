@@ -9,8 +9,7 @@ description: >
   written to docs/features/{slug}/screens.md between api and tasks. Draws per the design-system
   tool: Figma MCP into the canon file, Pencil MCP into screens.pen, or inline markdown wireframes
   (code mode — also the degradation when an MCP is unavailable). Triggers on "screens for {slug}",
-  "screen states for {slug}", "draw the screens", "mockups for {slug}", "/sdd-one:screens {slug}",
-  "екрани для {slug}", "стани екранів {slug}", "намалюй екрани". States derive from §5 ACs +
+  "screen states for {slug}", "draw the screens", "mockups for {slug}", "/sdd-one:screens {slug}". States derive from §5 ACs +
   sad.md §6 branches + contract error responses; tasks/implement/review read ONLY the manifest.
   Hard-refuse if sad.md is missing; skipped when target_surfaces declares no UI surface.
 ---
@@ -30,9 +29,7 @@ tool, **the manifest is the contract** — downstream never reads the raw Figma/
 [`../_shared/size-matrix.md`](../_shared/size-matrix.md) and is evaluated by `api`'s handoff
 (carried forward when `api` itself is N/A). Invoked directly, it always runs.
 
-Question phrasing → [`../_shared/ask-style.md`](../_shared/ask-style.md). Manifest prose follows
-`artifact_language` — state tokens (`default`/`loading`/…), SCR ids, component names and
-source-refs stay English → [`../_shared/artifact-language.md`](../_shared/artifact-language.md).
+Question phrasing → [`../_shared/ask-style.md`](../_shared/ask-style.md).
 
 ## Owner
 

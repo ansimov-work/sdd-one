@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1020" viewBox="0 0 1000 1020" font-family="Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
-  <title id="t">SDD-ONE skill flow</title>
+  <title id="t">sdd-one skill flow</title>
   <desc id="d">Foundation (interview, survey, roadmap, scaffold) feeds the backbone: specify, clarify, ux-flows, design, sequences, data-model, api, screens, tasks, plan-tests, implement; then review and ship close the loop. Utilities can be called anytime.</desc>
   <defs>
     <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
@@ -32,7 +32,7 @@
   <rect width="1000" height="1020" fill="#ffffff"/>
   <rect width="1000" height="1020" fill="url(#grid)"/>
   <rect x="12" y="12" width="976" height="996" fill="none" stroke="#1f2328" stroke-width="1.5"/>
-  <text x="40" y="50" font-size="22" font-weight="700" fill="#1f2328">SDD-ONE · Skill flow</text>
+  <text x="40" y="50" font-size="22" font-weight="700" fill="#1f2328">sdd-one · Skill flow</text>
   <text x="960" y="50" text-anchor="end" class="secs">idea → spec → design → tasks → code → shipped PR</text>
   <line x1="12" y1="64" x2="988" y2="64" stroke="#1f2328" stroke-width="1"/>
 

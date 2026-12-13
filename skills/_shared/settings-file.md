@@ -7,17 +7,17 @@
 > model precedence, `.size` scaling) stays in
 > [`../implement/references/settings.md`](../implement/references/settings.md).
 
-## TL;DR (короткий вступ українською)
+## TL;DR
 
-`.claude/sdd-one.local.md` — це per-project файл налаштувань пайплайна. Він **завжди створюється з
-задокументованими дефолтами** першим кроком шести скілів пайплайна (`interview`, `survey`,
-`roadmap`, `scaffold`, `specify`, `implement`) і самого `config`, тому людина отримує робочий
-конфіг ще до першого питання. У скіла з власним гейтом крок іде одразу після гейта, щоб відмова
-нічого не писала. Створення безумовне й ідемпотентне: файл є — читаємо, ніколи не перезаписуємо.
+`.claude/sdd-one.local.md` is the pipeline's per-project settings file. It is **always created with
+documented defaults** as the first step of six pipeline skills (`interview`, `survey`,
+`roadmap`, `scaffold`, `specify`, `implement`) and of `config` itself, so a person gets a working
+config before the very first question. In a skill with its own gate the step comes right after the gate, so a refusal
+writes nothing. Creation is unconditional and idempotent: the file exists — we read it, never overwrite it.
 
-**Значення міняє тільки [`config`](../config/SKILL.md)** (`/sdd-one:config`). Решта скілів файл
-створює і читає, але ніколи не пропонує щось у ньому крутити. Файл gitignored — комітиться лише
-правка `.gitignore`.
+**Only [`config`](../config/SKILL.md) changes values** (`/sdd-one:config`). The other skills create
+and read the file but never offer to tweak anything in it. The file is gitignored — only the
+`.gitignore` edit is committed.
 
 ## Who creates it, who changes it, who reads it
 
@@ -26,7 +26,6 @@
 | **Create** (unconditional, idempotent) | the six pipeline skills — `interview` · `survey` · `roadmap` · `scaffold` · `specify` · `implement` — **and `config` itself** | first protocol step: absent → write the template below + patch `.gitignore`; present → read, never overwrite. `interview` defers creation to its final write point after real answers; outside a repo, in Plan Mode, or headless it writes nothing, settings included. |
 | **Change values** (the only writer of existing keys) | [`config`](../config/SKILL.md) | asks, then patches confirmed keys in place. No other skill ever offers to tune a value. |
 | **Read** `interview_depth` | `interview` · `specify` · `clarify` · `design` · `sequences` · `ux-flows` | question ceiling in `interview`; otherwise pre-selects the depth dial → [`interview-depth.md`](./interview-depth.md) |
-| **Read** `artifact_language` | every artifact-writing skill | the prose language of pipeline documents → [`artifact-language.md`](./artifact-language.md) |
 | **Read** `judgment_model` / `model_<role>` / `effort_<role>` | every skill that dispatches an agent | the tier each agent runs at → [`agent-roster.md`](./agent-roster.md) |
 | **Read** the engine keys (`tdd`, `team_mode`, `workflow_mode`, `max_parallel_agents`, `isolation`, `stop_on_red`, `max_red_retries`, `gate_*`, `require_integration`, `auto_commit`, `branch_strategy`, `cmd_*`) | `implement` (`cmd_*` + gates also `fix`) | → [`../implement/references/settings.md`](../implement/references/settings.md) |
 | **Read** `auto_commit` | every skill that writes a document | `off` → no commits, the handoff prints the commands → [`write-and-commit.md`](./write-and-commit.md) |
@@ -63,7 +62,6 @@ rides along in the stage's first commit ([`write-and-commit.md`](./write-and-com
 
 ```yaml
 interview_depth: medium    # easy | medium | hard — plugin-wide default for specify/clarify/design (see _shared/interview-depth.md)
-artifact_language: en      # en | uk (any language tag) — language pipeline DOCUMENTS are written in; headings + machine tokens stay English (see _shared/artifact-language.md)
 tdd: true                  # enforce red→green→refactor
 team_mode: false           # true → agent team via TeamCreate
 workflow_mode: auto        # auto → dynamic Workflow; off → never
@@ -92,21 +90,6 @@ effort_reviewer: high
 ## What each key does
 
 - **`interview_depth`** — `easy | medium | hard`. The plugin-wide default for the **Q&A skills'** depth dial (`specify` / `clarify` / `design`), which governs how much each skill decides on its own vs. interrogates you (question volume, autonomy, which ideation analyses run, per-diagram confirm vs. proceed). It only **pre-selects** the recommended option in each skill's opening depth question — the user can still override per run, or pass `--depth=` to skip the question. It does **not** affect AC-completeness (that's a floor at every level). For `interview`, the same setting is a question ceiling without an opening selector; risk/research are independent (see its adaptive exception). Full semantics → `skills/_shared/interview-depth.md`.
-- **`artifact_language`** — `en | uk` (any language tag; default `en`). The language **pipeline documents** are written in — read by **every artifact-writing skill** (spec, SAD, ADRs, sequences, data-model, contracts, tasks, test plan, review/fix records, changelog, roadmap, CONTEXT.md). Only **prose** switches (paragraphs, table cells, diagram labels, the prose fields of `tasks.json` / `openapi.yaml`); **structure stays English** — section headings verbatim from the template, frontmatter keys+values, verdict literals, tracker states, Mermaid keywords, machine fields. Precedence when editing: an existing file's language wins over the setting, a new file matches its feature-folder neighbours, never retro-translate. Full rule + the never-translate token list → `skills/_shared/artifact-language.md`.
-- **`tdd`** — when false, RED is skipped and the engine writes code directly (warns; you lose the safety net).
-- **`team_mode` / `workflow_mode`** — feed the `implement` decision tree. `team_mode` wins when both could apply. Both need Claude Code (`TeamCreate` / `Workflow`); on Codex CLI and Cursor they degrade to sequential → `skills/_shared/tool-adapters.md`.
-- **`max_parallel_agents`** — fan-out cap for team/workflow modes. `1` forces sequential.
-- **`isolation`** — `worktree` gives each parallel agent its own git worktree under `.worktrees/`; `inplace` edits the checkout directly and **forces parallelism to 1**.
-- **`stop_on_red`** — `true`: a red that survives escalation halts the run. `false`: drop that task, auto-block its dependents, continue other branches.
-- **`max_red_retries`** — RED→GREEN attempts before escalation.
-- **`gate_lint` / `gate_vet`** — include lint / vet in the per-task gate (skipped gracefully if no command is detected).
-- **`require_integration`** — `auto`: run integration tests if a Docker daemon answers, else mark NON-red; `always`: BLOCK before dispatch if Docker is absent; `never`: skip the integration tier entirely.
-- **`auto_commit`** — `per_task` (default), `per_phase`, or `off` (leave commits to the user). Read by **every stage**: document stages commit one commit per document at the end of the step on `per_task` / `per_phase` and only print the commands on `off` (→ `skills/_shared/write-and-commit.md`); in `implement`, `per_task` commits each task, `per_phase` batches per dependency layer.
-- **`branch_strategy`** — `feature`: ensure work is on a feature branch (create one if on the default branch); `current`: commit on the current branch.
-- **`cmd_*`** — explicit command overrides; non-empty values short-circuit detection (the escape hatch for unusual repos). **Empty is the better default** — the detection cascade reads the repo's own Makefile / package scripts / language manifests, so a pinned command is one more thing to keep in sync.
-- **`model_*` / `effort_*`** — per-role model + effort for the three execution agents, applied when the engine spawns them (it overrides the agent's frontmatter default). Roster defaults + rationale → `skills/_shared/agent-roster.md`.
-- **`judgment_model`** — a tier alias (`haiku|sonnet|opus|fable`), `inherit` (the session model), or a full model id; default `opus`. One switch for **all judgment agents** — `reviewer` / `critic` / `devils-advocate` / `strategist` / `analyst` — set in one place without touching `agents/*.md`: `sonnet` is the supported path for accounts without Opus access; `fable` raises the five to the Fable tier. **The default is a floor, not a pin** — when the key is unset and the session runs a stronger tier than `opus`, judgment agents dispatch with `inherit`; an explicit value is always honored literally. A per-role `model_<role>` key still wins for its role. Full precedence + the degrade rule → `skills/_shared/agent-roster.md`.
-
 ## Editing an existing file (only `config` does this)
 
 The file is the user's. It carries their edits, their comments, and possibly keys this version of

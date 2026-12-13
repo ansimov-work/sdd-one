@@ -9,7 +9,7 @@ description: >
   levels (unit / integration / e2e / contract / load) without binding to a language or
   framework, and fixes the integration and data strategy. Triggers on "plan tests for {slug}",
   "test plan for {slug}", "how do we test {slug}", "test strategy for {slug}",
-  "/sdd-one:plan-tests {slug}", "план тестів для {slug}", "як тестувати {slug}", "тест-план".
+  "/sdd-one:plan-tests {slug}".
   Output: docs/features/{slug}/test-plan.md (separate file for M+), or inline in spec.md for
   XS/S per the size matrix. Hard-refuse if spec.md is missing → run `specify {slug}` first.
 ---
@@ -19,8 +19,6 @@ description: >
 Turns an already-specified feature into a **test plan**: a table that ties every acceptance criterion in `spec.md §5` to at least one named test, the levels those tests live at (unit / integration / e2e / contract / load), the integration strategy (a real dependency, spun up throwaway), and the test-data + cleanup approach. The plan is written *before* a single test exists — the next stage, `implement`, reads this map and writes the red tests against it, not "however it seems". This file is the spine; the output scaffold lives in `templates/test-plan.md`.
 
 This skill keeps only its own machinery. Question phrasing is **shared** → [`../_shared/ask-style.md`](../_shared/ask-style.md). Depth (inline in the spec vs a separate file) follows the **size matrix** → [`../_shared/size-matrix.md`](../_shared/size-matrix.md). It names test *levels*, never test *tools* — the concrete commands are detected by `implement` against the repo, not hard-coded here.
-
-Plan prose follows `artifact_language` — the `## Test plan` heading (parsed downstream), test names and level tokens stay English → [`../_shared/artifact-language.md`](../_shared/artifact-language.md).
 
 ## Owner
 

@@ -6,8 +6,7 @@ agents: []
 description: >
   Use to close the loop after review — verify the feature actually works, write the changelog /
   knowledge-base note, and open the pull request. Triggers on "ship {slug}", "open a PR for {slug}",
-  "changelog for {slug}", "prepare {slug} for merge", "/sdd-one:ship {slug}", "відправ фічу {slug}",
-  "створи PR для {slug}", "changelog для {slug}". Re-runs the gate, runs the app/feature to confirm
+  "changelog for {slug}", "prepare {slug} for merge", "/sdd-one:ship {slug}". Re-runs the gate, runs the app/feature to confirm
   the spec's outcomes for real (not just green tests), drafts a changelog + PR body that link spec/
   AC/ADRs, and proposes the PR command for whatever forge the repo uses. Never auto-merges to main.
 ---
@@ -17,8 +16,6 @@ description: >
 The closing step. `review` confirmed the change is correct on paper; `ship` confirms it **works in reality** and packages it for merge. The loop ends here: a reviewed, verified change with a changelog and an open PR — not a merge to main (that stays a human decision).
 
 Forge-agnostic and stack-agnostic: the verification commands are detected the way `implement` detects them; the PR step targets whatever forge the remote points at (GitHub via `gh`, GitLab via `glab`, or copy-paste).
-
-Changelog + PR-body prose follow `artifact_language` — commit messages, branch names and the `SDD-Task`/`SDD-AC` trailers stay English → [`../_shared/artifact-language.md`](../_shared/artifact-language.md).
 
 ## Owner
 

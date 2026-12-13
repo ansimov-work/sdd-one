@@ -5,17 +5,17 @@
 > pointer («Commit per [`write-and-commit.md`](../_shared/write-and-commit.md)») plus their own
 > list of documents; the rules live only here.
 
-## TL;DR (короткий вступ українською)
+## TL;DR
 
-1. **Пиши одразу.** На першій точці запису скіл кладе шаблон артефакту на диск, а далі пише
-   кожну вирішену секцію чи елемент **щойно** вона вирішена (Approve / Edit / Save-as-OQ або
-   одразу після генерації, якщо діалогу нема). Документ ніколи не живе лише в памʼяті до кінця:
-   обірвана сесія лишає на диску все, що вже вирішено.
-2. **Коміть наприкінці кроку, по одному коміту на документ.** Порядок: self-check пройшов →
-   коміти → handoff. Провалений self-check = нуль комітів. Комітів по секціях немає.
-3. **Тільки свої шляхи.** `git commit -- <paths>`: чужі staged-зміни не потрапляють. Ніколи
+1. **Write right away.** At the first write point the skill puts the artifact template on disk, and from then on writes
+   each resolved section or item **as soon as** it is resolved (Approve / Edit / Save-as-OQ, or
+   right after generation if there is no dialogue). A document never lives only in memory until the end:
+   an interrupted session leaves on disk everything already resolved.
+2. **Commit at the end of the step, one commit per document.** Order: self-check passed →
+   commits → handoff. A failed self-check = zero commits. There are no per-section commits.
+3. **Only your own paths.** `git commit -- <paths>`: other staged changes don't get in. Never
    `-A`, `.`, `--no-verify`, amend.
-4. **Handoff перелічує коміти з короткими SHA.**
+4. **The handoff lists the commits with short SHAs.**
 
 ---
 
@@ -105,6 +105,17 @@ short SHA + message, one per line:
 ```
 
 A skipped commit (nothing changed, guard hit, `auto_commit: off`) is named with its reason.
+
+## 5. Language and structure
+
+- Every pipeline document is written in **English** — prose, headings, diagram labels, the prose
+  fields of `tasks.json` and `openapi.yaml`. Code, tests, test names, commit messages and branch
+  names are English too.
+- **Structure comes verbatim from the template:** section headings (downstream stages grep for
+  them — `## Shipped`, `## Test plan`, `## Glossary`, …) and frontmatter keys. Never write a settings
+  key, or any improvised key, into a document.
+- **Template comments** (`<!-- … -->` in `skills/*/templates/*.md`) are the generation contract, not
+  content — they are never copied into the output.
 
 ## Anti-patterns
 

@@ -8,8 +8,7 @@ description: >
   (Figma MCP / Pencil MCP / code-only markdown), the platform posture (mobile-first /
   desktop-first / responsive), the token source, and the reusable component inventory. Once per
   repo, like survey. Triggers on "set up the design system", "design canon", "which design tool",
-  "establish the UI foundation", "/sdd-one:design-system", "налаштуй дизайн-систему",
-  "дизайн-канон проєкту", "яким інструментом малюємо". Read by ux-flows (posture) and screens
+  "establish the UI foundation", "/sdd-one:design-system". Read by ux-flows (posture) and screens
   (tool + inventory); implement registers NEW components back into it. On tool: pencil it also
   bootstraps the .pen library itself — creates the file, walks the user through opening it, and
   seeds tokens + a foundations frame via the pen-keeper agent. Utility — not a backbone stage;
@@ -26,9 +25,7 @@ canon the design pipeline (`ux-flows` → `screens`) and `implement`/`review` re
 is **committed here** — never in `.claude/sdd-one.local.md` (that file is per-developer and gitignored;
 the canon is team-wide).
 
-Question phrasing → [`../_shared/ask-style.md`](../_shared/ask-style.md). Canon prose follows
-`artifact_language` — frontmatter keys/values (`tool:`, `figma_file:`, …), component names and
-file anchors stay English → [`../_shared/artifact-language.md`](../_shared/artifact-language.md).
+Question phrasing → [`../_shared/ask-style.md`](../_shared/ask-style.md).
 
 ## Owner
 

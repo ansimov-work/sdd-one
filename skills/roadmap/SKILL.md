@@ -10,8 +10,7 @@ description: >
   which decisions are still open and who owns them), the dependency graph that owns every edge,
   and the execution path: dependency-respecting waves that show what can run in parallel (e.g. in
   worktrees) and what must wait. Triggers on "roadmap", "break this down", "decompose the idea",
-  "what depends on what", "execution plan", "/sdd-one:roadmap", "роадмап", "розбий ідею на кроки",
-  "що від чого залежить", "що можна паралельно". Takes any scope — a whole product, an epic, or a
+  "what depends on what", "execution plan", "what can run in parallel", "/sdd-one:roadmap". Takes any scope — a whole product, an epic, or a
   single feature. Reads docs/idea-brief.md or a PRD (+ design canon and architecture map when they
   exist; neither is required). It decomposes and orders — it is NOT a prioritization scorecard and
   NOT a dated Gantt; specify/ship keep step statuses in sync as features move.
@@ -49,8 +48,7 @@ Five load-bearing properties, in priority order:
 
 **Not here:** RICE or any scoring (order IS the prioritization), dates (a decomposition, not a
 promise), solution detail (lives in the feature's spec). Question phrasing →
-[`../_shared/ask-style.md`](../_shared/ask-style.md); prose follows `artifact_language`, table
-structure and the `Status` / `Size` values stay English → [`../_shared/artifact-language.md`](../_shared/artifact-language.md).
+[`../_shared/ask-style.md`](../_shared/ask-style.md).
 
 ## Owner
 
