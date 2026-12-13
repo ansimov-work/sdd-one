@@ -15,7 +15,7 @@ set "P=%WORK%\proj\.github"
 
 "%SystemRoot%\System32\tar.exe" -xf "%ZIP%" -C "%WORK%\bundle" || goto fail
 set /a WANT_SKILLS=0
-for /d %%D in ("%WORK%\bundle\skills\sdd-one\skills\*") do if exist "%%D\SKILL.md" set /a WANT_SKILLS+=1
+for /d %%D in ("%WORK%\bundle\skills\sdd-one-*") do if exist "%%D\SKILL.md" set /a WANT_SKILLS+=1
 set /a WANT_AGENTS=0
 for %%F in ("%WORK%\bundle\agents\sdd-one-*.agent.md") do set /a WANT_AGENTS+=1
 echo bundle: %WANT_SKILLS% skills, %WANT_AGENTS% agents
@@ -72,13 +72,13 @@ exit /b 1
 
 :assert_installed
 set "R=%~1"
-if not exist "%R%\skills\sdd-one\skills\_shared\handoff.md" echo FAIL: _shared missing in %R% 1>&2
-if not exist "%R%\skills\sdd-one\skills\_shared\handoff.md" exit /b 1
-findstr /b /c:"name: sdd-one-specify" "%R%\skills\sdd-one\skills\specify\SKILL.md" >nul
-if errorlevel 1 echo FAIL: skill name was not prefixed 1>&2
+if not exist "%R%\skills\sdd-one-shared\handoff.md" echo FAIL: sdd-one-shared missing in %R% 1>&2
+if not exist "%R%\skills\sdd-one-shared\handoff.md" exit /b 1
+findstr /b /c:"name: sdd-one-specify" "%R%\skills\sdd-one-specify\SKILL.md" >nul
+if errorlevel 1 echo FAIL: name does not equal the folder name 1>&2
 if errorlevel 1 exit /b 1
 set /a GOT_SKILLS=0
-for /d %%D in ("%R%\skills\sdd-one\skills\*") do if exist "%%D\SKILL.md" set /a GOT_SKILLS+=1
+for /d %%D in ("%R%\skills\sdd-one-*") do if exist "%%D\SKILL.md" set /a GOT_SKILLS+=1
 if not "%GOT_SKILLS%"=="%WANT_SKILLS%" echo FAIL: %GOT_SKILLS% skills installed, wanted %WANT_SKILLS% 1>&2
 if not "%GOT_SKILLS%"=="%WANT_SKILLS%" exit /b 1
 set /a GOT_AGENTS=0
@@ -93,8 +93,10 @@ exit /b 0
 
 :assert_clean
 set "R=%~1"
-if exist "%R%\skills\sdd-one" echo FAIL: %R%\skills\sdd-one still exists 1>&2
-if exist "%R%\skills\sdd-one" exit /b 1
+if exist "%R%\skills\sdd-one-specify" echo FAIL: %R%\skills\sdd-one-specify still exists 1>&2
+if exist "%R%\skills\sdd-one-specify" exit /b 1
+if exist "%R%\skills\sdd-one-shared" echo FAIL: %R%\skills\sdd-one-shared still exists 1>&2
+if exist "%R%\skills\sdd-one-shared" exit /b 1
 if exist "%R%\agents\sdd-one-*.agent.md" echo FAIL: agents were not removed from %R% 1>&2
 if exist "%R%\agents\sdd-one-*.agent.md" exit /b 1
 exit /b 0

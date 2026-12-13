@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Builds the GitHub Copilot bundle: skills/ + agents/ exactly as `install.sh copilot` lays them
-# out under <project>/.github (project) or ~/.copilot (global) — the same two folder names in
+# Builds the GitHub Copilot bundle: skills/ (one sdd-one-<name> folder each, plus sdd-one-shared) +
+# agents/ exactly as `install.sh copilot` lays them out under <project>/.github (project) or ~/.copilot (global) — the same two folder names in
 # both. install.cmd (Windows, cmd.exe only) downloads this zip and copies it; it cannot rewrite
 # text, so the rewriting (skill names, agent frontmatter) is done here, once, by install.sh.
 #
@@ -19,7 +19,7 @@ trap 'rm -rf "$STAGE"' EXIT
 # HOME is isolated so the installer's collision checks cannot read the real one
 HOME="$STAGE/home" "$ROOT/install.sh" copilot --src "$ROOT" --prefix "$STAGE/proj" >/dev/null
 BUNDLE="$STAGE/proj/.github"
-test -f "$BUNDLE/skills/sdd-one/skills/specify/SKILL.md" || { echo "FAIL: bundle has no skills" >&2; exit 1; }
+test -f "$BUNDLE/skills/sdd-one-specify/SKILL.md" || { echo "FAIL: bundle has no skills" >&2; exit 1; }
 test -n "$(ls "$BUNDLE"/agents/sdd-one-*.agent.md 2>/dev/null)" || { echo "FAIL: bundle has no agents" >&2; exit 1; }
 
 mkdir -p "$(dirname "$OUT")"

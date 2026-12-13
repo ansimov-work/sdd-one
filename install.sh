@@ -115,6 +115,8 @@ esac
 # from turning the glob into /sdd-one-*.md.
 remove_install() {
   rm -rf "${SKILLS_ROOT:?}/sdd-one"
+  # Copilot: a FLAT layout, one folder per skill, every one named sdd-one-* (also sdd-one-shared)
+  if [ "$TOOL" = "copilot" ]; then rm -rf "${SKILLS_ROOT:?}"/sdd-one-*; fi
   rm -f "$AGENTS_DIR"/sdd-one-*.toml "$AGENTS_DIR"/sdd-one-*.md   # .md also matches *.agent.md
   if [ -n "$COMMANDS_DIR" ]; then rm -f "$COMMANDS_DIR"/sdd-one-*.md; fi
 }
@@ -190,21 +192,63 @@ if [ "$TOOL" = "copilot" ]; then
   if ls -d "$HOME"/.copilot/installed-plugins/*/sdd-one >/dev/null 2>&1; then
     warn "the sdd-one plugin is installed in Copilot CLI (~/.copilot/installed-plugins) — this file install adds a second copy of every skill; pick one route (the plugin gives /sdd-one:<skill>, this gives /sdd-one-<skill>)"
   fi
-elif [ "$TOOL" = "codex" ] && [ -d "$PREFIX/.github/skills/sdd-one" ]; then
-  warn "a Copilot install of sdd-one exists at $PREFIX/.github/skills/sdd-one — Copilot also reads the .agents/skills this Codex install writes, so it will list each skill twice"
+elif [ "$TOOL" = "codex" ] && [ -d "$PREFIX/.github/skills/sdd-one-shared" ]; then
+  warn "a Copilot install of sdd-one exists at $PREFIX/.github/skills — Copilot also reads the .agents/skills this Codex install writes, so it will list each skill twice"
 fi
 
 # --- copy the subtree verbatim: <skills-root>/sdd-one/{skills,agents} ------------------------
-mkdir -p "$SKILLS_ROOT/sdd-one"
-cp -R "$SRC/skills" "$SKILLS_ROOT/sdd-one/skills"
-cp -R "$SRC/agents" "$SKILLS_ROOT/sdd-one/agents"
+n_skills=0
+COPILOT_LINKS=()   # sed -E expressions that retarget relative links to the renamed folders / agent files
+if [ "$TOOL" = "copilot" ]; then
+  # Copilot IDEs (VS Code, Visual Studio, IntelliJ) want the Agent Skills layout: each skill is a
+  # DIRECT child of skills/ and its `name:` equals its folder name (lowercase, hyphens, no
+  # namespace). So every folder becomes sdd-one-<name> — like OpenCode — and the shared docs
+  # folder becomes sdd-one-shared. Relative links keep their `../` depth; only the folder names
+  # inside them change, and links to an agent doc now point at the generated agent file.
+  mkdir -p "$SKILLS_ROOT"
+  for src_dir in "$SRC"/skills/*/; do
+    base="$(basename "$src_dir")"
+    if [ -f "$src_dir/SKILL.md" ]; then
+      new="sdd-one-$base"; n_skills=$((n_skills + 1))
+    elif [ "$base" = "_shared" ]; then
+      new="sdd-one-shared"
+    else
+      continue
+    fi
+    cp -R "${src_dir%/}" "$SKILLS_ROOT/$new"
+    # the trailing `/` keeps `design/` from matching `design-system/`
+    COPILOT_LINKS+=(-e "s#((\\.\\./)+|skills/)${base}/#\\1${new}/#g")
+  done
+  for agent_md in "$SRC"/agents/*.md; do
+    n="$(basename "$agent_md" .md)"
+    COPILOT_LINKS+=(-e "s#((\\.\\./)+)agents/${n}\\.md#\\1agents/sdd-one-${n}.agent.md#g")
+  done
+  # list first, then rewrite — a find still walking the tree would pick up the .tmp files
+  copilot_files="$(find "$SKILLS_ROOT"/sdd-one-* -type f)"
+  while IFS= read -r f; do
+    sed -E "${COPILOT_LINKS[@]}" "$f" > "$f.tmp"
+    mv "$f.tmp" "$f"
+  done <<< "$copilot_files"
+  for skill_md in "$SKILLS_ROOT"/sdd-one-*/SKILL.md; do
+    id="$(basename "$(dirname "$skill_md")")"
+    tmp="${skill_md}.tmp"
+    sed "s/^name: ${id#sdd-one-}\$/name: ${id}/" "$skill_md" > "$tmp"
+    grep -q "^name: ${id}\$" "$tmp" \
+      || die "rename failed for $skill_md (expected the exact line 'name: ${id#sdd-one-}')"
+    mv "$tmp" "$skill_md"
+  done
+else
+  mkdir -p "$SKILLS_ROOT/sdd-one"
+  cp -R "$SRC/skills" "$SKILLS_ROOT/sdd-one/skills"
+  cp -R "$SRC/agents" "$SKILLS_ROOT/sdd-one/agents"
+fi
 
 # --- rename pass: frontmatter `name: <base>` → `name: sdd-one-<base>` ------------------------
 # The repo validator guarantees the exact line `name: <dirname>` AND that every skill dir name
 # matches [a-z0-9-]+ (no BRE metacharacters), so interpolating $base into the sed pattern is
 # safe on both GNU and BSD sed. A new skill with ./_+ etc. in its dir name would break this —
 # the validator rejects it first.
-n_skills=0
+if [ "$TOOL" != "copilot" ]; then
 for skill_md in "$SKILLS_ROOT"/sdd-one/skills/*/SKILL.md; do
   base="$(basename "$(dirname "$skill_md")")"
   tmp="${skill_md}.tmp"
@@ -214,6 +258,7 @@ for skill_md in "$SKILLS_ROOT"/sdd-one/skills/*/SKILL.md; do
   mv "$tmp" "$skill_md"
   n_skills=$((n_skills + 1))
 done
+fi
 
 # --- OpenCode: the skill ID is the DIRECTORY name ------------------------------------------
 # OpenCode ignores `name:` for the ID (it is only a display label) and takes the skill's own
@@ -270,7 +315,7 @@ elif [ "$TOOL" = "copilot" ]; then
     out="$AGENTS_DIR/sdd-one-${n}.agent.md"
     sed -e "1,/^---\$/ s/^name: ${n}\$/name: sdd-one-${n}/" \
         -e "1,/^---\$/ {/^model: /d;/^effort: /d;/^color: /d;}" \
-        "$agent_md" > "$out"
+        "$agent_md" | sed -E "${COPILOT_LINKS[@]}" > "$out"
     grep -q "^name: sdd-one-${n}\$" "$out" \
       || die "agent rewrite failed for $agent_md (expected the exact line 'name: ${n}')"
     n_agents=$((n_agents + 1))
@@ -481,7 +526,11 @@ fi
 
 log ""
 log "installed sdd-one ($TOOL):"
-log "  skills  → $SKILLS_ROOT/sdd-one  (${n_skills} skills)"
+if [ "$TOOL" = "copilot" ]; then
+  log "  skills  → $SKILLS_ROOT/sdd-one-*  (${n_skills} skills, one folder each)"
+else
+  log "  skills  → $SKILLS_ROOT/sdd-one  (${n_skills} skills)"
+fi
 if [ "$n_agents" -gt 0 ]; then
   log "  agents  → $AGENTS_DIR  (${n_agents} agents, sdd-one-* prefixed)"
 fi
@@ -500,5 +549,9 @@ esac
 if [ -n "$SETTINGS_NOTE" ]; then
   log "  config  → $PREFIX/.claude/sdd-one.local.md  (${SETTINGS_NOTE})"
 fi
-log "  mapping → $SKILLS_ROOT/sdd-one/skills/_shared/tool-adapters.md"
+if [ "$TOOL" = "copilot" ]; then
+  log "  mapping → $SKILLS_ROOT/sdd-one-shared/tool-adapters.md"
+else
+  log "  mapping → $SKILLS_ROOT/sdd-one/skills/_shared/tool-adapters.md"
+fi
 log "  remove  → re-run with --uninstall (re-running install is also safe: it cleans first)"
