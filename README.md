@@ -89,8 +89,24 @@ cd your-project
 curl -fsSL https://raw.githubusercontent.com/ansimov-work/sdd-one/main/install.sh | bash -s -- opencode
 ```
 
+**GitHub Copilot** (CLI) — a native plugin, the same repo and the same `/sdd-one:` names as Claude Code:
+
+```sh
+copilot plugin marketplace add ansimov-work/sdd-one
+copilot plugin install sdd-one@sdd-one
+```
+
+Start `copilot`, then type `/sdd-one:specify <slug>`, and `/new` between stages. Update:
+`copilot plugin update sdd-one`; undo: `copilot plugin uninstall sdd-one`. There is no installer
+script and no Copilot-specific manifest: Copilot reads `.claude-plugin/plugin.json` and
+`marketplace.json` directly (see [`.copilot-plugin/`](./.copilot-plugin/README.md)). The 10 subagents
+appear as `sdd-one:<name>` in `/agent`; their `model:` is advisory (an unavailable one falls back to
+the session's model). Copilot also reads `.agents/skills/`, where the Codex install goes, so use one
+route per repo. GitHub documents the same plugin format for the GitHub Copilot app and VS Code, but
+only the CLI is verified here.
+
 How every Claude-specific mechanism — `AskUserQuestion`, subagents, `/clear`, the implement
-engine modes — maps to Codex / Cursor / OpenCode is one table:
+engine modes — maps to Codex / Cursor / OpenCode / Copilot is one table:
 [`skills/_shared/tool-adapters.md`](./skills/_shared/tool-adapters.md).
 
 ## First run
@@ -338,10 +354,11 @@ skipped.
 .codex-plugin/    Codex CLI plugin manifest (+ .agents/plugins/marketplace.json — its self-marketplace)
 .cursor-plugin/   Cursor plugin manifest (skills/ + agents/ auto-discovered from the root)
 .opencode-plugin/ OpenCode plugin code (registers skills, commands, subagents); its manifest is the root package.json
+.copilot-plugin/ GitHub Copilot note — no manifest of its own: Copilot CLI reads .claude-plugin/ directly
 package.json      OpenCode plugin manifest — `opencode plugin add github:ansimov-work/sdd-one`
 install.sh        Codex CLI / Cursor / OpenCode installer — copies the subtree, prefixes skill names, generates functional agents (+ OpenCode commands)
 agents/           explorer, test-author, implementer, reviewer, critic, devils-advocate, researcher, strategist, analyst, pen-keeper
-scripts/          check_opencode_plugin.mjs (CI: what the OpenCode plugin registers) + validate_plugin.py (CI gate: manifests + skill/agent frontmatter + the consistency invariants — links resolve, /sdd-one: form, handoff block, single-source taxonomy, no _shared orphans)
+scripts/          check_opencode_plugin.mjs (CI: what the OpenCode plugin registers) + check_copilot_plugin.sh (CI: Copilot CLI installs the plugin and finds every skill) + validate_plugin.py (CI gate: manifests + skill/agent frontmatter + the consistency invariants — links resolve, /sdd-one: form, handoff block, single-source taxonomy, no _shared orphans)
 skills/_shared/   canonical agent-roster / ask-style / critic / diagram-presentation / handoff / interview-depth / mermaid-check / self-check / settings-file / size-matrix / socratic-loop / surfaces / tool-adapters (referenced, not duplicated)
 skills/<name>/    SKILL.md spine + references/ (heavy detail) + templates/ (output scaffolds)
 ```

@@ -173,3 +173,24 @@ jobs:
               echo "FAIL: commands not removed"; exit 1
             fi
           done
+
+  # Copilot CLI reads .claude-plugin/{plugin,marketplace}.json, so there is no separate manifest
+  # to build — this job guards that the shared manifests keep installing as a Copilot plugin.
+  # No login, no model call: only `plugin install` and `skill list` run.
+  copilot-plugin:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "24"
+
+      - name: Install Copilot CLI (dev/CI use only; GitHub's own license, never redistributed)
+        run: npm install -g @github/copilot
+
+      - name: Copilot CLI installs sdd-one and discovers every skill
+        run: bash scripts/check_copilot_plugin.sh

@@ -58,7 +58,7 @@ autodetect».
 
 > **CONTEXT.** Two pipeline settings work only in Claude Code: `team_mode` (an agent team
 > via `TeamCreate`) and `workflow_mode` (a dynamic `Workflow` that parallelises independent tasks).
-> Codex CLI, Cursor and OpenCode don't have these mechanisms, so there the engine always runs sequentially with one agent.
+> Codex CLI, Cursor, OpenCode and GitHub Copilot don't have these mechanisms, so there the engine always runs sequentially with one agent.
 > **WHY IT MATTERS.** If they are written as enabled on a host that lacks them, the setting will look
 > like it works but behave differently — and the person will only find out at `implement`. That is why we confirm
 > the tool explicitly. Here is what I saw: `<list the signals from detection.md and what they point to; on
@@ -67,7 +67,7 @@ autodetect».
 - **«Claude Code»** — I keep the execution-mode question (Q4) in full: the agent team, Workflow and parallelism greater than 1 are all available. I clamp nothing.
 - **«Codex CLI»** — I clamp `team_mode: false`, `workflow_mode: off`, `max_parallel_agents: 1` and say so on a separate line of the «derived rather than asked» list. This is no loss: sequential TDD with one agent is the documented baseline that both modes degrade to anyway. The other questions stay unchanged.
 - **«Cursor»** — The same as for Codex: the same three keys are clamped for the same reason, the other questions unchanged.
-- **«OpenCode»** — The same as for Codex: the same three keys are clamped for the same reason, the other questions unchanged. OpenCode can run subagents in the background, but nothing here maps `TeamCreate` / `Workflow` onto that, so the engine stays sequential.
+- **«OpenCode, GitHub Copilot or another host»** — The same as for Codex: the same three keys are clamped for the same reason, the other questions unchanged. OpenCode and Copilot can run subagents in the background (Copilot also has `/fleet`), but nothing here maps `TeamCreate` / `Workflow` onto that, so the engine stays sequential. (One option for all of them: `AskUserQuestion` takes at most four options, and the clamp is identical.)
 
 ### Q2 — model tier
 
