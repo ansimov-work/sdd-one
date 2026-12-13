@@ -45,7 +45,7 @@ jobs:
         with:
           python-version: "3.x"   # tomllib needs 3.11+; macos system python can be older
 
-      - name: Smoke-install codex + cursor (install → assert → re-run → uninstall)
+      - name: Smoke-install codex + cursor + opencode (install → assert → re-run → uninstall)
         shell: bash
         run: |
           set -x
@@ -54,15 +54,21 @@ jobs:
           n_skills=$(find skills -mindepth 2 -maxdepth 2 -name SKILL.md | wc -l | tr -dc '0-9')
           n_agents=$(find agents -maxdepth 1 -name '*.md' | wc -l | tr -dc '0-9')
           test "$n_skills" -ge 16 && test "$n_agents" -ge 9
-          for tool in codex cursor; do
+          for tool in codex cursor opencode; do
             prefix=$(mktemp -d)
             ./install.sh "$tool" --src . --prefix "$prefix"
+            # dp: the skill-dir prefix — OpenCode takes the ID from the dir, so only there the
+            # dirs themselves are renamed sdd-one-<base>
+            dp=""; commands=""
             case "$tool" in
               codex)  skills="$prefix/.agents/skills"; agents="$prefix/.codex/agents" ;;
               cursor) skills="$prefix/.cursor/skills"; agents="$prefix/.cursor/agents" ;;
+              opencode)
+                skills="$prefix/.opencode/skills"; agents="$prefix/.opencode/agents"
+                commands="$prefix/.opencode/commands"; dp="sdd-one-" ;;
             esac
             # the subtree is verbatim: skills renamed sdd-one-*, _shared + agents docs intact
-            grep -q '^name: sdd-one-specify$' "$skills/sdd-one/skills/specify/SKILL.md"
+            grep -q '^name: sdd-one-specify$' "$skills/sdd-one/skills/${dp}specify/SKILL.md"
             test "$(grep -rl '^name: sdd-one-' "$skills"/sdd-one/skills/*/SKILL.md | wc -l | tr -dc '0-9')" -eq "$n_skills"
             test -f "$skills/sdd-one/skills/_shared/handoff.md"
             test -f "$skills/sdd-one/skills/_shared/tool-adapters.md"
@@ -81,14 +87,59 @@ jobs:
               assert d["sandbox_mode"] == want, (f.name, d["sandbox_mode"])
           print(f"{len(files)} agent TOMLs OK")
           EOF
-            else
+            elif [ "$tool" = cursor ]; then
               grep -q '^name: sdd-one-reviewer$' "$agents/sdd-one-reviewer.md"
               grep -q '^model: inherit$' "$agents/sdd-one-reviewer.md"
               test "$(ls "$agents"/sdd-one-*.md | wc -l | tr -dc '0-9')" -eq "$n_agents"
             fi
+            if [ "$tool" = opencode ]; then
+              # ID == dir == name for every skill; one command per skill; agents are subagents
+              # with no pinned model and denies that follow the tools declaration; and the
+              # dir rename + link rewrite broke no relative link the source tree resolves
+              python3 - "$skills/sdd-one" "$agents" "$commands" "$n_skills" "$n_agents" skills <<'EOF'
+          import re, sys
+          from pathlib import Path
+          root, agents, commands = map(Path, sys.argv[1:4])
+          n_skills, n_agents, src = int(sys.argv[4]), int(sys.argv[5]), Path(sys.argv[6])
+          dirs = sorted(d for d in (root / "skills").iterdir() if (d / "SKILL.md").exists())
+          assert len(dirs) == n_skills, dirs
+          for d in dirs:
+              assert d.name.startswith("sdd-one-"), d
+              assert re.search(rf"^name: {re.escape(d.name)}$", (d / "SKILL.md").read_text(), re.M), d
+              cmd = (commands / f"{d.name}.md").read_text()
+              assert f"`{d.name}`" in cmd and "$ARGUMENTS" in cmd, d.name
+          assert len(list(commands.glob("sdd-one-*.md"))) == n_skills
+          files = sorted(agents.glob("sdd-one-*.md"))
+          assert len(files) == n_agents, files
+          for f in files:
+              fm = f.read_text().split("\n---", 1)[0]
+              assert "\nmode: subagent\n" in fm and "\nmodel:" not in fm, f.name
+              denied = set(re.findall(r"- action: (\w+)\n\s+resource: \"\*\"\n\s+effect: deny", fm))
+              assert {"subagent", "question"} <= denied, (f.name, denied)
+              writes = f.stem in ("sdd-one-implementer", "sdd-one-test-author")
+              assert ("edit" in denied) != writes, (f.name, denied)
+          def links(base):
+              n = bad = 0
+              for md in base.rglob("*.md"):
+                  if "/templates/" in str(md):
+                      continue  # templates link relative to the generated doc, not themselves
+                  for m in re.finditer(r"\]\(([^)#\s]+)(#[^)]*)?\)", md.read_text()):
+                      t = m.group(1)
+                      if re.match(r"^[a-z]+:", t) or t.startswith("/"):
+                          continue
+                      n += 1
+                      if not (md.parent / t).exists():
+                          bad += 1
+                          print("BROKEN", md, t)
+              return n, bad
+          want, got = links(src), links(root / "skills")
+          assert got == want, (got, want)
+          print(f"opencode OK: {n_skills} skills/commands, {n_agents} agents, {got[0]} links, {got[1]} broken")
+          EOF
+            fi
             # idempotency: a second run cleans first and converges to the same layout
             ./install.sh "$tool" --src . --prefix "$prefix"
-            grep -q '^name: sdd-one-specify$' "$skills/sdd-one/skills/specify/SKILL.md"
+            grep -q '^name: sdd-one-specify$' "$skills/sdd-one/skills/${dp}specify/SKILL.md"
             # a mid-install failure must roll back, not leave a half-copy
             mkdir "$prefix/broken-src" && cp -R skills agents "$prefix/broken-src/"
             sed_i() { if sed --version >/dev/null 2>&1; then sed -i "$@"; else sed -i '' "$@"; fi; }
@@ -97,9 +148,15 @@ jobs:
               echo "FAIL: install.sh succeeded on a broken source"; exit 1
             fi
             test ! -e "$skills/sdd-one" || { echo "FAIL: partial install left behind"; exit 1; }
+            if [ -n "$commands" ] && ls "$commands"/sdd-one-* 2>/dev/null; then
+              echo "FAIL: partial install left commands behind"; exit 1
+            fi
             # reinstall the good tree, then uninstall leaves the prefix clean
             ./install.sh "$tool" --src . --prefix "$prefix"
             ./install.sh "$tool" --prefix "$prefix" --uninstall
             test ! -e "$skills/sdd-one"
             if ls "$agents"/sdd-one-* 2>/dev/null; then echo "FAIL: agents not removed"; exit 1; fi
+            if [ -n "$commands" ] && ls "$commands"/sdd-one-* 2>/dev/null; then
+              echo "FAIL: commands not removed"; exit 1
+            fi
           done

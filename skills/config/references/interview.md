@@ -58,7 +58,7 @@ autodetect».
 
 > **CONTEXT.** Two pipeline settings work only in Claude Code: `team_mode` (an agent team
 > via `TeamCreate`) and `workflow_mode` (a dynamic `Workflow` that parallelises independent tasks).
-> Codex CLI and Cursor don't have these mechanisms, so there the engine always runs sequentially with one agent.
+> Codex CLI, Cursor and OpenCode don't have these mechanisms, so there the engine always runs sequentially with one agent.
 > **WHY IT MATTERS.** If they are written as enabled on a host that lacks them, the setting will look
 > like it works but behave differently — and the person will only find out at `implement`. That is why we confirm
 > the tool explicitly. Here is what I saw: `<list the signals from detection.md and what they point to; on
@@ -67,6 +67,7 @@ autodetect».
 - **«Claude Code»** — I keep the execution-mode question (Q4) in full: the agent team, Workflow and parallelism greater than 1 are all available. I clamp nothing.
 - **«Codex CLI»** — I clamp `team_mode: false`, `workflow_mode: off`, `max_parallel_agents: 1` and say so on a separate line of the «derived rather than asked» list. This is no loss: sequential TDD with one agent is the documented baseline that both modes degrade to anyway. The other questions stay unchanged.
 - **«Cursor»** — The same as for Codex: the same three keys are clamped for the same reason, the other questions unchanged.
+- **«OpenCode»** — The same as for Codex: the same three keys are clamped for the same reason, the other questions unchanged. OpenCode can run subagents in the background, but nothing here maps `TeamCreate` / `Workflow` onto that, so the engine stays sequential.
 
 ### Q2 — model tier
 
@@ -116,7 +117,7 @@ autodetect».
 
 - **«Let the engine decide, commit per task» (Recommended)** — `team_mode: false`, `workflow_mode: auto`, `max_parallel_agents: 3`, `isolation: worktree`, `auto_commit: per_task`, `branch_strategy: feature`. This is the default, and the name is literal: the mode is chosen by the shape of the graph. A narrow chain of tasks runs sequentially, but **a wide independent graph runs as a Workflow and really does start up to three agents at once**, each in its own worktree under `.worktrees/`. If you want a guaranteed single thread, that is «Strictly sequential, one thread», not this one. Each task is closed by a separate commit with the `SDD-Task` and `SDD-AC` trailers, and the work goes on a separate feature branch.
 - **«Agent team»** — `team_mode: true`: `test-author` → `implementer` → `reviewer` over the graph, coordinated through a shared task list, one worktree per agent. The fastest mode on a large feature with many independent tasks. Downside: the log becomes harder to read, and on a narrow graph there is no gain at all. Works only in Claude Code.
-- **«Strictly sequential, one thread»** — `team_mode: false`, `workflow_mode: off`, `max_parallel_agents: 1`, `isolation: inplace`: one working copy, no worktrees, tasks one after another, no exceptions. The easiest to read and debug, slower on a wide graph. It is also what a non-Claude host is clamped to, so on Codex and Cursor this option describes the actual behaviour, not a choice. Pick it when you want to see exactly one stream of work.
+- **«Strictly sequential, one thread»** — `team_mode: false`, `workflow_mode: off`, `max_parallel_agents: 1`, `isolation: inplace`: one working copy, no worktrees, tasks one after another, no exceptions. The easiest to read and debug, slower on a wide graph. It is also what a non-Claude host is clamped to, so on Codex, Cursor and OpenCode this option describes the actual behaviour, not a choice. Pick it when you want to see exactly one stream of work.
 - **«Leave commits to me»** — `auto_commit: off` plus the defaults for the rest: the engine writes code and runs the gates but commits nothing. The document stages (`specify`, `design`, `tasks` and the rest) also stop committing their documents and only print ready-made commands in the handoff. You decide what to commit and how. Downside: you lose the `SDD-Task` / `SDD-AC` trailers that later drive the «acceptance criterion → commit» traceability.
 
 ---

@@ -25,7 +25,15 @@ agent pins the **role-fit tier alias** per
 [`skills/_shared/agent-roster.md`](./skills/_shared/agent-roster.md) — `haiku` for scan, `sonnet`
 for execution, `opus` for judgment — overridable at dispatch (the `judgment_model` switch, the
 `model_<role>` keys, env). `install.sh` rewrites the generated Codex / Cursor agent copies to
-`model: inherit`.
+`model: inherit`; the generated OpenCode agents carry no `model:` at all (OpenCode then inherits the
+session's model) and turn `tools:` into `permissions` denies.
+
+**Cross-skill links and OpenCode.** OpenCode uses a skill's directory as its ID, so `install.sh`
+renames every skill dir to `sdd-one-<name>` and rewrites relative links into skill dirs
+(`../<skill>/…`, `../../<skill>/…`, `skills/<skill>/…`). Write cross-skill references in one of those
+forms — a skill path without a `../` or `skills/` right before it (e.g. a bare `design/SKILL.md`)
+won't be rewritten. CI compares the
+installed tree's link count and broken-link count against the source and fails on any drift.
 
 ## Before you open a PR
 
@@ -83,8 +91,8 @@ See [`evals/README.md`](./evals/README.md) for prerequisites and how to add a sc
    the validator fails on any mismatch.
 2. `python3 scripts/validate_plugin.py` → exit 0; push to `main`; tag `vX.Y.Z`.
 3. Claude Code and Codex pick the release up straight from git (`/plugin install sdd-one@sdd-one` +
-   `/reload-plugins`; `codex plugin marketplace upgrade sdd-one`). The `install.sh` path always
-   downloads `main` (or `--ref vX.Y.Z`). Only the Cursor **marketplace** listing goes through a
+   `/reload-plugins`; `codex plugin marketplace upgrade sdd-one`). The `install.sh` path (Codex,
+   Cursor, OpenCode) always downloads `main` (or `--ref vX.Y.Z`) — OpenCode has no marketplace. Only the Cursor **marketplace** listing goes through a
    review — see below.
 
 ### Publishing to the Cursor marketplace
