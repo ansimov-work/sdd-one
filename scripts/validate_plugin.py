@@ -323,9 +323,11 @@ def main() -> int:
     # proof/sdd-notification-preferences), not an invocation — skipped.
     # We scan docs + the manifests (the v1.8.4 sweep missed plugin.json's description —
     # that gap stays closed).
-    # One exception: OpenCode's real invocation IS /sdd-one-<name> (a command install.sh
-    # generates per skill), so the hyphenated /sdd-one- form passes on a line that names
-    # OpenCode — and only that form; /sdd: and /sdd-<name> stay stale on every line.
+    # One exception: OpenCode's and Copilot's file installs invoke skills as /sdd-one-<name>
+    # (OpenCode: a command install.sh generates per skill; Copilot: the skill's own prefixed
+    # name, since a skill is its slash command), so the hyphenated /sdd-one- form passes on a
+    # line that names OpenCode or Copilot — and only that form; /sdd: and /sdd-<name> stay
+    # stale on every line. (The Copilot *plugin* route is /sdd-one:<name>, same as Claude Code.)
     print("== invocation form ==")
     STALE_SLASH = re.compile(r"(?<![\w.-])/sdd(?::|-one-|-(?!one\b))")
     OPENCODE_SLASH = re.compile(r"(?<![\w.-])/sdd-one-")
@@ -335,8 +337,8 @@ def main() -> int:
     for f in sorted(set(form_files)):
         for i, line in enumerate(f.read_text().splitlines(), 1):
             slash = STALE_SLASH.search(line)
-            if slash and "opencode" in line.lower():
-                # drop the allowed OpenCode form, then re-test the rest of the line
+            if slash and ("opencode" in line.lower() or "copilot" in line.lower()):
+                # drop the allowed OpenCode / Copilot form, then re-test the rest of the line
                 slash = STALE_SLASH.search(OPENCODE_SLASH.sub("", line))
             if slash or STALE_AGENT.search(line):
                 offenders.append(f"{f.relative_to(ROOT)}:{i}")

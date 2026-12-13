@@ -42,6 +42,18 @@ frontmatter (it needs the `copilot` binary; CI installs it from npm). Copilot re
 `tools:` Claude names as aliases and falls back to the session model when `model:` can't be honored,
 so the agent files need no Copilot variant.
 
+**The Copilot file install and `install.cmd`.** For Copilot in an IDE without the CLI,
+`install.sh copilot` lays the Codex-style subtree under `.github/skills/sdd-one/` (global:
+`~/.copilot/skills/sdd-one/`) and generates `sdd-one-<name>.agent.md` agents (name prefixed, `model` /
+`effort` / `color` dropped) — pure `sed`, no python3. Windows has only `cmd.exe` in the locked-down
+case, which cannot rewrite text, so `scripts/build_copilot_bundle.sh` runs `install.sh copilot` into a
+staging dir and zips `skills/` + `agents/`; the `release` workflow attaches that zip to every `v*`
+tag and `install.cmd` downloads it (`releases/latest/download/`, or `--ref`). Keep `install.cmd` and
+`scripts/check_install_cmd.cmd` **ASCII with CRLF line endings** (`.gitattributes` marks `*.cmd` as `-text` so git keeps the
+CRLF bytes and `raw.githubusercontent.com` serves them; `cmd` can miss `goto` labels in LF files). The `install-cmd-windows` CI job runs the check under
+real `cmd.exe`; there is no way to run it on macOS / Linux, so a change to `install.cmd` is
+unverified until that job passes. Do not add PowerShell: blocked PowerShell is the reason it exists.
+
 **Cross-skill links and OpenCode.** OpenCode uses a skill's directory as its ID, so `install.sh`
 renames every skill dir to `sdd-one-<name>` and rewrites relative links into skill dirs
 (`../<skill>/…`, `../../<skill>/…`, `skills/<skill>/…`). Write cross-skill references in one of those
@@ -109,7 +121,9 @@ See [`evals/README.md`](./evals/README.md) for prerequisites and how to add a sc
    Cursor, OpenCode) always downloads `main` (or `--ref vX.Y.Z`). OpenCode has no marketplace:
    `opencode plugin add github:ansimov-work/sdd-one` installs the default branch and
    `opencode plugin update` refreshes it (`#vX.Y.Z` pins a tag). Only the Cursor **marketplace**
-   listing goes through a review — see below. Copilot CLI installs from the same `.claude-plugin/`
+   listing goes through a review — see below. The Windows `install.cmd` needs the release asset: pushing the `vX.Y.Z` tag runs
+   `.github/workflows/release.yml`, which creates the GitHub release if missing and uploads
+   `sdd-one-copilot.zip`. Copilot CLI installs from the same `.claude-plugin/`
    manifests (`copilot plugin marketplace add ansimov-work/sdd-one`, then `copilot plugin update sdd-one`).
 
 ### Publishing to the Cursor marketplace

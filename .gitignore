@@ -13,3 +13,6 @@
 
 # Local agent working notes (session handoffs) — never committed
 .AGENTS-LOG/
+
+# Built release artifacts (scripts/build_copilot_bundle.sh)
+dist/

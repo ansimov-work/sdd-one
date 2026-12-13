@@ -34,8 +34,9 @@ So when a skill says «dispatch the `explorer` agent», the call is `subagent_ty
 ### Cross-tool dispatch
 
 The `subagent_type: "sdd-one:<name>"` form is the id the plugin loader registers — **Claude Code** and
-**GitHub Copilot** (a plugin agent is `sdd-one:<name>`, dispatched by Copilot's `task` tool; installed
-as a plugin, so no generated copy) use it as written. Under **Codex CLI / Cursor / OpenCode** the installer generates a custom agent named
+**GitHub Copilot** installed as a plugin (a plugin agent is `sdd-one:<name>`, dispatched by Copilot's `task` tool; no
+generated copy) use it as written. Under the Copilot **file install** (`install.sh copilot` / `install.cmd`) the agents are
+`sdd-one-<name>` (`sdd-one-<name>.agent.md` in `.github/agents/`), as under Codex. Under **Codex CLI / Cursor / OpenCode** the installer generates a custom agent named
 `sdd-one-<name>` (into `.codex/agents/` / `.cursor/agents/` / `.opencode/agents/` — OpenCode
 dispatches it with its `subagent` tool); dispatch that, or — when the host has no agent
 mechanism in reach — run the agent file's instructions **inline** in the current context. Same

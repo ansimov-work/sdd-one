@@ -1,0 +1,27 @@
+name: release
+
+# On every v* tag: attach the Copilot bundle that install.cmd (Windows, cmd.exe only) downloads.
+# `install.cmd` with no --ref reads releases/latest/download/, so the newest non-prerelease wins.
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  copilot-bundle:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Build the Copilot bundle
+        run: bash scripts/build_copilot_bundle.sh dist/sdd-one-copilot.zip
+
+      - name: Attach it to the release (created if the tag has none yet)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1 \
+            || gh release create "$GITHUB_REF_NAME" --title "$GITHUB_REF_NAME" --generate-notes
+          gh release upload "$GITHUB_REF_NAME" dist/sdd-one-copilot.zip --clobber

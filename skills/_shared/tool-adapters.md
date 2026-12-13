@@ -12,16 +12,22 @@
 > a link into the `config` skill points at its `sdd-one-config` directory. The OpenCode **plugin**
 > (`.opencode-plugin/`) sets the IDs itself, so with it the directories keep their names.
 >
-> **GitHub Copilot** needs no installer: Copilot CLI installs the repo as a native plugin from the
+> **GitHub Copilot** CLI needs no installer: it installs the repo as a native plugin from the
 > `.claude-plugin/` manifests (skills keep their names and directories, invoked as `/sdd-one:<name>`
 > and `sdd-one:<agent>` exactly as in Claude Code). GitHub documents the same plugin format for the
-> GitHub Copilot app and VS Code; checked here against Copilot CLI only.
+> GitHub Copilot app and VS Code. **Without the CLI** (Copilot in an IDE such as IntelliJ), the file route
+> applies instead: `install.sh copilot` (macOS / Linux) or `install.cmd` (Windows, cmd.exe only) copies
+> the subtree to `.github/skills/sdd-one/` (or `~/.copilot/skills/sdd-one/`) like the Codex install,
+> prefixes each skill name `sdd-one-` (in Copilot a skill is its own slash command: `/sdd-one-specify`), and
+> writes the agents as `sdd-one-<name>.agent.md` into the sibling `agents/` folder — `model`, `effort`
+> and `color` dropped, `tools:` kept. Copilot takes the skill ID from the frontmatter `name:`, not the
+> folder, so no directory is renamed and no link rewritten. Checked here: Copilot CLI (installed from GitHub; `/skills` lists the skills and `/agent` the `sdd-one:<agent>` agents) and the Copilot plugin for IntelliJ IDEA (its `/skills` list shows the plugin's skills; agents there unchecked).
 
 ## The mapping
 
 | Mechanism (as written in the skills) | Claude Code | Codex CLI | Cursor | OpenCode | GitHub Copilot (CLI · app) |
 |---|---|---|---|---|---|
-| Invoke a stage | `/sdd-one:specify <slug>` | `$sdd-one-specify <slug>` | type `/`, pick `sdd-one-specify` | `/sdd-one-specify <slug>` — one command per skill, registered by the plugin (`opencode plugin add github:ansimov-work/sdd-one`) or written by `install.sh opencode` into `.opencode/commands/`; it runs the skill of the same ID | `/sdd-one:specify <slug>` — a plugin skill runs as `/<plugin>:<skill>`, the Claude form. Install once: `copilot plugin marketplace add ansimov-work/sdd-one`, then `copilot plugin install sdd-one@sdd-one` (the CLI reads the repo's `.claude-plugin/` manifests; no `install.sh` step) |
+| Invoke a stage | `/sdd-one:specify <slug>` | `$sdd-one-specify <slug>` | type `/`, pick `sdd-one-specify` | `/sdd-one-specify <slug>` — one command per skill, registered by the plugin (`opencode plugin add github:ansimov-work/sdd-one`) or written by `install.sh opencode` into `.opencode/commands/`; it runs the skill of the same ID | `/sdd-one:specify <slug>` — a plugin skill runs as `/<plugin>:<skill>`, the Claude form (the file install without the CLI: `/sdd-one-specify <slug>`). Install once: `copilot plugin marketplace add ansimov-work/sdd-one`, then `copilot plugin install sdd-one@sdd-one` (the CLI reads the repo's `.claude-plugin/` manifests; no `install.sh` step) |
 | Ask the user (`AskUserQuestion`) | the native tool | numbered questions in plain text — **stop and wait** for the answer, never assume one | same as Codex | the native `question` tool — same question, same options with the same descriptions; plain text (as Codex) only when it is denied or absent | the native `ask_user` tool — same question, same options; numbered plain text (as Codex) when it is disabled (`--no-ask-user`) or the run is non-interactive |
 | Spawn a subagent (`subagent_type: "sdd-one:researcher"`) | the named plugin agent | custom agent `sdd-one-researcher` installed into `.codex/agents/` (dispatch via `/agent`), or run the agent file's instructions inline | subagent `sdd-one-researcher` installed into `.cursor/agents/`, or inline | subagent `sdd-one-researcher` (`mode: subagent`), registered by the plugin or installed into `.opencode/agents/`, dispatched with the `subagent` tool; or inline | plugin agent `sdd-one:researcher` (from `agents/`), dispatched by the `task` tool; or run the agent file's instructions inline |
 | `TeamCreate` / `Workflow` (the `implement` engine modes) | native | sequential single-agent TDD — already the documented fallback floor | same as Codex | same as Codex | sequential single-agent TDD, as Codex. Copilot has `/fleet` and `copilot workflow`, but the engine does not drive them |
