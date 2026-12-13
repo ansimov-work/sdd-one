@@ -34,7 +34,15 @@ warn() { printf 'warning: %s\n' "$*" >&2; }
 die()  { printf 'error: %s\n' "$*" >&2; exit 1; }
 
 usage() {
-  sed -n '2,26p' "$0" | sed 's/^# \{0,1\}//'
+  # The header comment is the help text — but under `curl … | bash -s --` there is no script
+  # file: $0 is just "bash" and BASH_SOURCE is empty. Reading "$0" then fails, and set -e kills
+  # the script before `die` can say what was wrong. Fall back to the one-line synopsis.
+  if [ -n "${BASH_SOURCE[0]:-}" ] && [ -f "${BASH_SOURCE[0]}" ]; then
+    sed -n '2,26p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'
+  else
+    printf '%s\n' "usage: install.sh <codex|cursor|opencode|claude> [--global] [--prefix DIR] [--ref REF] [--src DIR] [--uninstall]" \
+      "(full help: https://github.com/${REPO}/blob/main/install.sh)" >&2
+  fi
 }
 
 TOOL=""
