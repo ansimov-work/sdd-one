@@ -3,11 +3,12 @@ rem ----------------------------------------------------------------------------
 rem  sdd-one installer for GitHub Copilot on Windows - cmd.exe only (no PowerShell, no bash).
 rem
 rem  Installs the skills + agents for the Copilot IDE plugins (IntelliJ, ...) as plain files:
-rem    project (default)  <current dir>\.github\skills\sdd-one   + .github\agents\sdd-one-*.agent.md
-rem    --global           %USERPROFILE%\.copilot\skills\sdd-one  + .copilot\agents\sdd-one-*.agent.md
+rem    project            <current dir>\.github\skills\sdd-one-*  + .github\agents\sdd-one-*.agent.md
+rem    --global (usual)   %USERPROFILE%\.copilot\skills\sdd-one-* + .copilot\agents\sdd-one-*.agent.md
+rem  One folder per skill, folder name = skill name (VS Code, Visual Studio and IntelliJ require it).
 rem
 rem  Usage:  install.cmd [--global] [--prefix DIR] [--ref vX.Y.Z] [--src DIR] [--uninstall]
-rem    --global     install for the user instead of the current directory
+rem    --global     install for the user, for every project (default: the current directory)
 rem    --prefix DIR install under DIR\.github (overrides --global and the current directory)
 rem    --ref TAG    release tag to download (default: the latest release)
 rem    --src DIR    install from a local bundle directory (skills\ + agents\) instead of downloading
@@ -143,8 +144,8 @@ goto have_bundle
 :have_src
 set "BUNDLE=%SRC%"
 :have_bundle
-if not exist "%BUNDLE%\skills\sdd-one\skills\specify\SKILL.md" echo error: %BUNDLE% does not look like the sdd-one Copilot bundle ^(skills\sdd-one\skills\specify\SKILL.md missing^) 1>&2
-if not exist "%BUNDLE%\skills\sdd-one\skills\specify\SKILL.md" goto fail
+if not exist "%BUNDLE%\skills\sdd-one-specify\SKILL.md" echo error: %BUNDLE% does not look like the sdd-one Copilot bundle ^(skills\sdd-one-specify\SKILL.md missing^) 1>&2
+if not exist "%BUNDLE%\skills\sdd-one-specify\SKILL.md" goto fail
 
 rem --- copy -------------------------------------------------------------------------------------
 if not exist "%ROOT%\skills" mkdir "%ROOT%\skills"
@@ -157,14 +158,14 @@ if errorlevel 1 echo error: copying the agents failed 1>&2
 if errorlevel 1 goto fail
 
 set /a N_SKILLS=0
-for /d %%D in ("%ROOT%\skills\sdd-one\skills\*") do if exist "%%D\SKILL.md" set /a N_SKILLS+=1
+for /d %%D in ("%ROOT%\skills\sdd-one-*") do if exist "%%D\SKILL.md" set /a N_SKILLS+=1
 set /a N_AGENTS=0
 for %%F in ("%ROOT%\agents\sdd-one-*.agent.md") do set /a N_AGENTS+=1
 
 call :cleanup_tmp
 echo.
 echo installed sdd-one ^(copilot^):
-echo   skills  -^> %ROOT%\skills\sdd-one  ^(%N_SKILLS% skills^)
+echo   skills  -^> %ROOT%\skills\sdd-one-*  ^(%N_SKILLS% skills, one folder each^)
 echo   agents  -^> %ROOT%\agents  ^(%N_AGENTS% agents, sdd-one-* prefixed^)
 echo   invoke  -^> type /sdd-one-... in Copilot chat, e.g. /sdd-one-specify ^<slug^>  ^(fresh context: a new chat^)
 echo   restart -^> restart the IDE ^(or open a new Copilot chat^) so it re-reads the skills
@@ -182,7 +183,9 @@ call :cleanup_tmp
 exit /b 1
 
 :remove_install
+rem the older nested layout (skills\sdd-one) and every folder this script owns (all named sdd-one-*)
 if exist "%ROOT%\skills\sdd-one" rmdir /s /q "%ROOT%\skills\sdd-one"
+for /d %%D in ("%ROOT%\skills\sdd-one-*") do rmdir /s /q "%%D"
 if exist "%ROOT%\agents\sdd-one-*.agent.md" del /q "%ROOT%\agents\sdd-one-*.agent.md"
 exit /b 0
 

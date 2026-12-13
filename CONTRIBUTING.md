@@ -43,9 +43,11 @@ frontmatter (it needs the `copilot` binary; CI installs it from npm). Copilot re
 so the agent files need no Copilot variant.
 
 **The Copilot file install and `install.cmd`.** For Copilot in an IDE without the CLI,
-`install.sh copilot` lays the Codex-style subtree under `.github/skills/sdd-one/` (global:
-`~/.copilot/skills/sdd-one/`) and generates `sdd-one-<name>.agent.md` agents (name prefixed, `model` /
-`effort` / `color` dropped) — pure `sed`, no python3. Windows has only `cmd.exe` in the locked-down
+`install.sh copilot` lays the skills out **flat** under `.github/skills/` (global: `~/.copilot/skills/`):
+one `sdd-one-<name>` folder per skill plus `sdd-one-shared`, `name:` equal to the folder (VS Code and
+Visual Studio require it), relative links rewritten like the OpenCode install, and links to agent docs
+retargeted to the generated `sdd-one-<name>.agent.md` agents (`model` / `effort` / `color` dropped) — pure
+`sed`, no python3. CI asserts name = folder and that the link count/broken count equal the source's. Windows has only `cmd.exe` in the locked-down
 case, which cannot rewrite text, so `scripts/build_copilot_bundle.sh` runs `install.sh copilot` into a
 staging dir and zips `skills/` + `agents/`; the `release` workflow attaches that zip to every `v*`
 tag and `install.cmd` downloads it (`releases/latest/download/`, or `--ref`). Keep `install.cmd` and

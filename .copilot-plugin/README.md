@@ -32,9 +32,10 @@ How every Claude-specific mechanism maps to Copilot:
 
 **No Copilot CLI?** Copilot in an IDE (IntelliJ and others) has no plugin install here, so use the
 file route: `install.sh copilot` on macOS / Linux, `install.cmd` on Windows (cmd.exe only). Both lay
-out the same files — installed once with `--global` under `~/.copilot` (skills in `skills/sdd-one/`,
+out the same files — installed once with `--global` under `~/.copilot` (skills in `skills/sdd-one-*/`,
 agents as `agents/sdd-one-*.agent.md`) so every project sees them, or per project under `.github/` —
-with every name prefixed `sdd-one-`, so a skill runs as `/sdd-one-specify`. See the README for the commands.
+one `sdd-one-<name>` folder per skill with `name` equal to the folder (what VS Code, Visual Studio and
+IntelliJ expect), so a skill runs as `/sdd-one-specify`. See the README for the commands.
 
 **Use one route per repo.** Copilot also reads `.agents/skills/` and `.claude/skills/`, so the Codex
 install (`install.sh codex`) next to the plugin lists every skill twice.

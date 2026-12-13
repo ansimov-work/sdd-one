@@ -121,8 +121,9 @@ same plugin format for the GitHub Copilot app and VS Code, but those are not ver
 
 *Route B — Copilot in an IDE, no `copilot` CLI* (for example only the Copilot plugin for IntelliJ
 IDEA is allowed): plain files, no plugin machinery. **Install it once, globally, and every project
-sees it.** The installer copies the skills to `~/.copilot/skills/sdd-one/` and the agents to
-`~/.copilot/agents/`, prefixing every name `sdd-one-`:
+sees it.** The installer copies the skills to `~/.copilot/skills/` (one `sdd-one-<name>` folder each, plus
+`sdd-one-shared`) and the agents to `~/.copilot/agents/` (`sdd-one-<name>.agent.md`). Every skill's `name` equals
+its folder name, which is what the Copilot IDEs expect:
 
 ```sh
 # macOS / Linux — needs curl + tar only (no python3, no Copilot CLI); run it from any directory
@@ -142,8 +143,18 @@ On Windows the bundle comes from the GitHub **release** (`sdd-one-copilot.zip`, 
 release yet, build the zip on another machine and run `install.cmd --global --src <unzipped-dir>`.
 `install.cmd` also takes `--ref vX.Y.Z`.
 
+**Which IDEs:** the same files are what the docs of IntelliJ IDEA, **VS Code** and **Visual Studio** (the
+full Windows IDE) read — personal skills from `~/.copilot/skills/`, project skills from `.github/skills/`,
+agents from `agents/*.agent.md` — and the last two require a skill's `name` to equal its folder name,
+which is why the folders are renamed. Status: **IntelliJ IDEA** — the skills show up (checked).
+**VS Code** and **Visual Studio** — expected to work per their docs, **not tried yet**; an IDE that
+shows none of the skills, or no agents, is worth a bug report with the IDE and Copilot version.
+In VS Code you can alternatively install the repo as a plugin (**Chat: Install Plugin from Source**,
+enter `ansimov-work/sdd-one`; VS Code reads the Claude plugin format from `.claude-plugin/`): the skills
+then keep their plain names, no installer, also not tried yet. Visual Studio has no plugins, only the file install.
+
 *Only for one project:* leave out `--global` and run the same command from the project's folder; it
-then installs into that project's `.github/skills` and `.github/agents` (commit them to share with
+then installs into that project's `.github/skills/sdd-one-*` and `.github/agents` (commit them to share with
 your team). Don't combine route B with route A or with the Codex install on the same machine:
 Copilot also reads `.agents/skills`, and every skill would show twice.
 

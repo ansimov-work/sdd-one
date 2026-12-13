@@ -82,11 +82,13 @@ jobs:
               copilot) skills="$prefix/.github/skills"; agents="$prefix/.github/agents" ;;
             esac
             # the subtree is verbatim: skills renamed sdd-one-*, _shared + agents docs intact
-            grep -q '^name: sdd-one-specify$' "$skills/sdd-one/skills/${dp}specify/SKILL.md"
-            test "$(grep -rl '^name: sdd-one-' "$skills"/sdd-one/skills/*/SKILL.md | wc -l | tr -dc '0-9')" -eq "$n_skills"
-            test -f "$skills/sdd-one/skills/_shared/handoff.md"
-            test -f "$skills/sdd-one/skills/_shared/tool-adapters.md"
-            test -f "$skills/sdd-one/agents/reviewer.md"
+            if [ "$tool" != copilot ]; then
+              grep -q '^name: sdd-one-specify$' "$skills/sdd-one/skills/${dp}specify/SKILL.md"
+              test "$(grep -rl '^name: sdd-one-' "$skills"/sdd-one/skills/*/SKILL.md | wc -l | tr -dc '0-9')" -eq "$n_skills"
+              test -f "$skills/sdd-one/skills/_shared/handoff.md"
+              test -f "$skills/sdd-one/skills/_shared/tool-adapters.md"
+              test -f "$skills/sdd-one/agents/reviewer.md"
+            fi
             if [ "$tool" = codex ]; then
               # every generated agent TOML parses; sandbox follows the tools declaration
               python3 - "$agents" "$n_agents" <<'EOF'
@@ -164,9 +166,47 @@ jobs:
           print(f"opencode OK: {n_skills} skills/commands, {n_agents} agents, {got[0]} links, {got[1]} broken")
           EOF
             fi
+            if [ "$tool" = copilot ]; then
+              # the layout VS Code / Visual Studio / IntelliJ require: every skill a DIRECT child of
+              # skills/, its name equal to its folder, and no relative link broken by the renames
+              python3 - "$skills" "$agents" "$n_skills" skills <<'EOF'
+          import re, sys
+          from pathlib import Path
+          root, agents = Path(sys.argv[1]), Path(sys.argv[2])
+          n_skills, src = int(sys.argv[3]), Path(sys.argv[4])
+          dirs = sorted(d for d in root.iterdir() if (d / "SKILL.md").exists())
+          assert len(dirs) == n_skills, dirs
+          for d in dirs:
+              assert re.fullmatch(r"sdd-one-[a-z0-9-]+", d.name), d
+              assert re.search(rf"^name: {re.escape(d.name)}$", (d / "SKILL.md").read_text(), re.M), d
+          assert (root / "sdd-one-shared" / "handoff.md").exists()
+          assert not (root / "sdd-one").exists(), "old nested layout must not exist"
+          def links(base):
+              n = bad = 0
+              for md in base.rglob("*.md"):
+                  if "/templates/" in str(md):
+                      continue
+                  for m in re.finditer(r"\]\(([^)#\s]+)(#[^)]*)?\)", md.read_text()):
+                      t = m.group(1)
+                      if re.match(r"^[a-z]+:", t) or t.startswith("/"):
+                          continue
+                      n += 1
+                      if not (md.parent / t).exists():
+                          bad += 1
+                          print("BROKEN", md, t)
+              return n, bad
+          want, got = links(src), links(root)
+          assert got == want, (got, want)
+          print(f"copilot OK: {len(dirs)} skills, name == folder, {got[0]} links, {got[1]} broken")
+          EOF
+            fi
             # idempotency: a second run cleans first and converges to the same layout
             ./install.sh "$tool" --src . --prefix "$prefix"
-            grep -q '^name: sdd-one-specify$' "$skills/sdd-one/skills/${dp}specify/SKILL.md"
+            if [ "$tool" = copilot ]; then
+              grep -q '^name: sdd-one-specify$' "$skills/sdd-one-specify/SKILL.md"
+            else
+              grep -q '^name: sdd-one-specify$' "$skills/sdd-one/skills/${dp}specify/SKILL.md"
+            fi
             # a mid-install failure must roll back, not leave a half-copy
             mkdir "$prefix/broken-src" && cp -R skills agents "$prefix/broken-src/"
             sed_i() { if sed --version >/dev/null 2>&1; then sed -i "$@"; else sed -i '' "$@"; fi; }
@@ -175,6 +215,7 @@ jobs:
               echo "FAIL: install.sh succeeded on a broken source"; exit 1
             fi
             test ! -e "$skills/sdd-one" || { echo "FAIL: partial install left behind"; exit 1; }
+            if ls -d "$skills"/sdd-one-* 2>/dev/null; then echo "FAIL: partial install left skill folders behind"; exit 1; fi
             if [ -n "$commands" ] && ls "$commands"/sdd-one-* 2>/dev/null; then
               echo "FAIL: partial install left commands behind"; exit 1
             fi
@@ -182,6 +223,7 @@ jobs:
             ./install.sh "$tool" --src . --prefix "$prefix"
             ./install.sh "$tool" --prefix "$prefix" --uninstall
             test ! -e "$skills/sdd-one"
+            if ls -d "$skills"/sdd-one-* 2>/dev/null; then echo "FAIL: skill folders not removed"; exit 1; fi
             if ls "$agents"/sdd-one-* 2>/dev/null; then echo "FAIL: agents not removed"; exit 1; fi
             if [ -n "$commands" ] && ls "$commands"/sdd-one-* 2>/dev/null; then
               echo "FAIL: commands not removed"; exit 1

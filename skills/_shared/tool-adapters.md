@@ -17,11 +17,12 @@
 > and `sdd-one:<agent>` exactly as in Claude Code). GitHub documents the same plugin format for the
 > GitHub Copilot app and VS Code. **Without the CLI** (Copilot in an IDE such as IntelliJ), the file route
 > applies instead: `install.sh copilot` (macOS / Linux) or `install.cmd` (Windows, cmd.exe only) copies
-> the subtree to `.github/skills/sdd-one/` (or `~/.copilot/skills/sdd-one/`) like the Codex install,
-> prefixes each skill name `sdd-one-` (in Copilot a skill is its own slash command: `/sdd-one-specify`), and
-> writes the agents as `sdd-one-<name>.agent.md` into the sibling `agents/` folder — `model`, `effort`
-> and `color` dropped, `tools:` kept. Copilot takes the skill ID from the frontmatter `name:`, not the
-> folder, so no directory is renamed and no link rewritten. Checked here: Copilot CLI (installed from GitHub; `/skills` lists the skills and `/agent` the `sdd-one:<agent>` agents) and the Copilot plugin for IntelliJ IDEA (its `/skills` list shows the plugin's skills; agents there unchecked).
+> the skills into `.github/skills/` (or `~/.copilot/skills/`), **one flat `sdd-one-<name>` folder per skill**
+> plus `sdd-one-shared` for the `_shared` docs, with `name:` set to the same string (VS Code and Visual
+> Studio require name = folder name; in Copilot a skill is its own slash command: `/sdd-one-specify`).
+> Like the OpenCode install, the relative links into renamed folders are rewritten, and the links to
+> an agent doc now point at the generated `agents/sdd-one-<name>.agent.md` (`model`, `effort` and `color`
+> dropped, `tools:` kept). Checked here: Copilot CLI (installed from GitHub; `/skills` lists the skills and `/agent` the `sdd-one:<agent>` agents) and the Copilot plugin for IntelliJ IDEA (its `/skills` list shows the plugin's skills; agents there unchecked). VS Code and Visual Studio: their docs name the same locations, not tried yet.
 
 ## The mapping
 
