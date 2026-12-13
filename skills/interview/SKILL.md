@@ -6,8 +6,7 @@ agents: [researcher, devils-advocate]
 description: >
   Clarify and stress-test an engineering idea before roadmap or specification. Use for a product,
   feature, or technical change whose problem, outcome, scope, or key assumptions are unsettled:
-  "interview {slug}", "idea brief", "stress test this idea", "/sdd-one:interview {slug}",
-  "бриф ідеї", "розбери цю ідею", "погрилити ідею". Reuses existing context, adapts questions
+  "interview {slug}", "idea brief", "stress test this idea", "/sdd-one:interview {slug}". Reuses existing context, adapts questions
   to uncertainty, checks decision-changing facts, and requests independent critique when risk
   warrants it. Returns a short brief with decisions, evidence, unknowns, and a justified next
   step. Does not implement code, design the architecture, or write specify's detailed requirements.
@@ -18,9 +17,6 @@ description: >
 Turn an unsettled engineering idea into a **traceable decision**: what problem to address, for
 whom, within which constraints, and what evidence is still needed. One interviewer owns the
 conversation; optional helpers research or critique a bounded question, never interview the user.
-
-Brief prose follows `artifact_language`; headings/tokens stay stable per
-[`../_shared/artifact-language.md`](../_shared/artifact-language.md).
 
 ## Owner and inputs
 

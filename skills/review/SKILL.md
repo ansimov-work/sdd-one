@@ -6,8 +6,7 @@ agents: [reviewer]
 description: >
   Use to run an independent, clean-context code review of an implemented feature against its
   spec and acceptance criteria before shipping. Triggers on "review {slug}", "code review the
-  changes for {slug}", "review the diff for {slug}", "is {slug} ready to ship", "/sdd-one:review {slug}",
-  "переглянь зміни {slug}", "код-рев'ю фічі {slug}", "рев'ю diff". Dispatches the reviewer
+  changes for {slug}", "review the diff for {slug}", "is {slug} ready to ship", "/sdd-one:review {slug}". Dispatches the reviewer
   subagent over the whole feature diff (stage 1 spec/AC compliance, stage 2 quality), collects
   cited findings, and resolves each with you. Hard-refuses if the feature isn't implemented yet.
 ---
@@ -17,8 +16,6 @@ description: >
 The independent review gate. After `implement` has written + tested + committed the code, `review` looks at the **whole change at once, with fresh eyes** — does it actually satisfy every acceptance criterion, and is it good code? This is distinct from the per-task gate inside `implement` (which proves each task green): `review` is the cross-cutting, clean-context pass a human reviewer would do on the PR.
 
 It reuses the shared clean-context discipline ([`../_shared/critic.md`](../_shared/critic.md)) and the [`reviewer`](../../agents/reviewer.md) subagent (read-only). Question phrasing per [`../_shared/ask-style.md`](../_shared/ask-style.md).
-
-Review-record prose follows `artifact_language` (carry the language in the reviewer's dispatch prompt) — the verdict literals `PASS` / `CHANGES REQUESTED` / `REVIEW_CLEAN` and cited identifiers stay English → [`../_shared/artifact-language.md`](../_shared/artifact-language.md).
 
 ## Owner
 

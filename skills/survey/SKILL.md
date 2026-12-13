@@ -10,7 +10,7 @@ description: >
   conventions WITH you (defaults-heavy), fixes them as the foundation + foundational ADRs, and emits
   a scaffold tasks.json that the scaffold skill materializes into a real skeleton. Triggers on "survey the
   codebase", "map the architecture", "set up a new project", "bootstrap the foundation",
-  "/sdd-one:survey", "вивчи кодову базу", "карта архітектури", "новий проєкт", "заклади фундамент".
+  "/sdd-one:survey".
   Output: docs/architecture-map.md (+ adr/ + scaffold tasks.json on greenfield). Records
   reflects_commit for staleness; reads, never overwrites, an authored architecture doc.
 ---
@@ -23,8 +23,6 @@ The pipeline's anchor on architecture. It produces `docs/architecture-map.md` �
 - **Greenfield** (empty / near-empty repo) → run a short, **level-adaptive foundation session**: pick the stack / structure / data approach / conventions *with* the user (defaults-heavy), fix them as the **foundation** + foundational ADRs, and emit a **scaffold `tasks.json`** that [`scaffold`](../scaffold/SKILL.md) turns into a real skeleton. Greenfield detail → [`./references/foundation.md`](./references/foundation.md).
 
 Repo-level utility (one map serves every feature). The scan is delegated to [`explorer`](../../agents/explorer.md); question phrasing → [`../_shared/ask-style.md`](../_shared/ask-style.md); depth → [`../_shared/size-matrix.md`](../_shared/size-matrix.md).
-
-Map prose follows `artifact_language` (carry the language in the explorer's dispatch prompt) — frontmatter keys like `test_cmd` / `reflects_commit` stay machine-form, module/file names stay as-is → [`../_shared/artifact-language.md`](../_shared/artifact-language.md).
 
 ## Owner
 
