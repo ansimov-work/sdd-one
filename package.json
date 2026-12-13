@@ -1,0 +1,30 @@
+{
+  "name": "sdd-one",
+  "version": "3.1.0",
+  "private": true,
+  "description": "sdd-one — Spec-Driven Development, Agentic Framework: the OpenCode plugin package (23 skills, their /sdd-one-<skill> commands and 10 subagents). Install: opencode plugin add github:ansimov-work/sdd-one",
+  "license": "MIT",
+  "author": "ansimov-work",
+  "homepage": "https://github.com/ansimov-work/sdd-one",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ansimov-work/sdd-one.git"
+  },
+  "keywords": [
+    "opencode",
+    "opencode-plugin",
+    "sdd",
+    "spec-driven-development",
+    "agentic",
+    "tdd"
+  ],
+  "type": "module",
+  "exports": {
+    ".": "./.opencode-plugin/index.js"
+  },
+  "files": [
+    ".opencode-plugin/",
+    "skills/",
+    "agents/"
+  ]
+}

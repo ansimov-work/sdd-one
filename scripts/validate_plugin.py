@@ -118,7 +118,7 @@ def main() -> int:
         check(bool(entry.get("description")), "marketplace entry has a description", "marketplace 'sdd-one' entry has no description")
         check(bool(entry.get("source")), "marketplace entry has a source", "marketplace 'sdd-one' entry has no source")
 
-    # --- cross-tool manifests: the Codex + Cursor mirrors carry the same name + version ---
+    # --- cross-tool manifests: the Codex + Cursor + OpenCode mirrors carry the same name + version ---
     # v1.9.0 ships .codex-plugin/ + .agents/plugins/ (Codex CLI) and .cursor-plugin/ (Cursor);
     # a version bump that misses one of them would silently publish a stale manifest.
     print("== cross-tool manifests ==")
@@ -162,6 +162,30 @@ def main() -> int:
               ".agents marketplace 'sdd-one' source is the git url form (root-local './' is uninstallable in codex)",
               f".agents marketplace 'sdd-one' source must be {{'source': 'url', 'url': 'https://github.com/…'}} — "
               f"codex silently skips a root-local './' plugin; got {cm_src!r}")
+
+    # The OpenCode plugin's manifest is the root package.json (OpenCode has no plugin.json):
+    # same name + version as the others, its entry file present, and `files` covering the
+    # subtree the plugin reads at runtime — a git install packs only what `files` lists, and a
+    # missing skills/_shared/ would break every relative link. Registration itself is checked
+    # by scripts/check_opencode_plugin.mjs.
+    oc_pkg = load_tool_manifest("package.json")
+    if oc_pkg is not None:
+        check(oc_pkg.get("name") == "sdd-one", "package.json name is 'sdd-one'",
+              f"package.json name is {oc_pkg.get('name')!r}, expected 'sdd-one'")
+        check(oc_pkg.get("version") == version,
+              f"package.json version matches plugin.json ({version})",
+              f"package.json version {oc_pkg.get('version')!r} != plugin.json {version!r}")
+        oc_entry = (oc_pkg.get("exports") or {}).get(".")
+        check(isinstance(oc_entry, str) and (ROOT / oc_entry).is_file(),
+              f"package.json exports['.'] points at an existing file ({oc_entry})",
+              f"package.json exports['.'] must name the OpenCode plugin entry file; got {oc_entry!r}")
+        oc_files = set(oc_pkg.get("files") or [])
+        missing = [d for d in ("skills/", "agents/", ".opencode-plugin/") if d not in oc_files]
+        check(not missing, "package.json files covers skills/, agents/, .opencode-plugin/",
+              f"package.json files is missing {missing} — a git install would leave them out")
+        check(not oc_pkg.get("dependencies"), "package.json has no runtime dependencies",
+              "package.json declares dependencies — the plugin is dependency-free on purpose "
+              "(Plugin.define is the identity); adding one needs its license reviewed")
 
     installer = ROOT / "install.sh"
     check(installer.exists() and installer.read_text().startswith("#!/usr/bin/env bash"),

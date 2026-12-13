@@ -62,23 +62,32 @@ cd your-project
 curl -fsSL https://raw.githubusercontent.com/ansimov-work/sdd-one/main/install.sh | bash -s -- cursor
 ```
 
-**OpenCode** — the same script; it installs into `.opencode/skills/` + `.opencode/agents/` +
-`.opencode/commands/` of the current directory (`--global` installs into `~/.config/opencode/`).
-OpenCode reloads its config on its own; type `/sdd-one-specify <slug>`, and `/new` between stages:
+**OpenCode** (2.5+) — a native plugin, installed once for every project:
+
+```sh
+opencode plugin add github:ansimov-work/sdd-one
+```
+
+Then type `/sdd-one-specify <slug>`, and `/new` between stages. Update: `opencode plugin update`;
+undo: `opencode plugin remove github:ansimov-work/sdd-one`. OpenCode has no `plugin.json`: a plugin
+is a package, so this repo's root `package.json` is the manifest and
+[`.opencode-plugin/index.js`](./.opencode-plugin/index.js) registers the 23 skills
+(`sdd-one-<skill>`), one `/sdd-one-<skill>` command per skill (OpenCode skills are not slash
+commands), and the 10 subagents. The subagents have no pinned model (they use the session's) and
+get permissions from their tool lists. No npm dependencies.
+
+*Alternative, per project, no plugin:* the same script as above copies the files into
+`.opencode/skills/` + `.opencode/agents/` + `.opencode/commands/` (`--global`:
+`~/.config/opencode/`). OpenCode uses a skill's folder name as its ID, so this route renames each
+skill folder to `sdd-one-<skill>` and rewrites the links into it. **Pick one route**: both register
+the same IDs, and you'd be keeping two copies up to date. OpenCode also reads `.agents/skills/`,
+where the Codex install goes, so with both installed in one repo every skill appears twice (the
+script warns). Undo: `install.sh opencode --uninstall`.
 
 ```sh
 cd your-project
 curl -fsSL https://raw.githubusercontent.com/ansimov-work/sdd-one/main/install.sh | bash -s -- opencode
 ```
-
-OpenCode has no marketplace and doesn't treat skills as slash commands, so the installer writes one
-`/sdd-one-<skill>` command per skill that loads the skill. OpenCode uses a skill's **folder name**
-as its ID, so the installer renames each skill folder to `sdd-one-<skill>`; that way it can't
-clash with another `specify` / `review` / `design` skill. The 10 subagents install with
-`mode: subagent`, no pinned model (they use the session's model), and permissions taken from each
-agent's tool list. OpenCode **also reads `.agents/skills/`**, where the Codex install goes: with
-both installed in one repo, OpenCode lists every skill twice (the installer warns). Undo:
-`install.sh opencode --uninstall`.
 
 How every Claude-specific mechanism — `AskUserQuestion`, subagents, `/clear`, the implement
 engine modes — maps to Codex / Cursor / OpenCode is one table:
@@ -328,9 +337,11 @@ skipped.
 .claude-plugin/   plugin.json + marketplace.json (self-marketplace)
 .codex-plugin/    Codex CLI plugin manifest (+ .agents/plugins/marketplace.json — its self-marketplace)
 .cursor-plugin/   Cursor plugin manifest (skills/ + agents/ auto-discovered from the root)
+.opencode-plugin/ OpenCode plugin code (registers skills, commands, subagents); its manifest is the root package.json
+package.json      OpenCode plugin manifest — `opencode plugin add github:ansimov-work/sdd-one`
 install.sh        Codex CLI / Cursor / OpenCode installer — copies the subtree, prefixes skill names, generates functional agents (+ OpenCode commands)
 agents/           explorer, test-author, implementer, reviewer, critic, devils-advocate, researcher, strategist, analyst, pen-keeper
-scripts/          validate_plugin.py (CI gate: manifests + skill/agent frontmatter + the consistency invariants — links resolve, /sdd-one: form, handoff block, single-source taxonomy, no _shared orphans)
+scripts/          check_opencode_plugin.mjs (CI: what the OpenCode plugin registers) + validate_plugin.py (CI gate: manifests + skill/agent frontmatter + the consistency invariants — links resolve, /sdd-one: form, handoff block, single-source taxonomy, no _shared orphans)
 skills/_shared/   canonical agent-roster / ask-style / critic / diagram-presentation / handoff / interview-depth / mermaid-check / self-check / settings-file / size-matrix / socratic-loop / surfaces / tool-adapters (referenced, not duplicated)
 skills/<name>/    SKILL.md spine + references/ (heavy detail) + templates/ (output scaffolds)
 ```
