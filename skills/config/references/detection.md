@@ -3,7 +3,7 @@
 > **Reference-only.** Read by [`../SKILL.md`](../SKILL.md) step 4. Which tool is running the
 > session decides whether three settings keys are usable at all: `team_mode` and `workflow_mode`
 > ride `TeamCreate` / `Workflow`, and `max_parallel_agents` only means something when one of them
-> can run. Both mechanisms are **Claude Code-only** — on Codex CLI and Cursor the engine degrades
+> can run. Both mechanisms are **Claude Code-only** — on Codex CLI, Cursor and OpenCode the engine degrades
 > to sequential single-agent TDD ([`../../_shared/tool-adapters.md`](../../_shared/tool-adapters.md)).
 
 ## The rule
@@ -21,19 +21,19 @@ MCPs: probe, report, ask.
 
 | # | Signal | How to read it |
 |---|---|---|
-| 1 | **The invocation form the user typed** | `/sdd-one:config` → Claude Code · `$sdd-one-config` → Codex CLI · picked `sdd-one-config` from the `/` menu → Cursor. The strongest signal there is: it is the host speaking, in this session, right now. |
-| 2 | **Is `AskUserQuestion` available at all?** | Present → Claude Code. Absent → not Claude Code, and the five questions are asked as **numbered plain text, one at a time, stop and wait** ([`../../_shared/ask-style.md`](../../_shared/ask-style.md)). A missing native tool is never a reason to skip a question or answer it for the user. |
+| 1 | **The invocation form the user typed** | `/sdd-one:config` → Claude Code · `$sdd-one-config` → Codex CLI · picked `sdd-one-config` from the `/` menu → Cursor · `/sdd-one-config` (hyphen, no colon) → OpenCode. The strongest signal there is: it is the host speaking, in this session, right now. |
+| 2 | **Is `AskUserQuestion` available at all?** | Present → Claude Code. A native `question` tool instead → OpenCode, and the five questions go through it. Neither → not Claude Code, and the five questions are asked as **numbered plain text, one at a time, stop and wait** ([`../../_shared/ask-style.md`](../../_shared/ask-style.md)). A missing native tool is never a reason to skip a question or answer it for the user. |
 | 2b | **`# set by install.sh (<tool>)` comments inside the settings file** | The installer writes the host-correct `team_mode` / `workflow_mode` / `max_parallel_agents` and stamps each with the tool it ran for. Present → that tool installed here, and those three keys are already clamped: confirm rather than re-clamp, and never present them as if the user had chosen them. |
-| 3 | **Install directories written by `install.sh`** | `.agents/skills/sdd-one/` plus `sdd-one-`prefixed `.toml` agents under `.codex/agents/` → the Codex install ran here. `.cursor/skills/sdd-one/` plus `sdd-one-`prefixed `.md` agents under `.cursor/agents/` → the Cursor install ran here. Strong, but historical: the directory outlives the tool that made it. |
+| 3 | **Install directories written by `install.sh`** | `.agents/skills/sdd-one/` plus `sdd-one-`prefixed `.toml` agents under `.codex/agents/` → the Codex install ran here. `.cursor/skills/sdd-one/` plus `sdd-one-`prefixed `.md` agents under `.cursor/agents/` → the Cursor install ran here. `.opencode/skills/sdd-one/` plus `sdd-one-`prefixed `.md` agents and commands under `.opencode/agents/` / `.opencode/commands/` → the OpenCode install ran here (an `opencode.json` / `.opencode/opencode.json` says OpenCode is configured for this repo, not that it is running). OpenCode reads `.agents/skills/` too, so a Codex install dir is **not** proof against OpenCode. Strong, but historical: the directory outlives the tool that made it. |
 | 4 | **`~/.codex/config.toml`** | Exists → Codex CLI is installed on this machine. A `plugins."sdd-one@…"` entry means the marketplace install path was used. Machine-level, not session-level — it says what is installed, not what is running. |
-| 5 | **A `CLAUDE.md` in the repo** | The **weakest** signal, and easy to over-read: `.claude/` is an ordinary directory under Codex and Cursor too (they read the repo's files with their own file tools — [`../../_shared/tool-adapters.md`](../../_shared/tool-adapters.md)), and plenty of repos carry a `CLAUDE.md` that no Claude session has opened in months. Never decide on this alone. |
+| 5 | **A `CLAUDE.md` in the repo** | The **weakest** signal, and easy to over-read: `.claude/` is an ordinary directory under Codex, Cursor and OpenCode too (they read the repo's files with their own file tools — [`../../_shared/tool-adapters.md`](../../_shared/tool-adapters.md)), and plenty of repos carry a `CLAUDE.md` that no Claude session has opened in months. Never decide on this alone. |
 
 ## What the answer changes
 
 | Confirmed host | Clamps applied and stated |
 |---|---|
 | Claude Code | none — `team_mode`, `workflow_mode` and `max_parallel_agents` are asked normally |
-| Codex CLI · Cursor · anything else | `team_mode: false` · `workflow_mode: off` · `max_parallel_agents: 1` — written as **derived, not asked**, with the reason: `TeamCreate` and `Workflow` do not exist here, so the engine runs sequential single-agent TDD, which is the documented floor everything degrades to anyway |
+| Codex CLI · Cursor · OpenCode · anything else | `team_mode: false` · `workflow_mode: off` · `max_parallel_agents: 1` — written as **derived, not asked**, with the reason: `TeamCreate` and `Workflow` do not exist here, so the engine runs sequential single-agent TDD, which is the documented floor everything degrades to anyway |
 
 The clamp is a **write**, so it appears in the `old → new` output like any other change — but in the
 *derived* list, never mixed in with what the user chose.

@@ -299,14 +299,22 @@ def main() -> int:
     # proof/sdd-notification-preferences), not an invocation — skipped.
     # We scan docs + the manifests (the v1.8.4 sweep missed plugin.json's description —
     # that gap stays closed).
+    # One exception: OpenCode's real invocation IS /sdd-one-<name> (a command install.sh
+    # generates per skill), so the hyphenated /sdd-one- form passes on a line that names
+    # OpenCode — and only that form; /sdd: and /sdd-<name> stay stale on every line.
     print("== invocation form ==")
     STALE_SLASH = re.compile(r"(?<![\w.-])/sdd(?::|-one-|-(?!one\b))")
+    OPENCODE_SLASH = re.compile(r"(?<![\w.-])/sdd-one-")
     STALE_AGENT = re.compile(r"(?<![\w./-])sdd:[a-z<{]")
     form_files = link_files + [ROOT / ".claude-plugin" / "plugin.json", ROOT / ".claude-plugin" / "marketplace.json"]
     offenders: list[str] = []
     for f in sorted(set(form_files)):
         for i, line in enumerate(f.read_text().splitlines(), 1):
-            if STALE_SLASH.search(line) or STALE_AGENT.search(line):
+            slash = STALE_SLASH.search(line)
+            if slash and "opencode" in line.lower():
+                # drop the allowed OpenCode form, then re-test the rest of the line
+                slash = STALE_SLASH.search(OPENCODE_SLASH.sub("", line))
+            if slash or STALE_AGENT.search(line):
                 offenders.append(f"{f.relative_to(ROOT)}:{i}")
     check(not offenders,
           "invocation form is namespaced /sdd-one:<name> everywhere (no /sdd:, sdd:<agent> or hyphenated form)",

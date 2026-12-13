@@ -62,8 +62,26 @@ cd your-project
 curl -fsSL https://raw.githubusercontent.com/ansimov-work/sdd-one/main/install.sh | bash -s -- cursor
 ```
 
+**OpenCode** — the same script; it installs into `.opencode/skills/` + `.opencode/agents/` +
+`.opencode/commands/` of the current directory (`--global` installs into `~/.config/opencode/`).
+OpenCode reloads its config on its own; type `/sdd-one-specify <slug>`, and `/new` between stages:
+
+```sh
+cd your-project
+curl -fsSL https://raw.githubusercontent.com/ansimov-work/sdd-one/main/install.sh | bash -s -- opencode
+```
+
+OpenCode has no marketplace and doesn't treat skills as slash commands, so the installer writes one
+`/sdd-one-<skill>` command per skill that loads the skill. OpenCode uses a skill's **folder name**
+as its ID, so the installer renames each skill folder to `sdd-one-<skill>`; that way it can't
+clash with another `specify` / `review` / `design` skill. The 10 subagents install with
+`mode: subagent`, no pinned model (they use the session's model), and permissions taken from each
+agent's tool list. OpenCode **also reads `.agents/skills/`**, where the Codex install goes: with
+both installed in one repo, OpenCode lists every skill twice (the installer warns). Undo:
+`install.sh opencode --uninstall`.
+
 How every Claude-specific mechanism — `AskUserQuestion`, subagents, `/clear`, the implement
-engine modes — maps to Codex / Cursor is one table:
+engine modes — maps to Codex / Cursor / OpenCode is one table:
 [`skills/_shared/tool-adapters.md`](./skills/_shared/tool-adapters.md).
 
 ## First run
@@ -254,7 +272,7 @@ Grouped the way `/sdd-one:config` asks about them — one answer per group, seve
 | **Interview depth** | `interview_depth` | `medium` | how many questions `specify` / `clarify` / `design` ask before deciding for you; never changes *what* is covered |
 | **Model tier** | `judgment_model`, `model_test_author`, `model_implementer`, `model_reviewer`, `effort_test_author`, `effort_implementer`, `effort_reviewer` | judgment `opus`, execution `sonnet` | which tier the judgment agents and the execution agents run at. `judgment_model` is one switch for all five judges; `opus` is a floor, not a pin |
 | **Strictness & gates** | `tdd`, `stop_on_red`, `max_red_retries`, `gate_lint`, `gate_vet`, `require_integration` | `true` / `true` / `3` / `true` / `true` / `auto` | whether the failing test comes first, what a surviving red does to the run, and which tiers the per-task gate runs |
-| **Execution & commits** | `team_mode`, `workflow_mode`, `max_parallel_agents`, `isolation`, `auto_commit`, `branch_strategy` | `false` / `auto` / `3` / `worktree` / `per_task` / `feature` | sequential vs. agent team vs. dynamic workflow, how wide it fans out, and how finely the work commits (every document stage also commits its own documents, one commit per document; `auto_commit: off` turns that off too). `team_mode` / `workflow_mode` need Claude Code — on Codex CLI and Cursor they clamp to sequential |
+| **Execution & commits** | `team_mode`, `workflow_mode`, `max_parallel_agents`, `isolation`, `auto_commit`, `branch_strategy` | `false` / `auto` / `3` / `worktree` / `per_task` / `feature` | sequential vs. agent team vs. dynamic workflow, how wide it fans out, and how finely the work commits (every document stage also commits its own documents, one commit per document; `auto_commit: off` turns that off too). `team_mode` / `workflow_mode` need Claude Code — on Codex CLI, Cursor and OpenCode they clamp to sequential |
 | **Commands** *(never asked)* | `cmd_test_unit`, `cmd_test_integration`, `cmd_lint`, `cmd_vet` | `""` | empty means autodetect, which beats a pinned command that goes stale. Fill one only for a repo the cascade can't read |
 
 Command detection (for `implement`'s gate) is a stack-agnostic cascade: settings override →
@@ -310,7 +328,7 @@ skipped.
 .claude-plugin/   plugin.json + marketplace.json (self-marketplace)
 .codex-plugin/    Codex CLI plugin manifest (+ .agents/plugins/marketplace.json — its self-marketplace)
 .cursor-plugin/   Cursor plugin manifest (skills/ + agents/ auto-discovered from the root)
-install.sh        Codex CLI / Cursor installer — copies the subtree, prefixes skill names, generates functional agents
+install.sh        Codex CLI / Cursor / OpenCode installer — copies the subtree, prefixes skill names, generates functional agents (+ OpenCode commands)
 agents/           explorer, test-author, implementer, reviewer, critic, devils-advocate, researcher, strategist, analyst, pen-keeper
 scripts/          validate_plugin.py (CI gate: manifests + skill/agent frontmatter + the consistency invariants — links resolve, /sdd-one: form, handoff block, single-source taxonomy, no _shared orphans)
 skills/_shared/   canonical agent-roster / ask-style / critic / diagram-presentation / handoff / interview-depth / mermaid-check / self-check / settings-file / size-matrix / socratic-loop / surfaces / tool-adapters (referenced, not duplicated)
