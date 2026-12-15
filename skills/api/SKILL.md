@@ -47,8 +47,6 @@ Backend Lead (drives the interface). The PM confirms each endpoint maps to a rea
 
 ## Protocol
 
-**Document root (first, before the gate):** follow [`../_shared/document-root.md`](../_shared/document-root.md) — probe for pipeline documents left by an earlier version and offer the migration before anything else.
-
 1. **Gate + interface kind + read.** `test -f agent-docs/features/<slug>/data-model.md` — a three-way gate, not a binary one:
    - **present** → derive from it (the default path below, unchanged);
    - **absent + no schema change** (evaluate `data-model`'s N/A condition yourself: sad.md §5 names no new building blocks/entities, no staged `agent-docs/features/<slug>/migrations/`, spec introduces no new entity) → **PROCEED** — this is the legal fast-lane skip: derive types/constraints from the **existing schema** (live `migrations/` DDL + `architecture-map.md` §Migrations/§Conventions), record each field-origin as `existing schema — <migration/DDL anchor>` with the same confidence scale, and state loudly in the handoff: «data-model.md absent — legal fast-lane skip (no schema change); fields derived from the existing schema»;

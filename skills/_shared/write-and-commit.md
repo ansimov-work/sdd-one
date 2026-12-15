@@ -4,9 +4,6 @@
 > for **when** the document lands on disk and **how** it is committed. Skills keep a one-line
 > pointer («Commit per [`write-and-commit.md`](../_shared/write-and-commit.md)») plus their own
 > list of documents; the rules live only here.
->
-> **Where documents live:** every pipeline document is under `agent-docs/`; a stage settles the
-> document root at entry, before anything here applies — [`document-root.md`](./document-root.md).
 
 ## TL;DR
 
@@ -90,7 +87,6 @@ git commit -m "<stage>: <slug> <doc>" -- <paths>
 | not a git repo | write files, no commits; say so in *What I did* |
 | merge / rebase / cherry-pick in progress (`.git/MERGE_HEAD`, `rebase-merge/`, `rebase-apply/`, `CHERRY_PICK_HEAD`) | don't commit; say so; the user finishes their operation first |
 | `auto_commit: off` in `.claude/sdd-one.local.md` | don't commit; print the ready-to-run commands from §2 in the handoff |
-| a migration happened in this run ([`document-root.md`](./document-root.md) §Move protocol) | don't commit — not the stage's document either; print the ready-to-run commands that commit the staged moves together with this stage's document (one block, also when `auto_commit: off`); say so in *What I did* |
 | a pre-commit hook fails | show its output, stop committing; never bypass with `--no-verify` |
 | the user has the same file **partially** staged (`git diff --cached` and `git diff` both touch it) | warn before committing: the commit takes the whole on-disk version of that file |
 

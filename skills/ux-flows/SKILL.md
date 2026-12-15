@@ -54,8 +54,6 @@ here).
 
 ## Protocol
 
-**Document root (first, before the gate):** follow [`../_shared/document-root.md`](../_shared/document-root.md) — probe for pipeline documents left by an earlier version and offer the migration before anything else.
-
 1. **Gate + read.** `test -f agent-docs/features/<slug>/spec.md` → missing = refuse with the pointer
    above. Read spec §1 (context), §4 (user stories — which touch a UI?), §5 (ACs), `CONTEXT.md`
    glossary, and `agent-docs/design-system.md` (posture + tool; note its absence for the handoff).

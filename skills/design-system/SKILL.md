@@ -40,8 +40,6 @@ Whoever owns the product's look (designer / frontend lead / the solo maintainer)
 
 ## Protocol
 
-**Document root (first, before the gate):** follow [`../_shared/document-root.md`](../_shared/document-root.md) — probe for pipeline documents left by an earlier version and offer the migration before anything else.
-
 1. **Check existing.** If `agent-docs/design-system.md` exists, show its `tool` + posture + inventory
    summary and ask: reuse as-is (STOP — nothing to do) / update (continue, edits land in place) /
    rebuild. Never overwrite silently.

@@ -55,13 +55,6 @@ Rules for filling it:
   (short SHA + message), or why a commit was skipped (nothing changed, not a git repo, merge in
   progress, `auto_commit: off` → the ready-to-run commands), so the user doesn't scroll up to
   reconstruct it.
-- **A migration happened in this run** ([`document-root.md`](./document-root.md)) → *What I did*
-  says so first: how many documents moved to `agent-docs/`, what stayed, the outside-root references
-  the summary listed, and that **nothing was committed** in this run (the commands to commit the moves
-  together with the stage's document follow, per [`write-and-commit.md`](./write-and-commit.md) §3).
-  *Review* then also lists `agent-docs/` (the moved tree — check with `git status`) and
-  `agent-docs/kept-in-place.md` when it was written. A declined or unattended offer stopped the
-  stage before its work: *What I did* says nothing moved.
 - **State the size + route used.** *What I did* names the `feature_size` AND the route the stage
   worked at — «size M + route standard (from `.size`/`.route`)»; if the stage had to **default**
   because a file was missing, say so loudly — «size M (default — no `.size`; run

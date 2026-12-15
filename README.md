@@ -165,27 +165,19 @@ engine modes — maps to Codex / Cursor / OpenCode / Copilot is one table:
 ## Upgrading to 4.0: the document root
 
 From 4.0 every pipeline document lives in **`agent-docs/`**, apart from your project's own `docs/`.
-Projects started on an earlier version keep working — nothing to do by hand:
+Stages do **not** move anything for you and do not read the old location: a project started on an
+earlier version has to move its pipeline documents once, by hand, before running a stage:
 
-- **The first stage you run offers the move.** It finds the old layout (`docs/roadmap.md`,
-  `docs/idea-brief.md`, `docs/architecture-map.md`, `docs/design-system.md`, `docs/adr/`,
-  `docs/features/<slug>/`), lists what would move and what stays, and asks once.
-- **Nothing moves without your yes in that run.** Say no, or run unattended (`claude -p`, CI, no way to
-  answer), and nothing moves: the stage stops and explains; the next stage you run where you can answer
-  offers again.
-- **Only documents sdd-one wrote move.** A file counts only at a known location *and* in the shape
-  sdd-one gives it. Everything else stays where it is: the repo-root `CONTEXT.md`, your own documents
-  such as `docs/architecture.md`, and the `.pen` library your design system points at. Anything at a
-  known location but in another shape is asked about separately; ADRs under `docs/adr/` are asked about
-  once, as a group (move all / keep all / per file).
-- **Your choices are remembered** in `agent-docs/kept-in-place.md` — delete a line to be asked again.
-- **Folders and links stay intact**, and tracked files are staged as renames. The stage that moved
-  them **commits nothing** in that run: review with `git status` and commit the move together with the
-  stage's document.
-  References to moved files from outside `agent-docs/` (e.g. your README) are listed, never edited.
-- If `agent-docs/` already holds files of yours, the first writing stage names them and warns once.
+```bash
+mkdir agent-docs
+git mv docs/roadmap.md docs/idea-brief.md docs/architecture-map.md docs/design-system.md agent-docs/   # those that exist
+git mv docs/adr agent-docs/adr          # only if they are sdd-one's ADRs
+git mv docs/features agent-docs/features
+```
 
-The rules live in [`skills/_shared/document-root.md`](./skills/_shared/document-root.md).
+Then replace the old paths named inside the moved files (`docs/features/…` → `agent-docs/features/…`).
+Leave your own documents (`docs/architecture.md`, the `.pen` library, the repo-root `CONTEXT.md`) where
+they are. Until you move them, a stage sees your project as having no pipeline documents.
 
 ## First run
 
