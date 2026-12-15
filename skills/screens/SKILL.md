@@ -51,7 +51,7 @@ built screens against this manifest.
 
 ## Protocol
 
-**Document root (first, before the gate):** follow [`../_shared/document-root.md`](../_shared/document-root.md) — probe for the old `docs/` layout and offer the migration before anything else.
+**Document root (first, before the gate):** follow [`../_shared/document-root.md`](../_shared/document-root.md) — probe for pipeline documents left by an earlier version and offer the migration before anything else.
 
 1. **Gate + read.** `test -f agent-docs/features/<slug>/sad.md` → missing = refuse with the pointer
    above. Read `target_surfaces` (no UI surface declared → say so and STOP — this stage is for UI

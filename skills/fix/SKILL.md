@@ -37,7 +37,7 @@ No depth dial and no `.size` here — a fix is one size, and the interview is th
 
 ## Protocol
 
-**Document root (first, before the gate):** follow [`../_shared/document-root.md`](../_shared/document-root.md) — probe for the old `docs/` layout and offer the migration before anything else.
+**Document root (first, before the gate):** follow [`../_shared/document-root.md`](../_shared/document-root.md) — probe for pipeline documents left by an earlier version and offer the migration before anything else.
 
 1. **Intake — reproduce before touching anything.** At most 1–2 `AskUserQuestion` (phrasing per [`../_shared/ask-style.md`](../_shared/ask-style.md)), only for what the report doesn't already say: expected vs actual, the steps, the scope (one user? all? since when?). Outcome: a one-line reproduction statement — «doing X, expected Y, got Z». A bug you can't state this way isn't ready to fix.
 2. **Trace to spec (triage).** Grep `agent-docs/features/*/spec.md` (+ the candidate slug's `_fixes/` for a recurrence) for the reproduction's domain terms; locate the owning slug and the closest §5 AC. In parallel, dispatch [`explorer`](../../agents/explorer.md) — `subagent_type: "sdd-one:explorer"` (fallback `Explore` / inline per [`../_shared/agent-roster.md`](../_shared/agent-roster.md)) — to localize the code path. Three outcomes (decision table → [`./references/triage.md`](./references/triage.md)):

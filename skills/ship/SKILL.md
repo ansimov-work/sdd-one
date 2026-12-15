@@ -29,7 +29,7 @@ The implementer (drives) + the reviewer who signed off in `review`.
 
 ## Protocol
 
-**Document root (first, before the gate):** follow [`../_shared/document-root.md`](../_shared/document-root.md) — probe for the old `docs/` layout and offer the migration before anything else.
+**Document root (first, before the gate):** follow [`../_shared/document-root.md`](../_shared/document-root.md) — probe for pipeline documents left by an earlier version and offer the migration before anything else.
 
 1. **Final verification — does it actually work.** Re-run the detected gate (unit + integration where available + lint + vet). Then **run the feature for real** against its acceptance criteria — not just "tests pass": start the app / hit the endpoint / exercise the flow and observe the spec's outcomes (e.g. the default-on read returns defaults; an invalid value is rejected). Concretely: **spot-check at least 3 of the most critical §5 AC outcomes** (fewer only if the spec has fewer; scale the count with the feature's breadth), and for each name the AC id + the behaviour actually observed — «AC-03: posted the same apply twice → one discount row» — so the verification is checkable, not a vibe. If the app can't be run here (no runtime, no Docker), say so explicitly and record what was verified vs deferred — never claim verified-working when only tests compiled.
 2. **Write the changelog / KB note.** From [`./templates/changelog.md`](./templates/changelog.md): what changed, why (link spec + the key ADRs), any migration/operational note (e.g. "adds migration 000023 — run it on deploy"), and how to use it. Partner-facing if the change is partner-facing.

@@ -47,7 +47,7 @@ Backend Lead (drives the interface). The PM confirms each endpoint maps to a rea
 
 ## Protocol
 
-**Document root (first, before the gate):** follow [`../_shared/document-root.md`](../_shared/document-root.md) — probe for the old `docs/` layout and offer the migration before anything else.
+**Document root (first, before the gate):** follow [`../_shared/document-root.md`](../_shared/document-root.md) — probe for pipeline documents left by an earlier version and offer the migration before anything else.
 
 1. **Gate + interface kind + read.** `test -f agent-docs/features/<slug>/data-model.md` — a three-way gate, not a binary one:
    - **present** → derive from it (the default path below, unchanged);

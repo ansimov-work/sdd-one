@@ -43,7 +43,7 @@ Architect / Tech Lead — the same person who fixed the foundation in `survey`.
 
 ## Protocol
 
-**Document root (first, before the gate):** follow [`../_shared/document-root.md`](../_shared/document-root.md) — probe for the old `docs/` layout and offer the migration before anything else.
+**Document root (first, before the gate):** follow [`../_shared/document-root.md`](../_shared/document-root.md) — probe for pipeline documents left by an earlier version and offer the migration before anything else.
 
 1. **Hard gate.** Both inputs must exist: `agent-docs/architecture-map.md` whose frontmatter says
    `mode: greenfield-bootstrap`, AND `agent-docs/features/_scaffold/tasks.json` parsing as the scaffold

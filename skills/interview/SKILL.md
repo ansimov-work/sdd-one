@@ -31,7 +31,7 @@ offer a general discussion; do not force it through engineering checks or overwr
 
 ## Write and interaction gates
 
-**Document root (first, before the gate):** follow [`../_shared/document-root.md`](../_shared/document-root.md) — probe for the old `docs/` layout and offer the migration before anything else.
+**Document root (first, before the gate):** follow [`../_shared/document-root.md`](../_shared/document-root.md) — probe for pipeline documents left by an earlier version and offer the migration before anything else.
 
 - Locate the Git root once, read-only. **Outside a repo: write nothing**, including settings.
 - **Plan Mode: write nothing**; keep the proposed brief in the conversation until writing is allowed.

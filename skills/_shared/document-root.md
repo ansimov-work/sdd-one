@@ -189,7 +189,7 @@ choices. Format:
 Each document-touching skill carries exactly this line, placed **before its own gate**:
 
 ```md
-**Document root (first, before the gate):** follow [`../_shared/document-root.md`](../_shared/document-root.md) — probe for the old `docs/` layout and offer the migration before anything else.
+**Document root (first, before the gate):** follow [`../_shared/document-root.md`](../_shared/document-root.md) — probe for pipeline documents left by an earlier version and offer the migration before anything else.
 ```
 
 ## Move protocol
