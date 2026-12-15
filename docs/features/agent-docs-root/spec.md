@@ -36,6 +36,7 @@ Traceability:
 - The owner removed this repository's `.gitignore` rule that ignored `agent-docs/`; before that change, pipeline documents moved there would never have been committed.
 - Size: the owner classified this step XS / route quick (see `.size`, `.route`), down from the roadmap's L. The scope below is unchanged by that choice.
 - Owner-accepted defaults (2026-12-15): old-layout detection runs inside every stage, not in a separate command; the migration never commits — moves stay in the working tree for the developer to review, and the stage commits only its own document; the repo-root glossary file is not a pipeline document under the root and stays where it is; the release is a major version bump.
+- Clarify defaults (2026-12-15): in a run where a migration happened, the stage commits nothing and tells the developer to review and commit the migration together with the stage's document; a non-interactive host run counts as unattended (AC-04); the plugin validator scans skills, agents, evals, scripts and the README.
 
 ## 2. Goals
 
@@ -102,47 +103,53 @@ Traceability:
 **When** the developer runs a stage that writes a pipeline document
 **Then** the document is created under the new document root and nothing is created under the old document root
 
+### AC-01b (US-01) — cross-context
+
+**Given** the developer's project already has a folder with the new document root's name holding files that are not pipeline documents
+**When** the developer runs a stage that writes a pipeline document
+**Then** the stage names those files, warns once that they will share the folder with pipeline documents, and continues after the developer acknowledges, never moving or editing those files
+
 ### AC-02 (US-02) — cross-context
 
 **Given** a project whose pipeline documents exist only under the old document root, written by an earlier sdd-one version
-**When** the developer runs any stage
+**When** the developer runs any stage that reads or writes pipeline documents
 **Then** before doing its own work, the stage tells the developer it found the old layout, lists which documents would move and which would stay, and offers the migration instead of treating the project as empty
 
 ### AC-03 (US-03) — happy path
 
 **Given** the stage has offered the migration and listed what would move
 **When** the developer confirms
-**Then** every listed pipeline document is under the new document root with its folder structure unchanged, links between moved documents still lead to the right documents, the stage shows a summary of what moved and what stayed and lists any references to moved documents found outside the document root without changing them, and the stage continues with its own work
+**Then** every listed pipeline document is under the new document root with its folder structure unchanged, links between moved documents still lead to the right documents, mentions of an old-root location written as plain text inside the moved documents now name the new location (documents that were not moved are never edited), folders the move left empty are removed, the stage shows a summary of what moved and what stayed and lists any references to moved documents found outside the document root without changing them, and the stage continues with its own work
 
 ### AC-04 (US-03) — authorization
 
 **Given** pipeline documents exist only under the old document root
 **When** the developer declines the offer, or the stage runs without anyone able to confirm (for example, an unattended run)
-**Then** nothing moves, and the stage stops and explains that it needs the documents under the new document root and how to accept the migration next time, because only the developer may authorize moving files in their project
+**Then** nothing moves, and the stage stops and explains that it needs the documents under the new document root and that running a stage where the developer can answer will offer the migration again, because only the developer may authorize moving files in their project; only a yes to the offer in the current run counts as confirmation
 
 ### AC-05 (US-04) — domain invariant
 
 **Given** the old document root holds both pipeline documents and documents the developer wrote (for example, their own architecture doc)
 **When** the developer confirms the migration
-**Then** only pipeline documents move, every developer-authored document stays where it was, and anything the stage cannot tell apart is shown to the developer as a separate choice rather than moved silently (invariant: «the pipeline never moves a document it did not write»)
+**Then** only pipeline documents move — a document counts as one only when it sits at a known pipeline location and has the shape the pipeline gives that document — every developer-authored document stays where it was, anything at a known pipeline location without that shape is shown to the developer as a separate choice rather than moved silently, and the developer's keep-in-place choices are remembered so later stages do not ask again (invariant: «the pipeline never moves a document it did not write»)
 
 ### AC-06 (US-03) — domain invariant
 
 **Given** pipeline documents exist under both the old and the new document root, not counting items the developer chose to keep in place during an earlier migration (from then on those count as developer-authored)
-**When** the developer runs any stage
-**Then** the stage moves nothing, stops, names the documents found under each root, and asks the developer to resolve it (invariant: «one document root per project»)
+**When** the developer runs any stage that reads or writes pipeline documents
+**Then** each old-root document identical to its counterpart under the new document root counts as already moved, and its old copy is removed as part of the offered migration; the remaining old-root pipeline documents are offered as in AC-02, and if any same-name pair differs, AC-07 applies (invariant: «one document root per project»; this also recovers a migration that was interrupted part-way)
 
 ### AC-07 (US-03) — error
 
 **Given** the developer confirmed the migration and a document with the same name but different content already exists at its destination under the new document root
 **When** the migration runs
-**Then** no document moves at all, existing files are not overwritten, and the developer is told which documents clash and that the project is unchanged
+**Then** no document moves at all, existing files are not overwritten, the developer is told which documents clash and that the project is unchanged, and the stage stops as in AC-04
 
 ### AC-08 (US-05) — error
 
 **Given** a plugin maintainer's change leaves an old-root pipeline path in a skill, agent, eval, the README or a script
 **When** the maintainer runs the plugin validator
-**Then** the validator fails and names each file and line holding the old path, while references to developer-authored documents (for example, a project's own architecture doc) are still accepted
+**Then** the validator fails and names each file and line holding the old path; it accepts the old root only in files on an explicit list of places that must name it (the migration's own detection logic, its eval fixtures and the README's migration section) and in references to developer-authored documents (for example, a project's own architecture doc), and it does not scan this repository's own pipeline documents
 
 ### AC-09 (US-06) — happy path
 
@@ -161,7 +168,7 @@ Traceability:
 | Aspect | Target | Measurement |
 |---|---|---|
 | Old-root pipeline paths left in plugin text | 0 (developer-authored document references excluded) | plugin validator run in CI |
-| Migration atomicity | 0 partially migrated projects: all listed documents move, or none | eval scenario with an injected destination clash (AC-07) |
+| Migration atomicity | 0 partially migrated projects after a completed or refused run: all listed documents move, or none (an interrupted run is recovered by the next stage, AC-06) | eval scenarios with an injected destination clash (AC-07) and a half-migrated project (AC-06) |
 | Link integrity after migration | 100% of links between moved documents resolve | link check over the new document root in the migration eval |
 | Version-control history of moved documents | 100% of moved tracked files appear as staged renames in the developer's working tree (moved and staged, never committed), not delete + add | eval inspects the uncommitted change set after migration |
 | Old-layout detection overhead | ≤ 1 s added to a stage start on a project with ≤ 500 pipeline documents | timed eval run |
@@ -181,10 +188,10 @@ Traceability:
 ## 7. Metrics / KPIs
 
 - **Old-root pipeline references in plugin text** — baseline: 339 in 83 files (2026-12-15 scan), target: 0 at release.
-- **Migration eval scenarios passing** — baseline: 0 (none exist), target: all of pipeline-only, mixed with developer-authored documents, both roots present, and destination clash pass on every host before release.
+- **Migration eval scenarios passing** — baseline: 0 (none exist), target: all of pipeline-only, mixed with developer-authored documents, both roots present (half-migrated), destination clash, and new root already in use pass on every host before release.
 - **Upgrade reports of "my project looks empty" or lost documents** — baseline: 0 (no release yet), target: 0 issues within 30 days of release (counted in the repository's issue tracker).
 - **Pipeline documents left under the old document root in this repository** — baseline: every one (roadmap, idea brief, 2 feature folders), target: 0 when the step ships.
 
 ## 8. Open questions
 
-- [ ] How does a stage tell a pipeline-written foundational ADR under the old root's ADR folder from an ADR the developer wrote by hand? Default now: show the whole ADR folder as a separate choice (AC-05). — owner: ansimov-work, due: before sdd-one:design
+- [ ] How does a stage tell a pipeline-written foundational ADR under the old root's ADR folder from an ADR the developer wrote by hand? Default now: the recognition rule in AC-05 (known location + the pipeline's ADR shape moves; anything else is a separate choice); open because a hand-written ADR can share that shape. — owner: ansimov-work, due: before sdd-one:design
