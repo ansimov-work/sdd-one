@@ -194,4 +194,65 @@ Each document-touching skill carries exactly this line, placed **before its own 
 
 ## Move protocol
 
-<!-- T2: preflight, rewrite, git mv + re-stage, prune, identity (AC-06), clash stop (AC-07), summary + outside-root scan -->
+Runs only after a yes to the [offer](#offer) in this run. The **listed items** are the *Will move* list
+plus every separate choice and legacy ADR the developer chose to move. Seven steps, in this order.
+**Every step is safe to repeat**: a run killed between steps leaves the rest under `docs/`, and the next
+stage's ordinary probe offers it again — identical pairs are cleared by the [identity rule](#identity-rule).
+There is no other state to trust.
+
+1. **Preflight** — before touching anything, check the destination of every listed item
+   (`docs/<path>` → `agent-docs/<path>`): it must be absent, or identical per the
+   [identity rule](#identity-rule). Any destination that exists and differs is a **clash**: name every
+   clashing pair, say that nothing moved and the project is unchanged, and stop as in
+   [§Decline or unattended stop](#decline-or-unattended-stop). No partial move — never overwrite.
+2. **Rewrite** — inside listed documents only (a document that is not moved is never edited):
+   - plain-text mentions of an old-root pipeline path (`docs/roadmap.md`, `docs/features/<slug>/…`, …)
+     → the same path under `agent-docs/`;
+   - a link from a listed document to one that **stays** is re-pointed so it still reaches the same file —
+     e.g. in `features/x/spec.md`, `../../architecture.md` → `../../../docs/architecture.md`;
+   - relative links **between** listed documents are left as they are: both roots sit at the same depth,
+     so they resolve unchanged.
+   Idempotent: a document already rewritten has nothing left to rewrite.
+3. **Move** — for each listed file whose destination is absent:
+   - tracked by git → `git mv docs/<path> agent-docs/<path>`, then `git add agent-docs/<path>` so the
+     rewrite is staged with the rename (`git status` shows `R`, not `RM`);
+   - untracked, ignored, or the project is not a git repository → a plain move.
+   Never `git mv -f`, never `--force`, never overwrite, never commit.
+4. **Remove identical old copies** — each listed item whose destination already exists and is identical
+   (AC-06) counts as already moved: delete the old copy (`git rm` when tracked, a plain delete otherwise).
+5. **Prune** — remove folders under `docs/` that the move left empty, deepest first. Never remove a
+   folder that still holds anything, and never `docs/` itself unless it is empty.
+6. **Record** — write the developer's keep-in-place choices from this offer (kept separate choices,
+   kept legacy ADRs) under **Kept in the old root** in `agent-docs/kept-in-place.md` (create it per
+   [§kept-in-place.md](#kept-in-placemd) when absent; append, never drop a line), and `git add` it when
+   the project is a git repository.
+7. **Summary** — print, in the stage's output:
+   - **Moved** — every item now under `agent-docs/` (folders as one line with a file count), and the
+     identical old copies removed;
+   - **Stayed** — developer-authored documents, kept choices, symbolic links out of the project;
+   - **References outside `agent-docs/`** — search the project's text files outside `agent-docs/`
+     (excluding `.git/`) for the old paths of moved documents and list each `file:line`. List them,
+     never edit them: those files belong to the developer;
+   - **Not committed** — «The moves are staged, not committed — review them with `git status` and commit
+     them together with this stage's document.» (outside git: «The files were moved; nothing is staged.»)
+
+### Identity rule
+
+An old-root document and its same-name counterpart under `agent-docs/` are **identical** when they are
+byte-equal **after** the [rewrite](#move-protocol) rules are applied to the old copy (an interrupted run
+can leave either side already rewritten). Folders compare file by file. Identical → already moved
+(step 4); different → clash (step 1). Items under **Kept in the old root** are never compared: they are
+developer-authored.
+
+### Errors
+
+A step that fails (permission denied, a git error, a destination that appeared after the preflight) stops
+the migration at once. Say which step failed and on which file, what is already done, and that the next
+stage will offer the rest. **The stage does not continue its own work on a half-moved project** — it stops
+as in [§Decline or unattended stop](#decline-or-unattended-stop).
+
+### After a migration
+
+The stage continues with its own work under `agent-docs/`, but **commits nothing in this run** — the
+moves and the stage's document are reviewed and committed together by the developer; the guard lives in
+[`write-and-commit.md`](./write-and-commit.md) and the handoff line in [`handoff.md`](./handoff.md).

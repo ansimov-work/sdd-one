@@ -9,7 +9,7 @@
 | # | Task | Layer | Owner | Estimate | Blocked by | Status | Step |
 |---|---|---|---|---|---|---|---|
 | T1 | Contract detection half: probe, catalogue, offer, stop, AC-01b, kept-in-place | domain | ansimov-work | M | — | done | COMMIT |
-| T2 | Contract move half: preflight, rewrite, git mv, prune, identity, clash, summary | domain | ansimov-work | M | T1 | todo | — |
+| T2 | Contract move half: preflight, rewrite, git mv, prune, identity, clash, summary | domain | ansimov-work | M | T1 | done | COMMIT |
 | T3 | Commit guard + handoff migration line | domain | ansimov-work | S | T1 | todo | — |
 | T4 | Pointer + rename: _shared rest + entry/spec skills | wiring | ansimov-work | M | T1 | todo | — |
 | T5 | Pointer + rename: design-side skills | wiring | ansimov-work | M | T1 | todo | — |

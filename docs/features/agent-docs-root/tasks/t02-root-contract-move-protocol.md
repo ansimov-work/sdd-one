@@ -9,8 +9,8 @@ files_hint: ["skills/_shared/document-root.md"]
 owner: "ansimov-work"
 estimate: "M"
 context_budget: "M"
-status: "todo"
-step: ""
+status: "done"
+step: "COMMIT"
 ---
 
 # T2 — Write the move half of `skills/_shared/document-root.md`
