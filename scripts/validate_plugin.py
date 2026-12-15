@@ -603,7 +603,10 @@ def old_root_leftovers() -> list[str]:
     """`path:line: match` for every old-root pipeline path in plugin text outside the allowlist."""
     files = [f for d in ("skills", "agents", "evals", "scripts") for f in sorted((ROOT / d).rglob("*"))]
     hits = []
-    for f in files + [ROOT / "README.md"]:
+    extra = [ROOT / "README.md", ROOT / "CONTRIBUTING.md", ROOT / "package.json"] + sorted(
+        f for d in (".claude-plugin", ".codex-plugin", ".cursor-plugin", ".copilot-plugin", ".opencode-plugin")
+        if (ROOT / d).is_dir() for f in (ROOT / d).rglob("*"))
+    for f in files + extra:
         rel = f.relative_to(ROOT).as_posix()
         if not f.is_file() or "__pycache__" in rel or rel.startswith(OLD_ROOT_ALLOWED):
             continue
