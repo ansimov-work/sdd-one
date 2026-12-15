@@ -8,8 +8,10 @@ updated_at: "2026-12-15"
 ## Glossary
 
 - developer — a person using sdd-one on any supported host to get a piece of work done, from a single task to a new project. NOT plugin maintainer (who changes sdd-one itself).
+- document root — the one folder in a developer's project that holds every pipeline document: `agent-docs/` from roadmap step 0 on, `docs/` before it (the old document root). NOT the project's own documentation folder, which the pipeline only reads and never writes to.
 - flow — the named sequence of steps that delivers one work type (e.g. the feature flow is specify → … → ship); a step may reuse an existing skill or be flow-specific. NOT stage (one step inside a flow, such as design) and NOT route (which optional stages a feature flow skips).
 - phase — a named group of a flow's stages shown as one line of a work plan (e.g. "Spec: specify, clarify"), the same whichever route the flow later confirms. NOT stage (one step inside a flow) and NOT route (which optional stages a feature flow skips).
+- pipeline document — a document an sdd-one stage writes and later reads back: the roadmap, idea brief, architecture map, design system, foundational ADRs and everything in a feature folder or work folder. NOT a developer-authored document (e.g. a hand-written architecture doc), which the pipeline only reads and never moves.
 - plugin maintainer — a person who changes sdd-one itself: its skills, agents, README and evals. NOT developer (who uses the plugin on their own project).
 - stage — one step inside a flow, which may reuse an existing skill or be flow-specific (e.g. design in the feature flow). NOT flow (the whole named sequence that delivers one work type; a stage is one step inside it).
 - work folder — the folder that holds everything for one piece of work: the documents its flow produces, its work plan and its work log. NOT a roadmap step (one step may lead to several pieces of work, each with its own work folder).
