@@ -9,8 +9,8 @@ files_hint: ["skills/design/", "skills/sequences/", "skills/data-model/", "skill
 owner: "ansimov-work"
 estimate: "M"
 context_budget: "M"
-status: "todo"
-step: ""
+status: "done"
+step: "COMMIT"
 ---
 
 # T5 — Entry pointer + rename: design-side skills

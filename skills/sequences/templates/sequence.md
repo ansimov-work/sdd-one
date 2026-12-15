@@ -1,4 +1,4 @@
-<!-- Template for `sequences` — embedded INLINE in docs/features/<slug>/sad.md §6 (Runtime view). -->
+<!-- Template for `sequences` — embedded INLINE in agent-docs/features/<slug>/sad.md §6 (Runtime view). -->
 <!-- One `### <flow name>` block per critical flow. Participants are GENERIC placeholders — -->
 <!-- replace the <…> message/note text with this flow's specifics, NOT the participant names. -->
 <!-- Generic vocabulary (the only allowed participants): -->

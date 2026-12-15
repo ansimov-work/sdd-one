@@ -12,7 +12,7 @@
 | T2 | Contract move half: preflight, rewrite, git mv, prune, identity, clash, summary | domain | ansimov-work | M | T1 | done | COMMIT |
 | T3 | Commit guard + handoff migration line | domain | ansimov-work | S | T1 | done | COMMIT |
 | T4 | Pointer + rename: _shared rest + entry/spec skills | wiring | ansimov-work | M | T1 | done | COMMIT |
-| T5 | Pointer + rename: design-side skills | wiring | ansimov-work | M | T1 | todo | — |
+| T5 | Pointer + rename: design-side skills | wiring | ansimov-work | M | T1 | done | COMMIT |
 | T6 | Pointer + rename: build and release skills | wiring | ansimov-work | M | T1 | todo | — |
 | T7 | Move existing eval fixtures to agent-docs/ | tests | ansimov-work | M | T4, T5, T6 | todo | — |
 | T8 | Headless document-root eval scenarios | tests | ansimov-work | M | T2, T4 | todo | — |
