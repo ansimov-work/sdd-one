@@ -4,6 +4,9 @@
 > for **when** the document lands on disk and **how** it is committed. Skills keep a one-line
 > pointer («Commit per [`write-and-commit.md`](../_shared/write-and-commit.md)») plus their own
 > list of documents; the rules live only here.
+>
+> **Where documents live:** every pipeline document is under `agent-docs/`; a stage settles the
+> document root at entry, before anything here applies — [`document-root.md`](./document-root.md).
 
 ## TL;DR
 
