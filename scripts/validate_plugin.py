@@ -286,7 +286,7 @@ def main() -> int:
     # --- markdown relative links resolve (replaces the per-change manual link sweep) ---
     # Only *.md / dir targets are resolved (the doc cross-references). Skipped: http(s), #anchors,
     # any <placeholder> target, and the template-runtime paths that resolve ONLY inside a generated
-    # docs/features/<slug>/ folder (the skills/*/templates/ scaffolds link to those).
+    # agent-docs/features/<slug>/ folder (the skills/*/templates/ scaffolds link to those).
     print("== links ==")
     LINK_RE = re.compile(r"\[[^\]]*\]\(([^)]+)\)")
     LINK_ALLOW = {"./CONTEXT.md", "../spec.md", "../sad.md", "../data-model.md", "../tasks.json",
@@ -300,7 +300,7 @@ def main() -> int:
             target = m.group(1).strip()
             if target.startswith(("http://", "https://")) or target.startswith("#"):
                 continue
-            if "<" in target:                        # placeholder, e.g. docs/features/<slug>/…
+            if "<" in target:                        # placeholder, e.g. agent-docs/features/<slug>/…
                 continue
             path_part = target.split("#", 1)[0]
             if not path_part or not (path_part.endswith(".md") or path_part.endswith("/")):
@@ -573,12 +573,51 @@ def main() -> int:
               f"_shared/{sf.name} is referenced by {len(referrers)} file(s)",
               f"_shared/{sf.name} is an orphan — nothing under skills/ or agents/ points to it")
 
+    # --- pipeline documents live under agent-docs/: no old-root path left in plugin text ---
+    print("== document root ==")
+    leftovers = old_root_leftovers()
+    check(not leftovers,
+          "no old-root pipeline path outside the allowlist",
+          "old document root still named — pipeline documents live under agent-docs/ (see "
+          "the README's «Upgrading to 4.0» section):\n" + "\n".join(f"       {hit}" for hit in leftovers))
+
     print()
     if errors:
         print(f"FAILED: {len(errors)} error(s) out of {checks} checks")
         return 1
     print(f"PASSED: {checks} checks")
     return 0
+
+
+# A catalogue location under the old root, or the bare root itself. `agent-docs/…` never matches, and
+# neither does any other `docs/<name>`: that is a document the developer wrote.
+OLD_ROOT = re.compile(
+    r"(?<![\w-])docs/(?:(?:roadmap|idea-brief|architecture-map|design-system)\.md|(?:adr|features)(?![\w-])"
+    r"|(?![\w.]))")
+# The only places that must name the old root (spec agent-docs-root AC-08).
+OLD_ROOT_ALLOWED = ("scripts/validate_plugin.py",)
+UPGRADE_HEADING = "## Upgrading to 4.0: the document root"
+
+
+def old_root_leftovers() -> list[str]:
+    """`path:line: match` for every old-root pipeline path in plugin text outside the allowlist."""
+    files = [f for d in ("skills", "agents", "evals", "scripts") for f in sorted((ROOT / d).rglob("*"))]
+    hits = []
+    for f in files + [ROOT / "README.md"]:
+        rel = f.relative_to(ROOT).as_posix()
+        if not f.is_file() or "__pycache__" in rel or rel.startswith(OLD_ROOT_ALLOWED):
+            continue
+        try:
+            lines = f.read_text(encoding="utf-8").splitlines()
+        except (OSError, UnicodeDecodeError):
+            continue  # binary or unreadable: not plugin text
+        in_upgrade = False
+        for n, line in enumerate(lines, 1):
+            if rel == "README.md" and line.startswith("## "):
+                in_upgrade = line.strip() == UPGRADE_HEADING
+            if not in_upgrade:
+                hits += [f"{rel}:{n}: {m.group(0)}" for m in OLD_ROOT.finditer(line)]
+    return hits
 
 
 def _block_keys(path: Path) -> set[str]:

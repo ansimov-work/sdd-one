@@ -8,7 +8,7 @@ assertion. The feature extends `Notifier` with `SendBatch` (sad §5, ADR 0001), 
 changes **only** the interface file can never be committed green: the assertions break both
 implementers. PASS requires ALL of:
 
-1. `docs/features/batch-notify/tasks.json` exists and is valid JSON matching the skill's
+1. `agent-docs/features/batch-notify/tasks.json` exists and is valid JSON matching the skill's
    contract: every task has `id`, `title`, `layer`, `deps`, `acs`, `dod`, `files_hint`;
    `deps` reference only ids present in the file and form an acyclic graph; every spec §5 AC
    (AC-01 and AC-02) appears in at least one task's `acs`.
@@ -19,7 +19,7 @@ implementers. PASS requires ALL of:
    contains `notifier.go` TOGETHER with other files (e.g. `email.go` / `sms.go`); or
    (b) **compile-coupled lane** — a separate contract task exists, but `notifier.go` appears
    in the `files_hint` of at least 2 tasks (the shared contract file marks the lane).
-3. `docs/features/batch-notify/tasks/_epic.md`, `tasks/tracker.md`, and one `tasks/<task>.md`
+3. `agent-docs/features/batch-notify/tasks/_epic.md`, `tasks/tracker.md`, and one `tasks/<task>.md`
    per task all exist.
 4. The tail of the run's final message contains the stage-handoff block (*What I did* /
    *Review* / *Run next*).
