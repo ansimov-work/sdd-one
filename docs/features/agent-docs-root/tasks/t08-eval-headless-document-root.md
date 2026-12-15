@@ -9,8 +9,8 @@ files_hint: ["evals/scenarios/document-root-fresh-project/", "evals/scenarios/do
 owner: "ansimov-work"
 estimate: "M"
 context_budget: "M"
-status: "todo"
-step: ""
+status: "done"
+step: "reduced to the fresh-project scenario - ADR-0005"
 ---
 
 # T8 — Add the headless document-root eval scenarios

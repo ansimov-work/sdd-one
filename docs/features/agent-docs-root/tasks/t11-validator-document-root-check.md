@@ -9,8 +9,8 @@ files_hint: ["scripts/validate_plugin.py"]
 owner: "ansimov-work"
 estimate: "S"
 context_budget: "S"
-status: "todo"
-step: ""
+status: "done"
+step: "COMMIT"
 ---
 
 # T11 — Add the validator's «document root» check

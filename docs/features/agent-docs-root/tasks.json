@@ -165,7 +165,7 @@
         "evals/README.md"
       ],
       "file": "docs/features/agent-docs-root/tasks/t07-move-existing-eval-fixtures.md",
-      "status": "todo"
+      "status": "in_progress"
     },
     {
       "id": "T8",
@@ -190,7 +190,7 @@
         "evals/README.md"
       ],
       "file": "docs/features/agent-docs-root/tasks/t08-eval-headless-document-root.md",
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "T9",
@@ -212,7 +212,7 @@
         "evals/interactive/document-root.md"
       ],
       "file": "docs/features/agent-docs-root/tasks/t09-eval-interactive-migration-protocol.md",
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "T10",
@@ -259,7 +259,7 @@
         "scripts/validate_plugin.py"
       ],
       "file": "docs/features/agent-docs-root/tasks/t11-validator-document-root-check.md",
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "T12",

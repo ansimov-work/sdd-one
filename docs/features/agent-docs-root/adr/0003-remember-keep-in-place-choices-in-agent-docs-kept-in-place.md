@@ -1,5 +1,5 @@
 ---
-status: Accepted
+status: Superseded
 owner: "ansimov-work"
 reviewers: ["Tech Lead"]
 updated_at: "2026-12-15"
@@ -9,7 +9,7 @@ ticket: "roadmap step 0 — move pipeline documents to agent-docs/"
 
 # 0003 — Remember keep-in-place choices in agent-docs/kept-in-place.md
 
-- **Status:** Accepted
+- **Status:** Superseded by [[0005-no-migration-existing-projects-move-their-documents-by-hand]]
 - **Date:** 2026-12-15
 - **Deciders:** ansimov-work (owner), design session
 

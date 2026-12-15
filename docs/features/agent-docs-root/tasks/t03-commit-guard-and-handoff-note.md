@@ -10,7 +10,7 @@ owner: "ansimov-work"
 estimate: "S"
 context_budget: "S"
 status: "done"
-step: "COMMIT"
+step: "superseded by ADR-0005 (migration dropped)"
 ---
 
 # T3 — Add the commit guard and the handoff migration line

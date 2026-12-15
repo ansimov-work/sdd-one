@@ -10,7 +10,7 @@ owner: "ansimov-work"
 estimate: "M"
 context_budget: "M"
 status: "done"
-step: "COMMIT"
+step: "superseded by ADR-0005 (migration dropped)"
 ---
 
 # T2 — Write the move half of `skills/_shared/document-root.md`

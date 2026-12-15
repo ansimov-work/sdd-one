@@ -9,6 +9,12 @@ target_surfaces: [cli]
 
 # Software Architecture Document — agent-docs-root
 
+> **Scope change (2026-12-15, [ADR-0005](adr/0005-no-migration-existing-projects-move-their-documents-by-hand.md)):** the migration
+> (detection at stage entry, the offer, the move, `kept-in-place.md`) was dropped. What remains of this SAD: the
+> `docs/` → `agent-docs/` rename in skills, agents, evals and README, the validator check, the version bump and this
+> repository's own move. §4 strategic choices 1–4, the §6 entry flow and the sections on the contract describe the
+> dropped design (ADR-0001 to 0004, Superseded) and are kept as the record.
+
 ## 1. Introduction and goals
 
 **Intent.** Every sdd-one stage writes and reads its pipeline documents under one document root,
@@ -345,10 +351,11 @@ at the first stage run after the upgrade.
 
 | # | Title | Status | Section |
 |---|---|---|---|
-| 0001 | Detect the old document root at every stage's entry through one shared contract | Accepted | §4 |
-| 0002 | Recognize pipeline documents by location and template signature, and ask once about legacy ADRs | Accepted | §4 |
-| 0003 | Remember keep-in-place choices in agent-docs/kept-in-place.md | Accepted | §4 |
-| 0004 | Preflight, rewrite, then move, so a re-run finishes an interrupted migration | Accepted | §4 |
+| 0001 | Detect the old document root at every stage's entry through one shared contract | Superseded by 0005 | §4 |
+| 0002 | Recognize pipeline documents by location and template signature, and ask once about legacy ADRs | Superseded by 0005 | §4 |
+| 0003 | Remember keep-in-place choices in agent-docs/kept-in-place.md | Superseded by 0005 | §4 |
+| 0004 | Preflight, rewrite, then move, so a re-run finishes an interrupted migration | Superseded by 0005 | §4 |
+| 0005 | No migration: existing projects move their documents by hand | Accepted | §4 |
 
 ADR files live under `docs/features/agent-docs-root/adr/NNNN-<title>.md` (they move to `agent-docs/features/agent-docs-root/adr/` when this step migrates the repository).
 

@@ -1,5 +1,5 @@
 ---
-status: Accepted
+status: Superseded
 owner: "ansimov-work"
 reviewers: ["Tech Lead"]
 updated_at: "2026-12-15"
@@ -9,7 +9,7 @@ ticket: "roadmap step 0 — move pipeline documents to agent-docs/"
 
 # 0002 — Recognize pipeline documents by location and template signature, and ask once about legacy ADRs
 
-- **Status:** Accepted
+- **Status:** Superseded by [[0005-no-migration-existing-projects-move-their-documents-by-hand]]
 - **Date:** 2026-12-15
 - **Deciders:** ansimov-work (owner), design session
 

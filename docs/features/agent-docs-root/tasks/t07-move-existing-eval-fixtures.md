@@ -9,8 +9,8 @@ files_hint: ["evals/scenarios/api-fastlane-no-datamodel/", "evals/scenarios/api-
 owner: "ansimov-work"
 estimate: "M"
 context_budget: "S"
-status: "todo"
-step: ""
+status: "in_progress"
+step: "GATE"
 ---
 
 # T7 — Move the existing eval scenarios to the new root

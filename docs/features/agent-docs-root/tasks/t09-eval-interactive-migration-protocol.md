@@ -9,8 +9,8 @@ files_hint: ["evals/interactive/document-root.md"]
 owner: "ansimov-work"
 estimate: "M"
 context_budget: "M"
-status: "todo"
-step: ""
+status: "done"
+step: "dropped - ADR-0005"
 ---
 
 # T9 — Write the interactive migration protocol

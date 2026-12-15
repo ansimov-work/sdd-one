@@ -13,6 +13,13 @@ feature_size: "XS"
 
 ## 1. Context
 
+> **Scope change (2026-12-15, [ADR-0005](adr/0005-no-migration-existing-projects-move-their-documents-by-hand.md)):** no migration is
+> delivered. Stages read and write only `agent-docs/`; a project started on an earlier version moves its pipeline
+> documents by hand (README «Upgrading to 4.0»). **Dropped:** US-02, US-03, US-04 and AC-01b, AC-02, AC-03, AC-04,
+> AC-05, AC-06, AC-07, Goal 2's «moves it on confirmation», and the §6 NFRs on migration atomicity, link integrity,
+> staged renames, detection overhead and host coverage. **Kept:** AC-01, AC-08 (without the migration allowlist
+> entries), AC-09, AC-10 (the README explains the manual move instead of the offer).
+
 Every sdd-one stage writes and reads its pipeline documents under `docs/` in a developer's
 project, the same folder many projects already use for their own documentation. The owner decided
 (ADR-0006) that the document root becomes `agent-docs/` for the whole framework, so pipeline
@@ -59,19 +66,19 @@ Traceability:
 **I want** every stage to write and read its pipeline documents under the new document root
 **So that** they stay separate from my project's own documentation
 
-### US-02: Notice the old layout
+### US-02: Notice the old layout — DROPPED (ADR-0005)
 
 **As a** developer with a project started on an earlier sdd-one version
 **I want** any stage I run to notice that my pipeline documents are still under the old document root and tell me
 **So that** the stage does not treat my project as empty
 
-### US-03: Migrate on confirmation
+### US-03: Migrate on confirmation — DROPPED (ADR-0005)
 
 **As a** developer
 **I want** to move my pipeline documents to the new document root by confirming one offer
 **So that** my work continues without moving files by hand
 
-### US-04: Keep my own documents in place
+### US-04: Keep my own documents in place — DROPPED (ADR-0005)
 
 **As a** developer
 **I want** documents the pipeline did not write to stay exactly where they are
@@ -103,43 +110,43 @@ Traceability:
 **When** the developer runs a stage that writes a pipeline document
 **Then** the document is created under the new document root and nothing is created under the old document root
 
-### AC-01b (US-01) — cross-context
+### AC-01b (US-01) — cross-context — DROPPED (ADR-0005)
 
 **Given** the developer's project already has a folder with the new document root's name holding files that are not pipeline documents
 **When** the developer runs a stage that writes a pipeline document
 **Then** the stage names those files, warns once that they will share the folder with pipeline documents, and continues after the developer acknowledges, never moving or editing those files
 
-### AC-02 (US-02) — cross-context
+### AC-02 (US-02) — cross-context — DROPPED (ADR-0005)
 
 **Given** a project whose pipeline documents exist only under the old document root, written by an earlier sdd-one version
 **When** the developer runs any stage that reads or writes pipeline documents
 **Then** before doing its own work, the stage tells the developer it found the old layout, lists which documents would move and which would stay, and offers the migration instead of treating the project as empty
 
-### AC-03 (US-03) — happy path
+### AC-03 (US-03) — happy path — DROPPED (ADR-0005)
 
 **Given** the stage has offered the migration and listed what would move
 **When** the developer confirms
 **Then** every listed pipeline document is under the new document root with its folder structure unchanged, links between moved documents still lead to the right documents, mentions of an old-root location written as plain text inside the moved documents now name the new location (documents that were not moved are never edited), folders the move left empty are removed, the stage shows a summary of what moved and what stayed and lists any references to moved documents found outside the document root without changing them, and the stage continues with its own work
 
-### AC-04 (US-03) — authorization
+### AC-04 (US-03) — authorization — DROPPED (ADR-0005)
 
 **Given** pipeline documents exist only under the old document root
 **When** the developer declines the offer, or the stage runs without anyone able to confirm (for example, an unattended run)
 **Then** nothing moves, and the stage stops and explains that it needs the documents under the new document root and that running a stage where the developer can answer will offer the migration again, because only the developer may authorize moving files in their project; only a yes to the offer in the current run counts as confirmation
 
-### AC-05 (US-04) — domain invariant
+### AC-05 (US-04) — domain invariant — DROPPED (ADR-0005)
 
 **Given** the old document root holds both pipeline documents and documents the developer wrote (for example, their own architecture doc)
 **When** the developer confirms the migration
 **Then** only pipeline documents move — a document counts as one only when it sits at a known pipeline location and has the shape the pipeline gives that document — every developer-authored document stays where it was, anything at a known pipeline location without that shape is shown to the developer as a separate choice rather than moved silently, and the developer's keep-in-place choices are remembered so later stages do not ask again (invariant: «the pipeline never moves a document it did not write»)
 
-### AC-06 (US-03) — domain invariant
+### AC-06 (US-03) — domain invariant — DROPPED (ADR-0005)
 
 **Given** pipeline documents exist under both the old and the new document root, not counting items the developer chose to keep in place during an earlier migration (from then on those count as developer-authored)
 **When** the developer runs any stage that reads or writes pipeline documents
 **Then** each old-root document identical to its counterpart under the new document root counts as already moved, and its old copy is removed as part of the offered migration; the remaining old-root pipeline documents are offered as in AC-02, and if any same-name pair differs, AC-07 applies (invariant: «one document root per project»; this also recovers a migration that was interrupted part-way)
 
-### AC-07 (US-03) — error
+### AC-07 (US-03) — error — DROPPED (ADR-0005)
 
 **Given** the developer confirmed the migration and a document with the same name but different content already exists at its destination under the new document root
 **When** the migration runs
