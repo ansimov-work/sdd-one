@@ -11,8 +11,5 @@
 .idea/
 .vscode/
 
-# Local agent working notes (session handoffs) — never committed
-agent-docs/
-
 # Built release artifacts (scripts/build_copilot_bundle.sh)
 dist/
