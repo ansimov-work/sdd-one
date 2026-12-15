@@ -19,7 +19,7 @@
 | T9 | Interactive migration protocol + per-host log | tests | ansimov-work | M | T8 | todo | — |
 | T10 | README + agents + version 4.0.0 | docs | ansimov-work | S | T2 | todo | — |
 | T11 | Validator «document root» check | wiring | ansimov-work | S | T3, T4, T5, T6, T7, T8, T9, T10 | todo | — |
-| T12 | CONTEXT.md: four document-root terms | docs | ansimov-work | S | — | todo | — |
+| T12 | CONTEXT.md: four document-root terms | docs | ansimov-work | S | — | done | COMMIT |
 | T13 | Dogfood: migrate this repository | docs | ansimov-work | S | T11, T12 | todo | — |
 
 **Total:** 13 tasks, ~8.5 person-days (S ≈ 0.5 d, M ≈ 0.75 d).

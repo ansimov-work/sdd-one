@@ -9,8 +9,8 @@ files_hint: ["CONTEXT.md"]
 owner: "ansimov-work"
 estimate: "S"
 context_budget: "S"
-status: "todo"
-step: ""
+status: "done"
+step: "COMMIT"
 ---
 
 # T12 — Add the document-root terms to `CONTEXT.md`
