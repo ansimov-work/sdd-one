@@ -9,8 +9,8 @@ files_hint: ["README.md", "agents/", "package.json", ".claude-plugin/plugin.json
 owner: "ansimov-work"
 estimate: "S"
 context_budget: "S"
-status: "todo"
-step: ""
+status: "done"
+step: "COMMIT"
 ---
 
 # T10 — README, agents and version 4.0.0

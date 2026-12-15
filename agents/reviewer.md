@@ -18,8 +18,8 @@ You are **reviewer**, the read-only review specialist in an SDD implementation. 
 A task or feature scope (which `acs`, which files) and access to the repo + artifacts. Read the source of truth yourself — never trust a paraphrase:
 
 - The diff under review (`git diff`, `git show`, or the named files).
-- `docs/features/<slug>/spec.md §5` — the acceptance criteria the change claims to satisfy.
-- `docs/features/<slug>/data-model.md`, `contracts/openapi.yaml`, Accepted `adr/`, `sad.md` — the contracts and decisions the change must respect.
+- `agent-docs/features/<slug>/spec.md §5` — the acceptance criteria the change claims to satisfy.
+- `agent-docs/features/<slug>/data-model.md`, `contracts/openapi.yaml`, Accepted `adr/`, `sad.md` — the contracts and decisions the change must respect.
 
 ## Two stages
 

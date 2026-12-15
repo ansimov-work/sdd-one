@@ -17,7 +17,7 @@
 | T7 | Move existing eval fixtures to agent-docs/ | tests | ansimov-work | M | T4, T5, T6 | todo | — |
 | T8 | Headless document-root eval scenarios | tests | ansimov-work | M | T2, T4 | todo | — |
 | T9 | Interactive migration protocol + per-host log | tests | ansimov-work | M | T8 | todo | — |
-| T10 | README + agents + version 4.0.0 | docs | ansimov-work | S | T2 | todo | — |
+| T10 | README + agents + version 4.0.0 | docs | ansimov-work | S | T2 | done | COMMIT |
 | T11 | Validator «document root» check | wiring | ansimov-work | S | T3, T4, T5, T6, T7, T8, T9, T10 | todo | — |
 | T12 | CONTEXT.md: four document-root terms | docs | ansimov-work | S | — | done | COMMIT |
 | T13 | Dogfood: migrate this repository | docs | ansimov-work | S | T11, T12 | todo | — |
