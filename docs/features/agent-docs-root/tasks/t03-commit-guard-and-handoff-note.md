@@ -9,8 +9,8 @@ files_hint: ["skills/_shared/write-and-commit.md", "skills/_shared/handoff.md"]
 owner: "ansimov-work"
 estimate: "S"
 context_budget: "S"
-status: "todo"
-step: ""
+status: "done"
+step: "COMMIT"
 ---
 
 # T3 — Add the commit guard and the handoff migration line
