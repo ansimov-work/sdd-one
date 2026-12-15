@@ -9,8 +9,8 @@ files_hint: ["skills/_shared/size-matrix.md", "skills/_shared/diagram-presentati
 owner: "ansimov-work"
 estimate: "M"
 context_budget: "M"
-status: "todo"
-step: ""
+status: "done"
+step: "COMMIT"
 ---
 
 # T4 — Entry pointer + rename: `_shared` rest and the entry / spec skills

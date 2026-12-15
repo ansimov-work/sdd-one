@@ -5,11 +5,11 @@ Read [`../../_shared/critic.md`](../../_shared/critic.md) for the canonical disp
 ## Placeholders
 
 - **`{{ARTIFACT_NAME}}`** = "Product spec (context / goals / user stories / acceptance criteria / NFRs / KPIs)".
-- **`{{DRAFT}}`** = the path `docs/features/<slug>/spec.md` — the critic Reads the file from disk (it was written section by section); the skill patches that file with the findings the user accepts.
+- **`{{DRAFT}}`** = the path `agent-docs/features/<slug>/spec.md` — the critic Reads the file from disk (it was written section by section); the skill patches that file with the findings the user accepts.
 - **`{{EDITS_LOG}}`** = the step-7 edits-log.
 - **`{{UPSTREAM_FILES}}`** (the critic Reads these itself):
-  - `docs/features/<slug>/CONTEXT.md` — canonical glossary (roles, domain terms).
-  - `docs/idea-brief.md` when reused, plus the current owner corrections supplied in the prompt.
+  - `agent-docs/features/<slug>/CONTEXT.md` — canonical glossary (roles, domain terms).
+  - `agent-docs/idea-brief.md` when reused, plus the current owner corrections supplied in the prompt.
   - any reference module / doc the user named in step 5 (paths only).
 
 ## F5 structural floor (this artifact)

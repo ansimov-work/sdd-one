@@ -5,13 +5,13 @@ effort: medium
 agents: []
 description: >
   Use to break a product idea into incremental steps and keep that decomposition living — one
-  docs/roadmap.md with a destination sentence, the steps table (source-anchored, sized XS–XL or
+  agent-docs/roadmap.md with a destination sentence, the steps table (source-anchored, sized XS–XL or
   marked fog), the fog vocabulary (what's in scope but not yet formulated, what never graduates,
   which decisions are still open and who owns them), the dependency graph that owns every edge,
   and the execution path: dependency-respecting waves that show what can run in parallel (e.g. in
   worktrees) and what must wait. Triggers on "roadmap", "break this down", "decompose the idea",
   "what depends on what", "execution plan", "what can run in parallel", "/sdd-one:roadmap". Takes any scope — a whole product, an epic, or a
-  single feature. Reads docs/idea-brief.md or a PRD (+ design canon and architecture map when they
+  single feature. Reads agent-docs/idea-brief.md or a PRD (+ design canon and architecture map when they
   exist; neither is required). It decomposes and orders — it is NOT a prioritization scorecard and
   NOT a dated Gantt; specify/ship keep step statuses in sync as features move.
 ---
@@ -19,9 +19,9 @@ description: >
 # Skill: roadmap
 
 The **decomposition layer** between the idea and the per-feature pipeline. SDD builds one feature
-at a time under `docs/features/<slug>/`; `roadmap` answers the question that comes *before* any
+at a time under `agent-docs/features/<slug>/`; `roadmap` answers the question that comes *before* any
 feature: **where are we going, how does the idea break into steps, what depends on what, and in
-which order — and in what parallel lanes — do we walk them.** One living `docs/roadmap.md`,
+which order — and in what parallel lanes — do we walk them.** One living `agent-docs/roadmap.md`,
 repo-level utility (like `survey`).
 
 **Scope is whatever you bring.** A whole product, one epic, or a single feature — the unit of the
@@ -56,14 +56,16 @@ Whoever owns product direction (PM / lead / the solo maintainer).
 
 ## Inputs
 
-- **Required** — the idea source: `docs/idea-brief.md` (written by [`interview`](../interview/SKILL.md)) /
+- **Required** — the idea source: `agent-docs/idea-brief.md` (written by [`interview`](../interview/SKILL.md)) /
   a PRD / a vision note (ask which, if several). This is the only hard input.
-- **Optional** — `docs/architecture-map.md` (written by [`survey`](../survey/SKILL.md)): zones for
+- **Optional** — `agent-docs/architecture-map.md` (written by [`survey`](../survey/SKILL.md)): zones for
   conflict-safety. Its absence costs precision in one column, not the roadmap.
-- **Optional** — `docs/design-system.md`.
-- **Optional** — existing `docs/features/*/` + existing `docs/roadmap.md` — current statuses.
+- **Optional** — `agent-docs/design-system.md`.
+- **Optional** — existing `agent-docs/features/*/` + existing `agent-docs/roadmap.md` — current statuses.
 
 ## Protocol
+
+**Document root (first, before the gate):** follow [`../_shared/document-root.md`](../_shared/document-root.md) — probe for the old `docs/` layout and offer the migration before anything else.
 
 1. **Ensure the settings file (first thing, after this skill's own gate).** If `.claude/sdd-one.local.md` is
    absent, create it now from the canonical template — documented defaults + the self-documenting
@@ -71,23 +73,23 @@ Whoever owns product direction (PM / lead / the solo maintainer).
    lives in [`../_shared/settings-file.md`](../_shared/settings-file.md). Creating is
    unconditional; **changing values is only ever offered by [`config`](../config/SKILL.md)**. Say
    one line: «`.claude/sdd-one.local.md` created with documented defaults — `/sdd-one:config` to tune it».
-   **Then locate sources.** Find the idea source (`docs/idea-brief.md` first, then PRD candidates).
+   **Then locate sources.** Find the idea source (`agent-docs/idea-brief.md` first, then PRD candidates).
    None found → say so and STOP: a roadmap without a source is fiction, and the fix is one
    command — `/sdd-one:interview` writes that brief. **That is the only hard stop.**
 
-   `docs/architecture-map.md` is **optional and never a gate**. Present → its module inventory
+   `agent-docs/architecture-map.md` is **optional and never a gate**. Present → its module inventory
    supplies the zones in `## Execution path`. Absent → the roadmap is written anyway, every zone
    that is not an existing path is marked `(new)`, and the handoff says plainly that the waves are
    a first cut worth re-cutting after `/sdd-one:survey` fills the map. A missing map degrades one
    column; it does not block the decomposition.
 
-   **Greenfield (`docs/architecture-map.md` says `mode: greenfield-bootstrap`, or an empty repo with no `docs/features/*` besides `_scaffold/`): the first step is `scaffold`** — unless its `scaffold: materialize skeleton` commit already exists, then it is marked done. Every
+   **Greenfield (`agent-docs/architecture-map.md` says `mode: greenfield-bootstrap`, or an empty repo with no `agent-docs/features/*` besides `_scaffold/`): the first step is `scaffold`** — unless its `scaffold: materialize skeleton` commit already exists, then it is marked done. Every
    other step assumes a skeleton to build into — a repo with no module layout, no test harness and
    no migration tooling cannot receive step 1 as written. Its source anchor is the foundation
-   section of `docs/architecture-map.md` when the map exists, otherwise the brief itself (the
+   section of `agent-docs/architecture-map.md` when the map exists, otherwise the brief itself (the
    project has to exist before anything in the brief can be built).
 
-   If `docs/roadmap.md` exists, this run **updates** it (statuses, new steps, re-waving) — never
+   If `agent-docs/roadmap.md` exists, this run **updates** it (statuses, new steps, re-waving) — never
    silently rebuilds. A file written before 2.2 carries a `Depends on` column the template no
    longer has; this run folds it away — the edges it held move into the dependency graph, which
    is now the one place edges live. Say so in the handoff, so the dropped column reads as a
@@ -115,7 +117,7 @@ Whoever owns product direction (PM / lead / the solo maintainer).
    5. **Size, don't score.** Size every non-fog step XS–XL per
       [`../_shared/size-matrix.md`](../_shared/size-matrix.md). No RICE, no priority numbers, no
       dates — order IS the prioritization.
-   6. **Existing state is respected.** A step whose `docs/features/<slug>/` already exists keeps
+   6. **Existing state is respected.** A step whose `agent-docs/features/<slug>/` already exists keeps
       its real status (spec'd / building / shipped); never re-plan shipped work.
    7. **Name the destination.** One sentence in `## Destination` for what is true about the product
       once the last step ships. Write it before the steps and check it after: a step that moves
@@ -141,7 +143,7 @@ Whoever owns product direction (PM / lead / the solo maintainer).
    each step by its name rather than its id. Then **one `AskUserQuestion` call**: (a) steps to
    merge/split/drop (multiSelect over flagged candidates + the questions step 3 could not close),
    (b) confirm the wave layout or name what must move. Apply — **writing as you go**: copy
-   [`./templates/roadmap.md`](./templates/roadmap.md) to `docs/roadmap.md` (an existing roadmap is
+   [`./templates/roadmap.md`](./templates/roadmap.md) to `agent-docs/roadmap.md` (an existing roadmap is
    edited in place, never re-bootstrapped) with the destination, then write each step row, edge and
    wave **as soon as the owner's answer settles it**, never the whole file at the end
    ([`../_shared/write-and-commit.md`](../_shared/write-and-commit.md) §1).
@@ -152,10 +154,10 @@ Whoever owns product direction (PM / lead / the solo maintainer).
    current, and the alternative is to build straight from `/sdd-one:specify <slug>`. **It is their
    call, not a stop.** They want the file as a shared reference — write it. Say the tradeoff once,
    plainly, and take the answer; never refuse to write a roadmap because the request was small or
-   clear. They decline → delete the `docs/roadmap.md` **this run created** (never a pre-existing
+   clear. They decline → delete the `agent-docs/roadmap.md` **this run created** (never a pre-existing
    one), commit nothing, and hand off straight to `/sdd-one:specify <slug>`.
 
-6. **Complete.** Fill what is still placeholder in `docs/roadmap.md` (fog vocabulary, decisions so
+6. **Complete.** Fill what is still placeholder in `agent-docs/roadmap.md` (fog vocabulary, decisions so
    far, the mermaid graph); set `updated_at`.
 
 7. **Structural self-check** — per [`../_shared/self-check.md`](../_shared/self-check.md), re-read
@@ -173,7 +175,7 @@ Whoever owns product direction (PM / lead / the solo maintainer).
       explicitly marked `(new)`.
    5. **Every closed enum holds.** `Size ∈ {XS, S, M, L, XL, fog}` — and every `fog` row points
       into `## Not yet specified` and carries no XS–XL anywhere. `Status ∈ {idea, spec'd, building,
-      shipped}`, and every spec'd+ step links an existing `docs/features/<slug>/` (`test -d`). In
+      shipped}`, and every spec'd+ step links an existing `agent-docs/features/<slug>/` (`test -d`). In
       `## Open decisions`, `Type ∈ {research, prototype, grilling, task}` and `Owner ∈ {agent,
       human}` — a role, never a person's name. The frontmatter carries exactly the template's keys,
       none invented.
@@ -185,10 +187,10 @@ Whoever owns product direction (PM / lead / the solo maintainer).
    [`../_shared/write-and-commit.md`](../_shared/write-and-commit.md) — one commit,
    `roadmap: roadmap.md <what changed>`; an unresolved self-check item → no commit. **Invoked
    in-flow** (a `specify` / `implement` / `ship` sync hook below) → don't commit here: the caller
-   commits `docs/roadmap.md` as its own document, after its own self-check, under its own message.
+   commits `agent-docs/roadmap.md` as its own document, after its own self-check, under its own message.
    Then emit the **stage-handoff block** per [`../_shared/handoff.md`](../_shared/handoff.md)
    (utility variant) — *What I did*
-   (incl. «self-check: 6/6 pass», the fog count and the commit SHA) + *Review* (`docs/roadmap.md`) + *Run next*:
+   (incl. «self-check: 6/6 pass», the fog count and the commit SHA) + *Review* (`agent-docs/roadmap.md`) + *Run next*:
    **name the first unblocked step the way the file names it, then give the command on its own
    line, ready to run** — `/sdd-one:specify <slug>` for that step, `/sdd-one:scaffold` when the first step
    is the greenfield skeleton, or a recon pass on the top `## Not yet specified` area when the
@@ -197,7 +199,7 @@ Whoever owns product direction (PM / lead / the solo maintainer).
 
 ## Sync hooks (delivery keeps it current — anti-drift)
 
-- **`specify`** sets the step's `Status` to **spec'd** and links `docs/features/<slug>/`. A spec'd feature with no step row gets one appended (source
+- **`specify`** sets the step's `Status` to **spec'd** and links `agent-docs/features/<slug>/`. A spec'd feature with no step row gets one appended (source
   anchor = its spec). A step cannot go `spec'd` while its `Size` reads `fog` — specifying it *is*
   what clears the fog, so the hook replaces `fog` with a real size in the same edit.
 - **`implement`** sets the step's `Status` to **building** at its start and commits that one-line
@@ -207,7 +209,7 @@ Whoever owns product direction (PM / lead / the solo maintainer).
 
 ## Definition of Done
 
-- `docs/roadmap.md` exists: a one-sentence `Destination`, the steps table (every row
+- `agent-docs/roadmap.md` exists: a one-sentence `Destination`, the steps table (every row
   source-anchored + sized XS–XL or `fog` + status), the fog vocabulary (`Not yet specified` ·
   `Out of scope` · `Open decisions`), `Decisions so far` as gists-with-links, the dependency graph
   that owns every edge, and execution waves that respect the graph with a named zone per parallel
@@ -239,7 +241,7 @@ Whoever owns product direction (PM / lead / the solo maintainer).
   it cannot have the exchange with the owner that the cut depends on. Fan out the lookups
   (step 3), keep the judgment.
 - **Re-planning shipped work / duplicating specs.** Shipped rows are history; solution detail
-  lives in `docs/features/<slug>/`.
+  lives in `agent-docs/features/<slug>/`.
 
 ## References & template
 

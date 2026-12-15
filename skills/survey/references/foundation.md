@@ -31,15 +31,15 @@ Pick these together. In *guided-default* mode, present the whole set as one reco
 | **Data / persistence** | migration tool + ID strategy | the stack's standard migration tool; app-generated time-sortable IDs; «DB as dumb storage» (see `data-model`'s baseline) |
 | **Conventions** | errors, tests, CI | a unified error envelope; unit + integration (ephemeral real dependency) test layout; one CI workflow running build+test+lint |
 
-Each irreversible pick (stack, module style, persistence) becomes a **foundational ADR** in `docs/adr/` — the «why» of the project's bones, so a later contributor doesn't silently re-litigate them. These ADRs are real blast-radius decisions (changing the stack/style later is a rewrite).
+Each irreversible pick (stack, module style, persistence) becomes a **foundational ADR** in `agent-docs/adr/` — the «why» of the project's bones, so a later contributor doesn't silently re-litigate them. These ADRs are real blast-radius decisions (changing the stack/style later is a rewrite).
 
 ## G5 — Fix the foundation (the map as target baseline)
 
-Write `docs/architecture-map.md` from the template with `mode: greenfield-bootstrap`. The C4 + module inventory describe the **target baseline** (what we're about to scaffold), the conventions catalog is the rule set the scaffold + every future feature follows. This is the same file brownfield mode produces, so downstream skills don't care which mode created it.
+Write `agent-docs/architecture-map.md` from the template with `mode: greenfield-bootstrap`. The C4 + module inventory describe the **target baseline** (what we're about to scaffold), the conventions catalog is the rule set the scaffold + every future feature follows. This is the same file brownfield mode produces, so downstream skills don't care which mode created it.
 
 ## G6 — Scaffold `tasks.json` contract (handed to `scaffold`)
 
-Emit `docs/features/_scaffold/tasks.json` (a repo-level, not per-feature, task set) so [`scaffold`](../../scaffold/SKILL.md) can materialize the skeleton. Same shape as the `tasks` contract, with `layer: scaffold`:
+Emit `agent-docs/features/_scaffold/tasks.json` (a repo-level, not per-feature, task set) so [`scaffold`](../../scaffold/SKILL.md) can materialize the skeleton. Same shape as the `tasks` contract, with `layer: scaffold`:
 
 ```json
 {
@@ -61,4 +61,4 @@ Emit `docs/features/_scaffold/tasks.json` (a repo-level, not per-feature, task s
 
 **The skeleton smoke test is the TDD anchor** — canonical in [`../../scaffold/SKILL.md`](../../scaffold/SKILL.md). Scaffold tasks have no feature AC, so `scaffold` anchors the red→green on the structural smoke test: RED = «the project does not build / boot / the tooling doesn't run», GREEN = «build + boot + empty test suite + migration tool all succeed». That keeps the discipline meaningful for structural work (no per-folder TDD theatre). `scaffold` reads the foundation map for the exact conventions to materialize to.
 
-After scaffold: the repo is real, `docs/architecture-map.md` describes it, and the normal per-feature flow (`specify → … → implement`) builds features into it — `implement`'s feature tests are real TDD against a project that now boots.
+After scaffold: the repo is real, `agent-docs/architecture-map.md` describes it, and the normal per-feature flow (`specify → … → implement`) builds features into it — `implement`'s feature tests are real TDD against a project that now boots.
