@@ -1,6 +1,6 @@
 ---
 status: living
-updated_at: "2026-12-14"
+updated_at: "2026-12-15"
 ---
 
 # Roadmap — sdd-one
@@ -19,12 +19,13 @@ A developer runs `/sdd-one:start`, describes any piece of work, approves a short
 
 | # | Step | Source | Size | Status |
 |---|---|---|:---:|---|
-| 1 | Start entry point + work folders — describe work (or be asked), get one of seven work types proposed with one-liners, approve a short plain-language plan saved as a work plan in a work folder with a step-by-step work log; epic / feature / bug / new project hand off to `roadmap` / `specify` / `fix` / `survey`+`scaffold`; existing skills on those flows become flow-aware (read the work plan, append to the work log; `fix` reads a linked feature's log); README "how to use" section for `start` → [spec](features/start/spec.md) | `docs/idea-brief.md` §7 Recommendation + owner correction 2026-12-14 ([spec §1](features/start/spec.md#1-context)) | L | spec'd |
+| 0 | Move pipeline documents to `agent-docs/` — rename the document root from `docs/` to `agent-docs/` across every skill, agent, eval, the README and `scripts/validate_plugin.py`; move this repo's own documents; detect the old `docs/` layout in existing projects and offer the migration; version bump | [ADR-0006 §Decision outcome](features/start/adr/0006-move-the-document-root-to-agent-docs-in-its-own-step.md#decision-outcome) | L | idea |
+| 1 | Start entry point + work folders — describe work (or be asked), get one of seven work types proposed with one-liners, approve a short plain-language plan saved as a work plan in a work folder with a step-by-step work log; epic / feature / bug / new project hand off to `roadmap` / `specify` / `fix` / `survey`+`scaffold`; existing skills on those flows become flow-aware (read the work plan, append to the work log; `fix` reads a linked feature's log); README "how to use" section for `start` → [spec](features/start/spec.md) | `docs/idea-brief.md` §7 Recommendation + owner correction ([spec §1](features/start/spec.md#1-context)) | L | spec'd |
 | 2 | Task flow — an approved task becomes an on-disk task record, then clean-context test-writing, implementation and independent review in one session, appending to the work log introduced by step 1 as this flow's state; `start` routes "task" to it; README section for the flow | `docs/idea-brief.md` §7 Recommendation | M | idea |
 | 3 | Refactor flow → see [Not yet specified](#not-yet-specified) | `docs/idea-brief.md` §7 Recommendation | fog | idea |
 | 4 | Spike flow → see [Not yet specified](#not-yet-specified) | `docs/idea-brief.md` §7 Recommendation | fog | idea |
-| 5 | Per-flow adaptation in existing skills → see [Not yet specified](#not-yet-specified) | owner correction 2026-12-14 ([spec §3](features/start/spec.md#3-non-goals)) | fog | idea |
-| 6 | `resume` command → see [Not yet specified](#not-yet-specified) | owner correction 2026-12-14 ([spec §3](features/start/spec.md#3-non-goals)) | fog | idea |
+| 5 | Per-flow adaptation in existing skills → see [Not yet specified](#not-yet-specified) | owner correction ([spec §3](features/start/spec.md#3-non-goals)) | fog | idea |
+| 6 | `resume` command → see [Not yet specified](#not-yet-specified) | owner correction ([spec §3](features/start/spec.md#3-non-goals)) | fog | idea |
 
 ## Not yet specified
 
@@ -37,7 +38,7 @@ A developer runs `/sdd-one:start`, describes any piece of work, approves a short
 
 ## Out of scope
 
-- Lowering the feature flow's mandatory floor — not part of steps 1–4; any per-flow lightening of existing skills belongs to step 5 (`docs/idea-brief.md` §5, as narrowed by the owner correction of 2026-12-14).
+- Lowering the feature flow's mandatory floor — not part of steps 1–4; any per-flow lightening of existing skills belongs to step 5 (`docs/idea-brief.md` §5, as narrowed by the owner correction in [spec §1](features/start/spec.md#1-context)).
 - Implementation design (skill layout, log format, classification heuristic) — belongs to each step's spec/design.
 
 ## Open decisions
@@ -59,12 +60,14 @@ A developer runs `/sdd-one:start`, describes any piece of work, approves a short
 - Each flow step documents its own flow in the README's "how to use" content — no separate docs step → owner answer, this roadmap session
 - D3 resolved: `start` proposes one work type with a one-line reason, asks one question when two fit equally, the developer can override; re-route = run `start` again → [spec §1](features/start/spec.md#1-context)
 - Reversal of brief §5 / the §7 rejected "flow mode": existing skills become flow-aware (read + record only); every piece of work gets a work folder with a work plan and a work log; adaptation deferred to step 5 → [spec §1](features/start/spec.md#1-context)
+- The pipeline document root becomes `agent-docs/` in its own step, shipped before step 1's implement → [ADR-0006](features/start/adr/0006-move-the-document-root-to-agent-docs-in-its-own-step.md)
 - Claude Code docs: a plugin skill is also invokable by its bare name unless another command claims it → [code.claude.com/docs/en/skills](https://code.claude.com/docs/en/skills) (confirmation tracked as D4)
 
 ## Dependency graph
 
 ```mermaid
 flowchart LR
+  s0["0 · Move to agent-docs/"] -->|start's SAD writes every path under agent-docs/, per ADR-0006| s1
   s1["1 · Start entry point"] -->|task flow starts from start's approved-plan handover| s2["2 · Task flow"]
   s2 -->|reuses task record + work log| s3["3 · Refactor flow (fog)"]
   s2 -->|reuses task record + work log| s4["4 · Spike flow (fog)"]
@@ -80,8 +83,9 @@ bumps the validated "N atomic" skill count in `README.md` and the four plugin ma
 
 | Wave | Steps | Zone per step (why parallel-safe) | Unlocks |
 |:---:|---|---|---|
-| 1 | 1 | 1: `skills/start/` (new) + the existing skills on the epic / feature / bug / new-project flows and `interview` (read + record) + `skills/_shared/` + `evals/` + `README.md` | 2, 5, 6 |
-| 2 | 2 | 2: `skills/task-*/` (new) + `skills/start/` routing entry + `README.md` | 3, 4 (after their recon) |
+| 1 | 0 | 0: every zone — `skills/`, `agents/`, `evals/`, `scripts/`, `README.md`, `docs/` → `agent-docs/` (runs alone: touches everything) | 1 |
+| 2 | 1 | 1: `skills/start/` (new) + the existing skills on the epic / feature / bug / new-project flows and `interview` (read + record) + `skills/_shared/` + `evals/` + `README.md` | 2, 5, 6 |
+| 3 | 2 | 2: `skills/task-*/` (new) + `skills/start/` routing entry + `README.md` | 3, 4 (after their recon) |
 
 ## Shipped
 
