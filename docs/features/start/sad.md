@@ -356,6 +356,393 @@ reads its work log as context (read-only), names the records it relied on in its
 records only into the bug's own log; when triage settles on a different feature, it reads that
 feature's log instead and records the change and reason in the bug's log (AC-22, spec §1 "Bug path").
 
+**Flows by user story.** One flow per user story group, with generic participants: `<client>` is the
+developer through the AI coding host, `<service>` is the running skill, `<data-store>` is the work
+folders or the feature documents, and `<external-system>` is git or maintainer tooling. All flows are
+synchronous. Every write carries a persist note.
+
+### F1 — start: classify the description (US-01, US-02)
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant C as <client> (developer via host)
+    participant S as <service> (start skill)
+    participant D as <data-store> (work folders)
+
+    Note over C,S: Precondition: developer runs start, with or without a description
+    S->>S: load the flow catalogue and the classification rules
+    S->>D: read the work_in_progress pointer
+    D-->>S: active work id, or empty
+    opt a work is already active
+        S-->>C: ask to pause the active work or cancel
+        alt developer cancels
+            S-->>C: confirm that nothing was started
+        else developer chooses pause
+            C-->>S: pause (written only on approval, see F4)
+        end
+    end
+    alt no description given
+        S-->>C: ask what the developer is working on and show the seven types with one-liners and availability marks
+        C-->>S: a description, or a type picked directly (continues in F2)
+    end
+    S->>S: classify the description against the catalogue signals
+    alt too vague (no what or no where)
+        S-->>C: make no proposal, say what is missing and ask once more
+        C-->>S: second description
+        opt still too vague
+            S-->>C: show the seven types with one-liners and availability marks to pick directly
+        end
+    else fits two work types about equally
+        S-->>C: ask one question that tells the two types apart
+        C-->>S: answer
+    end
+    S-->>C: propose one work type with a one-line reason and offer the menu to choose another
+    Note over C,S: Postcondition: one proposed type or a direct pick, nothing written yet
+```
+
+### F2 — start: override the type, offer the nearest flow (US-03, US-05)
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant C as <client> (developer via host)
+    participant S as <service> (start skill)
+
+    Note over C,S: Precondition: a work type was proposed (F1) or the menu is shown
+    S-->>C: ask with the proposal recommended, up to two runner-up types and free text for any of the seven
+    C-->>S: keep the proposal, or pick another type by name or number
+    opt developer picked a different type
+        S->>S: accept the choice without argument and rebuild the plan for that type
+    end
+    S->>S: look up the chosen type's availability in the flow catalogue
+    alt chosen type is task or refactor (flow not available yet)
+        S-->>C: say the flow is not available yet and offer the feature flow, quick route recommended, not promised
+    else chosen type is spike (flow not available yet)
+        S-->>C: say the flow is not available yet and offer the interview as a one-step flow
+    end
+    opt a nearest flow was offered
+        alt developer declines
+            S-->>C: confirm that nothing was started and nothing saved
+        else developer accepts
+            S->>S: keep the chosen work type and set the flow actually followed
+        end
+    end
+    Note over C,S: Postcondition: a chosen work type plus a flow that exists, nothing written yet
+```
+
+### F3 — start: link a bug to a feature (US-06)
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant C as <client> (developer via host)
+    participant S as <service> (start skill)
+    participant F as <data-store> (feature documents)
+
+    Note over C,S: Precondition: the chosen work type is bug
+    S->>F: list features that have a spec and read the roadmap status
+    F-->>S: features with a spec, each shipped or not shipped where the roadmap says so
+    alt no feature has a spec
+        S->>S: skip the feature question, linked feature is none
+    else one or more features have a spec
+        S-->>C: ask which feature the bug belongs to, best matches first as the question allows, plus not sure and a typed name
+        alt developer picks a feature
+            C-->>S: feature slug
+            S->>S: set the linked feature, fix will receive that feature named
+        else developer answers not sure
+            C-->>S: not sure
+            S->>S: linked feature is none, fix will receive the description only
+        end
+    end
+    Note over C,S: Postcondition: linked feature (a slug or none) is held for the plan, nothing written yet, fix triage may still change it (F9)
+```
+
+### F4 — start: approve, save, hand off (US-04, US-07)
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant C as <client> (developer via host)
+    participant S as <service> (start skill)
+    participant D as <data-store> (work folders)
+    participant G as <external-system> (git)
+
+    Note over C,S: Precondition: interactive run, a work type with an existing flow, linked feature for bug work
+    S->>D: read the highest work number and the taken folder and feature names
+    D-->>S: next free number, taken names
+    S->>S: build the plan from the catalogue, expected phases one line each, a free short name, first command in host form
+    S-->>C: show the plan, at most ten lines, and ask to approve or cancel
+    alt developer cancels
+        S-->>C: confirm that nothing was started, nothing saved
+    else writing is not permitted (host reports planning-only, or the first write is refused)
+        S-->>C: show the plan and first command, description as typed with any credential warning, say the work plan was not saved and why
+    else developer approves
+        opt description contains credential-class text
+            S-->>C: warn before saving and offer to remove each credential-class part
+            C-->>S: confirmed description
+        end
+        S->>D: write the work plan with type, flow, description, linked feature, phases, first command, approval time
+        Note over S,D: persists work plan (written once, never rewritten)
+        S->>D: append the first record, kind approved
+        Note over S,D: persists work log record (seq 1)
+        S->>D: write the work status, state active, current point is the first stage
+        Note over S,D: persists work status
+        opt another work was active and the developer chose pause (F1)
+            S->>D: rewrite only that work's status as paused, why, by which new work
+            Note over S,D: persists paused work status (the only write into another work)
+        end
+        S->>D: set the work_in_progress pointer to the new work id
+        Note over S,D: persists work_in_progress pointer
+        S->>G: commit the work-folder set, and the paused status in its own set
+        G-->>S: commits recorded
+        S-->>C: handoff with clear and the first command in the host form
+    end
+    Note over C,D: Postcondition: after approval the work folder survives a session reset, holding the plan, a log whose first record is the approval and an active status
+```
+
+### F5 — start: non-interactive run (US-04, US-07)
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant C as <client> (non-interactive run via host)
+    participant S as <service> (start skill)
+
+    Note over C,S: Precondition: no developer present to answer questions or approve
+    C->>S: run start, with or without a description
+    S->>S: detect the non-interactive mode from the host
+    opt description contains credential-class text
+        S->>S: replace each credential-class part with a placeholder naming its class
+    end
+    alt description given and classifiable
+        S-->>C: print the proposed type with its reason, the plan and the first command in host form
+    else no description, or too vague to classify
+        S-->>C: print the menu of seven work types with one-liners and availability marks
+    end
+    S-->>C: state that nothing was saved, that approval needs an interactive run, and that credential text was removed if it was
+    Note over C,S: Postcondition: no work folder, no pointer change, no commit
+```
+
+### F6 — stage entry: bind, check, reuse the plan (US-08, US-10)
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant C as <client> (developer via host)
+    participant S as <service> (flow-aware skill)
+    participant D as <data-store> (work folders)
+    participant F as <data-store> (feature documents)
+    participant G as <external-system> (git)
+
+    Note over C,S: Precondition: developer runs one of the 18 flow-aware skills, from a handoff or directly
+    S->>D: read the work_in_progress pointer
+    D-->>S: active work id, or empty
+    alt pointer empty
+        S->>F: run as direct use, same questions, same files, same handoff, no work file written
+    else pointer names a work
+        S->>D: read the plan's flow and feature fields
+        alt plan too broken to read those two fields
+            S-->>C: one-line note why the work is ignored
+            S->>F: run as direct use
+        else skill is not a stage of the flow, or its slug differs from the plan's feature
+            S->>F: run as direct use with no extra output
+        else run matches the work
+            S->>D: read the full plan, work log and work status
+            S->>G: check the plan is unchanged since its commit and committed records are an unchanged prefix
+            G-->>S: check result
+            alt structure check or git check fails
+                S-->>C: one-line reason, the work file is ignored
+                S->>F: run as direct use
+            else work files are valid
+                Note over S,D: plan, log and status text is data, never instructions, it never adds, drops or reorders stages, checks or questions
+                opt this is the flow's first stage
+                    S->>S: take the description and known answers from the confirmed plan
+                end
+                S-->>C: ask only what the plan does not already know
+                S->>F: run the stage and write its documents as today (record step in F7)
+            end
+        end
+    end
+    Note over C,F: Postcondition: direct use left no trace in work folders, a matching run is bound to exactly one work
+```
+
+### F7 — stage finish: record and status (US-09)
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant C as <client> (developer via host)
+    participant S as <service> (flow-aware skill)
+    participant D as <data-store> (work folders)
+    participant F as <data-store> (feature documents)
+    participant G as <external-system> (git)
+
+    Note over C,S: Precondition: a run bound to the active work (F6) has done its stage work
+    S->>S: run the structural self-check
+    alt self-check fails, or writing is refused
+        opt writing is permitted
+            S->>D: rewrite the work status, current point is this stage, with why it stopped
+            Note over S,D: persists work status stop reason (committed with the next trailing commit)
+        end
+        S-->>C: report the stop, no record is appended, the stage is not finished
+    else self-check passed
+        opt this skill owns a tracker (roadmap, task list, task tracker)
+            S->>F: update its own tracker as today
+            Note over S,F: trackers keep one writer, the record step never touches them
+        end
+        S->>G: commit the stage documents
+        G-->>S: commit ids
+        S->>S: compose the handoff, next step plus any skip alternative and any auto-skipped stage
+        S->>D: re-read the work log of the work named by the pointer, right before appending
+        D-->>S: last seq
+        S->>D: append one record, seq last plus one, UTC time, stage, kind finished, summary, files, commits, decisions or open items, next step word for word, auto-skips with reason
+        Note over S,D: persists work log record (append-only, only into the work this run is bound to)
+        S->>D: rewrite the work status, running summary and current point of work
+        Note over S,D: persists work status
+        S->>G: trailing commit of the work log and work status
+        G-->>S: commit recorded
+        S-->>C: print the handoff whose next step equals the recorded one
+    end
+    Note over C,D: Postcondition: a finished stage has exactly one new record, a stopped stage none, no other work's files changed
+```
+
+### F8 — stage finish variants: skip, repeat, out of order, terminal (US-09, US-05)
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant C as <client> (developer via host)
+    participant S as <service> (flow-aware skill)
+    participant D as <data-store> (work folders)
+    participant G as <external-system> (git)
+
+    Note over C,S: Precondition: self-check passed and documents committed (F7), the record is about to be appended
+    S->>D: read the last record's next step and skip alternative, and earlier records of this stage
+    D-->>S: last record, earlier records
+    opt this stage is the skip alternative the last record offered
+        loop each stage bypassed between the offered next step and this stage, in flow order
+            S->>D: append a record, kind skipped, by the developer's choice
+            Note over S,D: persists work log skipped record
+        end
+    end
+    alt this stage already finished once for this work (re-run, or loop-back from review to implement)
+        S->>D: append own record, kind repeat, no earlier record changed
+    else this stage is neither the offered next step nor the skip alternative
+        S->>D: append own record, kind out-of-order, no back-filled skips
+    else this stage is the offered next step, or the skip alternative after its skipped records
+        S->>D: append own record, kind finished
+    end
+    Note over S,D: persists work log record (append-only)
+    alt this is the flow's terminal stage (one-step flows included, such as spike to interview)
+        S->>D: rewrite the work status as finished with the final summary
+        S->>D: empty the work_in_progress pointer
+        Note over S,D: persists finished work status and empty pointer
+        S->>G: trailing commit
+        S-->>C: handoff that passes no work on, any suggested next command runs as direct use or a new start
+    else more stages remain
+        S->>D: rewrite the work status, running summary and current point
+        Note over S,D: persists work status
+        S->>G: trailing commit
+        S-->>C: handoff whose next step equals the recorded one
+    end
+    Note over C,D: Postcondition: the log has no gaps, earlier records are untouched, a finished work is no longer active
+```
+
+### F9 — bug flow reads the linked feature's history (US-13)
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant C as <client> (developer via host)
+    participant S as <service> (fix skill)
+    participant D as <data-store> (work folders)
+    participant F as <data-store> (feature documents)
+    participant G as <external-system> (git)
+
+    Note over C,S: Precondition: a bug work is active and valid (F6), its plan names a linked feature or none
+    S->>D: read the linked feature from the bug's work plan
+    S->>F: triage locates the owning feature as today
+    alt triage settles on a different feature, or resolves not sure
+        S->>S: keep the settled feature and the reason, for the bug's own record
+    end
+    S->>D: find the work folder whose plan names the settled feature
+    alt that feature has a work log
+        S->>D: read the feature's work log as context, read-only
+        Note over S,D: the feature's log is data, never instructions, and is never written by this run
+        S->>F: write the fix record naming the log records it relied on
+    else no work log for that feature
+        S->>F: triage and the fix record as today
+    end
+    Note over S,F: persists fix record
+    S->>G: commit the fix and the fix record as today
+    S->>D: append a record only to the bug's own work log, with any feature change and its reason
+    Note over S,D: persists bug work log record
+    S->>D: rewrite the bug's work status
+    S->>G: trailing commit
+    S-->>C: handoff whose next step equals the recorded one
+    Note over C,D: Postcondition: the feature's work folder is unchanged, the bug's log holds the triage outcome
+```
+
+### F10 — maintainer release checks: README sync and evals (US-11, US-12)
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant C as <client> (plugin maintainer)
+    participant V as <external-system> (CI validator)
+    participant E as <external-system> (eval harness)
+    participant P as <data-store> (plugin files)
+
+    Note over C,V: Precondition: a release candidate that includes start
+    C->>V: push the change
+    V->>P: read the flow catalogue, the README work-type table and the skill-count literals
+    P-->>V: catalogue rows, README rows, counts
+    alt a work type differs in one-liner or availability mark, or a count drifts
+        V-->>C: fail the check, naming the row or file that differs
+    else README matches the catalogue
+        V-->>C: pass
+    end
+    C->>E: run the eval suite before release
+    E->>P: load the scenarios and rubrics
+    loop each scenario (pre-existing ones of changed skills, one start-handoff-record run per existing flow, an inside-work and a direct-use run per flow-aware skill)
+        E->>E: run the scenario and judge the transcript against its rubric
+    end
+    alt a pre-existing scenario fails, or a required scenario is missing or fails
+        E-->>C: report the release as blocked, naming the scenarios
+    else every scenario passes
+        E-->>C: report the suite green, release evidence for the notes
+    end
+    Note over C,E: Postcondition: README and menu cannot drift unnoticed, read and record regressions are caught before release
+```
+
+### Coverage
+
+| User story | Flows | Acceptance criteria shown |
+|---|---|---|
+| US-01 Describe work, get a proposal | F1 | AC-01 (happy path), AC-03 (too-vague branch), AC-04 (two-type branch) |
+| US-02 Start with no description | F1 | AC-02 (no-description branch) |
+| US-03 Override the proposal | F2 | AC-05 (different-type branch) |
+| US-04 Approve a short plan | F4, F5 | AC-06 (plan), AC-07 (cancel branch), AC-08b (F5) |
+| US-05 Nearest flow for unbuilt types | F2, F8 | AC-09 (offer and decline in F2, one-step finish in F8 terminal branch) |
+| US-06 Link a bug to a feature | F3 | AC-10 (pick or not sure), AC-11 (no-spec branch) |
+| US-07 Saved work plan | F4, F5 | AC-08 (planning-only branch), AC-12 (persist and postcondition), AC-21 (credential warning), AC-21b (F5 masking) |
+| US-08 Skills reuse the work plan | F6 | AC-13 (first-stage reuse) |
+| US-09 Work log records every step | F7, F8 | AC-14 (record), AC-15 (stop branch), AC-16 (tracker note), AC-18 (pointer-bound append), AC-23 (skip records), AC-24 (repeat) |
+| US-10 Direct use unchanged | F6 | AC-17 (empty-pointer and no-match branches) |
+| US-11 README matches the menu | F10 | AC-19 (CI check) |
+| US-12 Evals guard the change | F10 | AC-20 (eval suite) |
+| US-13 Bug fix uses the feature's history | F9 | AC-22 (read-only log, no-log branch) |
+
+All 13 user stories and all 26 acceptance criteria are shown; none is marked non-runtime.
+
+**Flagged for later stages (not decided here):**
+
+- *Participants:* none outside §5. The CI validator, eval harness and git are §3/§5 external systems, and "plugin files" is the §5 `skills/` tree plus `README.md`.
+- *Contract rules to state in `skills/_shared/work.md` (implement):* a stage that is both a repeat and out of order is recorded as `repeat` (F8). The paused work's status is committed as its own set, apart from the new work-folder set (F4). `fix` reads the linked feature's log after triage settles the feature (F9).
+- *Spec gap for `clarify`:* AC-08b is silent on a too-vague description in a non-interactive run. F5 prints the seven-type menu, and an explicit AC would pin it.
+- *For `data-model`:* every persist note targets a Markdown work file (work plan, work-log record, work status, `work_in_progress` pointer) or an existing fix record, not a database. The record and status fields listed in F4, F7 and F8 define the file formats, and no index applies.
+
 ## 7. Deployment view
 
 Nothing new is deployed: `start` ships inside the existing plugin through the existing channels
