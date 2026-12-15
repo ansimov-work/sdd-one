@@ -12,7 +12,7 @@
 .vscode/
 
 # Local agent working notes (session handoffs) — never committed
-.AGENTS-LOG/
+.AGENT-LOG/
 
 # Built release artifacts (scripts/build_copilot_bundle.sh)
 dist/

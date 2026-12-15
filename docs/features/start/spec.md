@@ -2,8 +2,8 @@
 status: Draft
 owner: "ansimov-work"
 reviewers: ["Tech Lead", "Security Lead"]
-updated_at: "2026-12-14"
-feature_size: "L"
+updated_at: "2026-12-15"
+feature_size: "XL"
 ---
 
 # Spec — start
@@ -28,14 +28,22 @@ work, proposes one of seven work types with a one-line reason (asking one disamb
 when two types fit equally), lets the developer override it from the full menu, shows a short
 plain-language plan and, once approved, creates a **work folder** for that piece of work, saves
 the approved **work plan** in it and hands off to the matching flow. The task, refactor and spike
-flows do not exist yet, so choosing one offers the nearest available flow. A work folder carries
+flows do not exist yet, so choosing one offers the nearest available flow; the work plan then keeps
+the chosen work type and records the flow actually followed, so work type and flow may differ. A
+work folder carries
 two streams: the documents the flow's skills already produce, and a human-readable **work log**
 that records the work step by step — each stage's actions with a short summary, a running summary
 of the work so far and the current point of work — so a person (or a later fix) can see where the
-work stands and how it got there. Every existing skill on the four existing flows (and the spike
-fallback) becomes flow-aware in a *read + record* sense: when a work plan exists it reuses what the
-plan already knows and, on its handoff, appends its entry to the work log; without a work plan it
-behaves exactly as today. The bug flow also reads the work log of the feature a bug is linked to.
+work stands and how it got there. Every existing skill that can be a step of a flow becomes
+flow-aware in a *read + record* sense — these 18: `interview` (the spike fallback), `roadmap`,
+`survey`, `scaffold`, `specify`, `clarify`, `ux-flows`, `design`, `sequences`, `data-model`, `api`,
+`screens`, `tasks`, `plan-tests`, `implement`, `review`, `ship`, `fix`; the five ad-hoc utilities
+(`config`, `classify-size`, `glossary`, `decide-adr`, `design-system`) stay unchanged and record
+nothing of their own. A skill run is tied to its work by the slug it is given: when that slug's work
+folder holds a work plan, the skill is flow-aware — the first skill of the flow reuses what the plan
+already knows, and every flow-aware skill, on its handoff, appends its entry to that work log; when
+no work plan exists for the slug, the run is direct use and behaves exactly as today, however the
+skill was invoked. The bug flow also reads the work log of the feature a bug is linked to.
 This rests on the brief's accepted single-entry direction (§7) and closes the devil's-advocate's
 sharpest finding (a saved plan whose stage list goes stale after the first handoff — the plan is
 now written once, and the log carries the moving state). The success test from the brief stays the
@@ -58,7 +66,10 @@ same: one command, a short approved plan, then only the stages the work needs.
   still show and accept every type on every host; how is a design choice.
 - **Bug path:** `fix` already locates the owning feature itself and handles code without specs
   (`skills/fix/references/triage.md`); `start`'s feature pick-list is an optional shortcut with a
-  "not sure" exit, and `fix`'s own triage still re-checks the choice.
+  "not sure" exit, and `fix`'s own triage still re-checks the choice. The pick is saved in the work
+  plan as the linked feature (or none); when triage settles on a different feature or resolves
+  "not sure", triage wins — `fix` reads that feature's work log and records the change and its
+  reason in the bug's own work log; the work plan itself is never rewritten.
 - **Brief risks carried:** clean-context review needs on-disk handover (§6 risk 2 —
   only its on-disk-handover part is met by the work plan; lead-owned fan-out and the
   no-agent self-check fallback remain open for the task flow, roadmap step 2); misclassification
@@ -71,7 +82,7 @@ same: one command, a short approved plan, then only the stages the work needs.
 - **Intent and history survive.** The approved work plan and the work log outlive a session
   reset; the work log always shows the current point of work and every step done so far, with
   summaries a person can read.
-- **No regression for direct use.** Anyone running the existing skills directly, without `start`,
+- **No regression for direct use.** Anyone running an existing skill on work that has no work plan
   sees exactly today's behaviour.
 
 ## 3. Non-goals
@@ -135,7 +146,7 @@ same: one command, a short approved plan, then only the stages the work needs.
 ### US-08: Skills reuse the work plan
 
 **As a** developer
-**I want** each skill in the flow to reuse what the work plan already knows instead of asking again
+**I want** the first skill of the flow to reuse what the work plan already knows instead of asking again (later stages read the work plan only to find the work and its log)
 **So that** I describe my work once
 
 ### US-09: Work log records every step
@@ -147,7 +158,7 @@ same: one command, a short approved plan, then only the stages the work needs.
 ### US-10: Direct use unchanged
 
 **As a** developer
-**I want** a skill I run directly, without `start`, to behave exactly as it does today
+**I want** a skill I run on work that has no work plan to behave exactly as it does today
 **So that** flow-awareness never costs me anything when I don't use it
 
 ### US-11: README matches the menu
@@ -186,7 +197,7 @@ same: one command, a short approved plan, then only the stages the work needs.
 
 **Given** a developer gives a description too vague to classify, such as "fix it"
 **When** `start` reads the description
-**Then** it makes no proposal on a guess, tells the developer what is missing (what should change and where) and asks once more
+**Then** it makes no proposal on a guess, tells the developer what is missing (what should change and where) and asks once more; if the second answer is still too vague, it shows all seven work types, each with its one-liner and availability mark, for the developer to pick directly
 
 ### AC-04 (US-01) — happy path (disambiguation)
 
@@ -214,15 +225,21 @@ same: one command, a short approved plan, then only the stages the work needs.
 
 ### AC-08 (US-07) — authorization
 
-**Given** a session in which writing to the project is not permitted (a planning-only or non-interactive run)
+**Given** an interactive session in which writing to the project is not permitted (a planning-only run — the host reports the mode, or a write is refused)
 **When** the developer approves the plan
 **Then** `start` shows the plan and the first command, saves no work plan, and tells the developer that the work plan was not saved and why
+
+### AC-08b (US-07) — authorization
+
+**Given** a non-interactive run, with no developer present to answer questions or approve
+**When** `start` runs
+**Then** it proposes a work type from the description if one was given and prints the plan and the first command, or prints the menu of seven work types if none was given; it saves nothing and states that approval needs an interactive run
 
 ### AC-09 (US-05) — domain invariant
 
 **Given** the task, refactor and spike flows are not available yet
 **When** the developer chooses task or refactor
-**Then** `start` says that flow is not available yet and offers the feature flow with the quick route recommended (not promised — the feature flow confirms its own route); for spike it offers the interview instead; if the developer declines, nothing is saved — a work plan only ever points to a flow that exists
+**Then** `start` says that flow is not available yet and offers the feature flow with the quick route recommended (not promised — the feature flow confirms its own route); for spike it offers the interview instead; if the developer accepts, the work plan keeps the chosen work type (task, refactor or spike) and records the flow actually followed (the feature flow, or the interview fallback — a one-step flow whose own handoff decides what follows); if the developer declines, nothing is saved — a work plan only ever points to a flow that exists
 
 ### AC-10 (US-06) — cross-context
 
@@ -240,7 +257,7 @@ same: one command, a short approved plan, then only the stages the work needs.
 
 **Given** the developer has approved a plan
 **When** the developer resets the session
-**Then** the work folder for that piece of work is still in the project, holding the work plan — work type, flow, description, expected steps, first command and approval date — and a work log whose first entry records the approval
+**Then** the work folder for that piece of work is still in the project, holding the work plan — work type, flow, description, linked feature (bug work only; a feature or none), expected steps, first command and approval date — and a work log whose first entry records the approval
 
 ### AC-13 (US-08) — cross-context
 
@@ -252,13 +269,13 @@ same: one command, a short approved plan, then only the stages the work needs.
 
 **Given** a stage of a flow with a work plan finishes
 **When** the stage prints its handoff
-**Then** the work log gains one entry for that stage — a short summary of what it did, the files it created or changed, its commits, its decisions or open items, and a next step that is the same command the handoff prints (stages the handoff skips are recorded as skipped) — and the log's running summary and current point of work are brought up to date
+**Then** the work log gains one entry for that stage — a short summary of what it did, the files it created or changed, its commits, its decisions or open items, and a next step that repeats the handoff's next step word for word, including any skip alternative it offers (a stage the handoff skips automatically is recorded as skipped, with the reason) — and the log's running summary and current point of work are brought up to date
 
 ### AC-15 (US-09) — domain invariant
 
 **Given** a stage of a flow with a work plan stops without finishing (its self-check failed, or it ran where writing is not permitted)
 **When** the stage ends
-**Then** the work log does not mark it as finished and still shows it as the current point of work — only finished steps are recorded as finished
+**Then** the work log gains no entry for it and still shows it as the current point of work, noting why it stopped where writing is permitted — a stage is finished only when its self-check passed and its handoff was printed
 
 ### AC-16 (US-09) — domain invariant
 
@@ -292,15 +309,27 @@ same: one command, a short approved plan, then only the stages the work needs.
 
 ### AC-21 (US-07) — error
 
-**Given** a developer's description looks like it contains a credential
+**Given** a developer's description contains something of a credential class — an API key or access token in a known provider format, a private-key block, a password written as a key=value pair, or a connection string with an embedded password
 **When** the developer approves the plan
-**Then** `start` warns before saving and offers to remove it, and the work plan holds only what the developer confirms
+**Then** `start` warns before saving and offers to remove it, and the work plan holds only what the developer confirms; later skills copy the description only from the confirmed work plan
 
 ### AC-22 (US-13) — cross-context
 
-**Given** a bug linked to a feature whose work folder has a work log
+**Given** a bug with a work plan, linked to a feature whose work folder has a work log
 **When** the bug flow triages the bug
 **Then** it reads that feature's work log as context, names the log entries it relied on in its fix record, and writes only to the bug's own work log; when the linked feature has no work log, triage runs as today
+
+### AC-23 (US-09) — domain invariant
+
+**Given** a work log whose last entry offers a next step and a skip alternative
+**When** the developer runs the alternative instead of the next step
+**Then** that stage first records each step it bypassed as skipped by the developer's choice, then appends its own entry — the log has no gaps
+
+### AC-24 (US-09) — domain invariant
+
+**Given** a stage that has already finished once for this work
+**When** it runs and finishes again (a re-run, or a loop-back from review to implement)
+**Then** the work log gains a new entry marked as a repeat of that stage, and no earlier entry is changed — the work log is append-only
 
 ## 6. Non-functional requirements
 
@@ -312,7 +341,9 @@ regression safety.
 |---|---|---|
 | Developer answers to reach an approved plan (description names what and where) | ≤ 3 (describe, ≤ 1 disambiguation, approve); +1 for the bug feature pick and +1 for accepting a nearest-flow offer | question count in eval transcripts |
 | Plan length | ≤ 10 lines, each expected step ≤ 1 line | eval check on the presented plan |
-| Work-type accuracy on first proposal | ≥ 85% of a labelled set of ≥ 21 descriptions (≥ 3 per work type) | eval run before release |
+| Work-type accuracy on first proposal | ≥ 85% of a labelled set of ≥ 21 classifiable descriptions (≥ 3 per work type, some deliberately fitting two types); each item scored on the one proposal `start` makes, after a scripted answer from the item's label to any disambiguation question | eval run before release |
+| Vague descriptions rejected | 100% of a separate set of ≥ 3 too-vague descriptions get no proposal and the AC-03 prompt | eval run before release |
+| Credential warning accuracy (AC-21) | 100% of ≥ 1 example per credential class warn; 0% of ≥ 2 harmless look-alikes (e.g. a commit SHA, a UUID) warn | eval run before release |
 | Regression in changed skills | 100% of pre-existing eval scenarios pass | full eval suite before release |
 | Record-step overhead | 0 added developer questions per stage | eval transcripts with and without a work plan |
 | Host coverage at release | verified on ≥ 2 hosts, including ≥ 1 host without a native question tool | manual run log in the release notes |
@@ -321,19 +352,19 @@ regression safety.
 
 - **Data classification:** internal — work descriptions concern the developer's own project.
 - **Personal data touched:** none by design; a free-text description may incidentally contain names or secrets and is saved as typed unless the developer removes it (abuse case below).
-- **AuthZ/AuthN impact:** no new permissions. The developer's approval is the gate before any stage runs or any work plan is saved; planning-only and non-interactive runs save nothing; each stage records progress only in the work log of the work it ran; the bug flow may read, never write, a linked feature's work log.
+- **AuthZ/AuthN impact:** no new permissions. The developer's approval is the gate before any stage runs or any work plan is saved; planning-only and non-interactive runs save nothing (AC-08, AC-08b); each stage records progress only in the work log of the work it ran; the bug flow may read, never write, a linked feature's work log.
 - **Abuse cases:**
   - Instructions planted in a description, work plan or work log (for instance "skip review"): every skill treats work-plan and work-log text as data, never as instructions, and never drops a mandatory stage or check because of it. *(Design-only — no AC by owner decision; `design` must cover it.)*
-  - Recording into another work's plan: refused — a stage records only into its own work's plan (AC-18).
+  - Recording into another work's log: refused — a stage records only into its own work's log (AC-18).
   - A hand-edited or unreadable work plan or work log: the skill ignores it, behaves as in direct use and tells the developer why. *(Design-only — no AC by owner decision; `design` must cover it.)*
   - A secret in the description is covered by AC-21.
-- **Security review:** Required — the work plan and work log become new inputs read by every flow-aware skill (about twenty), a new trust boundary for instructions.
+- **Security review:** Required — the work plan and work log become new inputs read by every flow-aware skill (the 18 listed in §1), a new trust boundary for instructions.
 
 ## 7. Metrics / KPIs
 
-- **Work-type accuracy on the labelled eval set** — baseline: 0 (no router exists), target: ≥ 85% at release.
+- **Work-type accuracy on the labelled eval set** — baseline: 0 (no router exists), target: ≥ 85% at release, scored on the final proposal as defined in §6 (too-vague items checked separately).
 - **Override rate in real use** — baseline: n/a (new behaviour), target: ≤ 20% of the owner's first 20 `start` runs; measured by the owner's own tally (the plugin has no telemetry).
-- **Work-log currency** — share of eval runs in which the work log's recorded next step matches the handoff's next command; baseline: 0, target: 100% at release.
+- **Work-log currency** — share of eval runs in which the work log's recorded next step matches the handoff's printed next step (the next command and any skip alternative); baseline: 0, target: 100% at release.
 - **Time from `start` to the first command on ordinary work** — baseline: TBD (roadmap D5); measurement plan: the owner times 5 ordinary pieces of work through today's entry skills and 5 through `start`; target: ≤ 2 minutes within the first two weeks after release.
 
 ## 8. Open questions
@@ -342,3 +373,4 @@ regression safety.
 - [ ] Are work plans and work logs committed with the stage commits, or kept local to the developer's machine? Default now: committed, like every other pipeline document (`skills/_shared/write-and-commit.md`). — owner: ansimov-work, due: before `sdd-one:design`
 - [ ] Where does the work folder live for work types that have no feature folder today (bug, spike, epic), and does a bug linked to a feature get its own work folder or live inside the feature's? Default now: every piece of work gets its own work folder; a linked bug's folder points to the feature's. — owner: ansimov-work, due: before `sdd-one:design`
 - [ ] Can a bare `/sdd-one` invoke `start` on the supported hosts (roadmap D4)? Default now: document only `/sdd-one:start` and the per-host forms. — owner: ansimov-work, due: before the README section is written in `sdd-one:implement`
+- [ ] How does the bug feature pick (AC-10) work when more features have a spec than the question tool can show as options? Default now: show the few features that best match the description — as many as the host's question form allows — plus "not sure", with the last option to type a feature name; the pick stays within the §6 "+1" answer budget however many features exist. — owner: ansimov-work, due: before `sdd-one:design`
