@@ -1,0 +1,301 @@
+{
+  "slug": "agent-docs-root",
+  "tasks": [
+    {
+      "id": "T1",
+      "title": "Write the detection half of skills/_shared/document-root.md: probe, recognition catalogue, legacy-ADR choice, offer, unattended stop, AC-01b check, kept-in-place.md format",
+      "layer": "domain",
+      "deps": [],
+      "acs": [
+        "AC-01b",
+        "AC-02",
+        "AC-04",
+        "AC-05"
+      ],
+      "dod": "skills/_shared/document-root.md holds the probe, recognition catalogue (keys matching the current templates), legacy-ADR choice, offer, AC-04 stop, AC-01b check, kept-in-place.md format and the entry pointer line, and validate_plugin.py passes.",
+      "files_hint": [
+        "skills/_shared/document-root.md"
+      ],
+      "file": "agent-docs/features/agent-docs-root/tasks/t01-root-contract-detect-and-offer.md",
+      "status": "done"
+    },
+    {
+      "id": "T2",
+      "title": "Write the move half of skills/_shared/document-root.md: preflight, rewrite, git mv + re-stage, prune, AC-06 identity, clash stop, summary and outside-root scan",
+      "layer": "domain",
+      "deps": [
+        "T1"
+      ],
+      "acs": [
+        "AC-03",
+        "AC-06",
+        "AC-07"
+      ],
+      "dod": "skills/_shared/document-root.md §Move protocol defines preflight, rewrite, git mv + re-stage, removal of identical copies, prune, record and summary, plus the identity and error rules, covering every AC-03/AC-06/AC-07 clause, and validate_plugin.py passes.",
+      "files_hint": [
+        "skills/_shared/document-root.md"
+      ],
+      "file": "agent-docs/features/agent-docs-root/tasks/t02-root-contract-move-protocol.md",
+      "status": "done"
+    },
+    {
+      "id": "T3",
+      "title": "Add the «migration happened → commit nothing» guard to write-and-commit.md and the migration line to handoff.md, and move handoff.md to agent-docs/ paths",
+      "layer": "domain",
+      "deps": [
+        "T1"
+      ],
+      "acs": [
+        "AC-03"
+      ],
+      "dod": "write-and-commit.md §3 has the «migration happened → commit nothing» guard row, handoff.md has the migration rule, handoff.md names no old-root pipeline path, and validate_plugin.py passes.",
+      "files_hint": [
+        "skills/_shared/write-and-commit.md",
+        "skills/_shared/handoff.md"
+      ],
+      "file": "agent-docs/features/agent-docs-root/tasks/t03-commit-guard-and-handoff-note.md",
+      "status": "done"
+    },
+    {
+      "id": "T4",
+      "title": "Add the document-root entry pointer and move pipeline paths to agent-docs/ in the remaining _shared files and roadmap, survey, scaffold, interview, specify, clarify, glossary, classify-size",
+      "layer": "wiring",
+      "deps": [
+        "T1"
+      ],
+      "acs": [
+        "AC-01",
+        "AC-02"
+      ],
+      "dod": "The 8 entry/spec skills carry the document-root pointer before their gate, the grep for old-root catalogue paths over T4's files is empty, and validate_plugin.py passes.",
+      "files_hint": [
+        "skills/_shared/size-matrix.md",
+        "skills/_shared/diagram-presentation.md",
+        "skills/_shared/mermaid-check.md",
+        "skills/_shared/tool-adapters.md",
+        "skills/_shared/surfaces.md",
+        "skills/roadmap/",
+        "skills/survey/",
+        "skills/scaffold/",
+        "skills/interview/",
+        "skills/specify/",
+        "skills/clarify/",
+        "skills/glossary/",
+        "skills/classify-size/"
+      ],
+      "file": "agent-docs/features/agent-docs-root/tasks/t04-entry-pointer-and-rename-entry-skills.md",
+      "status": "done"
+    },
+    {
+      "id": "T5",
+      "title": "Add the document-root entry pointer and move pipeline paths to agent-docs/ in design, sequences, data-model, api, screens, ux-flows, design-system, decide-adr",
+      "layer": "wiring",
+      "deps": [
+        "T1"
+      ],
+      "acs": [
+        "AC-01",
+        "AC-02"
+      ],
+      "dod": "The 8 design-side skills carry the document-root pointer before their gate, the grep for old-root catalogue paths over T5's files is empty, and validate_plugin.py passes.",
+      "files_hint": [
+        "skills/design/",
+        "skills/sequences/",
+        "skills/data-model/",
+        "skills/api/",
+        "skills/screens/",
+        "skills/ux-flows/",
+        "skills/design-system/",
+        "skills/decide-adr/"
+      ],
+      "file": "agent-docs/features/agent-docs-root/tasks/t05-entry-pointer-and-rename-design-skills.md",
+      "status": "done"
+    },
+    {
+      "id": "T6",
+      "title": "Add the document-root entry pointer and move pipeline paths to agent-docs/ in tasks, plan-tests, implement, review, ship, fix",
+      "layer": "wiring",
+      "deps": [
+        "T1"
+      ],
+      "acs": [
+        "AC-01",
+        "AC-02"
+      ],
+      "dod": "The 6 build/release skills carry the document-root pointer before their gate, the grep for old-root catalogue paths over T6's files is empty, and validate_plugin.py passes.",
+      "files_hint": [
+        "skills/tasks/",
+        "skills/plan-tests/",
+        "skills/implement/",
+        "skills/review/",
+        "skills/ship/",
+        "skills/fix/"
+      ],
+      "file": "agent-docs/features/agent-docs-root/tasks/t06-entry-pointer-and-rename-build-skills.md",
+      "status": "done"
+    },
+    {
+      "id": "T7",
+      "title": "Move the existing eval scenarios to the new root: fixture docs/ pipeline trees → agent-docs/, prompts, rubrics and evals/README.md",
+      "layer": "tests",
+      "deps": [
+        "T4",
+        "T5",
+        "T6"
+      ],
+      "acs": [
+        "AC-01"
+      ],
+      "dod": "No pipeline path remains under the existing scenarios' fixture/docs/, prompts and rubrics name agent-docs/, and evals/run.sh passes for every touched scenario.",
+      "files_hint": [
+        "evals/scenarios/api-fastlane-no-datamodel/",
+        "evals/scenarios/api-schema-change-refusal/",
+        "evals/scenarios/clarify-judgment-sonnet/",
+        "evals/scenarios/classify-size/",
+        "evals/scenarios/design-commit-per-document/",
+        "evals/scenarios/design-gate-refusal/",
+        "evals/scenarios/interview-headless-no-writes/",
+        "evals/scenarios/researcher-fact-check-conflict/",
+        "evals/scenarios/roadmap-fog-unsized/",
+        "evals/scenarios/roadmap-same-zone-wave/",
+        "evals/scenarios/specify-brief-reuse/",
+        "evals/scenarios/specify-happy-path/",
+        "evals/scenarios/tasks-compile-coupled-lane/",
+        "evals/scenarios/ux-flows-code-mode/",
+        "evals/README.md"
+      ],
+      "file": "agent-docs/features/agent-docs-root/tasks/t07-move-existing-eval-fixtures.md",
+      "status": "in_progress"
+    },
+    {
+      "id": "T8",
+      "title": "Add the headless document-root eval scenarios: fresh project, old-layout offer with mixed documents, half-migrated listing, 500-document probe",
+      "layer": "tests",
+      "deps": [
+        "T2",
+        "T4"
+      ],
+      "acs": [
+        "AC-01",
+        "AC-02",
+        "AC-04",
+        "AC-06"
+      ],
+      "dod": "Four document-root-* scenarios (fresh project, headless offer, half-migrated listing, 500-document probe) exist and pass evals/run.sh.",
+      "files_hint": [
+        "evals/scenarios/document-root-fresh-project/",
+        "evals/scenarios/document-root-headless-offer/",
+        "evals/scenarios/document-root-half-migrated-listing/",
+        "evals/scenarios/document-root-probe-500/",
+        "evals/README.md"
+      ],
+      "file": "agent-docs/features/agent-docs-root/tasks/t08-eval-headless-document-root.md",
+      "status": "done"
+    },
+    {
+      "id": "T9",
+      "title": "Write the interactive migration protocol evals/interactive/document-root.md: confirm, mixed + keep, legacy ADRs, half-migrated, clash, decline, new root in use, interruption, per-host log",
+      "layer": "tests",
+      "deps": [
+        "T8"
+      ],
+      "acs": [
+        "AC-01b",
+        "AC-03",
+        "AC-04",
+        "AC-05",
+        "AC-06",
+        "AC-07"
+      ],
+      "dod": "evals/interactive/document-root.md holds the core confirmed-migration case, seven variants and the per-host log table, each with an observable PASS line, and one Claude Code pass is recorded.",
+      "files_hint": [
+        "evals/interactive/document-root.md"
+      ],
+      "file": "agent-docs/features/agent-docs-root/tasks/t09-eval-interactive-migration-protocol.md",
+      "status": "done"
+    },
+    {
+      "id": "T10",
+      "title": "Move README and agent paths to agent-docs/, add the README «Upgrading to 4.0: the document root» section, and bump every manifest to 4.0.0",
+      "layer": "docs",
+      "deps": [
+        "T2"
+      ],
+      "acs": [
+        "AC-10"
+      ],
+      "dod": "README names agent-docs/ and carries the «Upgrading to 4.0: the document root» section, agents name agent-docs/, all five manifests say 4.0.0, and validate_plugin.py passes.",
+      "files_hint": [
+        "README.md",
+        "agents/",
+        "package.json",
+        ".claude-plugin/plugin.json",
+        ".claude-plugin/marketplace.json",
+        ".cursor-plugin/plugin.json",
+        ".codex-plugin/plugin.json"
+      ],
+      "file": "agent-docs/features/agent-docs-root/tasks/t10-readme-agents-and-version-4.md",
+      "status": "done"
+    },
+    {
+      "id": "T11",
+      "title": "Add the «document root» check to scripts/validate_plugin.py: fail on old-root catalogue paths outside the allowlist, naming file and line",
+      "layer": "wiring",
+      "deps": [
+        "T3",
+        "T4",
+        "T5",
+        "T6",
+        "T7",
+        "T8",
+        "T9",
+        "T10"
+      ],
+      "acs": [
+        "AC-08"
+      ],
+      "dod": "validate_plugin.py's document-root check passes on the tree and fails naming path:line on a seeded old-root catalogue path outside the allowlist.",
+      "files_hint": [
+        "scripts/validate_plugin.py"
+      ],
+      "file": "agent-docs/features/agent-docs-root/tasks/t11-validator-document-root-check.md",
+      "status": "done"
+    },
+    {
+      "id": "T12",
+      "title": "Add the four document-root terms to CONTEXT.md: developer-authored document, recognition catalogue, template signature, kept-in-place list",
+      "layer": "docs",
+      "deps": [],
+      "acs": [
+        "AC-05"
+      ],
+      "dod": "CONTEXT.md defines developer-authored document, recognition catalogue, template signature and kept-in-place list, each with a NOT-reference.",
+      "files_hint": [
+        "CONTEXT.md"
+      ],
+      "file": "agent-docs/features/agent-docs-root/tasks/t12-glossary-document-root-terms.md",
+      "status": "done"
+    },
+    {
+      "id": "T13",
+      "title": "Move this repository's pipeline documents to agent-docs/ by running the real migration, acknowledge the untracked handoff file, and verify every link",
+      "layer": "docs",
+      "deps": [
+        "T11",
+        "T12"
+      ],
+      "acs": [
+        "AC-09"
+      ],
+      "dod": "No pipeline document remains under docs/, the roadmap, idea brief and both feature folders are under agent-docs/, the link check reports 0 broken links, and the move is committed as renames.",
+      "files_hint": [
+        "agent-docs/roadmap.md",
+        "agent-docs/idea-brief.md",
+        "agent-docs/features/",
+        "agent-docs/"
+      ],
+      "file": "agent-docs/features/agent-docs-root/tasks/t13-dogfood-migrate-this-repository.md",
+      "status": "done"
+    }
+  ]
+}
