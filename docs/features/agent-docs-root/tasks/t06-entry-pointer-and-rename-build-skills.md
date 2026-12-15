@@ -9,8 +9,8 @@ files_hint: ["skills/tasks/", "skills/plan-tests/", "skills/implement/", "skills
 owner: "ansimov-work"
 estimate: "M"
 context_budget: "M"
-status: "todo"
-step: ""
+status: "done"
+step: "COMMIT"
 ---
 
 # T6 — Entry pointer + rename: build and release skills

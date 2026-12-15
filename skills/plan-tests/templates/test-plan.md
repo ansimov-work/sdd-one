@@ -1,5 +1,5 @@
 <!-- Template for `plan-tests`. -->
-<!-- M+: write to docs/features/<slug>/test-plan.md (this whole file). -->
+<!-- M+: write to agent-docs/features/<slug>/test-plan.md (this whole file). -->
 <!-- XS/S: paste only the "## AC coverage" + "## Edge cases / error paths" blocks inline into -->
 <!--       spec.md under a `## Test plan` heading — no frontmatter, no separate file. -->
 <!-- The plan is written BEFORE tests exist; `implement` reads the AC→test map and writes the -->
