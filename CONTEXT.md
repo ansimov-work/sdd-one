@@ -1,6 +1,6 @@
 ---
 status: Living
-updated_at: "2026-12-14"
+updated_at: "2026-12-15"
 ---
 
 # Domain Context — sdd-one
@@ -10,6 +10,7 @@ updated_at: "2026-12-14"
 - developer — a person using sdd-one on any supported host to get a piece of work done, from a single task to a new project. NOT plugin maintainer (who changes sdd-one itself).
 - flow — the named sequence of steps that delivers one work type (e.g. the feature flow is specify → … → ship); a step may reuse an existing skill or be flow-specific. NOT stage (one step inside a flow, such as design) and NOT route (which optional stages a feature flow skips).
 - plugin maintainer — a person who changes sdd-one itself: its skills, agents, README and evals. NOT developer (who uses the plugin on their own project).
+- stage — one step inside a flow, which may reuse an existing skill or be flow-specific (e.g. design in the feature flow). NOT flow (the whole named sequence that delivers one work type; a stage is one step inside it).
 - work folder — the folder that holds everything for one piece of work: the documents its flow produces, its work plan and its work log. NOT a roadmap step (one step may lead to several pieces of work, each with its own work folder).
 - work log — the human-readable, step-by-step record of one piece of work: an entry per stage (short summary, files, commits, decisions or open items, next step), a running summary of the work so far and the current point of work; kept for people and for later fixes. NOT work plan (the approved intent, written once) and NOT the task tracker (which lists tasks and their status).
 - work plan — the short, developer-approved summary `start` saves in a work folder: work type, flow, description, expected stages and the first command; written once at approval. NOT work log (which records what has been done since) and NOT roadmap (which decomposes a whole idea into steps).
