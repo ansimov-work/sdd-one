@@ -83,14 +83,14 @@ free-text "Other" counts as one of them where the tool adds it.
 | `Q-DESCRIBE` | no description given (F1, AC-02) | what are you working on? — shown with the §4.1 menu | free text, **or** a work type by name or number 1–7 (goes straight to `Q-TYPE`'s pick) | the "describe" answer |
 | `Q-VAGUE` | description has no *what* or no *where* (F1, AC-03) | says which of the two is missing; asks once more | free text | the "describe" answer (repeat) |
 | `Q-DISAMBIG` | description fits two types about equally (F1, AC-04) | one question telling the two apart (pairs + wording in `classify.md`) | the two readings, as two options | ≤ 1 |
-| `Q-TYPE` | after a proposal (F2, AC-01, AC-05) | keep the proposal or pick another type? — shown with the §4.1 menu | **`<proposed>` (Recommended)** · up to two runner-up types · Other: any of the seven by name or number | — (folded into approve when kept) |
+| `Q-TYPE` | after a proposal (F2, AC-01, AC-05) | keep the proposal or pick another type? — shown with the §4.1 menu | **`<proposed>` (Recommended)** · up to two runner-up types · Other: any of the seven by name or number | the "work type" answer |
 | `Q-NEAREST` | chosen type is `task`, `refactor` or `spike` (F2, AC-09) | that flow is not available yet; follow the nearest flow? | task/refactor: **Follow the feature flow (quick route recommended)** · **Cancel**; spike: **Run interview as a one-step flow** · **Cancel** | +1 |
 | `Q-FEATURE` | type is `bug` and ≥ 1 feature has a `spec.md` (F3, AC-10) | which feature does the bug belong to? | best matches first, as many as fit, each `<slug> (shipped \| not shipped)` · **Not sure** · Other: a typed feature slug | +1 |
 | `Q-APPROVE` | plan shown (F4, AC-06, AC-07) | approve this plan? — shown with the §4.2 plan | **Approve and save** · **Change the name** (Other: a typed short name, §5.4) · **Cancel** | the "approve" answer |
 | `Q-CREDENTIAL` | approval given and the description holds credential-class text (F4, AC-21) | names each found part by class; remove before saving? | **Remove them (Recommended)** · **Keep as typed** · Other: an edited description | 0 when no credential text |
 
-**Answer budget (spec §6 + SAD §1 override 6):** ≤ 3 answers to an approved plan (describe, ≤ 1
-disambiguation, approve); +1 each for `Q-FEATURE`, `Q-NEAREST`, `Q-PAUSE`.
+**Answer budget (spec §6 + SAD §1 override 6):** ≤ 4 answers to an approved plan (describe, ≤ 1
+disambiguation, work type, approve); +1 each for `Q-FEATURE`, `Q-NEAREST`, `Q-PAUSE`.
 
 **Rules.**
 - A pick in `Q-TYPE` or Other is accepted **without argument** and the plan is rebuilt (AC-05).
@@ -100,7 +100,7 @@ disambiguation, approve); +1 each for `Q-FEATURE`, `Q-NEAREST`, `Q-PAUSE`.
   `linked_feature: none`.
 - `Q-PAUSE` → **Pause** is only *recorded* in memory; nothing is written until `Q-APPROVE` →
   **Approve and save** (F1, F4).
-- A non-interactive run asks **none** of these (§1.3).
+- A non-interactive run asks **none** of these (§1.3); a bug's `linked_feature` is then `none`.
 
 ## 3. Flow-aware stage behaviour (the 18 skills)
 
@@ -254,8 +254,8 @@ Each credential-class part is replaced by `[removed: <class>]`, e.g. `[removed: 
 | Run | Behaviour |
 |---|---|
 | interactive, approved | `Q-CREDENTIAL` before any write; the plan stores only the confirmed text (masked if **Remove them**) |
-| planning-only | the description is echoed as typed, with the `Q-CREDENTIAL` warning text, nothing saved (AC-21b) |
-| non-interactive | every echo of the description (proposal reason, plan, bug first command) is masked; the output says so (AC-21b) |
+| planning-only | the description is echoed as typed, with the `Q-CREDENTIAL` warning text, whether or not the plan echoes it, nothing saved; after **Remove them** and a refused write, the confirmed text is printed (AC-21b) |
+| non-interactive | every echo of the description (proposal reason, plan, bug first command) is masked; the output says so whenever the description holds such text, echoed or not (AC-21b) |
 
 ### 5.4 Short name (SAD §4 "Naming", §8 "IDs and names", ADR-0001)
 

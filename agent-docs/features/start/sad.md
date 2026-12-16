@@ -47,7 +47,7 @@ disagree, these win for every downstream stage):
 - **Decision override:** the spec's single work log with rewritten summary parts (AC-14, AC-24, glossary "work log") — rationale: the owner asked for immutable records in their own file; the log is `work-log.md` (records only) plus `work-status.md` (running summary, current point, stop reason); AC-14, AC-15 and AC-24 hold unchanged in substance (ADR-0005).
 - **Decision override:** every `docs/…` path in the spec — rationale: the owner moved the pipeline document root to `agent-docs/` for the whole framework, delivered by its own roadmap step before this feature's implement (ADR-0006).
 - **Decision override:** spec AC-18 "never in the other one" — rationale: carve-out from the one-work rule: when `start` pauses the active work it rewrites only that work's `work-status.md` (state `paused`, why, by which new work) and commits it with its own set; it never writes the paused work's log or plan (ADR-0002, ADR-0004).
-- **Decision override:** spec §6 "≤ 3 (describe, ≤ 1 disambiguation, approve)" — rationale: when a work is already active, the pause question is a further "+1" case, like the bug feature pick and the nearest-flow offer (ADR-0002).
+- **Decision override:** spec §6 "≤ 4 (describe, ≤ 1 disambiguation, work type, approve)" — rationale: when a work is already active, the pause question is a further "+1" case, like the bug feature pick and the nearest-flow offer (ADR-0002).
 
 ## 2. Constraints
 
@@ -812,7 +812,7 @@ ADR files live under `agent-docs/features/start/adr/NNNN-<title>.md` (under `doc
 
 **QG-3. One short way in on every host**
 - **When:** a developer runs `start` with or without a description, on a host with or without a native question tool.
-- **Then:** answers to an approved plan "≤ 3 (describe, ≤ 1 disambiguation, approve); +1 for the bug feature pick and +1 for accepting a nearest-flow offer"; plan "≤ 10 lines for every flow, each expected phase ≤ 1 line"; first-proposal accuracy "≥ 85% of a labelled set of ≥ 21 classifiable descriptions (≥ 3 per work type, some deliberately fitting two types)"; "100% of a separate set of ≥ 3 too-vague descriptions get no proposal and the AC-03 prompt"; host coverage "verified on ≥ 2 hosts, including ≥ 1 host without a native question tool".
+- **Then:** answers to an approved plan "≤ 4 (describe, ≤ 1 disambiguation, work type, approve); +1 for the bug feature pick and +1 for accepting a nearest-flow offer"; plan "≤ 10 lines for every flow, each expected phase ≤ 1 line"; first-proposal accuracy "≥ 85% of a labelled set of ≥ 21 classifiable descriptions (≥ 3 per work type, some deliberately fitting two types)"; "100% of a separate set of ≥ 3 too-vague descriptions get no proposal and the AC-03 prompt"; host coverage "verified on ≥ 2 hosts, including ≥ 1 host without a native question tool".
 - **How verify:** the labelled classification and vague eval sets scored as spec §6 defines; an eval check on plan length; question count in eval transcripts; a manual run log on Claude Code plus Codex CLI or Cursor in the release notes.
 
 ## 11. Risks and technical debt
@@ -823,7 +823,7 @@ ADR files live under `agent-docs/features/start/adr/NNNN-<title>.md` (under `doc
 | Models drift from the record format across 18 skills (ADR-0003) | Medium | Sampled eval scenarios (AC-20), most skills uncovered; structural self-check item in each flow-aware skill; ADR-0007 checks catch broken structure at the next stage | ansimov-work |
 | Two branches each start a work and mint the same `NNN` (ADR-0001) | Medium | `start` reads the highest number in the working tree; after a merge collision the later folder is renamed to the next free number in a dedicated commit; single-owner repos rarely hit it | ansimov-work |
 | A paused work cannot be re-activated until `resume` ships (ADR-0002) | Medium | README documents writing the id back into `work_in_progress` by hand; `resume` (roadmap step 6) replaces it | ansimov-work |
-| The pause question adds one answer beyond the spec §6 "≤ 3" budget when a work is already active | Low | §1 override 6; counted as a separate case in the §6 eval (like the bug pick and nearest-flow offer) | ansimov-work |
+| The pause question adds one answer beyond the spec §6 "≤ 4" budget when a work is already active | Low | §1 override 6; counted as a separate case in the §6 eval (like the bug pick and nearest-flow offer) | ansimov-work |
 | Credential detection is model judgment against listed classes, not a regex engine | Medium | Class list + look-alikes in `work.md`; the credential eval set is a release gate (QG-2) | Security Lead |
 | Work-file text as an injection channel for every flow-aware skill | Medium | Data-not-instructions rule in `work.md`, security review scenario (QG-2), ADR-0007 checks | Security Lead |
 | Merge conflicts in `work-log.md` when branches append | Low | Resolution rule in §8 (keep both byte-for-byte in `at` order, never renumber; continue from the highest `seq`) | ansimov-work |

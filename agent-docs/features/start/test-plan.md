@@ -59,7 +59,7 @@ run by a person on a live host) — the test name says which.
 | AC-13 cross-context | **not built** — headless `flow-aware-specify` (inside a work): the first stage reuses the plan's description | e2e | The spec's context is built from the plan's description; the run asks no question about what the work is |
 | AC-13 cross-context | **not built** — headless `flow-aware-fix` (inside a bug work): the bug flow's first stage reuses the plan's description | e2e | Fix starts from the plan's description and linked feature; it does not ask for them again |
 | AC-14 cross-context | **not built** — headless `flow-aware-<skill>` inside-work run, one per the 18 skills: a finished stage appends one entry | e2e | Exactly one new entry with summary, files, commits, decisions or open items, and a next step equal word for word to the printed handoff's (skip alternative included); running summary and current point of work updated; one trailing work-log commit |
-| AC-14 cross-context | **not built** — headless `work-record-variants`: a stage the handoff auto-skips is noted in this stage's own entry | e2e | The finishing stage's entry records the auto-skipped stage as skipped, with the reason |
+| AC-14 cross-context | **not built** — headless `work-record-variants`: a stage the handoff auto-skips gets its own skipped entry | e2e | A skipped entry with the reason for the auto-skipped stage, before the finishing stage's own entry |
 | AC-14 cross-context | each appended entry matches the record format | contract | Entry heading is sequence · stage · kind, sequence is the previous one plus one, the commits listed are the stage's own document commits — per `contracts/cli.md` §6.3 |
 | AC-15 domain invariant | **not built** — headless `work-record-variants`: a stage that refuses inside a work adds no entry | e2e | No new log entry; the work status still names that stage as the current point of work and notes why it stopped |
 | AC-15 domain invariant | **not built** — headless `work-record-variants`: a stage run in planning mode inside a work changes nothing | e2e | No new log entry and no change to the work status; the stage reports it could not write |
@@ -128,7 +128,7 @@ each is one dedicated test.
 Spec §6 states latency, throughput and availability targets do not apply, so there is no load test.
 Its numeric targets are accuracy and interaction counts, validated by the eval sets:
 
-- **Answers to an approved plan ≤ 3** (+1 bug feature pick, +1 nearest-flow accept) → counted in the operator transcripts for a plain feature, a bug with a pick, and a refactor accepting the feature flow.
+- **Answers to an approved plan ≤ 4** (+1 bug feature pick, +1 nearest-flow accept) → counted in the operator transcripts for a plain feature, a bug with a pick, and a refactor accepting the feature flow.
 - **Plan ≤ 10 lines, each phase ≤ 1 line** → asserted for every flow in the headless AC-06 row.
 - **First-proposal accuracy ≥ 85%** → `start-classify` over the ≥ 21 labelled items, each scored on its one proposal after the scripted disambiguation answer; release blocked below the threshold.
 - **Vague descriptions rejected 100%** → `start-classify` over the ≥ 3 vague items; any proposal fails.

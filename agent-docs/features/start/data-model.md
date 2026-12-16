@@ -138,7 +138,7 @@ Append-only; oldest first (ADR-0005).
 
 **Aggregate root:** `WORK` (1:N, ≥ 1 — the `approved` record is written with the folder).
 **Access patterns:** read the last record (its `next_step` + skip alternative) and earlier records of the same `stage` before appending (F8); re-read the last `seq` right before appending (F7); `fix` reads a linked feature's whole log, read-only (F9). See *Indexes*.
-**Invariants:** committed records are an unchanged prefix of the file (ADR-0007 check 3); a record is written only into the work named by `WORK_IN_PROGRESS` at write time (F7, AC-18); a stopped stage writes no record (AC-15).
+**Invariants:** committed records are an unchanged prefix of the file (ADR-0007 check 3); a record is written only into the work the run was bound to at entry (F7, AC-18); a stopped stage writes no record (AC-15).
 **Skipped records (owner decision, data-model session 2026-12-15):** every bypassed stage gets its own
 `skipped` record — both a route auto-skip (`skip_reason: route-auto-skip`) and a skip alternative
 the developer chose (`skip_reason: developer-choice`, AC-23) — appended in `flows.md` order **before**

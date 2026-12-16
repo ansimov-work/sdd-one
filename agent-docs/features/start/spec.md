@@ -2,7 +2,7 @@
 status: Draft
 owner: "ansimov-work"
 reviewers: ["Tech Lead", "Security Lead"]
-updated_at: "2026-12-15"
+updated_at: "2026-12-16"
 feature_size: "XL"
 ---
 
@@ -273,7 +273,7 @@ same: one command, a short approved plan, then only the stages the work needs.
 
 **Given** a stage of a flow with a work plan finishes
 **When** the stage prints its handoff
-**Then** the work log gains one entry for that stage — a short summary of what it did, the files it created or changed, its commits, its decisions or open items, and a next step that repeats the handoff's next step word for word, including any skip alternative it offers (a stage the handoff skips automatically is recorded as skipped, with the reason, in this stage's own entry) — and the log's running summary and current point of work are brought up to date
+**Then** the work log gains one entry for that stage — a short summary of what it did, the files it created or changed, its commits, its decisions or open items, and a next step that repeats the handoff's next step word for word, including any skip alternative it offers (a stage the handoff skips automatically gets its own skipped entry, with the reason, written by this stage before its own entry) — and the log's running summary and current point of work are brought up to date
 
 ### AC-15 (US-09) — domain invariant
 
@@ -349,7 +349,7 @@ regression safety.
 
 | Aspect | Target | Measurement |
 |---|---|---|
-| Developer answers to reach an approved plan (description names what and where) | ≤ 3 (describe, ≤ 1 disambiguation, approve); +1 for the bug feature pick and +1 for accepting a nearest-flow offer | question count in eval transcripts |
+| Developer answers to reach an approved plan (description names what and where) | ≤ 4 (describe, ≤ 1 disambiguation, work type, approve); +1 for the bug feature pick and +1 for accepting a nearest-flow offer | question count in eval transcripts |
 | Plan length | ≤ 10 lines for every flow, each expected phase ≤ 1 line | eval check on the presented plan |
 | Work-type accuracy on first proposal | ≥ 85% of a labelled set of ≥ 21 classifiable descriptions (≥ 3 per work type, some deliberately fitting two types); each item scored on the one proposal `start` makes, after a scripted answer from the item's label to any disambiguation question | eval run before release |
 | Vague descriptions rejected | 100% of a separate set of ≥ 3 too-vague descriptions get no proposal and the AC-03 prompt | eval run before release |
