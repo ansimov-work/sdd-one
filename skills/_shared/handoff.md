@@ -90,7 +90,7 @@ Rules for filling it:
   - **`full`** — normal forward handoff; **never** print an `↳ or` skip line.
   Missing `.route` → `standard`. The route steers handoffs only — a stage invoked directly always
   runs.
-- **Loop-back** (`review → implement` on `CHANGES REQUESTED`): **no `/clear`** — you stay in context
+- **Loop-back** (`review → implement` on `CHANGES REQUESTED`; `review → fix` in a bound bug work): **no `/clear`** — you stay in context
   to iterate; *Run next* = `/sdd-one:implement <slug>` (fix), then re-review the changed surface.
 - **Terminal** (`ship`): there is no `/sdd-one` successor. *Run next* becomes **Done** — the PR command/URL
   + «merging to main is your call»; still print *What I did* + *Review* (the changelog + PR).

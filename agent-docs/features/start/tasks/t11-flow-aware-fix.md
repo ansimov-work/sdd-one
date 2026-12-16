@@ -104,6 +104,8 @@ This task wires `fix` — the bug flow's first stage — to the bug's plan and t
 - [ ] The fix record (`_fixes/`) and the fix commit stay as today; the trailing work-log commit follows them.
 - [ ] Run `python3 scripts/validate_plugin.py` — green.
 
+- [ ] After a `review` record with `CHANGES REQUESTED`, `fix` is not terminal: next step `review`, work stays `active` (ADR-0008 amendment).
+
 ## Edge cases
 
 | Case | Behaviour |

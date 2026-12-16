@@ -86,7 +86,9 @@ work is finished when the **terminal stage** records.
   - Fix: fix
   - Review: review (optional)
 - **First stage:** `fix`
-- **Terminal stage:** `review`; when `fix`'s handoff does not offer a review (the fix is not wide), `fix` is terminal
+- **Terminal stage:** `review`, only on `PASS`; when `fix`'s handoff does not offer a review (the fix is not wide), `fix` is terminal
+- **Loop-back:** `review` with `CHANGES REQUESTED` → `fix`. From then on only a `review` `PASS` finishes the work: `fix`
+  is not terminal, and its next step is `review` whatever the size of the change
 - **First command:** `/sdd-one:fix <linked_feature>`, or `/sdd-one:fix` when the linked feature is `none`
 
 ### `new-project` flow

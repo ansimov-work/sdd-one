@@ -39,7 +39,7 @@ Run the [entry check of `work.md`](../_shared/work.md#entry-check) before step 1
 6. **Commit** per [`../_shared/write-and-commit.md`](../_shared/write-and-commit.md) — one commit per document: `review: <slug> review-<date>.md`; `review: <slug> spec.md deferred findings` only when a Defer changed `spec.md` (otherwise `git status` is empty and the commit is skipped).
 7. **Verdict + next.** Then **emit the stage-handoff block** per [`../_shared/handoff.md`](../_shared/handoff.md) — *What I did* (incl. the commits with short SHAs) + *Review* (`_review/review-<date>.md`) + *Run next*: `PASS` → (`/clear`, then `/sdd-one:ship <slug>`); `CHANGES REQUESTED` → `/sdd-one:implement <slug>` for the fixes (**no `/clear`** — stay in context to iterate), then re-review the changed surface.
 
-On a bound run, [record per `work.md`](../_shared/work.md#record-step) after the commits and before the stage-handoff block. On `CHANGES REQUESTED`, the loop-back `implement` run records `repeat`.
+On a bound run, [record per `work.md`](../_shared/work.md#record-step) after the commits and before the stage-handoff block. On `CHANGES REQUESTED`, the loop-back `implement` run records `repeat`. In a bound bug work the loop-back is `fix` instead: *Run next* is `/sdd-one:fix <slug>` (no `/clear`), and the work [stays active](../_shared/work.md#terminal-and-pause) until a `PASS`.
 
 ## Definition of Done
 

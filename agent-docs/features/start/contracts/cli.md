@@ -143,7 +143,8 @@ trailing commit (§7) → handoff.
 | stage is the offered skip alternative (AC-23) | `skipped` (`developer-choice`) per bypassed stage, then own `finished` | as above | unchanged |
 | stage already finished once for this work (AC-24) | own `repeat` (wins over out-of-order) | as above | unchanged |
 | stage is none of the above: not on the next step, the next stage or the skip alternative | own `out-of-order`, no back-filled skips | as above | unchanged |
-| terminal stage of the flow (one-step flows included) | own record, `next_step` omitted | `finished`, final summary | emptied |
+| terminal stage of the flow (one-step flows included; a bug work's `review` only on `PASS`) | own record, `next_step` omitted | `finished`, final summary | emptied |
+| bug work: `review` with `CHANGES REQUESTED`, and every `fix` after it | own record, `next_step` = `fix` after `review`, `review` after `fix` | stays `active` | kept |
 | self-check failed or writing refused (AC-15) | **none** | where writable: `current_point` = this stage + `stop_reason` (uncommitted; rides in the next trailing commit) | unchanged |
 
 **Handoff on a bound run.** The block format is unchanged (`handoff.md`). *Run next* is printed

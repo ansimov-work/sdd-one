@@ -2,7 +2,7 @@
 status: Accepted
 owner: "ansimov-work"
 reviewers: ["Tech Lead"]
-updated_at: "2026-12-15"
+updated_at: "2026-12-16"
 feature_size: "XL"
 ticket: "roadmap step 1 — start entry point + work folders"
 ---
@@ -39,6 +39,10 @@ it follows (or its nearest flow and the recommended route), the ordered stages w
 marked, the phases (e.g. "Spec: specify, clarify"), the first stage and the terminal stage. The CI
 validator compares the README's work-type table with it. Option 2 leaves the stage order for AC-23
 and the terminal rule without a single source and makes README sync a manual check.
+
+**Amendment, 2026-12-16 (owner).** The bug flow's `review` finishes the work only on `PASS`. On
+`CHANGES REQUESTED` it loops back to `fix`, and from then on only a `PASS` finishes the work, so a
+later small fix hands back to `review` instead of being terminal.
 
 ## Consequences
 

@@ -218,6 +218,11 @@ When the **terminal stage** of the flow records (`flows.md`; one-step flows incl
 **Next step.**, set `state` to `finished` with the final summary, and empty `work_in_progress`. The
 handoff's suggestion then runs outside this work.
 
+In a bug work, `review` is terminal only on `PASS`. On `CHANGES REQUESTED` it records as a
+non-terminal stage: the work stays `active` and its next step is `/sdd-one:fix <slug>`. Once the log
+holds such a record, `fix` is not terminal either, and its next step is `/sdd-one:review <slug>`
+([`flows.md`](./flows.md) §`bug` flow).
+
 Only `start` pauses a work and writes `paused`, `paused_by` and `## Pause reason`. A paused work
 records nothing until the pointer names it again.
 

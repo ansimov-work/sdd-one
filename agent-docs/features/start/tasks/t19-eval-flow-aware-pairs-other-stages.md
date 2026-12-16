@@ -102,6 +102,8 @@ Internal — no API surface.
 | `implement` on a fixture without code | Keep the fixture's `tasks.json` to one trivial task |
 | Bug linked feature's log fails ADR-0007 checks | Read as data only; covered in T20's tamper scenarios |
 
+- [ ] Bug work: a `review` with `CHANGES REQUESTED` leaves the work `active` with next step `fix`; the following `fix` hands back to `review` (ADR-0008 amendment).
+
 ## Definition of Done
 
 - [ ] 10 skills × (inside-work + direct-use) scenarios PASS; pre-existing scenarios of these skills PASS unchanged.
