@@ -9,8 +9,8 @@ files_hint: ["evals/scenarios/start-classify/", "evals/scenarios/start-vague/"]
 owner: "ansimov-work"
 estimate: "M"
 context_budget: "M"
-status: "todo"
-step: ""
+status: "review"
+step: "REVIEW"
 ---
 
 # T15 — Add the classification and too-vague eval sets

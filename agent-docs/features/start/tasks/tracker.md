@@ -22,7 +22,7 @@
 | T12 | README «Start here» + CI check against flows.md | docs | ansimov-work | M | T1, T6 | done | — |
 | T13 | CONTEXT.md work terms | docs | ansimov-work | S | — | done | — |
 | T14 | Eval work fixtures + run.sh post-baseline overlay | tests | ansimov-work | M | — | done | — |
-| T15 | Classification (≥ 21) + too-vague (≥ 3) eval sets | tests | ansimov-work | M | T6 | todo | — |
+| T15 | Classification (≥ 21) + too-vague (≥ 3) eval sets | tests | ansimov-work | M | T6 | review | REVIEW |
 | T16 | Headless start evals | tests | ansimov-work | M | T7, T14 | todo | — |
 | T17 | Interactive operator script evals/interactive/start.md | tests | ansimov-work | M | T7 | todo | — |
 | T18 | Flow-aware eval pairs: spec/design stages | tests | ansimov-work | L | T8, T14 | todo | — |
