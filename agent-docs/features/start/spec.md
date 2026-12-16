@@ -2,7 +2,7 @@
 status: Draft
 owner: "ansimov-work"
 reviewers: ["Tech Lead", "Security Lead"]
-updated_at: "2026-12-15"
+updated_at: "2026-12-16"
 feature_size: "XL"
 ---
 
@@ -273,7 +273,7 @@ same: one command, a short approved plan, then only the stages the work needs.
 
 **Given** a stage of a flow with a work plan finishes
 **When** the stage prints its handoff
-**Then** the work log gains one entry for that stage — a short summary of what it did, the files it created or changed, its commits, its decisions or open items, and a next step that repeats the handoff's next step word for word, including any skip alternative it offers (a stage the handoff skips automatically is recorded as skipped, with the reason, in this stage's own entry) — and the log's running summary and current point of work are brought up to date
+**Then** the work log gains one entry for that stage — a short summary of what it did, the files it created or changed, its commits, its decisions or open items, and a next step that repeats the handoff's next step word for word, including any skip alternative it offers (a stage the handoff skips automatically gets its own skipped entry, with the reason, written by this stage before its own entry) — and the log's running summary and current point of work are brought up to date
 
 ### AC-15 (US-09) — domain invariant
 
@@ -309,7 +309,7 @@ same: one command, a short approved plan, then only the stages the work needs.
 
 **Given** the flow-aware changes to existing skills
 **When** a plugin maintainer runs the eval suite
-**Then** every pre-existing scenario of a changed skill passes unchanged, each existing flow has at least one scenario that runs `start`, a handoff and the record step, and each of the 18 flow-aware skills has at least one scenario showing that it appends its entry when run inside a work and writes no work log in direct use
+**Then** every pre-existing scenario of a changed skill passes unchanged, the feature flow has a scenario that runs `start`'s output, a handoff and the record step, and a sampled flow-aware skill (`implement`) has a scenario showing that it writes no work log in direct use; the other flows and flow-aware skills have no scenario of their own
 
 ### AC-21 (US-07) — error
 
@@ -341,6 +341,12 @@ same: one command, a short approved plan, then only the stages the work needs.
 **When** it runs and finishes again (a re-run, or a loop-back from review to implement)
 **Then** the work log gains a new entry marked as a repeat of that stage, and no earlier entry is changed — entries are append-only; the running summary and the current point of work are the only parts of the work log that are rewritten
 
+### AC-25 (US-09) — domain invariant
+
+**Given** a work whose latest review entry asks for changes
+**When** the flow's terminal stage runs before a later review passes
+**Then** the stage records its entry, the work stays active and is not finished, and the next step offered is the review
+
 ## 6. Non-functional requirements
 
 `start` and the flow-aware skills run locally and interactively; latency, throughput and
@@ -349,7 +355,7 @@ regression safety.
 
 | Aspect | Target | Measurement |
 |---|---|---|
-| Developer answers to reach an approved plan (description names what and where) | ≤ 3 (describe, ≤ 1 disambiguation, approve); +1 for the bug feature pick and +1 for accepting a nearest-flow offer | question count in eval transcripts |
+| Developer answers to reach an approved plan (description names what and where) | ≤ 4 (describe, ≤ 1 disambiguation, work type, approve); +1 for the bug feature pick and +1 for accepting a nearest-flow offer | question count in eval transcripts |
 | Plan length | ≤ 10 lines for every flow, each expected phase ≤ 1 line | eval check on the presented plan |
 | Work-type accuracy on first proposal | ≥ 85% of a labelled set of ≥ 21 classifiable descriptions (≥ 3 per work type, some deliberately fitting two types); each item scored on the one proposal `start` makes, after a scripted answer from the item's label to any disambiguation question | eval run before release |
 | Vague descriptions rejected | 100% of a separate set of ≥ 3 too-vague descriptions get no proposal and the AC-03 prompt | eval run before release |

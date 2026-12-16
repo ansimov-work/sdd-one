@@ -9,8 +9,8 @@ files_hint: ["README.md", "scripts/validate_plugin.py"]
 owner: "ansimov-work"
 estimate: "M"
 context_budget: "S"
-status: "todo"
-step: ""
+status: "done"
+step: "—"
 ---
 
 # T12 — Add the README «Start here» section and its CI check

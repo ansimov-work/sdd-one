@@ -9,8 +9,8 @@ files_hint: ["skills/start/references/classify.md"]
 owner: "ansimov-work"
 estimate: "M"
 context_budget: "M"
-status: "todo"
-step: ""
+status: "done"
+step: "—"
 ---
 
 # T5 — Write skills/start/references/classify.md

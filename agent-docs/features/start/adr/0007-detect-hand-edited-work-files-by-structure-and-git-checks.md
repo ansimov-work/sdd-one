@@ -2,7 +2,7 @@
 status: Accepted
 owner: "ansimov-work"
 reviewers: ["Tech Lead", "Security Lead"]
-updated_at: "2026-12-15"
+updated_at: "2026-12-16"
 feature_size: "XL"
 ticket: "roadmap step 1 — start entry point + work folders"
 ---
@@ -47,6 +47,10 @@ file and the failed check. Outside a git repository only check 1 runs. `work-sta
 rewritten by design, so only its structure is checked. This detection is a consistency guard, not
 the injection defence: work-file text is always data, never instructions (SAD §8), whatever these
 checks say.
+
+**Amendment, 2026-12-16 (owner).** Check 2 compares with a committed version. A plan with no
+committed version (`auto_commit: off`, or not committed yet) passes it, so such a work still binds;
+edits to it go undetected until it is committed.
 
 ## Consequences
 

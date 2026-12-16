@@ -14,6 +14,11 @@ MAX_TURNS="${SDD_EVAL_MAX_TURNS:-40}"
 # ${arr[@]+"${arr[@]}"} idiom everywhere.
 MODEL_ARGS=()
 [ -n "${SDD_EVAL_MODEL:-}" ] && MODEL_ARGS=(--model "$SDD_EVAL_MODEL")
+# Runs and judge skip user settings, so the operator's own CLAUDE.md cannot change the outcome.
+ISOLATION_ARGS=(--setting-sources "project,local")
+# The run under test executes scripts it can rewrite, so its shell commands are sandboxed and may
+# not retry outside the sandbox. The run refuses to start where no sandbox is available.
+SANDBOX_SETTINGS='{"sandbox":{"enabled":true,"autoAllowBashIfSandboxed":false,"allowUnsandboxedCommands":false,"failIfUnavailable":true}}'
 
 command -v claude >/dev/null 2>&1 || { echo "FATAL: claude CLI not found" >&2; exit 2; }
 command -v jq >/dev/null 2>&1 || { echo "FATAL: jq not found" >&2; exit 2; }
@@ -28,11 +33,34 @@ run_scenario() {
   meta="$(mktemp -d "${TMPDIR:-/tmp}/sdd-one-eval-$name-meta.XXXXXX")" # transcript + judge prompt live OUTSIDE the repo under test
   echo "== $name  (workdir: $work)"
 
-  # 1. Fixture → git baseline.
-  cp -R "$dir/fixture/." "$work/"
-  git -C "$work" init -q
-  git -C "$work" add -A
-  git -C "$work" -c user.email=eval@sdd -c user.name=sdd-one-eval commit -qm baseline
+  # 1. Fixture → git baseline. Optional `base` names a shared set under fixtures/work/,
+  #    copied first so the scenario's own fixture/ can override it.
+  local base_set=""
+  if [ -f "$dir/base" ]; then
+    read -r base_set < "$dir/base" || true
+    [ -n "$base_set" ] && [ -d "$EVALS_DIR/fixtures/work/$base_set" ] ||
+      { echo "FATAL: $name: no such fixture set: $base_set" >&2; return 2; }
+    cp -R "$EVALS_DIR/fixtures/work/$base_set/." "$work/" || return 2
+  fi
+  if [ -z "$base_set" ] || [ -d "$dir/fixture" ]; then cp -R "$dir/fixture/." "$work/" || return 2; fi
+  git -C "$work" init -q || return 2
+  git -C "$work" add -A || return 2
+  git -C "$work" -c user.email=eval@sdd -c user.name=sdd-one-eval commit -qm baseline || return 2
+  # Optional post-baseline/ overlay: copied after the commit and left uncommitted.
+  # It is snapshotted so the judge can tell it apart from the run's own changes.
+  local overlay=""
+  if [ -d "$dir/post-baseline" ]; then
+    cp -R "$dir/post-baseline/." "$work/" || return 2
+    git -C "$work" add -A || return 2
+    overlay="$(git -C "$work" diff --cached)" || return 2
+    git -C "$work" reset -q || return 2
+  fi
+
+  # The run gets a throwaway copy of the plugin, so it cannot change this checkout.
+  local plugin
+  plugin="$(mktemp -d "${TMPDIR:-/tmp}/sdd-one-eval-$name-plugin.XXXXXX")" || return 2
+  plugin="$(cd "$plugin" && pwd -P)" || return 2
+  cp -R "$REPO_ROOT/.claude-plugin" "$REPO_ROOT/skills" "$REPO_ROOT/agents" "$REPO_ROOT/assets" "$plugin/" || return 2
 
   # 2. The run under test — headless; the prompt pins --depth=easy (a headless
   #    run cannot answer AskUserQuestion). --plugin-dir loads the sdd-one plugin
@@ -42,14 +70,22 @@ run_scenario() {
   # without it, acceptEdits blocks commits and commit-cadence rubrics go vacuous
   # (0 commits observed regardless of the skill's real cadence).
   local out="$meta/run.json" prompt run_rc=0
+  # Optional `allowed-tools`: one extra pre-approved tool rule per line, e.g. the fixture's test command.
+  local tools=("Bash(git:*)") tool
+  if [ -f "$dir/allowed-tools" ]; then
+    while read -r tool || [ -n "$tool" ]; do
+      [ -z "$tool" ] || tools+=("$tool")
+    done < "$dir/allowed-tools"
+  fi
   prompt="$(cat "$dir/prompt.txt")"
   # Direct agent contract evals need an unambiguous path to this checkout.
-  prompt="${prompt//\{\{PLUGIN_ROOT\}\}/$REPO_ROOT}"
+  prompt="${prompt//\{\{PLUGIN_ROOT\}\}/$plugin}"
   ( cd "$work" && claude -p "$prompt" \
-      --plugin-dir "$REPO_ROOT" --add-dir "$REPO_ROOT" \
+      --plugin-dir "$plugin" --add-dir "$plugin" \
       --permission-mode acceptEdits --max-turns "$MAX_TURNS" \
-      --allowedTools "Bash(git:*)" \
-      --output-format json ${MODEL_ARGS[@]+"${MODEL_ARGS[@]}"} > "$out" ) || run_rc=$?
+      --settings "$SANDBOX_SETTINGS" \
+      --allowedTools "${tools[@]}" \
+      --output-format json "${ISOLATION_ARGS[@]}" ${MODEL_ARGS[@]+"${MODEL_ARGS[@]}"} > "$out" ) || run_rc=$?
 
   # --output-format json is an object in some CLI versions, an array of
   # messages (result last) in others — accept both.
@@ -59,7 +95,7 @@ run_scenario() {
     echo "== $name: FAIL (CLI run failed; inspect $out)"
     return 1
   fi
-  if jq -e --arg root "$REPO_ROOT/" 'if type=="array" then last else . end |
+  if jq -e --arg root "$plugin/" 'if type=="array" then last else . end |
       any((.permission_denials // [])[]; .tool_name == "Read" and
         ((.tool_input.file_path // "") | startswith($root)))' "$out" >/dev/null; then
     echo "== $name: FAIL (plugin instruction read denied; inspect $out)"
@@ -76,6 +112,15 @@ run_scenario() {
   git -C "$work" add -A
   diff="$( { git -C "$work" diff --cached --stat "$base" | head -40; git -C "$work" diff --cached "$base" | head -400; } || true)"
 
+  diff="$(printf '%s' "$diff" | head -c 200000)"
+
+  # Work files are shown apart, so a long document diff cannot truncate them away.
+  local work_diff="" work_commits=""
+  if [ -d "$work/agent-docs/work" ]; then
+    work_diff="$(git -C "$work" diff --cached "$base" -- agent-docs/work | head -c 200000 || true)"
+    work_commits="$(git -C "$work" log --format='%h %s' --name-only "$base..HEAD" || true)"
+  fi
+
   # 3. The judge — rubric + observed outcome → one JSON verdict.
   local jp="$meta/judge-prompt.md"
   # shellcheck disable=SC2016  # the backticks are literal markdown fences
@@ -83,13 +128,20 @@ run_scenario() {
     cat "$EVALS_DIR/judge-prompt.md"
     printf '\n## Rubric\n\n'; cat "$dir/rubric.md"
     printf '\n## File tree after the run\n\n```\n%s\n```\n' "$tree"
+    if [ -n "$overlay" ]; then
+      printf '\n## Placed by the harness before the run (not the run'\''s work)\n\n```\n%s\n```\n' "$overlay"
+    fi
     printf '\n## Git log after the run (newest first; "baseline" is the fixture commit)\n\n```\n%s\n```\n' "$gitlog"
     printf '\n## Git diff vs the fixture baseline (the run'\''s full change, committed + uncommitted)\n\n```\n%s\n```\n' "$diff"
+    if [ -d "$work/agent-docs/work" ]; then
+      printf '\n## Work files diff vs the fixture baseline (complete)\n\n```\n%s\n```\n' "$work_diff"
+      printf '\n## Files touched by each commit the run made (newest first)\n\n```\n%s\n```\n' "$work_commits"
+    fi
     printf '\n## The run'\''s final message\n\n```\n%s\n```\n' "$final_msg"
   } > "$jp"
 
   local judge_out verdict
-  judge_out="$(claude -p "$(cat "$jp")" --output-format json ${MODEL_ARGS[@]+"${MODEL_ARGS[@]}"} | jq -r "$extract")"
+  judge_out="$(cd "$meta" && claude -p --tools "" --strict-mcp-config --output-format json "${ISOLATION_ARGS[@]}" ${MODEL_ARGS[@]+"${MODEL_ARGS[@]}"} < "$jp" | jq -r "$extract")"
   verdict="$(printf '%s' "$judge_out" | sed -n 's/.*"verdict"[[:space:]]*:[[:space:]]*"\([A-Z]*\)".*/\1/p' | head -1)"
 
   printf '%s\n' "$judge_out"

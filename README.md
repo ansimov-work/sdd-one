@@ -6,7 +6,7 @@
 </h1>
 
 A self-contained, harness-agnostic agentic framework that carries a feature from a one-line idea to
-**reviewed, verified, shipped** code through **23 atomic, stack-agnostic skills** and a
+**reviewed, verified, shipped** code through **24 atomic, stack-agnostic skills** and a
 **TDD implementation engine** — with a living decomposition roadmap above the per-feature flow and a
 **design pipeline** (design-system · ux-flows · screens) for UI features.
 
@@ -17,7 +17,15 @@ The Q&A skills are **depth-tunable** (easy / medium / hard) and run on **any pla
 tier** of the supported harnesses — no skill requires a specific one; judgment agents default to `opus` and degrade
 gracefully when it's unavailable (see [Levers](#levers)).
 
-## The flow
+## The flows
+
+Which stages you run depends on the kind of work. `start` proposes the work type and you confirm it.
+
+<p align="center">
+  <img src="./assets/flows.svg" width="100%" alt="sdd-one flows by work type: feature, task and refactor run specify, clarify, ux-flows, design, sequences, data-model, api, screens, tasks, plan-tests, implement, review, ship; bug runs fix then an optional review; new-project runs survey then scaffold; epic runs roadmap; spike runs interview.">
+</p>
+
+### All skills at a glance
 
 There are three kinds of skill. Most of your time is the **backbone** — a straight line you
 walk in order. A few are **utilities** you call whenever you need them. Two **close the loop**
@@ -39,7 +47,7 @@ after the code is written.
 /reload-plugins
 ```
 
-Check: type `/sdd-one:` — the skill list appears. To update, re-run the last two commands.
+Check: type `/sdd-one:` — the skill list appears. To update, see [Updating](#updating).
 
 ### Codex CLI
 
@@ -77,7 +85,7 @@ opencode plugin add github:ansimov-work/sdd-one
 Then type `/sdd-one-specify <slug>`, and `/new` between stages. Update: `opencode plugin update`;
 undo: `opencode plugin remove github:ansimov-work/sdd-one`. OpenCode has no `plugin.json`: a plugin
 is a package, so this repo's root `package.json` is the manifest and
-[`.opencode-plugin/index.js`](./.opencode-plugin/index.js) registers the 23 skills
+[`.opencode-plugin/index.js`](./.opencode-plugin/index.js) registers the 24 skills
 (`sdd-one-<skill>`), one `/sdd-one-<skill>` command per skill (OpenCode skills are not slash
 commands), and the 10 subagents. The subagents have no pinned model (they use the session's) and
 get permissions from their tool lists. No npm dependencies.
@@ -112,7 +120,7 @@ Start `copilot`, then type `/sdd-one:specify <slug>`, and `/new` between stages.
 `copilot plugin update sdd-one`; undo: `copilot plugin uninstall sdd-one`. There is no installer
 script and no Copilot-specific manifest: Copilot reads `.claude-plugin/plugin.json` and
 `marketplace.json` directly (see [`.copilot-plugin/`](./.copilot-plugin/README.md)). The 10 subagents
-appear as `sdd-one:<name>` in `/agent` (the 23 skills in `/skills`); their `model:` is advisory (an unavailable one falls back to
+appear as `sdd-one:<name>` in `/agent` (the 24 skills in `/skills`); their `model:` is advisory (an unavailable one falls back to
 the session's model). Copilot also reads `.agents/skills/`, where the Codex install goes, so use one
 route per repo. Verified on the CLI: install from GitHub, `/skills`, `/agent`. GitHub documents the
 same plugin format for the GitHub Copilot app and VS Code, but those are not verified here.
@@ -162,30 +170,84 @@ How every Claude-specific mechanism — `AskUserQuestion`, subagents, `/clear`, 
 engine modes — maps to Codex / Cursor / OpenCode / Copilot is one table:
 [`skills/_shared/tool-adapters.md`](./skills/_shared/tool-adapters.md).
 
-## Upgrading to 4.0: the document root
+## Updating
 
-From 4.0 every pipeline document lives in **`agent-docs/`**, apart from your project's own `docs/`.
-Stages do **not** move anything for you and do not read the old location: a project started on an
-earlier version has to move its pipeline documents once, by hand, before running a stage:
+Update the same way you installed, then restart the tool or open a new session.
 
-```bash
-mkdir -p agent-docs
-# run only the lines for what your project has
-git mv docs/roadmap.md agent-docs/
-git mv docs/idea-brief.md agent-docs/
-git mv docs/architecture-map.md agent-docs/
-git mv docs/design-system.md agent-docs/
-git mv docs/adr agent-docs/adr          # only if they are sdd-one's ADRs
-git mv docs/features agent-docs/features
+**Claude Code** (shell commands):
+
+```sh
+claude plugin marketplace update sdd-one
+claude plugin update sdd-one@sdd-one
 ```
 
-For files git does not track, or a project that is not a git repository, use `mv` instead of `git mv`.
-If `agent-docs/adr/` or `agent-docs/features/` already exists, move the contents of `docs/adr/` or
-`docs/features/` into it, not the folder itself, or you get a nested copy.
+**Plugin installs on other hosts:**
 
-Then replace the old paths named inside the moved files (`docs/features/…` → `agent-docs/features/…`).
-Leave your own documents (`docs/architecture.md`, the `.pen` library, the repo-root `CONTEXT.md`) where
-they are. Until you move them, a stage sees your project as having no pipeline documents.
+| Installed with | Update with |
+|---|---|
+| Codex CLI marketplace | `codex plugin marketplace upgrade sdd-one` |
+| OpenCode plugin | `opencode plugin update` |
+| Copilot CLI | `copilot plugin update sdd-one` |
+
+**Installer script** (Codex, Cursor, OpenCode, Copilot in an IDE): run the same command you installed
+with, from the same directory and with the same flags (`--global`, `--prefix`). It removes its old
+`sdd-one` files first, then copies the new ones, so local edits to those files are lost. For example:
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/ansimov-work/sdd-one/main/install.sh | bash -s -- copilot --global
+```
+
+On Windows, download `install.cmd` again and re-run it
+([Copilot in an IDE](#copilot-in-an-ide) has the commands).
+
+The script installs `main` unless you pin a release with `--ref vX.Y.Z`.
+
+## Start here
+
+Don't know which stage to run first? Describe the work and let `start` work it out:
+
+```text
+/sdd-one:start add CSV export to the reports page
+```
+
+| Host | Form |
+|---|---|
+| Claude Code | `/sdd-one:start [description]` |
+| Codex CLI | `$sdd-one-start [description]` |
+| Cursor | type `/`, pick `sdd-one-start`, then the description |
+| OpenCode | `/sdd-one-start [description]` |
+| GitHub Copilot (CLI · app) | `/sdd-one:start [description]` (file install without the CLI: `/sdd-one-start [description]`) |
+
+`start` proposes a work type, you confirm or change it, and it shows a short plan. Once you approve,
+it saves the plan and prints the first command to run. It never runs a stage for you.
+
+| # | Work type | What it is for | Availability |
+|---|---|---|---|
+| 1 | epic | a large goal to break down into ordered steps before building any of them | available |
+| 2 | feature | new or changed behaviour that needs its own spec and acceptance criteria | available |
+| 3 | bug | something that already exists behaves wrongly and has to be fixed | available |
+| 4 | new-project | an empty repository that needs its stack, foundation and skeleton | available |
+| 5 | task | a small, well-understood change that adds no new behaviour to specify | not yet available — offers the feature flow |
+| 6 | refactor | restructuring code while its behaviour stays the same | not yet available — offers the feature flow |
+| 7 | spike | a time-boxed investigation that answers a question before anything is built | not yet available — offers interview |
+
+Each work has its own folder. Stages that belong to it read it and record what they did:
+
+```text
+agent-docs/work/
+  work_in_progress          # number of the active work, or empty
+  001__csv-export/
+    work-plan.md            # the approved plan, never rewritten
+    work-log.md             # one record per finished or skipped stage, append-only
+    work-status.md          # where the work stands now
+```
+
+A skill run that doesn't match the active work behaves as it always has and records nothing. The
+flows and their stages are listed in [`skills/_shared/flows.md`](./skills/_shared/flows.md).
+
+**Resume a paused work.** Starting a new work pauses the active one. There is no `resume` command
+yet: write the paused work's number (for example `001`) into `agent-docs/work/work_in_progress`.
+The next stage that records marks it active again.
 
 ## First run
 

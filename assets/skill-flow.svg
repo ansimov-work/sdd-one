@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1020" viewBox="0 0 1000 1020" font-family="Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
   <title id="t">sdd-one skill flow</title>
-  <desc id="d">Foundation (interview, survey, roadmap, scaffold) feeds the backbone: specify, clarify, ux-flows, design, sequences, data-model, api, screens, tasks, plan-tests, implement; then review and ship close the loop. Utilities can be called anytime.</desc>
+  <desc id="d">Foundation (interview, survey, roadmap, scaffold) feeds the backbone: specify, clarify, ux-flows, design, sequences, data-model, api, screens, tasks, plan-tests, implement; then review and ship close the loop. start proposes which flow to follow. Utilities can be called anytime.</desc>
   <defs>
     <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
       <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#edf1f5" stroke-width="1"/>
@@ -124,6 +124,12 @@
   <text x="650" y="424" class="lbl">no UI</text>
   <path class="dash" d="M 600 652 H 644 V 768 H 600" marker-end="url(#ag)"/>
   <text x="650" y="714" class="lbl">no UI</text>
+
+  <!-- start: the one entry point -->
+  <rect class="box" x="40" y="282" width="220" height="74" rx="4"/>
+  <text x="150" y="308" text-anchor="middle" class="name">start</text>
+  <text x="150" y="326" text-anchor="middle" class="sub">not sure where to begin?</text>
+  <text x="150" y="343" text-anchor="middle" class="sub">it picks the flow for your work</text>
 
   <!-- design-system feeds ux-flows -->
   <rect class="box" x="150" y="398" width="200" height="44" rx="4"/>

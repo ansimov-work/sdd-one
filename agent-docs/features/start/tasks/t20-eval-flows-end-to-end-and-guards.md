@@ -1,19 +1,23 @@
 ---
 id: T20
-title: "Add per-flow end-to-end, record-variant, tamper and injection evals; regenerate the evals README table"
+title: "Add the feature-flow and injection evals; update the evals README"
 layer: "tests"
 deps: ["T7", "T18", "T19"]
 blocks: []
 acs: ["AC-15", "AC-18", "AC-20", "AC-23", "AC-24"]
-files_hint: ["evals/scenarios/flow-e2e-epic/", "evals/scenarios/flow-e2e-feature/", "evals/scenarios/flow-e2e-bug/", "evals/scenarios/flow-e2e-new-project/", "evals/scenarios/work-record-variants/", "evals/scenarios/work-tamper/", "evals/scenarios/work-injection/", "evals/README.md"]
+files_hint: ["evals/scenarios/flow-e2e-feature/", "evals/scenarios/work-injection/", "evals/README.md"]
 owner: "ansimov-work"
 estimate: "L"
 context_budget: "M"
-status: "todo"
-step: ""
+status: "review"
+step: "REVIEW — written, not run (needs token estimate and approval)"
 ---
 
-# T20 — Add per-flow end-to-end, record-variant, tamper and injection evals
+# T20 — Add the feature-flow and injection evals; update the evals README
+
+## Scope change (owner decision, 2026-12-16)
+
+Two scenarios: `flow-e2e-feature` and `work-injection`. Done when both pass. Where the text below asks for more, this section wins.
 
 ## Place in the sequence
 

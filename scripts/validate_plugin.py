@@ -76,6 +76,19 @@ def read_frontmatter(path: Path) -> dict[str, str]:
     return fm
 
 
+def work_type_rows(path: Path, heading: str) -> list[tuple[str, ...]]:
+    """Data rows of the work-type table under `heading`, whitespace-normalised."""
+    if not path.is_file():
+        return []
+    rows, inside = [], False
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if line.startswith("## "):
+            inside = line.strip() == heading
+        elif inside and re.match(r"\|\s*\d+\s*\|", line):
+            rows.append(tuple(" ".join(cell.split()) for cell in line.strip().strip("|").split("|")))
+    return rows
+
+
 def main() -> int:
     print("== manifests ==")
     plugin = load_json(".claude-plugin/plugin.json")
@@ -574,6 +587,48 @@ def main() -> int:
               f"_shared/{sf.name} is referenced by {len(referrers)} file(s)",
               f"_shared/{sf.name} is an orphan — nothing under skills/ or agents/ points to it")
 
+    print("== README work types ==")
+    source = work_type_rows(ROOT / "skills/_shared/flows.md", "## Work types")
+    readme = work_type_rows(ROOT / "README.md", "## Start here")
+    check(bool(source), "flows.md work-type table found", "flows.md work-type table not found")
+    check(bool(readme), "README «Start here» table found", "README «Start here» work-type table not found")
+    for i in range(max(len(source), len(readme))):
+        want = source[i] if i < len(source) else None
+        got = readme[i] if i < len(readme) else None
+        check(want == got, f"README work type row {i + 1} equals flows.md",
+              f"README work type row {i + 1} differs: flows.md has {want}, README has {got}")
+
+    print("== flow catalogue ==")
+    flows_path = ROOT / "skills/_shared/flows.md"
+    flows_text = flows_path.read_text(encoding="utf-8") if flows_path.is_file() else ""
+    menu = re.search(r"^## Menu$.*?^```\n(.*?)^```$", flows_text, re.M | re.S)
+    want_menu = [f"{r[0]}. {r[1]} — {r[2]}" + ("" if r[3] == "available" else f" ({r[3]})")
+                 for r in source if len(r) == 4]
+    check(bool(menu) and menu.group(1).splitlines() == want_menu,
+          "flows.md menu equals the work-type table",
+          "flows.md «Menu» block differs from the «Work types» table")
+    index = flows_text.partition("## Stage → flows index")[2]
+    stages = re.findall(r"^\| `([a-z-]+)` \|", index, re.M)
+    check(bool(stages), "flows.md stage index found", "flows.md stage → flows index not found")
+    for name in stages:
+        skill = ROOT / "skills" / name / "SKILL.md"
+        text = skill.read_text(encoding="utf-8") if skill.is_file() else ""
+        for anchor in ("work.md#entry-check", "work.md#record-step"):
+            check(anchor in text, f"{name} links {anchor}", f"skills/{name}/SKILL.md does not link {anchor}")
+
+    print("== flow diagram ==")
+    svg_path = ROOT / "assets/flows.svg"
+    svg = svg_path.read_text(encoding="utf-8") if svg_path.is_file() else ""
+    blocks = re.findall(r"^### `([a-z-]+)` flow$.*?^- \*\*Stages:\*\* (.*?)$", flows_text, re.M | re.S)
+    check(bool(blocks), "flows.md stage lines found", "flows.md has no «Stages» lines")
+    for flow, line in blocks:
+        want = [(n, bool(o)) for n, o in re.findall(r"`([a-z-]+)`( \(optional\))?", line)]
+        group = re.search(rf'<g id="flow-{flow}">(.*?)</g>', svg, re.S)
+        got = [(n, kind == "opt") for kind, n in re.findall(
+            r'<rect class="(bb|opt)"[^>]*/>\s*<text[^>]*>([a-z-]+)</text>', group.group(1) if group else "")]
+        check(want == got, f"assets/flows.svg «{flow}» stages equal flows.md",
+              f"assets/flows.svg «{flow}» differs: flows.md has {want}, the diagram has {got}")
+
     # --- pipeline documents live under agent-docs/: no old-root path left in plugin text ---
     print("== document root ==")
     wrong = old_root_self_test()
@@ -582,8 +637,7 @@ def main() -> int:
     leftovers = old_root_leftovers()
     check(not leftovers,
           "no old-root pipeline path outside the allowlist",
-          "old document root still named — pipeline documents live under agent-docs/ (see "
-          "the README's «Upgrading to 4.0» section):\n" + "\n".join(f"       {hit}" for hit in leftovers))
+          "old document root still named — pipeline documents live under agent-docs/:\n" + "\n".join(f"       {hit}" for hit in leftovers))
 
     print()
     if errors:
@@ -600,7 +654,6 @@ OLD_ROOT = re.compile(
     r"|(?![\w.]))")
 # The only places that must name the old root (spec agent-docs-root AC-08).
 OLD_ROOT_ALLOWED = ("scripts/validate_plugin.py",)
-UPGRADE_HEADING = "## Upgrading to 4.0: the document root"
 
 
 def old_root_leftovers(root: Path = ROOT) -> list[str]:
@@ -620,12 +673,8 @@ def old_root_leftovers(root: Path = ROOT) -> list[str]:
             lines = f.read_text(encoding="utf-8").splitlines()
         except (OSError, UnicodeDecodeError):
             continue  # binary or unreadable: not plugin text
-        in_upgrade = False
         for n, line in enumerate(lines, 1):
-            if rel == "README.md" and line.startswith("## "):
-                in_upgrade = line.strip() == UPGRADE_HEADING
-            if not in_upgrade:
-                hits += [f"{rel}:{n}: {m.group(0)}" for m in OLD_ROOT.finditer(line)]
+            hits += [f"{rel}:{n}: {m.group(0)}" for m in OLD_ROOT.finditer(line)]
     return hits
 
 
@@ -637,7 +686,7 @@ def old_root_self_test() -> list[str]:
         "assets/c.svg": ("<text>docs/idea-brief.md</text>", True),
         "evals/s/fixture/docs/features/a/spec.md": ("clean", True),
         "skills/ok/SKILL.md": ("agent-docs/roadmap.md and docs/architecture.md", False),
-        "README.md": (UPGRADE_HEADING + "\ngit mv docs/adr agent-docs/adr\n## Next\ndocs/roadmap.md", True),
+        "README.md": ("docs/roadmap.md", True),
         "scripts/validate_plugin.py": ("docs/roadmap.md", False),
     }
     with tempfile.TemporaryDirectory() as tmp:
@@ -648,8 +697,6 @@ def old_root_self_test() -> list[str]:
         hits = old_root_leftovers(Path(tmp))
     reported = {hit.split(":")[0] for hit in hits}
     wrong = [rel for rel, (_, expected) in planted.items() if (rel in reported) != expected]
-    if any(hit.startswith("README.md:3:") for hit in hits):
-        wrong.append("README.md upgrade section")
     return wrong
 
 

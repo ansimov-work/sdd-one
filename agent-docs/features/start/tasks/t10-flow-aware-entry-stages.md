@@ -9,8 +9,8 @@ files_hint: ["skills/roadmap/SKILL.md", "skills/survey/SKILL.md", "skills/scaffo
 owner: "ansimov-work"
 estimate: "M"
 context_budget: "M"
-status: "todo"
-step: ""
+status: "done"
+step: "—"
 ---
 
 # T10 — Make roadmap, survey, scaffold and interview flow-aware

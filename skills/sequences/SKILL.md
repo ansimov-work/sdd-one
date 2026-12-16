@@ -38,6 +38,8 @@ Tech Lead (drives the runtime decomposition). The PM confirms that each drawn fl
 
 ## Protocol
 
+Run the [entry check of `work.md`](../_shared/work.md#entry-check) before step 1.
+
 1. **Gate.** `test -f agent-docs/features/<slug>/sad.md` → fail = refuse with the pointer above. Then read §5 (participants) and §6 (any flows already drawn — this skill is additive, never rewrite an existing block).
 2. **Pick the flows — spec-driven, no cap.** List the flows from `spec.md` **§4 user stories + §5 acceptance criteria** (absent the spec, from §6 itself): **one flow per critical user story / distinct runtime path**. There is **no fixed cap** — draw as many flows as the user stories and ACs need (the old "3–5" cap silently under-covered). Then **plan AC coverage**: map every §5 AC to where it will be shown — a **dedicated flow**, an **`alt`/`else` branch** inside the relevant flow, or **explicitly non-runtime** (e.g. a middleware-enforced 401, a build-time check) with a one-line reason. Size only collapses *detail* (XS/S may show fewer internal steps per flow), never *coverage*. Confirm the flow list **and the AC→flow map** with one `AskUserQuestion` before drawing — phrasing per [`../_shared/ask-style.md`](../_shared/ask-style.md).
 3. **Map participants — generic only.** For each flow, draw participants from a fixed generic vocabulary: `<client>`, `<ui>`, `<service>`, `<data-store>`, `<external-system>`, `<message-bus>`. Do **not** invent concrete service or technology names — those are `design`/`data-model` decisions, not runtime-view ones. **When `sad.md` frontmatter `target_surfaces` declares a UI surface** (`web-frontend` / `mobile-app` / `desktop-app`), draw the flows it touches as **UI-driven** — `<user>` (actor) → `<ui>` → `<service>` → `<data-store>` — so the user-visible step is shown, not just the service call (→ [`../_shared/surfaces.md`](../_shared/surfaces.md)). A backend-only / `cli` / `worker` feature keeps the service-level vocabulary (no `<ui>`). `<ui>` stays generic, like every other participant — never a framework or component name. If a flow needs a participant §5 never declared, note it («flow needs `<message-bus>`, not in §5 — flag for design») and still draw it.
@@ -50,6 +52,8 @@ Tech Lead (drives the runtime decomposition). The PM confirms that each drawn fl
    If a `Drop`/`Save-as-OQ` during step 6 left a user story or an AC uncovered, draft + confirm the missing flow or branch (the step 5–6 mini-loop) before proceeding, or record the explicit N/A with the user. **No §4 user story and no §5 AC may be silently uncovered.** (Completeness is independent of depth + size; this gate holds even at easy/XS.)
 8. **Finalize: order, validate, commit.** Order the §6 blocks to match §4. **Re-validate every `sequenceDiagram` block per [`../_shared/mermaid-check.md`](../_shared/mermaid-check.md)** as the backstop (balanced `alt`/`else`/`end`, declared participants; fix any that don't parse before committing). Append any flagged items (new participants, decisions worth an ADR) as a short note at the end of §6 — flag only, never auto-write an ADR. Once the structural self-check passes, **commit per [`../_shared/write-and-commit.md`](../_shared/write-and-commit.md)** — one commit for `sad.md` (`sequences: <slug> sad.md runtime flows`); an unresolved item means no commit. Then **emit the stage-handoff block** per [`../_shared/handoff.md`](../_shared/handoff.md) — *What I did* + *Review* (`sad.md` §6) + *Run next* — **resolve the next stage per `.route`** (the Routes table in [`../_shared/size-matrix.md`](../_shared/size-matrix.md)): forward `/sdd-one:data-model <slug>` (which uses the persist notes to choose indexes); `data-model`'s N/A condition = **no schema change** (no new entity/column/index in any drawn flow), skip target `/sdd-one:api <slug>` (on `quick` — auto-skip with the reason + inverted `↳ or`; on `standard` — offer the `↳ or`; on `full` — no skip line).
 
+On a bound run, [record per `work.md`](../_shared/work.md#record-step) after the commits and before the stage-handoff block.
+
 ## Definition of Done
 
 - `sad.md §6` holds a Mermaid `sequenceDiagram` for **every** critical user story / distinct runtime path — **no fixed cap**; size may collapse a flow's internal detail, never its coverage.
@@ -60,6 +64,7 @@ Tech Lead (drives the runtime decomposition). The PM confirms that each drawn fl
 - Every async flow has an idempotency-key step, a retry note, and a dead-letter branch.
 - Pre-existing §6 blocks are untouched; new participants / ADR-worthy decisions are flagged, not silently added.
 - The step-7 use-case + AC coverage check + the step-8 mermaid re-validation are this skill's **structural self-check** ([`../_shared/self-check.md`](../_shared/self-check.md)); its result is reported in the handoff.
+- Bound run: record + status written per [`work.md`](../_shared/work.md#record-step).
 
 ## Anti-patterns
 

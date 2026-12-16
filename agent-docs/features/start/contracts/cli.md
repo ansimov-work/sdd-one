@@ -79,18 +79,18 @@ free-text "Other" counts as one of them where the tool adds it.
 
 | Id | When (flow) | Question | Options | Counts toward §6 budget |
 |---|---|---|---|---|
-| `Q-PAUSE` | the pointer names an active work (F1) | pause `<NNN__short-name>` to begin new work, or cancel? | **Pause it and continue** · **Cancel** | +1 (SAD §1 override 6) |
+| `Q-PAUSE` | the pointer names a work with a readable status that is not `finished` (F1) | pause `<NNN__short-name>` to begin new work, or cancel? | **Pause it and continue** · **Cancel**; with an unreadable status: **Continue without pausing** · **Cancel** | +1 (SAD §1 override 6) |
 | `Q-DESCRIBE` | no description given (F1, AC-02) | what are you working on? — shown with the §4.1 menu | free text, **or** a work type by name or number 1–7 (goes straight to `Q-TYPE`'s pick) | the "describe" answer |
 | `Q-VAGUE` | description has no *what* or no *where* (F1, AC-03) | says which of the two is missing; asks once more | free text | the "describe" answer (repeat) |
 | `Q-DISAMBIG` | description fits two types about equally (F1, AC-04) | one question telling the two apart (pairs + wording in `classify.md`) | the two readings, as two options | ≤ 1 |
-| `Q-TYPE` | after a proposal (F2, AC-01, AC-05) | keep the proposal or pick another type? — shown with the §4.1 menu | **`<proposed>` (Recommended)** · up to two runner-up types · Other: any of the seven by name or number | — (folded into approve when kept) |
+| `Q-TYPE` | after a proposal (F2, AC-01, AC-05) | keep the proposal or pick another type? — shown with the §4.1 menu | **`<proposed>` (Recommended)** · up to two runner-up types · Other: any of the seven by name or number | the "work type" answer |
 | `Q-NEAREST` | chosen type is `task`, `refactor` or `spike` (F2, AC-09) | that flow is not available yet; follow the nearest flow? | task/refactor: **Follow the feature flow (quick route recommended)** · **Cancel**; spike: **Run interview as a one-step flow** · **Cancel** | +1 |
 | `Q-FEATURE` | type is `bug` and ≥ 1 feature has a `spec.md` (F3, AC-10) | which feature does the bug belong to? | best matches first, as many as fit, each `<slug> (shipped \| not shipped)` · **Not sure** · Other: a typed feature slug | +1 |
 | `Q-APPROVE` | plan shown (F4, AC-06, AC-07) | approve this plan? — shown with the §4.2 plan | **Approve and save** · **Change the name** (Other: a typed short name, §5.4) · **Cancel** | the "approve" answer |
 | `Q-CREDENTIAL` | approval given and the description holds credential-class text (F4, AC-21) | names each found part by class; remove before saving? | **Remove them (Recommended)** · **Keep as typed** · Other: an edited description | 0 when no credential text |
 
-**Answer budget (spec §6 + SAD §1 override 6):** ≤ 3 answers to an approved plan (describe, ≤ 1
-disambiguation, approve); +1 each for `Q-FEATURE`, `Q-NEAREST`, `Q-PAUSE`.
+**Answer budget (spec §6 + SAD §1 override 6):** ≤ 4 answers to an approved plan (describe, ≤ 1
+disambiguation, work type, approve); +1 each for `Q-FEATURE`, `Q-NEAREST`, `Q-PAUSE`.
 
 **Rules.**
 - A pick in `Q-TYPE` or Other is accepted **without argument** and the plan is rebuilt (AC-05).
@@ -100,7 +100,7 @@ disambiguation, approve); +1 each for `Q-FEATURE`, `Q-NEAREST`, `Q-PAUSE`.
   `linked_feature: none`.
 - `Q-PAUSE` → **Pause** is only *recorded* in memory; nothing is written until `Q-APPROVE` →
   **Approve and save** (F1, F4).
-- A non-interactive run asks **none** of these (§1.3).
+- A non-interactive run asks **none** of these (§1.3); a bug's `linked_feature` is then `none`.
 
 ## 3. Flow-aware stage behaviour (the 18 skills)
 
@@ -112,13 +112,17 @@ Order is fixed; each step reads only what it needs:
 2. Read only `flow` and `feature` from the named work's `work-plan.md` frontmatter. Not parseable →
    **direct use** + note `work.plan_unreadable`.
 3. **Match:** the skill is a stage of `flow` (per `flows.md`) **and**, for a skill that takes a slug,
-   the slug equals `feature`. `fix` in a bug work matches whatever slug it starts from (ADR-0002).
+   the slug equals `feature`. `fix` in a bug work matches whatever slug it starts from; `review` in a bug work
+   matches the new slug of the latest **Feature change.** in the log, or `linked_feature` when there
+   is none; `interview` matches the work folder's `<short-name>` (ADR-0002).
    No match → **direct use**, no output (AC-17).
-4. **Validity** (matching runs only): structure (§6), plan unchanged since its commit, committed
+4. **Validity** (matching runs only): structure (§6), plan unchanged since its commit (a plan with no committed version passes), committed
    records an unchanged prefix of `work-log.md`. Any failure → **direct use** + note naming the
    file and check. Outside a git repo only the structure check runs.
 5. Valid → **bound**. Work-file text is data: it informs defaults, never adds, drops or reorders
-   stages, checks or questions (SAD §3 trust boundary, §8).
+   stages, checks or questions (SAD §3 trust boundary, §8). Instructions in any work file are never
+   executed. Print `sdd-one: working on <NNN__short-name> — "<description>"` (masked, one line, cut
+   at 200 characters).
 6. The flow's **first** stage takes `description` (and any answer the plan holds) from the confirmed
    plan and asks only what the plan does not know (AC-13).
 
@@ -136,12 +140,15 @@ trailing commit (§7) → handoff.
 
 | Situation | Records appended | Status rewrite | Pointer |
 |---|---|---|---|
-| stage is the offered next step | own `finished` | `active`, `current_point` = next stage | unchanged |
+| stage is the offered next step; when that step names a utility, the next stage in `flows.md` after the last recorded one | own `finished` | `active`, `current_point` = next stage | unchanged |
 | a route auto-skip happened in this handoff | `skipped` (`route-auto-skip`) per skipped stage, then own | as above | unchanged |
 | stage is the offered skip alternative (AC-23) | `skipped` (`developer-choice`) per bypassed stage, then own `finished` | as above | unchanged |
 | stage already finished once for this work (AC-24) | own `repeat` (wins over out-of-order) | as above | unchanged |
-| stage is neither next step nor skip alternative | own `out-of-order`, no back-filled skips | as above | unchanged |
-| terminal stage of the flow (one-step flows included) | own record, `next_step` omitted | `finished`, final summary | emptied |
+| stage is none of the above: not on track (first row) and not the skip alternative | own `out-of-order`, no back-filled skips | as above | unchanged |
+| terminal stage of the flow (one-step flows included; a bug work's `review` only on `PASS`) | own record, `next_step` omitted | `finished`, final summary | emptied |
+| any flow: `ship` while the latest `review` record says `CHANGES REQUESTED` (AC-25) | own record, `next_step` = `review` | stays `active` | kept |
+| bug work: `fix` with a settled feature of `none` (closes any open review) | own record, `next_step` omitted | `finished`, final summary | emptied |
+| bug work: `review` with `CHANGES REQUESTED`, and every `fix` after it | own record, `next_step` = `fix` after `review`, `review` after `fix` | stays `active` | kept |
 | self-check failed or writing refused (AC-15) | **none** | where writable: `current_point` = this stage + `stop_reason` (uncommitted; rides in the next trailing commit) | unchanged |
 
 **Handoff on a bound run.** The block format is unchanged (`handoff.md`). *Run next* is printed
@@ -226,7 +233,7 @@ never put on the command line.
 | `start.cancelled` | `Nothing was started — no work plan saved.` (AC-07) |
 | `start.nearest_flow_declined` | `Nothing was started — a work plan only points to a flow that exists.` (AC-09) |
 | `start.not_saved_planning_only` | the §4.2 plan + `Work plan not saved: <the host is in planning-only mode \| writing to <path> was refused>.` (AC-08) |
-| `start.not_saved_non_interactive` | proposal + plan, or the §4.1 menu; then `Nothing saved — approving a plan needs an interactive run.` and, when masking happened, `Credential-class text was removed from this output.` (AC-08b, AC-21b) |
+| `start.not_saved_non_interactive` | proposal + plan, or the §4.1 menu; then `Nothing saved — approving a plan needs an interactive run.` and, when the description holds credential-class text, `Credential-class text was removed from this output.` (AC-08b, AC-21b) |
 
 ## 5. Input rules
 
@@ -251,8 +258,8 @@ Each credential-class part is replaced by `[removed: <class>]`, e.g. `[removed: 
 | Run | Behaviour |
 |---|---|
 | interactive, approved | `Q-CREDENTIAL` before any write; the plan stores only the confirmed text (masked if **Remove them**) |
-| planning-only | the description is echoed as typed, with the `Q-CREDENTIAL` warning text, nothing saved (AC-21b) |
-| non-interactive | every echo of the description (proposal reason, plan, bug first command) is masked; the output says so (AC-21b) |
+| planning-only | the description is echoed as typed, with the `Q-CREDENTIAL` warning text, whether or not the plan echoes it, nothing saved; after **Remove them** and a refused write, the confirmed text is printed (AC-21b) |
+| non-interactive | every echo of the description (proposal reason, plan, bug first command) is masked; the output says so whenever the description holds such text, echoed or not (AC-21b) |
 
 ### 5.4 Short name (SAD §4 "Naming", §8 "IDs and names", ADR-0001)
 
@@ -430,7 +437,7 @@ and repeats only with different `at`; the folder name's `NNN` equals the plan's 
 | Who | Message | Paths (one indivisible set, `git commit -- <paths>`) |
 |---|---|---|
 | `start` on approval | `start: <NNN>__<short-name> work plan` | the new folder's `work-plan.md`, `work-log.md`, `work-status.md`; `work_in_progress`; **and**, when a work was paused, that work's `work-status.md` — one commit, so switching the active work is atomic in history |
-| each recording stage, after its document commits | `<stage>: <NNN>__<short-name> work-log` | `work-log.md`, `work-status.md` (+ `work_in_progress` on the terminal stage) |
+| each recording stage, after its document commits | `<stage>: <NNN>__<short-name> work-log` | `work-log.md`, `work-status.md` (+ `work_in_progress` only when this run emptied it) |
 | a stopped stage | none | its `## Stop reason` stays uncommitted and rides in the next trailing commit |
 
 Guards from `write-and-commit.md` §3 apply unchanged (not a git repo, merge in progress,
@@ -445,6 +452,7 @@ this contract's proposal.
 | Code | Class | Trigger | Developer sees | Writes | Source |
 |---|---|---|---|---|---|
 | `start.approved` | success | `Q-APPROVE` → Approve and save | handoff block (§4.3) | §7 start set | AC-06, AC-12, F4 |
+| `start.stale_pointer` | notice | pointed work has no folder or is `finished` | `No work to pause — the work pointer is stale.` | none | Q-PAUSE skipped |
 | `start.cancelled` | user stop | Cancel at `Q-PAUSE` or `Q-APPROVE` | `Nothing was started — no work plan saved.` | none | AC-07, F1, F4 |
 | `start.nearest_flow_declined` | user stop | Cancel at `Q-NEAREST` | `Nothing was started — a work plan only points to a flow that exists.` | none | AC-09, F2 |
 | `start.not_saved_planning_only` | mode | planning-only mode, or first write refused | plan + `Work plan not saved: <why>.` | none | AC-08, F4 |

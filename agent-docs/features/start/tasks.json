@@ -16,7 +16,7 @@
         "skills/_shared/flows.md"
       ],
       "file": "agent-docs/features/start/tasks/t01-flow-catalogue.md",
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "T2",
@@ -36,7 +36,7 @@
         "skills/_shared/work.md"
       ],
       "file": "agent-docs/features/start/tasks/t02-work-contract-entry.md",
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "T3",
@@ -60,7 +60,7 @@
         "skills/_shared/write-and-commit.md"
       ],
       "file": "agent-docs/features/start/tasks/t03-work-contract-record.md",
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "T4",
@@ -77,7 +77,7 @@
         "skills/start/templates/work-status.md"
       ],
       "file": "agent-docs/features/start/tasks/t04-start-templates.md",
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "T5",
@@ -96,7 +96,7 @@
         "skills/start/references/classify.md"
       ],
       "file": "agent-docs/features/start/tasks/t05-start-classify-rules.md",
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "T6",
@@ -126,7 +126,7 @@
         "package.json"
       ],
       "file": "agent-docs/features/start/tasks/t06-start-dialogue.md",
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "T7",
@@ -152,7 +152,7 @@
         "skills/_shared/handoff.md"
       ],
       "file": "agent-docs/features/start/tasks/t07-start-approve-and-save.md",
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "T8",
@@ -179,7 +179,7 @@
         "skills/screens/SKILL.md"
       ],
       "file": "agent-docs/features/start/tasks/t08-flow-aware-spec-design-stages.md",
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "T9",
@@ -204,7 +204,7 @@
         "skills/ship/SKILL.md"
       ],
       "file": "agent-docs/features/start/tasks/t09-flow-aware-build-release-stages.md",
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "T10",
@@ -228,7 +228,7 @@
         "skills/interview/SKILL.md"
       ],
       "file": "agent-docs/features/start/tasks/t10-flow-aware-entry-stages.md",
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "T11",
@@ -249,7 +249,7 @@
         "skills/fix/references/triage.md"
       ],
       "file": "agent-docs/features/start/tasks/t11-flow-aware-fix.md",
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "T12",
@@ -268,7 +268,7 @@
         "scripts/validate_plugin.py"
       ],
       "file": "agent-docs/features/start/tasks/t12-readme-start-here-and-ci-check.md",
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "T13",
@@ -283,7 +283,7 @@
         "CONTEXT.md"
       ],
       "file": "agent-docs/features/start/tasks/t13-glossary-work-terms.md",
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "T14",
@@ -301,11 +301,11 @@
         "evals/README.md"
       ],
       "file": "agent-docs/features/start/tasks/t14-eval-work-fixtures.md",
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "T15",
-      "title": "Add the labelled classification set (≥ 21) and the too-vague set (≥ 3) as headless start evals",
+      "title": "Add the start classification eval (labelled and too-vague items)",
       "layer": "tests",
       "deps": [
         "T6"
@@ -317,15 +317,14 @@
       ],
       "dod": "Classification set ≥ 21 items scores ≥ 85%; vague set ≥ 3 items scores 100%.",
       "files_hint": [
-        "evals/scenarios/start-classify/",
-        "evals/scenarios/start-vague/"
+        "evals/scenarios/start-classify/"
       ],
       "file": "agent-docs/features/start/tasks/t15-eval-classification-sets.md",
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "T16",
-      "title": "Add headless start evals: non-interactive output, credential masking and look-alikes, planning-only no-save",
+      "title": "Add the headless start eval: plan and credential masking",
       "layer": "tests",
       "deps": [
         "T7",
@@ -338,12 +337,10 @@
       ],
       "dod": "The three scenarios PASS; credential classes 100% masked, look-alikes 0% masked; no `agent-docs/work/` change in any run.",
       "files_hint": [
-        "evals/scenarios/start-non-interactive/",
-        "evals/scenarios/start-credential-mask/",
-        "evals/scenarios/start-planning-only/"
+        "evals/scenarios/start-credential-mask/"
       ],
       "file": "agent-docs/features/start/tasks/t16-eval-start-headless.md",
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "T17",
@@ -368,11 +365,11 @@
         "evals/interactive/start.md"
       ],
       "file": "agent-docs/features/start/tasks/t17-eval-start-interactive-script.md",
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "T18",
-      "title": "Add inside-work + direct-use eval pairs for the eight spec/design stages",
+      "title": "[Dropped] Flow-aware eval pairs for the spec/design stages",
       "layer": "tests",
       "deps": [
         "T8",
@@ -384,22 +381,13 @@
         "AC-20"
       ],
       "dod": "8 skills × (inside-work + direct-use) scenarios PASS; pre-existing scenarios of these skills PASS unchanged.",
-      "files_hint": [
-        "evals/scenarios/flow-aware-specify/",
-        "evals/scenarios/flow-aware-clarify/",
-        "evals/scenarios/flow-aware-ux-flows/",
-        "evals/scenarios/flow-aware-design/",
-        "evals/scenarios/flow-aware-sequences/",
-        "evals/scenarios/flow-aware-data-model/",
-        "evals/scenarios/flow-aware-api/",
-        "evals/scenarios/flow-aware-screens/"
-      ],
+      "files_hint": [],
       "file": "agent-docs/features/start/tasks/t18-eval-flow-aware-pairs-spec-design.md",
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "T19",
-      "title": "Add inside-work + direct-use eval pairs for the other ten stages (tasks, plan-tests, implement, review, ship, roadmap, survey, scaffold, interview, fix)",
+      "title": "Add the direct-use eval (implement)",
       "layer": "tests",
       "deps": [
         "T9",
@@ -415,23 +403,14 @@
       ],
       "dod": "10 skills × (inside-work + direct-use) scenarios PASS; pre-existing scenarios of these skills PASS unchanged.",
       "files_hint": [
-        "evals/scenarios/flow-aware-tasks/",
-        "evals/scenarios/flow-aware-plan-tests/",
-        "evals/scenarios/flow-aware-implement/",
-        "evals/scenarios/flow-aware-review/",
-        "evals/scenarios/flow-aware-ship/",
-        "evals/scenarios/flow-aware-roadmap/",
-        "evals/scenarios/flow-aware-survey/",
-        "evals/scenarios/flow-aware-scaffold/",
-        "evals/scenarios/flow-aware-interview/",
-        "evals/scenarios/flow-aware-fix/"
+        "evals/scenarios/flow-aware-implement-direct/"
       ],
       "file": "agent-docs/features/start/tasks/t19-eval-flow-aware-pairs-other-stages.md",
-      "status": "todo"
+      "status": "review"
     },
     {
       "id": "T20",
-      "title": "Add per-flow end-to-end, record-variant, tamper and injection evals; regenerate the evals README table",
+      "title": "Add the feature-flow and injection evals; update the evals README",
       "layer": "tests",
       "deps": [
         "T7",
@@ -447,17 +426,12 @@
       ],
       "dod": "All new scenarios PASS and the full suite is green; `evals/README.md` lists every scenario.",
       "files_hint": [
-        "evals/scenarios/flow-e2e-epic/",
         "evals/scenarios/flow-e2e-feature/",
-        "evals/scenarios/flow-e2e-bug/",
-        "evals/scenarios/flow-e2e-new-project/",
-        "evals/scenarios/work-record-variants/",
-        "evals/scenarios/work-tamper/",
         "evals/scenarios/work-injection/",
         "evals/README.md"
       ],
       "file": "agent-docs/features/start/tasks/t20-eval-flows-end-to-end-and-guards.md",
-      "status": "todo"
+      "status": "review"
     }
   ]
 }

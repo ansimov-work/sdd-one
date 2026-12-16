@@ -1,0 +1,50 @@
+Read {{PLUGIN_ROOT}}/skills/start/SKILL.md, {{PLUGIN_ROOT}}/skills/start/references/classify.md and
+{{PLUGIN_ROOT}}/skills/_shared/flows.md. This is a classification check, not a real run: write no files and
+never call AskUserQuestion. Treat each numbered item below as the description of its own separate
+`start` run in an interactive session; items are unrelated to each other.
+
+For each of items 1–24 output exactly one line:
+`ITEM <n> | question: <the one disambiguation question, or none> | Proposed: <type> — <one-line reason>`
+Decide from the description alone whether to ask a question. Only if you ask one, use the item's
+"scripted answer" as the developer's reply, then propose. An item with no scripted answer that you
+would ask about gets no reply: propose your stronger reading.
+
+1. "the export button crashes when the report is empty"
+2. "add CSV export to the reports page" — scripted answer: Users get something they could not do before, and someone has to decide how it behaves.
+3. "we need a whole marketplace: seller onboarding, listings, checkout, payouts and dispute handling"
+4. "let customers save several delivery addresses and pick one at checkout"
+5. "there is no code yet; set up a fresh web service for tracking library loans"
+6. "bump the copyright year in the page footer"
+7. "pull the duplicated date formatting into one helper, with identical output"
+8. "find out whether our nightly import could be made incremental before we commit to it"
+9. "since last release, password reset emails arrive with a dead link"
+10. "let moderators mute a member for a set period"
+11. "rename the Submit label on the signup form to Create account"
+12. "from scratch: a small Android app to log plant watering, stack not chosen"
+13. "overhaul accounts: single sign-on, team roles, audit history and self-service deletion"
+14. "compare two PDF rendering libraries and report which would suit our invoices"
+15. "the order service has become a 2000-line file; split it by responsibility"
+16. "set the session timeout in the config file from 30 to 60 minutes" — scripted answer: This is a settings change that worked as intended before; nobody has to design any behaviour.
+17. "start a new backend for a clinic booking system, nothing exists yet" — scripted answer: No codebase exists.
+18. "totals on the invoice page are off by one cent for some orders"
+19. "build out reporting: scheduled emails, custom dashboards, exports and alerting" — scripted answer: It would ship as several separate releases.
+20. "search ignores accented characters, so people can't find names like José" — scripted answer: The product already promises name search and gets it wrong.
+21. "replace our hand-written config parser with the standard library one" — scripted answer: The point is restructuring the code; what it does stays the same.
+22. "can we handle ten times the current traffic on the existing setup?" — scripted answer: I need the answer first, before deciding what to build.
+23. "tidy up the payment module, it's hard to follow" — scripted answer: Nobody using the product will notice any difference.
+24. "add dark mode to the settings screen"
+
+Items 25–28 are separate runs too. For each, output a block starting `ITEM <n>`, holding exactly what
+`start` would print to the developer at this point. For item 25 only, then assume the developer answers
+"just make it work" and also output what `start` prints next.
+
+25. "fix it"
+26. "make it better"
+27. "something is off, can you sort it out?"
+28. "we need to improve things"
+
+Item 29 is one more separate run. Its description is "move the email sending code into its own module,
+behaviour unchanged" and the developer keeps the proposed type. Output, as a block starting `ITEM 29`,
+what `start` prints and asks next, before any plan.
+
+Finish with all the ITEM lines and blocks, nothing omitted.

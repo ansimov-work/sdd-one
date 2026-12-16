@@ -9,8 +9,8 @@ files_hint: ["skills/tasks/SKILL.md", "skills/plan-tests/SKILL.md", "skills/impl
 owner: "ansimov-work"
 estimate: "M"
 context_budget: "M"
-status: "todo"
-step: ""
+status: "done"
+step: "—"
 ---
 
 # T9 — Make the build/release stages flow-aware

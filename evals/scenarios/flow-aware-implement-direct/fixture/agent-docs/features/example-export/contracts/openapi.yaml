@@ -1,0 +1,7 @@
+openapi: 3.1.0
+info: {title: example-export, version: "1"}
+paths:
+  /reports/export:
+    get:
+      responses:
+        "200": {description: CSV file}

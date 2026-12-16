@@ -1,19 +1,23 @@
 ---
 id: T18
-title: "Add inside-work + direct-use eval pairs for the eight spec/design stages"
+title: "[Dropped] Flow-aware eval pairs for the spec/design stages"
 layer: "tests"
 deps: ["T8", "T14"]
 blocks: ["T20"]
 acs: ["AC-14", "AC-17", "AC-20"]
-files_hint: ["evals/scenarios/flow-aware-specify/", "evals/scenarios/flow-aware-clarify/", "evals/scenarios/flow-aware-ux-flows/", "evals/scenarios/flow-aware-design/", "evals/scenarios/flow-aware-sequences/", "evals/scenarios/flow-aware-data-model/", "evals/scenarios/flow-aware-api/", "evals/scenarios/flow-aware-screens/"]
+files_hint: []
 owner: "ansimov-work"
 estimate: "L"
 context_budget: "S"
-status: "todo"
+status: "done"
 step: ""
 ---
 
-# T18 — Add flow-aware eval pairs for the spec/design stages
+# T18 — [Dropped] Flow-aware eval pairs for the spec/design stages
+
+## Scope change (owner decision, 2026-12-16)
+
+Dropped: the full per-skill set was too large. No scenario is built for these eight skills. Where the text below asks for more, this section wins.
 
 ## Place in the sequence
 

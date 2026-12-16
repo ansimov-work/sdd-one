@@ -9,8 +9,8 @@ files_hint: ["skills/fix/SKILL.md", "skills/fix/references/triage.md"]
 owner: "ansimov-work"
 estimate: "M"
 context_budget: "M"
-status: "todo"
-step: ""
+status: "done"
+step: "—"
 ---
 
 # T11 — Make fix flow-aware
@@ -103,6 +103,8 @@ This task wires `fix` — the bug flow's first stage — to the bug's plan and t
 - [ ] `skills/fix/references/triage.md`: after triage settles the feature, apply `work.md` §Linked-feature read; the fix record lists `<NNN__short-name> #<seq>` for each record relied on; a changed link → **Feature change.** in the bug's record.
 - [ ] The fix record (`_fixes/`) and the fix commit stay as today; the trailing work-log commit follows them.
 - [ ] Run `python3 scripts/validate_plugin.py` — green.
+
+- [ ] After a `review` record with `CHANGES REQUESTED`, `fix` is not terminal: next step `review`, work stays `active` (ADR-0008 amendment).
 
 ## Edge cases
 

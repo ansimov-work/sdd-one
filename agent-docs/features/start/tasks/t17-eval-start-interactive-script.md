@@ -9,8 +9,8 @@ files_hint: ["evals/interactive/start.md"]
 owner: "ansimov-work"
 estimate: "M"
 context_budget: "M"
-status: "todo"
-step: ""
+status: "done"
+step: "—"
 ---
 
 # T17 — Write the interactive operator script for start

@@ -9,8 +9,8 @@ files_hint: ["skills/_shared/work.md", "skills/_shared/handoff.md", "skills/_sha
 owner: "ansimov-work"
 estimate: "M"
 context_budget: "M"
-status: "todo"
-step: ""
+status: "done"
+step: "—"
 ---
 
 # T3 — Write the record half of work.md and the flow-aware notes in handoff.md and write-and-commit.md

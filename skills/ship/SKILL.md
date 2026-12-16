@@ -29,6 +29,8 @@ The implementer (drives) + the reviewer who signed off in `review`.
 
 ## Protocol
 
+Run the [entry check of `work.md`](../_shared/work.md#entry-check) before step 1.
+
 1. **Final verification — does it actually work.** Re-run the detected gate (unit + integration where available + lint + vet). Then **run the feature for real** against its acceptance criteria — not just "tests pass": start the app / hit the endpoint / exercise the flow and observe the spec's outcomes (e.g. the default-on read returns defaults; an invalid value is rejected). Concretely: **spot-check at least 3 of the most critical §5 AC outcomes** (fewer only if the spec has fewer; scale the count with the feature's breadth), and for each name the AC id + the behaviour actually observed — «AC-03: posted the same apply twice → one discount row» — so the verification is checkable, not a vibe. If the app can't be run here (no runtime, no Docker), say so explicitly and record what was verified vs deferred — never claim verified-working when only tests compiled.
 2. **Write the changelog / KB note.** From [`./templates/changelog.md`](./templates/changelog.md): what changed, why (link spec + the key ADRs), any migration/operational note (e.g. "adds migration 000023 — run it on deploy"), and how to use it. Partner-facing if the change is partner-facing.
 3. **Update the roadmap.** In `agent-docs/roadmap.md` (via `roadmap`) set the step's `Status: shipped` and add the date + the changelog link to **Shipped** (the PR link follows once the PR exists). This is the anti-drift hook: delivery itself keeps the roadmap current. (No roadmap yet → skip; it's optional.)
@@ -37,12 +39,15 @@ The implementer (drives) + the reviewer who signed off in `review`.
 6. **Detect the forge + propose the PR command.** Inspect the remote: `github.com` → `gh pr create`; `gitlab.com`/self-hosted GitLab → `glab mr create`; otherwise print the branch + body for manual creation. **Propose** the command — do not run a push/PR to a shared remote without the user's go-ahead, and never merge to main.
 7. **Summary (terminal handoff).** **Emit the stage-handoff block** per [`../_shared/handoff.md`](../_shared/handoff.md) (terminal variant) — *What I did* (verification result: verified-working / what was deferred and why; the roadmap update; the commits with short SHAs) + *Review* (the changelog path + the PR) + *Run next* = **Done**: the PR command (or URL if the user ran it) — merging to main is your call; there is no `/sdd-one` successor.
 
+On a bound run, [record per `work.md`](../_shared/work.md#record-step) after the commits and before the stage-handoff block. Here, record right after the step 4 commits and before step 5, so that the PR carries the trailing commit. `ship` is the [terminal stage](../_shared/work.md#terminal-and-pause): the record has no next step, the work becomes `finished`, `work_in_progress`, if it still names this work, is emptied in the trailing commit, and *What I did* gains `work <NNN__short-name> finished`. The exception is an [open review](../_shared/work.md#terminal-and-pause): then `ship` is not terminal, the work stays `active`, and step 7 prints no **Done** and no PR command: *Run next* is `/sdd-one:review <slug>`.
+
 ## Definition of Done
 
 - The gate was re-run and the feature was exercised against its AC (or the deferral was stated explicitly with the reason).
 - A changelog / KB note exists, linking spec + ADRs; it (and the roadmap update) is committed on the feature branch before the PR command.
 - A PR body is prepared and the forge-appropriate PR command proposed (work on a feature branch; main untouched).
 - The run-the-feature verification (real run against the ACs, not just green tests) is this skill's **structural self-check** ([`../_shared/self-check.md`](../_shared/self-check.md)); its result is reported in the handoff.
+- Bound run: record + status written per [`work.md`](../_shared/work.md#record-step).
 
 ## Anti-patterns
 

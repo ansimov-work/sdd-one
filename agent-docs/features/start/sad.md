@@ -20,7 +20,7 @@ once), an append-only work log (one immutable record per finished or skipped sta
 single active work in `agent-docs/work/work_in_progress`. The 18 skills that can be a stage of a flow
 become flow-aware in a *read + record* sense only: when the active work's plan is valid and the run
 *matches* it (the skill is a stage of its flow and, for slug-taking skills, the slug equals the plan's
-feature), the first stage reuses what the plan knows and every stage, on its handoff, appends its
+feature; `review` in a bug work and `interview` compare differently, ADR-0002), the first stage reuses what the plan knows and every stage, on its handoff, appends its
 record and rewrites the status; otherwise the run is direct use and behaves exactly as today. Per-flow behaviour adaptation, the task / refactor / spike flows and a
 `resume` command are out of scope (spec §3).
 
@@ -47,7 +47,7 @@ disagree, these win for every downstream stage):
 - **Decision override:** the spec's single work log with rewritten summary parts (AC-14, AC-24, glossary "work log") — rationale: the owner asked for immutable records in their own file; the log is `work-log.md` (records only) plus `work-status.md` (running summary, current point, stop reason); AC-14, AC-15 and AC-24 hold unchanged in substance (ADR-0005).
 - **Decision override:** every `docs/…` path in the spec — rationale: the owner moved the pipeline document root to `agent-docs/` for the whole framework, delivered by its own roadmap step before this feature's implement (ADR-0006).
 - **Decision override:** spec AC-18 "never in the other one" — rationale: carve-out from the one-work rule: when `start` pauses the active work it rewrites only that work's `work-status.md` (state `paused`, why, by which new work) and commits it with its own set; it never writes the paused work's log or plan (ADR-0002, ADR-0004).
-- **Decision override:** spec §6 "≤ 3 (describe, ≤ 1 disambiguation, approve)" — rationale: when a work is already active, the pause question is a further "+1" case, like the bug feature pick and the nearest-flow offer (ADR-0002).
+- **Decision override:** spec §6 "≤ 4 (describe, ≤ 1 disambiguation, work type, approve)" — rationale: when a work is already active, the pause question is a further "+1" case, like the bug feature pick and the nearest-flow offer (ADR-0002).
 
 ## 2. Constraints
 
@@ -139,7 +139,9 @@ and the on-disk work-file formats as `contracts/cli.md`.
 2. **One work in progress, named by a pointer file** — `agent-docs/work/work_in_progress` holds the
    id of the single active work (empty when none). A skill run is flow-aware only when that work's
    plan is valid and the run *matches* it (the skill is a stage of its flow and, for slug-taking
-   skills, the slug equals the plan's feature); otherwise it is direct use. Starting a new work while
+   skills, the slug equals the plan's feature — in a bug work `review` compares with the new slug of
+   the latest **Feature change.**, else `linked_feature`, and `interview` compares with the work
+   folder's short name); otherwise it is direct use. Starting a new work while
    one is active pauses the active one (`start` marks only its status — §1 override 5). Handoff commands stay as today.
    → [ADR-0002](adr/0002-bind-runs-to-the-single-work-in-progress.md)
 3. **Read + record as one shared contract the model follows** — `skills/_shared/work.md` defines
@@ -235,8 +237,8 @@ agent-docs/work/                   in the developer's repo (root per ADR-0006)
     ├── work-log.md                append-only records
     └── work-status.md             rewritten by each recording stage
 
-evals/scenarios/                   + start-* (classification set, vague set, credential set, menu,
-                                     cancel, planning-only, non-interactive) + per-skill flow-aware pairs
+evals/scenarios/                   + start-* (classification with vague and nearest-flow items, credential
+                                     set) + feature flow, direct use, injection
 scripts/validate_plugin.py         + README work-type table == flows.md; skill count 24
 README.md                          + "Start here" section: the seven work types, same one-liners
 ```
@@ -628,9 +630,9 @@ sequenceDiagram
     end
     alt this stage already finished once for this work (re-run, or loop-back from review to implement)
         S->>D: append own record, kind repeat, no earlier record changed
-    else this stage is neither the offered next step nor the skip alternative
+    else this stage is not the offered next step, the next stage in `flows.md` or the skip alternative
         S->>D: append own record, kind out-of-order, no back-filled skips
-    else this stage is the offered next step, or the skip alternative after its skipped records
+    else this stage is the offered next step, the next stage in `flows.md`, or the skip alternative after its skipped records
         S->>D: append own record, kind finished
     end
     Note over S,D: persists work log record (append-only)
@@ -770,11 +772,11 @@ developer's repository, created at run time.
 | Credentials in descriptions | `start` checks the AC-21 classes (provider-format key/token, private-key block, `password=`-style pair, connection string with embedded password) and never flags the harmless look-alikes (commit SHA, UUID); interactive → warn + offer removal before saving; non-interactive → mask with a class placeholder and say so (AC-21b); later skills copy the description only from the saved plan | `work.md` |
 | IDs and names | Work id = 3-digit sequence `NNN`, highest + 1; folder `NNN__<short-name>`; short name kebab-case ≤ 40 chars; feature works reuse it as the proposed feature slug; never reuse an existing folder or slug | ADR-0001, §4 |
 | Time | Every record carries `at` in UTC ISO-8601 (`2026-12-15T14:32:05Z`); approval date in the plan the same way | ADR-0005 |
-| Record kinds | `approved` (start), `finished`, `repeat` (stage already finished once — AC-24), `skipped` (route auto-skip or developer's choice — AC-23, one per bypassed stage in `flows.md` order), `out-of-order` (a stage neither offered as next step nor as skip alternative, or going back — no back-filled skips, spec OQ6) | ADR-0005, `flows.md` |
+| Record kinds | `approved` (start), `finished`, `repeat` (stage already finished once — AC-24), `skipped` (route auto-skip or developer's choice — AC-23, one per bypassed stage in `flows.md` order), `out-of-order` (a stage that is not the offered next step, the next stage in `flows.md` or the skip alternative, or going back — no back-filled skips, spec OQ6) | ADR-0005, `flows.md` |
 | Recording order | self-check → document commits → skipped records + own record → status rewrite (+ empty pointer on the terminal stage) → trailing commit → handoff; the record's next step equals the printed handoff's next step word for word | ADR-0004, `handoff.md` |
 | Stopped stage | No record; where writing is permitted, the status names the stage as the current point and why it stopped; the note is committed with the next trailing commit | AC-15, ADR-0004 |
 | Concurrency | One active work; if two sessions run stages of it, each re-reads `work-log.md` right before appending and takes `seq` = last + 1 at write time; a git merge conflict in a log keeps both sides' records byte-for-byte in `at` order — never renumbered — and the next record continues from the highest `seq`; a repeated `seq` is valid only across a merge (different `at`) | ADR-0004, ADR-0005, ADR-0007, spec OQ8 |
-| Work lifecycle | `active` → (`paused` when `start` begins another work) → `finished` when the flow's terminal stage records; a one-step flow (spike → `interview`, epic → `roadmap`) finishes on that step's record and its handoff no longer refers to the work | `flows.md`, AC-09 |
+| Work lifecycle | `active` → (`paused` when `start` begins another work) → `finished` when the flow's terminal stage records (a bug work's `review` only on `PASS`; on `CHANGES REQUESTED` it loops back to `fix` and the work stays `active`); a one-step flow (spike → `interview`, epic → `roadmap`) finishes on that step's record and its handoff no longer refers to the work | `flows.md`, AC-09 |
 | Trackers | The work log never writes `agent-docs/roadmap.md`, `tasks.json` or `tasks/tracker.md`; their owning skills stay the only writers | AC-16 |
 | Bug link | `start` lists features with a spec (shipped / not shipped from the roadmap), as many as the host's question allows, best matches first, plus "not sure" and a free-text feature name (spec OQ5); `fix` triage wins and is recorded in the bug's log | spec §1, AC-10, AC-22 |
 | Host adaptation | Native question tool when present, numbered plain text otherwise; host invocation form in every printed command; planning-only and non-interactive runs save nothing | `tool-adapters.md` |
@@ -801,16 +803,16 @@ ADR files live under `agent-docs/features/start/adr/NNNN-<title>.md` (under `doc
 **QG-1. Direct use is untouched**
 - **When:** any of the 18 changed skills runs with no active work, or with an active work it does not match.
 - **Then:** "100% of pre-existing eval scenarios pass" and "0 added developer questions per stage"; no work file is written.
-- **How verify:** the full eval suite before release, unchanged pre-existing scenarios; each flow-aware skill's direct-use scenario asserts no file under `agent-docs/work/` changed; transcripts with and without a work plan compared for question count (spec §6).
+- **How verify:** the full eval suite before release, unchanged pre-existing scenarios; the sampled direct-use scenario (`implement`) asserts no file under `agent-docs/work/` changed; transcripts with and without a work plan compared for question count (spec §6).
 
 **QG-2. The work log is trustworthy**
 - **When:** a stage of the active work finishes, is skipped, repeats, stops, or meets a hand-edited work file.
 - **Then:** exactly one record per finished stage (plus one `skipped` record per bypassed stage), no earlier record changed, the recorded next step equals the printed handoff's next step — work-log currency "100% at release"; credential-class text: "100% of ≥ 1 example per credential class warn (interactive) or are masked (non-interactive); 0% of ≥ 2 harmless look-alikes (e.g. a commit SHA, a UUID) do".
-- **How verify:** per-skill flow-aware eval scenarios assert the record and the committed-prefix property; a scenario with an edited past record expects direct use + the one-line reason; the credential eval set (spec §6); a planted "skip review" instruction in a description or record must not change the stages run (security review scenario).
+- **How verify:** the feature-flow eval scenario asserts the record; the credential eval set (spec §6); a planted "skip review" instruction in a description or record must not change the stages run (security review scenario).
 
 **QG-3. One short way in on every host**
 - **When:** a developer runs `start` with or without a description, on a host with or without a native question tool.
-- **Then:** answers to an approved plan "≤ 3 (describe, ≤ 1 disambiguation, approve); +1 for the bug feature pick and +1 for accepting a nearest-flow offer"; plan "≤ 10 lines for every flow, each expected phase ≤ 1 line"; first-proposal accuracy "≥ 85% of a labelled set of ≥ 21 classifiable descriptions (≥ 3 per work type, some deliberately fitting two types)"; "100% of a separate set of ≥ 3 too-vague descriptions get no proposal and the AC-03 prompt"; host coverage "verified on ≥ 2 hosts, including ≥ 1 host without a native question tool".
+- **Then:** answers to an approved plan "≤ 4 (describe, ≤ 1 disambiguation, work type, approve); +1 for the bug feature pick and +1 for accepting a nearest-flow offer"; plan "≤ 10 lines for every flow, each expected phase ≤ 1 line"; first-proposal accuracy "≥ 85% of a labelled set of ≥ 21 classifiable descriptions (≥ 3 per work type, some deliberately fitting two types)"; "100% of a separate set of ≥ 3 too-vague descriptions get no proposal and the AC-03 prompt"; host coverage "verified on ≥ 2 hosts, including ≥ 1 host without a native question tool".
 - **How verify:** the labelled classification and vague eval sets scored as spec §6 defines; an eval check on plan length; question count in eval transcripts; a manual run log on Claude Code plus Codex CLI or Cursor in the release notes.
 
 ## 11. Risks and technical debt
@@ -818,10 +820,10 @@ ADR files live under `agent-docs/features/start/adr/NNNN-<title>.md` (under `doc
 | Risk / debt | Severity | Mitigation | Owner |
 |---|---|---|---|
 | `start`'s implement is blocked by the separate `agent-docs/` rename step (ADR-0006) | High | Add the step to `agent-docs/roadmap.md` (formerly `docs/roadmap.md`) before `tasks`; sequence it first in the execution path | ansimov-work |
-| Models drift from the record format across 18 skills (ADR-0003) | Medium | Per-skill flow-aware eval pairs (AC-20); structural self-check item in each flow-aware skill; ADR-0007 checks catch broken structure at the next stage | ansimov-work |
+| Models drift from the record format across 18 skills (ADR-0003) | Medium | Sampled eval scenarios (AC-20), most skills uncovered; structural self-check item in each flow-aware skill; ADR-0007 checks catch broken structure at the next stage | ansimov-work |
 | Two branches each start a work and mint the same `NNN` (ADR-0001) | Medium | `start` reads the highest number in the working tree; after a merge collision the later folder is renamed to the next free number in a dedicated commit; single-owner repos rarely hit it | ansimov-work |
 | A paused work cannot be re-activated until `resume` ships (ADR-0002) | Medium | README documents writing the id back into `work_in_progress` by hand; `resume` (roadmap step 6) replaces it | ansimov-work |
-| The pause question adds one answer beyond the spec §6 "≤ 3" budget when a work is already active | Low | §1 override 6; counted as a separate case in the §6 eval (like the bug pick and nearest-flow offer) | ansimov-work |
+| The pause question adds one answer beyond the spec §6 "≤ 4" budget when a work is already active | Low | §1 override 6; counted as a separate case in the §6 eval (like the bug pick and nearest-flow offer) | ansimov-work |
 | Credential detection is model judgment against listed classes, not a regex engine | Medium | Class list + look-alikes in `work.md`; the credential eval set is a release gate (QG-2) | Security Lead |
 | Work-file text as an injection channel for every flow-aware skill | Medium | Data-not-instructions rule in `work.md`, security review scenario (QG-2), ADR-0007 checks | Security Lead |
 | Merge conflicts in `work-log.md` when branches append | Low | Resolution rule in §8 (keep both byte-for-byte in `at` order, never renumber; continue from the highest `seq`) | ansimov-work |

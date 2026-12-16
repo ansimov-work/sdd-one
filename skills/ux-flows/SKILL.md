@@ -54,6 +54,8 @@ here).
 
 ## Protocol
 
+Run the [entry check of `work.md`](../_shared/work.md#entry-check) before step 1.
+
 1. **Gate + read.** `test -f agent-docs/features/<slug>/spec.md` → missing = refuse with the pointer
    above. Read spec §1 (context), §4 (user stories — which touch a UI?), §5 (ACs), `CONTEXT.md`
    glossary, and `agent-docs/design-system.md` (posture + tool; note its absence for the handoff).
@@ -93,6 +95,8 @@ here).
    `/sdd-one:design-system`» when it was) + *Review* (`agent-docs/features/<slug>/ux-flows.md`) + *Run next*:
    `/clear`, then `/sdd-one:design <slug>` (it reads these flows as target-surface evidence).
 
+On a bound run, [record per `work.md`](../_shared/work.md#record-step) after the commits and before the stage-handoff block.
+
 ## Definition of Done
 
 - `agent-docs/features/<slug>/ux-flows.md` exists: platform decisions, the SCR-NN inventory, one flow per
@@ -101,6 +105,7 @@ here).
 - Every flow was confirmed in prose (or written + ledgered at easy); every mermaid block parses.
 - No visual design leaked in: no component names, no layout, no styling — flow altitude only
   (screens is where states + components live).
+- Bound run: record + status written per [`work.md`](../_shared/work.md#record-step).
 
 ## Anti-patterns
 
