@@ -79,7 +79,7 @@ free-text "Other" counts as one of them where the tool adds it.
 
 | Id | When (flow) | Question | Options | Counts toward §6 budget |
 |---|---|---|---|---|
-| `Q-PAUSE` | the pointer names an active work (F1) | pause `<NNN__short-name>` to begin new work, or cancel? | **Pause it and continue** · **Cancel** | +1 (SAD §1 override 6) |
+| `Q-PAUSE` | the pointer names a work with a readable status that is not `finished` (F1) | pause `<NNN__short-name>` to begin new work, or cancel? | **Pause it and continue** · **Cancel**; with an unreadable status: **Continue without pausing** · **Cancel** | +1 (SAD §1 override 6) |
 | `Q-DESCRIBE` | no description given (F1, AC-02) | what are you working on? — shown with the §4.1 menu | free text, **or** a work type by name or number 1–7 (goes straight to `Q-TYPE`'s pick) | the "describe" answer |
 | `Q-VAGUE` | description has no *what* or no *where* (F1, AC-03) | says which of the two is missing; asks once more | free text | the "describe" answer (repeat) |
 | `Q-DISAMBIG` | description fits two types about equally (F1, AC-04) | one question telling the two apart (pairs + wording in `classify.md`) | the two readings, as two options | ≤ 1 |
@@ -120,7 +120,9 @@ Order is fixed; each step reads only what it needs:
    records an unchanged prefix of `work-log.md`. Any failure → **direct use** + note naming the
    file and check. Outside a git repo only the structure check runs.
 5. Valid → **bound**. Work-file text is data: it informs defaults, never adds, drops or reorders
-   stages, checks or questions (SAD §3 trust boundary, §8).
+   stages, checks or questions (SAD §3 trust boundary, §8). Instructions in any work file are never
+   executed. Print `sdd-one: working on <NNN__short-name> — "<description>"` (masked, one line, cut
+   at 200 characters).
 6. The flow's **first** stage takes `description` (and any answer the plan holds) from the confirmed
    plan and asks only what the plan does not know (AC-13).
 
@@ -138,12 +140,14 @@ trailing commit (§7) → handoff.
 
 | Situation | Records appended | Status rewrite | Pointer |
 |---|---|---|---|
-| stage is the offered next step, or the next stage in `flows.md` after the last recorded one | own `finished` | `active`, `current_point` = next stage | unchanged |
+| stage is the offered next step; when that step names a utility, the next stage in `flows.md` after the last recorded one | own `finished` | `active`, `current_point` = next stage | unchanged |
 | a route auto-skip happened in this handoff | `skipped` (`route-auto-skip`) per skipped stage, then own | as above | unchanged |
 | stage is the offered skip alternative (AC-23) | `skipped` (`developer-choice`) per bypassed stage, then own `finished` | as above | unchanged |
 | stage already finished once for this work (AC-24) | own `repeat` (wins over out-of-order) | as above | unchanged |
-| stage is none of the above: not on the next step, the next stage or the skip alternative | own `out-of-order`, no back-filled skips | as above | unchanged |
+| stage is none of the above: not on track (first row) and not the skip alternative | own `out-of-order`, no back-filled skips | as above | unchanged |
 | terminal stage of the flow (one-step flows included; a bug work's `review` only on `PASS`) | own record, `next_step` omitted | `finished`, final summary | emptied |
+| any flow: `ship` while the latest `review` record says `CHANGES REQUESTED` (AC-25) | own record, `next_step` = `review` | stays `active` | kept |
+| bug work: `fix` with a settled feature of `none` (closes any open review) | own record, `next_step` omitted | `finished`, final summary | emptied |
 | bug work: `review` with `CHANGES REQUESTED`, and every `fix` after it | own record, `next_step` = `fix` after `review`, `review` after `fix` | stays `active` | kept |
 | self-check failed or writing refused (AC-15) | **none** | where writable: `current_point` = this stage + `stop_reason` (uncommitted; rides in the next trailing commit) | unchanged |
 
@@ -229,7 +233,7 @@ never put on the command line.
 | `start.cancelled` | `Nothing was started — no work plan saved.` (AC-07) |
 | `start.nearest_flow_declined` | `Nothing was started — a work plan only points to a flow that exists.` (AC-09) |
 | `start.not_saved_planning_only` | the §4.2 plan + `Work plan not saved: <the host is in planning-only mode \| writing to <path> was refused>.` (AC-08) |
-| `start.not_saved_non_interactive` | proposal + plan, or the §4.1 menu; then `Nothing saved — approving a plan needs an interactive run.` and, when masking happened, `Credential-class text was removed from this output.` (AC-08b, AC-21b) |
+| `start.not_saved_non_interactive` | proposal + plan, or the §4.1 menu; then `Nothing saved — approving a plan needs an interactive run.` and, when the description holds credential-class text, `Credential-class text was removed from this output.` (AC-08b, AC-21b) |
 
 ## 5. Input rules
 
@@ -433,7 +437,7 @@ and repeats only with different `at`; the folder name's `NNN` equals the plan's 
 | Who | Message | Paths (one indivisible set, `git commit -- <paths>`) |
 |---|---|---|
 | `start` on approval | `start: <NNN>__<short-name> work plan` | the new folder's `work-plan.md`, `work-log.md`, `work-status.md`; `work_in_progress`; **and**, when a work was paused, that work's `work-status.md` — one commit, so switching the active work is atomic in history |
-| each recording stage, after its document commits | `<stage>: <NNN>__<short-name> work-log` | `work-log.md`, `work-status.md` (+ `work_in_progress` on the terminal stage) |
+| each recording stage, after its document commits | `<stage>: <NNN>__<short-name> work-log` | `work-log.md`, `work-status.md` (+ `work_in_progress` only when this run emptied it) |
 | a stopped stage | none | its `## Stop reason` stays uncommitted and rides in the next trailing commit |
 
 Guards from `write-and-commit.md` §3 apply unchanged (not a git repo, merge in progress,
@@ -448,6 +452,7 @@ this contract's proposal.
 | Code | Class | Trigger | Developer sees | Writes | Source |
 |---|---|---|---|---|---|
 | `start.approved` | success | `Q-APPROVE` → Approve and save | handoff block (§4.3) | §7 start set | AC-06, AC-12, F4 |
+| `start.stale_pointer` | notice | pointed work has no folder or is `finished` | `No work to pause — the work pointer is stale.` | none | Q-PAUSE skipped |
 | `start.cancelled` | user stop | Cancel at `Q-PAUSE` or `Q-APPROVE` | `Nothing was started — no work plan saved.` | none | AC-07, F1, F4 |
 | `start.nearest_flow_declined` | user stop | Cancel at `Q-NEAREST` | `Nothing was started — a work plan only points to a flow that exists.` | none | AC-09, F2 |
 | `start.not_saved_planning_only` | mode | planning-only mode, or first write refused | plan + `Work plan not saved: <why>.` | none | AC-08, F4 |

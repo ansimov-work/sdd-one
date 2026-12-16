@@ -341,6 +341,12 @@ same: one command, a short approved plan, then only the stages the work needs.
 **When** it runs and finishes again (a re-run, or a loop-back from review to implement)
 **Then** the work log gains a new entry marked as a repeat of that stage, and no earlier entry is changed — entries are append-only; the running summary and the current point of work are the only parts of the work log that are rewritten
 
+### AC-25 (US-09) — domain invariant
+
+**Given** a work whose latest review entry asks for changes
+**When** the flow's terminal stage runs before a later review passes
+**Then** the stage records its entry, the work stays active and is not finished, and the next step offered is the review
+
 ## 6. Non-functional requirements
 
 `start` and the flow-aware skills run locally and interactively; latency, throughput and
