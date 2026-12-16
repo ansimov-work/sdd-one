@@ -204,7 +204,7 @@
         "skills/ship/SKILL.md"
       ],
       "file": "agent-docs/features/start/tasks/t09-flow-aware-build-release-stages.md",
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "T10",
