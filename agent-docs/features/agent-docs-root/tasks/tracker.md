@@ -14,7 +14,7 @@
 | T4 | Pointer + rename: _shared rest + entry/spec skills | wiring | ansimov-work | M | T1 | done | COMMIT |
 | T5 | Pointer + rename: design-side skills | wiring | ansimov-work | M | T1 | done | COMMIT |
 | T6 | Pointer + rename: build and release skills | wiring | ansimov-work | M | T1 | done | COMMIT |
-| T7 | Move existing eval fixtures to agent-docs/ | tests | ansimov-work | M | T4, T5, T6 | in_progress | GATE |
+| T7 | Move existing eval fixtures to agent-docs/ | tests | ansimov-work | M | T4, T5, T6 | done | evals: 13/15 pass; specify-happy-path + roadmap-same-zone-wave fail identically on main |
 | T8 | Headless document-root eval scenarios | tests | ansimov-work | M | T2, T4 | done | reduced to the fresh-project scenario - ADR-0005 |
 | T9 | Interactive migration protocol + per-host log | tests | ansimov-work | M | T8 | done | dropped - ADR-0005 |
 | T10 | README + agents + version 4.0.0 | docs | ansimov-work | S | T2 | done | COMMIT |
