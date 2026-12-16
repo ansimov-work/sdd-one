@@ -9,8 +9,8 @@ files_hint: ["skills/start/templates/work-plan.md", "skills/start/templates/work
 owner: "ansimov-work"
 estimate: "S"
 context_budget: "M"
-status: "todo"
-step: ""
+status: "done"
+step: "—"
 ---
 
 # T4 — Add the start skill's work-file templates
