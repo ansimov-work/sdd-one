@@ -51,6 +51,8 @@ built screens against this manifest.
 
 ## Protocol
 
+Run the [entry check of `work.md`](../_shared/work.md#entry-check) before step 1.
+
 1. **Gate + read.** `test -f agent-docs/features/<slug>/sad.md` → missing = refuse with the pointer
    above. Read `target_surfaces` (no UI surface declared → say so and STOP — this stage is for UI
    features; the upstream handoff normally skips it). Read `ux-flows.md` (or run the soft fallback
@@ -94,6 +96,8 @@ built screens against this manifest.
    (`agent-docs/features/<slug>/screens.md`, + `screens.pen` / the Figma file when tool-drawn) + *Run
    next*: `/clear`, then `/sdd-one:tasks <slug>` (each `ui` task will cite these SCR ids + states).
 
+On a bound run, [record per `work.md`](../_shared/work.md#record-step) after the commits and before the stage-handoff block.
+
 ## Definition of Done
 
 - `agent-docs/features/<slug>/screens.md` exists: §Source per the canon's tool, one section per SCR with
@@ -104,6 +108,7 @@ built screens against this manifest.
 - For `figma`/`pencil`: every state has its node source-ref; for `code`: the wireframes are inline.
 - The manifest is the only thing downstream needs — `tasks`/`implement`/`review` never open the
   raw design file.
+- Bound run: record + status written per [`work.md`](../_shared/work.md#record-step).
 
 ## Anti-patterns
 

@@ -9,8 +9,8 @@ files_hint: ["skills/specify/SKILL.md", "skills/clarify/SKILL.md", "skills/ux-fl
 owner: "ansimov-work"
 estimate: "M"
 context_budget: "M"
-status: "todo"
-step: ""
+status: "done"
+step: "—"
 ---
 
 # T8 — Make the eight spec/design stages flow-aware

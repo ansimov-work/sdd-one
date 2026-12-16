@@ -47,6 +47,8 @@ Backend Lead (drives the interface). The PM confirms each endpoint maps to a rea
 
 ## Protocol
 
+Run the [entry check of `work.md`](../_shared/work.md#entry-check) before step 1.
+
 1. **Gate + interface kind + read.** `test -f agent-docs/features/<slug>/data-model.md` — a three-way gate, not a binary one:
    - **present** → derive from it (the default path below, unchanged);
    - **absent + no schema change** (evaluate `data-model`'s N/A condition yourself: sad.md §5 names no new building blocks/entities, no staged `agent-docs/features/<slug>/migrations/`, spec introduces no new entity) → **PROCEED** — this is the legal fast-lane skip: derive types/constraints from the **existing schema** (live `migrations/` DDL + `architecture-map.md` §Migrations/§Conventions), record each field-origin as `existing schema — <migration/DDL anchor>` with the same confidence scale, and state loudly in the handoff: «data-model.md absent — legal fast-lane skip (no schema change); fields derived from the existing schema»;
@@ -63,6 +65,8 @@ Backend Lead (drives the interface). The PM confirms each endpoint maps to a rea
    A **core** finding failing (or ≥3 flags total) pauses the run — resolve each via the shared 4-state actions ([`../_shared/ask-style.md`](../_shared/ask-style.md)): Accept / Fix (the contract) / Save-as-OQ / Drop. A fix that belongs upstream (the spec's AC, the sequence) is the **Save-as-OQ variant with the upstream stage as owner** (see step 7's back-feed) — never a fifth action. Never silently edit the sources — surface the mismatch and let the human pick the right artifact (the contract, the spec's AC, or the sequence).
 8. **Lint + commit.** Suggest `spectral lint contracts/openapi.yaml` (add it to the project's check target if not yet wired). After the drift check (this skill's structural self-check) is clean, commit per [`../_shared/write-and-commit.md`](../_shared/write-and-commit.md) — one commit per document: `api: <slug> openapi.yaml` (or the matching contract form), `api: <slug> events.md` (when async), `api: <slug> api-sync-report.md`. An unresolved core finding → no commits. Then **emit the stage-handoff block** per [`../_shared/handoff.md`](../_shared/handoff.md) — *What I did* (incl. the commits with short SHAs) + *Review* (`contracts/openapi.yaml`, `api-sync-report.md`, + `events.md` if async) + *Run next* — **resolve the next stage per `.route`** (the Routes table in [`../_shared/size-matrix.md`](../_shared/size-matrix.md)): forward `/sdd-one:screens <slug>`; `screens`' N/A condition = **no UI surface declared** (`sad.md` `target_surfaces` contains none of `web-frontend` / `mobile-app` / `desktop-app`), skip target `/sdd-one:tasks <slug>` (on `quick` — auto-skip with the reason + inverted `↳ or`; on `standard` — offer the `↳ or`; on `full` — no skip line).
 
+On a bound run, [record per `work.md`](../_shared/work.md#record-step) after the commits and before the stage-handoff block.
+
 ### Reconcile mode
 
 `/sdd-one:api <slug> --reconcile`. Re-derives after an upstream artifact changed (typically `data-model.md` arrived or was tightened after a thinner first pass). It re-reads inputs, tightens loose types where the model now has a constraint, refreshes the field-origins confidence column, and — the load-bearing part — surfaces any field that **had** an inferred origin but **now disagrees** with the model. That disagreement is real drift, not stale incompleteness. `info.version` is never bumped silently; the user does that with a CHANGELOG line.
@@ -74,6 +78,7 @@ Backend Lead (drives the interface). The PM confirms each endpoint maps to a rea
 - Every endpoint maps to a §4 user story; every field traces to a `data-model.md` column (or, on a legal fast-lane skip, to an existing-schema column named in the field-origins table); every error `code` exists in the repo's error definitions (checked in the form the repo uses).
 - `contracts/events.md` present iff the feature has async flows; each event has a payload schema, producer, consumers, retry / DLQ note.
 - The step-7 bidirectional drift check + `api-sync-report.md` are this skill's **structural self-check** ([`../_shared/self-check.md`](../_shared/self-check.md)); its result is reported in the handoff.
+- Bound run: record + status written per [`work.md`](../_shared/work.md#record-step).
 
 ## Anti-patterns
 
