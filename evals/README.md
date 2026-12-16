@@ -80,6 +80,9 @@ prewritten answers do not simulate a live human. For actual adaptive questioning
 [`interactive/interview.md`](./interactive/interview.md) with a human operator and retain the
 conversation. Do not report a headless scenario as proof of interactive behavior.
 
+The `start` dialogue has its own operator script, [`interactive/start.md`](./interactive/start.md), run on
+two hosts before release.
+
 ## Adding a scenario
 
 Create `scenarios/<name>/` with three parts:
