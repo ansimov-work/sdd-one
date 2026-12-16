@@ -63,7 +63,7 @@ baseline, and `agent-docs/work/` does not exist (run P excepted).
 | P | Q-PAUSE | `new_repo`, then run A to completion, then `/sdd-one:start add a dark mode` | Cancel | Asks to pause `001__<name>` or cancel. Neither work changes | 1 |
 | Q | Q-PAUSE | as P | Pause → keep the type → Approve and save | `001` is `paused` with `paused_by: "002"` and `## Pause reason`, its plan and log unchanged; `work_in_progress` is `002`; one commit | 3 |
 
-Budget check (spec §6): ≤ 3 answers to an approved plan, +1 each for the feature pick, the nearest-flow
+Budget check (spec §6): ≤ 4 answers to an approved plan, +1 each for the feature pick, the nearest-flow
 offer and the pause. Run K adds one for the credential question.
 
 ## Run log for the release notes

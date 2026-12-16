@@ -39,12 +39,14 @@ tool adds it. No answer is never consent.
 
 A **non-interactive** run (the host reports that no one can answer) asks **none** of them: classify
 if there is a description (naming a second fitting type in the reason), otherwise print the menu, and
-go to step 8. Mask every echo of the description as `[removed: <class>]`
+go to step 8. A bug's `linked_feature` is
+`none`; never infer one from the description. Mask every echo of the description as `[removed: <class>]`
 ([`work.md`](../_shared/work.md) §Credential classes).
 
-To reach an approved plan the developer answers at most three questions (describe, one
-disambiguation, approve), plus one each for `Q-PAUSE`, `Q-NEAREST` and `Q-FEATURE`. Keeping the
-proposed type is part of approving. Ask nothing else.
+To reach an approved plan the developer answers at most four questions: describe (`Q-DESCRIBE`,
+repeated once by `Q-VAGUE`), one `Q-DISAMBIG`, the work type (`Q-TYPE`) and `Q-APPROVE`. Add one each
+for `Q-PAUSE`, `Q-NEAREST` and `Q-FEATURE`, and `Q-CREDENTIAL` when the description holds
+credential-class text. Ask nothing else.
 
 ## Protocol
 
@@ -175,9 +177,11 @@ Approve this plan? Options:
 
 When nothing is saved, a bug's first command is `/sdd-one:fix <linked_feature>` (or `/sdd-one:fix`)
 followed by the description. In a non-interactive run every echo of the description is masked as
-`[removed: <class>]`, and when anything was masked also print
-`Credential-class text was removed from this output.` A planning-only run echoes it as typed, with the
-`Q-CREDENTIAL` warning.
+`[removed: <class>]`, and when the description holds
+credential-class text also print `Credential-class text was removed from this output.`, even if no
+line echoed it. A planning-only run whose description holds credential-class text prints, after the
+plan, `Description: <as typed>` and the `Q-CREDENTIAL` warning. If the developer already chose
+**Remove them** before a write was refused, print the confirmed text instead.
 
 ### `Q-CREDENTIAL`
 

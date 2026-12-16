@@ -96,7 +96,7 @@ A description is checked before it is saved or echoed (AC-21).
 |---|---|
 | interactive, approved | ask before any write; the plan stores only the confirmed text (masked if the developer chooses removal) |
 | planning-only | echo the description as typed with the warning; nothing is saved |
-| non-interactive | mask every echo of the description and say so |
+| non-interactive | mask every echo of the description; say so whenever it holds credential-class text, echoed or not |
 
 Later skills copy the description only from the confirmed plan.
 
@@ -120,7 +120,8 @@ A bound stage records **before** it prints its handoff, in this order (ADR-0004,
 2. the stage's own document commits;
 3. one `skipped` record per bypassed stage, in `flows.md` order;
 4. the stage's own record;
-5. the [status rewrite](#status-rewrite), and on the terminal stage the pointer is emptied;
+5. the [status rewrite](#status-rewrite), and on the terminal stage the pointer is emptied if it still
+   names this work;
 6. the [trailing commit](#commits);
 7. the handoff.
 
@@ -137,7 +138,7 @@ flow's first stage is on track.
 |---|---|
 | on track | own `finished` |
 | this handoff auto-skips stages by route | `skipped` (`route-auto-skip — <N/A condition>`) per skipped stage, then own |
-| the stage is the skip alternative the last record offered (AC-23) | `skipped` (`developer-choice`) per stage bypassed between the expected stage and this one, then own `finished`; none bypassed → only own |
+| the stage is the skip alternative the last record offered (AC-23) | `skipped` (`developer-choice`) per stage from the one the last record's next step names (included; the next stage in `flows.md` when it names a utility) up to this one (excluded), then own `finished` |
 | the stage already finished once for this work, such as a re-run or `review` back to `implement` (AC-24) | own `repeat`, which wins over `out-of-order` |
 | none of the above | own `out-of-order`, no back-filled skips |
 
@@ -215,7 +216,8 @@ status.
 ## Terminal and pause
 
 When the **terminal stage** of the flow records (`flows.md`; one-step flows included): omit
-**Next step.**, set `state` to `finished` with the final summary, and empty `work_in_progress`. The
+**Next step.**, set `state` to `finished` with the final summary, and empty `work_in_progress` if it
+still names this work. The
 handoff's suggestion then runs outside this work.
 
 In a bug work, `review` is terminal only on `PASS`. On `CHANGES REQUESTED` it records as a
@@ -223,8 +225,8 @@ non-terminal stage: the work stays `active` and its next step is `/sdd-one:fix <
 holds such a record, `fix` is not terminal either, and its next step is `/sdd-one:review <slug>`
 ([`flows.md`](./flows.md) §`bug` flow).
 
-Only `start` pauses a work and writes `paused`, `paused_by` and `## Pause reason`. A paused work
-records nothing until the pointer names it again.
+Only `start` pauses a work and writes `paused`, `paused_by` and `## Pause reason`. No new run binds to
+a paused work until the pointer names it again; a run bound before the pause still records into it.
 
 ## Commits
 
@@ -237,6 +239,9 @@ One trailing commit per recording stage, after its document commits (ADR-0004):
 The guards of [`write-and-commit.md`](./write-and-commit.md) §3 apply unchanged. A stopped stage
 makes no commit; its `## Stop reason` rides in the next trailing commit.
 
-**One work, its own writers.** Append only into the work the pointer names at write time; no other
-work's files are touched (AC-18). The record step never writes `agent-docs/roadmap.md`,
+**One work, its own writers.** Append only into the work this run was bound to at entry, even when
+the pointer names another work by the time the run records; no other work's files are touched
+(AC-18). In that case leave the pointer as it is, also on the terminal stage, and keep a `paused`
+state, `paused_by` and `## Pause reason` as they are, unless this is the terminal stage: then the work
+is `finished` and both are removed. The record step never writes `agent-docs/roadmap.md`,
 `tasks.json` or `tasks/tracker.md`: their owning skills stay the only writers (AC-16).
