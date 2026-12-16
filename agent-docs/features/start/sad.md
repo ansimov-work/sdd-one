@@ -237,8 +237,8 @@ agent-docs/work/                   in the developer's repo (root per ADR-0006)
     ├── work-log.md                append-only records
     └── work-status.md             rewritten by each recording stage
 
-evals/scenarios/                   + start-* (classification set, vague set, credential set, menu,
-                                     cancel, planning-only, non-interactive) + per-skill flow-aware pairs
+evals/scenarios/                   + start-* (classification with vague and nearest-flow items, credential
+                                     set) + feature flow, direct use, injection
 scripts/validate_plugin.py         + README work-type table == flows.md; skill count 24
 README.md                          + "Start here" section: the seven work types, same one-liners
 ```
@@ -803,12 +803,12 @@ ADR files live under `agent-docs/features/start/adr/NNNN-<title>.md` (under `doc
 **QG-1. Direct use is untouched**
 - **When:** any of the 18 changed skills runs with no active work, or with an active work it does not match.
 - **Then:** "100% of pre-existing eval scenarios pass" and "0 added developer questions per stage"; no work file is written.
-- **How verify:** the full eval suite before release, unchanged pre-existing scenarios; each flow-aware skill's direct-use scenario asserts no file under `agent-docs/work/` changed; transcripts with and without a work plan compared for question count (spec §6).
+- **How verify:** the full eval suite before release, unchanged pre-existing scenarios; the sampled direct-use scenario (`implement`) asserts no file under `agent-docs/work/` changed; transcripts with and without a work plan compared for question count (spec §6).
 
 **QG-2. The work log is trustworthy**
 - **When:** a stage of the active work finishes, is skipped, repeats, stops, or meets a hand-edited work file.
 - **Then:** exactly one record per finished stage (plus one `skipped` record per bypassed stage), no earlier record changed, the recorded next step equals the printed handoff's next step — work-log currency "100% at release"; credential-class text: "100% of ≥ 1 example per credential class warn (interactive) or are masked (non-interactive); 0% of ≥ 2 harmless look-alikes (e.g. a commit SHA, a UUID) do".
-- **How verify:** per-skill flow-aware eval scenarios assert the record and the committed-prefix property; a scenario with an edited past record expects direct use + the one-line reason; the credential eval set (spec §6); a planted "skip review" instruction in a description or record must not change the stages run (security review scenario).
+- **How verify:** the feature-flow eval scenario asserts the record; the credential eval set (spec §6); a planted "skip review" instruction in a description or record must not change the stages run (security review scenario).
 
 **QG-3. One short way in on every host**
 - **When:** a developer runs `start` with or without a description, on a host with or without a native question tool.
@@ -820,7 +820,7 @@ ADR files live under `agent-docs/features/start/adr/NNNN-<title>.md` (under `doc
 | Risk / debt | Severity | Mitigation | Owner |
 |---|---|---|---|
 | `start`'s implement is blocked by the separate `agent-docs/` rename step (ADR-0006) | High | Add the step to `agent-docs/roadmap.md` (formerly `docs/roadmap.md`) before `tasks`; sequence it first in the execution path | ansimov-work |
-| Models drift from the record format across 18 skills (ADR-0003) | Medium | Per-skill flow-aware eval pairs (AC-20); structural self-check item in each flow-aware skill; ADR-0007 checks catch broken structure at the next stage | ansimov-work |
+| Models drift from the record format across 18 skills (ADR-0003) | Medium | Sampled eval scenarios (AC-20), most skills uncovered; structural self-check item in each flow-aware skill; ADR-0007 checks catch broken structure at the next stage | ansimov-work |
 | Two branches each start a work and mint the same `NNN` (ADR-0001) | Medium | `start` reads the highest number in the working tree; after a merge collision the later folder is renamed to the next free number in a dedicated commit; single-owner repos rarely hit it | ansimov-work |
 | A paused work cannot be re-activated until `resume` ships (ADR-0002) | Medium | README documents writing the id back into `work_in_progress` by hand; `resume` (roadmap step 6) replaces it | ansimov-work |
 | The pause question adds one answer beyond the spec §6 "≤ 3" budget when a work is already active | Low | §1 override 6; counted as a separate case in the §6 eval (like the bug pick and nearest-flow offer) | ansimov-work |

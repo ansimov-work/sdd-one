@@ -200,7 +200,7 @@ scan; none justifies a derived lookup file (which would be a second writer to ke
 ## Test fixtures
 
 Not code factories: the plugin has no runtime code (ADR-0003). Fixtures are example work folders
-used by the eval scenarios (`evals/scenarios/start-*` and the per-skill flow-aware pairs, SAD §5),
+used by the eval scenarios (`evals/scenarios/start-*` and the critical work-record scenarios, SAD §5),
 planned in detail by `plan-tests`. Each needs, at minimum:
 
 - **active feature work** — `work_in_progress` = `001`; `001__example-export/` with a valid plan (`type: feature`, `feature: example-export`), records `001` `approved` + `002` `finished`, status `active`.

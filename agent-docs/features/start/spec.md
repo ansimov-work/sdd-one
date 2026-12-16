@@ -309,7 +309,7 @@ same: one command, a short approved plan, then only the stages the work needs.
 
 **Given** the flow-aware changes to existing skills
 **When** a plugin maintainer runs the eval suite
-**Then** every pre-existing scenario of a changed skill passes unchanged, each existing flow has at least one scenario that runs `start`, a handoff and the record step, and each of the 18 flow-aware skills has at least one scenario showing that it appends its entry when run inside a work and writes no work log in direct use
+**Then** every pre-existing scenario of a changed skill passes unchanged, the feature flow has a scenario that runs `start`'s output, a handoff and the record step, and a sampled flow-aware skill (`implement`) has a scenario showing that it writes no work log in direct use; the other flows and flow-aware skills have no scenario of their own
 
 ### AC-21 (US-07) — error
 
