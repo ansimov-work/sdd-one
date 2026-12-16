@@ -21,7 +21,7 @@ conversation; optional helpers research or critique a bounded question, never in
 ## Owner and inputs
 
 The idea owner supplies intent and tradeoffs. Read their message, supplied ticket/links, any
-existing `docs/idea-brief.md`, and relevant project instructions/map. Use the current conversation
+existing `agent-docs/idea-brief.md`, and relevant project instructions/map. Use the current conversation
 as input: never ask the person to repeat an answer already given. A slug is optional; reuse or
 propose one without spending a question unless identity is ambiguous.
 
@@ -69,7 +69,7 @@ Never turn a hypothetical failure signal into an observed incident. Keep sources
    affected actors, observable outcomes, constraints, non-goals, and existing workarounds.
    **Write as you go** ([`../_shared/write-and-commit.md`](../_shared/write-and-commit.md)): when the
    gates allow writes, after the **first real owner answer** copy
-   [`templates/idea-brief.md`](templates/idea-brief.md) to `docs/idea-brief.md` (§1 = raw words,
+   [`templates/idea-brief.md`](templates/idea-brief.md) to `agent-docs/idea-brief.md` (§1 = raw words,
    `status: Draft`), then write each section as soon as its content settles. Same-idea existing
    brief → patch the changed section in place; a different or uncertain idea is never written
    over before the owner says how it relates. No-write mode → the gates above win, nothing lands.
@@ -113,7 +113,7 @@ conversation artifact when writes are prohibited):
 3. Exactly `status` / `owner` / `updated_at` / `depth`: `Draft`, identified owner (or explicitly
    unassigned), today's date, resolved easy/medium/hard ceiling; no invented keys.
 4. §1 matches the actual raw user words verbatim; later changes did not replace the baseline.
-5. Repo write → file exists at the Git root's `docs/idea-brief.md`; no-write mode → brief is in
+5. Repo write → file exists at the Git root's `agent-docs/idea-brief.md`; no-write mode → brief is in
    the conversation and no brief/settings/.gitignore changes were made.
 
 Explicit "None identified" is valid; do not invent a risk or open question to fill a section.

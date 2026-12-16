@@ -5,7 +5,7 @@ effort: medium
 agents: []
 description: >
   Use to materialize the greenfield skeleton that survey's foundation session planned. Reads
-  docs/architecture-map.md (mode: greenfield-bootstrap) plus docs/features/_scaffold/tasks.json
+  agent-docs/architecture-map.md (mode: greenfield-bootstrap) plus agent-docs/features/_scaffold/tasks.json
   and builds the real project structure: folders + entry point, test harness + smoke test,
   migration tooling, CI, the conventions doc. Triggers on "scaffold the skeleton", "materialize
   the skeleton", "bootstrap the project skeleton", "/sdd-one:scaffold". Runs the S-tasks sequentially inline (no
@@ -17,8 +17,8 @@ description: >
 # Skill: scaffold
 
 The **materialization step between `survey`'s greenfield foundation and the first feature.** `survey`
-fixes the foundation (stack / structure / conventions in `docs/architecture-map.md`, marked
-`mode: greenfield-bootstrap`) and emits the scaffold plan (`docs/features/_scaffold/tasks.json`,
+fixes the foundation (stack / structure / conventions in `agent-docs/architecture-map.md`, marked
+`mode: greenfield-bootstrap`) and emits the scaffold plan (`agent-docs/features/_scaffold/tasks.json`,
 tasks S1–S5 per [`../survey/references/foundation.md`](../survey/references/foundation.md));
 `scaffold` turns that plan into a repo that **builds, boots, tests and migrates** — then the normal
 per-feature flow (`specify → … → implement`) builds into it. This skill exists so the greenfield
@@ -36,15 +36,15 @@ Architect / Tech Lead — the same person who fixed the foundation in `survey`.
 
 ## Inputs
 
-- `docs/architecture-map.md` with `mode: greenfield-bootstrap` — the decided stack, module
+- `agent-docs/architecture-map.md` with `mode: greenfield-bootstrap` — the decided stack, module
   structure, conventions, and the machine keys (`build_cmd`, `test_cmd`, `lint_cmd`,
   `migration_tool`, `frontend`).
-- `docs/features/_scaffold/tasks.json` — the S1–S5 scaffold plan (`layer: scaffold`, `slug: "_scaffold"`).
+- `agent-docs/features/_scaffold/tasks.json` — the S1–S5 scaffold plan (`layer: scaffold`, `slug: "_scaffold"`).
 
 ## Protocol
 
-1. **Hard gate.** Both inputs must exist: `docs/architecture-map.md` whose frontmatter says
-   `mode: greenfield-bootstrap`, AND `docs/features/_scaffold/tasks.json` parsing as the scaffold
+1. **Hard gate.** Both inputs must exist: `agent-docs/architecture-map.md` whose frontmatter says
+   `mode: greenfield-bootstrap`, AND `agent-docs/features/_scaffold/tasks.json` parsing as the scaffold
    contract (`slug: "_scaffold"`, `layer: scaffold` tasks with `id`/`title`/`deps`/`dod`/`files_hint`).
    Either missing → **refuse**: «run `survey` first — its greenfield session fixes the foundation and
    emits the scaffold plan». A map without the greenfield marker means the repo is already real —
@@ -84,12 +84,12 @@ Architect / Tech Lead — the same person who fixed the foundation in `survey`.
    (`scaffold: architecture-map.md machine keys`).
 8. **Handoff.** Emit the **stage-handoff block** per [`../_shared/handoff.md`](../_shared/handoff.md) —
    *What I did* (tasks materialized, smoke-test result, «self-check: 4/4 pass», the commits with short SHAs) + *Review before
-   continuing* (the committed skeleton diff + `docs/architecture-map.md`) + *Run next*: `/clear`,
+   continuing* (the committed skeleton diff + `agent-docs/architecture-map.md`) + *Run next*: `/clear`,
    then `/sdd-one:specify <slug>` — the first real feature, with a real repo to build into.
 
 ## Definition of Done
 
-- Every S-task from `docs/features/_scaffold/tasks.json` is materialized (or explicitly dropped
+- Every S-task from `agent-docs/features/_scaffold/tasks.json` is materialized (or explicitly dropped
   with a reason), to the conventions the map fixes.
 - The skeleton smoke test is **green**: the project builds, boots, the empty test suite runs, the
   migration tool applies + reverts.

@@ -110,10 +110,10 @@ API-only)" §4 item up into a per-surface choice:
 Gated like any §4 strategic decision → an ADR in §9 when it crosses the blast-radius gate. Kept
 **architecture-altitude**: the SAD owns the UI-architecture *decision* (SSR/SPA,
 native/cross-platform, state/routing) — **screen-level design lives in the design pipeline's
-artifacts**: `docs/design-system.md` (the per-repo canon — tool, platform posture, tokens,
-component inventory; the `design-system` skill), `docs/features/<slug>/ux-flows.md` (user flows +
+artifacts**: `agent-docs/design-system.md` (the per-repo canon — tool, platform posture, tokens,
+component inventory; the `design-system` skill), `agent-docs/features/<slug>/ux-flows.md` (user flows +
 the `SCR-NN` screen inventory, produced **before** design — the `ux-flows` skill) and
-`docs/features/<slug>/screens.md` (the per-state screen manifest, produced **after** `api` — the
+`agent-docs/features/<slug>/screens.md` (the per-state screen manifest, produced **after** `api` — the
 `screens` skill). The boundary is two-way: **the SAD never duplicates screens; the design skills
 never make architecture decisions** — a flow or screen that implies architecture is `design`
 *input*, not a decision made there.

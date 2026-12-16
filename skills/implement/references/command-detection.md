@@ -5,7 +5,7 @@ Resolve four commands — **unit test**, **integration test**, **lint**, **vet/t
 ## Cascade (first match wins)
 
 1. **Settings override.** A non-empty `cmd_test_unit` / `cmd_test_integration` / `cmd_lint` / `cmd_vet` in `.claude/sdd-one.local.md` short-circuits everything. This is the escape hatch for unusual repos.
-2. **Architecture-map frontmatter.** If `docs/architecture-map.md` exists and its frontmatter carries a non-empty `test_cmd` / `lint_cmd` (recorded by `survey` from what the repo actually uses), take it. `""` means unknown — fall through to the next step for that command.
+2. **Architecture-map frontmatter.** If `agent-docs/architecture-map.md` exists and its frontmatter carries a non-empty `test_cmd` / `lint_cmd` (recorded by `survey` from what the repo actually uses), take it. `""` means unknown — fall through to the next step for that command.
 3. **Makefile targets.** If a `Makefile` exists, grep its targets. Map by convention: `test` / `test-unit` → unit; `test-integration` / `integration` / `test-e2e` → integration; `lint` → lint; `vet` / `typecheck` / `check` → vet. A `Makefile` target wins over a raw tool because it encodes the repo's own wiring (flags, build tags, env).
 4. **`package.json` scripts.** If present, read `scripts`: `test` / `test:unit` → unit; `test:integration` / `test:e2e` → integration; `lint` → lint; `typecheck` / `tsc` → vet. Invoke via the repo's package manager (detect `pnpm-lock.yaml` / `yarn.lock` / `package-lock.json`).
 5. **Language manifests** (the broad fallback — pick the toolchain the manifest implies):

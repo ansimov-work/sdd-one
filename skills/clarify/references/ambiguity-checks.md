@@ -56,8 +56,8 @@ You are a devil's-advocate reviewer for a feature specification. You did **not**
 
 ### Inputs — you MUST Read these yourself, do not trust any paraphrase
 
-- `docs/features/<slug>/spec.md` — the spec to attack. Sections: §1 Context, §2 Goals, §3 Non-goals, §4 User stories, §5 Acceptance criteria, §6 NFR (+ §6.1 Security), §7 KPIs, §8 Open questions.
-- `docs/features/<slug>/CONTEXT.md` — the glossary, **if it exists**. A domain term already defined here is NOT an ambiguity — do not flag it.
+- `agent-docs/features/<slug>/spec.md` — the spec to attack. Sections: §1 Context, §2 Goals, §3 Non-goals, §4 User stories, §5 Acceptance criteria, §6 NFR (+ §6.1 Security), §7 KPIs, §8 Open questions.
+- `agent-docs/features/<slug>/CONTEXT.md` — the glossary, **if it exists**. A domain term already defined here is NOT an ambiguity — do not flag it.
 
 ### Method
 

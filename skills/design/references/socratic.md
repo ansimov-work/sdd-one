@@ -27,9 +27,9 @@ Each section holds a mix of these; the same 4-state machine applies to all. The 
 
 This is design's equivalent of specify's coverage floor. On every **Approved** decision (not Edit/Drop/Save-as-OQ), run the 3-criteria blast-radius gate → [`./blast-radius.md`](./blast-radius.md): irreversible / multi-module / has legitimate alternatives. **2-of-3 fires → spawn an ADR**; on a 1-of-3 borderline, ask explicitly «Lock as ADR or inline?». An ADR spawn:
 
-1. `NNNN` = `ls docs/features/<slug>/adr/*.md 2>/dev/null | wc -l` + 1, zero-padded to 4 digits.
+1. `NNNN` = `ls agent-docs/features/<slug>/adr/*.md 2>/dev/null | wc -l` + 1, zero-padded to 4 digits.
 2. Title in **decision-form** imperative kebab-case from the chosen option, not the problem (`0003-sliding-window-counter.md` ✓ vs `0003-rate-limiting.md` ✗).
-3. Copy [`../templates/adr.md`](../templates/adr.md) → `docs/features/<slug>/adr/NNNN-<title>.md`. Status = `Accepted` (this skill is synchronous); Considered options include the rejected ones from the `AskUserQuestion`; no strawman options (an alternative an existing constraint already excludes).
+3. Copy [`../templates/adr.md`](../templates/adr.md) → `agent-docs/features/<slug>/adr/NNNN-<title>.md`. Status = `Accepted` (this skill is synchronous); Considered options include the rejected ones from the `AskUserQuestion`; no strawman options (an alternative an existing constraint already excludes).
 4. Add a §9 row: `| NNNN | <imperative title> | Accepted | §N |`, written with the section. The ADR file gets its **own commit** at the end of the step, separate from `sad.md`.
 5. Append to an in-memory ADR-spawns log (`{adr_id, title, section, triggered_by}`), kept **adjacent** to the edits-log — different signal (new artifact, not a user edit). The critic reads `adr/` directly; the spawns log is in-memory traceability only.
 

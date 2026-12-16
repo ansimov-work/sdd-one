@@ -1,0 +1,8 @@
+/sdd-one:specify notes-export --depth=easy
+
+Headless eval run — there is NO interactive user; never call AskUserQuestion. The raw idea to
+capture: users want to export all their notes as one Markdown file so they can keep a local
+backup. For everything you would normally ask, take the sensible default and record it in the
+assumptions ledger (size signals: 1 PR, under a day, no new module/API/migration, internal only —
+no breaking changes). Skip any subagent/ideation dispatch that is unavailable and note the gap.
+Write the spec and finish by printing the stage-handoff block.

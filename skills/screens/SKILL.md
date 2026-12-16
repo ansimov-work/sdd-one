@@ -6,7 +6,7 @@ agents: []
 description: >
   Use to produce the canonical screen manifest for a UI feature — every screen in every state
   (default / loading / empty / error / success / validation), with reuse-first component picks —
-  written to docs/features/{slug}/screens.md between api and tasks. Draws per the design-system
+  written to agent-docs/features/{slug}/screens.md between api and tasks. Draws per the design-system
   tool: Figma MCP into the canon file, Pencil MCP into screens.pen, or inline markdown wireframes
   (code mode — also the degradation when an MCP is unavailable). Triggers on "screens for {slug}",
   "screen states for {slug}", "draw the screens", "mockups for {slug}", "/sdd-one:screens {slug}". States derive from §5 ACs +
@@ -21,7 +21,7 @@ Turns the approved architecture into the **screen manifest** — the one artifac
 and `tasks`**: by then the states are *derivable*, not invented — `default` plus every state the
 spec §5 ACs, the `sad.md` §6 `alt`/`else` branches, and the contract error responses imply
 (loading / empty / error / success / validation). Per state it names the **components to reuse**
-from the `docs/design-system.md` inventory — a `NEW:` component only with a
+from the `agent-docs/design-system.md` inventory — a `NEW:` component only with a
 why-no-primitive-fits justification. The visuals are drawn per the canon's `tool`; whatever the
 tool, **the manifest is the contract** — downstream never reads the raw Figma/`.pen` file.
 
@@ -39,22 +39,22 @@ built screens against this manifest.
 ## Inputs
 
 - `<slug>` — feature slug.
-- **Gate (hard-refuse if missing):** `docs/features/<slug>/sad.md` — `target_surfaces` + the §6
+- **Gate (hard-refuse if missing):** `agent-docs/features/<slug>/sad.md` — `target_surfaces` + the §6
   branches feed the state derivation. Absent → STOP: «run `design <slug>` first».
-- (Expected) `docs/features/<slug>/ux-flows.md` — the SCR inventory this manifest details.
+- (Expected) `agent-docs/features/<slug>/ux-flows.md` — the SCR inventory this manifest details.
   **Absent → soft**: offer `/sdd-one:ux-flows <slug>` first, or derive the inventory from spec §4 +
   the SAD with a **noted gap** in the manifest — never a silent invention.
-- (Expected) `docs/design-system.md` — the `tool` + the component inventory. Absent → `code` mode
+- (Expected) `agent-docs/design-system.md` — the `tool` + the component inventory. Absent → `code` mode
   + recommend `/sdd-one:design-system` in the handoff.
-- (Read) `docs/features/<slug>/contracts/` (error responses → error states), `spec.md` §5 (ACs →
+- (Read) `agent-docs/features/<slug>/contracts/` (error responses → error states), `spec.md` §5 (ACs →
   states), `.size`/`.route` (depth + handoff resolution; defaults stated loudly when missing).
 
 ## Protocol
 
-1. **Gate + read.** `test -f docs/features/<slug>/sad.md` → missing = refuse with the pointer
+1. **Gate + read.** `test -f agent-docs/features/<slug>/sad.md` → missing = refuse with the pointer
    above. Read `target_surfaces` (no UI surface declared → say so and STOP — this stage is for UI
    features; the upstream handoff normally skips it). Read `ux-flows.md` (or run the soft fallback
-   above), `docs/design-system.md` (`tool` + inventory), `sad.md` §6, `contracts/`, spec §5. Read
+   above), `agent-docs/design-system.md` (`tool` + inventory), `sad.md` §6, `contracts/`, spec §5. Read
    `interview_depth` (else medium; `--depth=` wins) — it governs the per-screen confirm volume.
 2. **Derive states per screen.** For each `SCR-NN` from the inventory, list the **full state set**:
    `default` + every state the ACs / §6 branches / contract errors imply; a state class that
@@ -65,12 +65,12 @@ built screens against this manifest.
    only where the AC↔state mapping is genuinely ambiguous).
 3. **Draw per the canon's `tool`.** `figma` → draw into the canon's `figma_file` via the Figma MCP,
    record the node-id per state; `pencil` → `batch_design` into
-   `docs/features/<slug>/screens.pen`, record node ids; `code` → inline markdown wireframes in the
+   `agent-docs/features/<slug>/screens.pen`, record node ids; `code` → inline markdown wireframes in the
    manifest. **Degrade, don't block**: the tool's MCP unavailable in this session → fall back to
    `code` mode and name the degradation in the manifest §Source + the handoff
    (→ [`../_shared/tool-adapters.md`](../_shared/tool-adapters.md)).
 4. **Write the manifest per screen.** At the first screen, bootstrap
-   [`./templates/screens.md`](./templates/screens.md) → `docs/features/<slug>/screens.md`
+   [`./templates/screens.md`](./templates/screens.md) → `agent-docs/features/<slug>/screens.md`
    (frontmatter `tool` copied from the canon; §Source). Steps 2–3 run screen by screen; write each
    `### SCR-NN` section (and any §New components rows it adds) **as soon as that screen is
    confirmed and drawn** — progressive writes per
@@ -91,12 +91,12 @@ built screens against this manifest.
    outside the repo, nothing to commit. An unresolved item means no commits. Then emit the
    **stage-handoff block** per [`../_shared/handoff.md`](../_shared/handoff.md)
    — *What I did* (tool used or the degradation, «self-check: 4/4 pass», the commit SHAs) + *Review*
-   (`docs/features/<slug>/screens.md`, + `screens.pen` / the Figma file when tool-drawn) + *Run
+   (`agent-docs/features/<slug>/screens.md`, + `screens.pen` / the Figma file when tool-drawn) + *Run
    next*: `/clear`, then `/sdd-one:tasks <slug>` (each `ui` task will cite these SCR ids + states).
 
 ## Definition of Done
 
-- `docs/features/<slug>/screens.md` exists: §Source per the canon's tool, one section per SCR with
+- `agent-docs/features/<slug>/screens.md` exists: §Source per the canon's tool, one section per SCR with
   the derived state table, components reuse-first (`NEW:` only justified), §New components filled
   or explicitly «None».
 - States are **derived** — every error/empty state traces to an AC, a §6 branch, or a contract

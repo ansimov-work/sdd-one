@@ -244,7 +244,7 @@ sequenceDiagram
 | <NNNN> | <imperative — e.g. "Use a sliding-window counter for rate limiting"> | Accepted | §<N> |
 | <NNNN> | <imperative — e.g. "Co-locate the worker in the API process"> | Accepted | §<N> |
 
-ADR files live under `docs/features/<slug>/adr/NNNN-<title>.md`.
+ADR files live under `agent-docs/features/<slug>/adr/NNNN-<title>.md`.
 
 ## 10. Quality requirements
 

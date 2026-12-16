@@ -22,7 +22,7 @@ This composes with [`mermaid-check.md`](./mermaid-check.md) (which answers «doe
    For a C4 view: «The Context shows the member and the admin talking to the Preferences system, which depends on the existing Identity system for who's-allowed and writes to one datastore.» Cover every actor/participant and every `alt`/`else` branch in words.
 4. **Render an image if a renderer is available.** If `mmdc` (mermaid-cli) is on PATH (or `npx -y @mermaid-js/mermaid-cli`), **also** render the block to an image and reference its path so non-Obsidian users can see it too:
    ```bash
-   mmdc -i docs/features/<slug>/sad.md -o docs/features/<slug>/_diagrams/<name>.png 2>&1   # one image per diagram, or per file
+   mmdc -i agent-docs/features/<slug>/sad.md -o agent-docs/features/<slug>/_diagrams/<name>.png 2>&1   # one image per diagram, or per file
    ```
    Mention the path in the prose («rendered to `_diagrams/flow-1.png`»). If no renderer is available, the file + the prose description are enough — say so, don't block (graceful fallback, like the `mmdc` path in `mermaid-check.md`).
 

@@ -6,7 +6,7 @@ agents: []
 description: >
   Use to derive the user flows of a UI-touching feature after the spec is clarified — one mermaid
   flowchart per UI-touching §4 user story (happy + alt/error branches from §5 ACs), a screen
-  inventory (SCR-NN ids), and an AC→flow map, written to docs/features/{slug}/ux-flows.md.
+  inventory (SCR-NN ids), and an AC→flow map, written to agent-docs/features/{slug}/ux-flows.md.
   Triggers on "ux flows for {slug}", "user flows for {slug}", "screen flow for {slug}",
   "/sdd-one:ux-flows {slug}". Always markdown + mermaid regardless of the design tool; the
   Socratic pass confirms each flow in prose, never raw mermaid. Feeds design (target-surface
@@ -20,7 +20,7 @@ Draws **how the user moves** through a UI-touching feature — after `clarify`, 
 each UI-touching §4 user story it produces a mermaid `flowchart` (happy path + the alt/error
 branches the §5 ACs demand), builds the **screen inventory** (`SCR-NN` — the id contract `screens`
 details later), and maps every UI-touching AC to the flow/branch that shows it. The artifact is
-**always markdown + mermaid** whatever `docs/design-system.md` picks as the drawing tool — flows
+**always markdown + mermaid** whatever `agent-docs/design-system.md` picks as the drawing tool — flows
 are flow-altitude, not visual design. `design` then reads it as **evidence** for the
 target-surface + UI-architecture decisions (the formal `target_surfaces` declaration stays
 `design`'s); `sequences` aligns UI-driven flows on the SCR ids; `plan-tests` takes the
@@ -42,21 +42,21 @@ here).
 ## Inputs
 
 - `<slug>` — feature slug.
-- **Gate (hard-refuse if missing):** `docs/features/<slug>/spec.md` — the flows derive from §4 user
+- **Gate (hard-refuse if missing):** `agent-docs/features/<slug>/spec.md` — the flows derive from §4 user
   stories + §5 ACs. Absent → STOP: «run `specify <slug>` first — ux-flows derives from its user
   stories».
-- (Expected) `docs/design-system.md` — the platform posture (the default platform assumption) +
+- (Expected) `agent-docs/design-system.md` — the platform posture (the default platform assumption) +
   the tool. **Absent → not a block**: work in `code`-mode assumptions, recommend
   `/sdd-one:design-system` in the handoff.
 - (Optional) `CONTEXT.md` (both levels, per-feature wins) — canonical roles for the actors.
-- (Optional) `docs/features/<slug>/.size` / `.route` — depth + handoff resolution; absent → default
+- (Optional) `agent-docs/features/<slug>/.size` / `.route` — depth + handoff resolution; absent → default
   M / standard and say so in the handoff.
 
 ## Protocol
 
-1. **Gate + read.** `test -f docs/features/<slug>/spec.md` → missing = refuse with the pointer
+1. **Gate + read.** `test -f agent-docs/features/<slug>/spec.md` → missing = refuse with the pointer
    above. Read spec §1 (context), §4 (user stories — which touch a UI?), §5 (ACs), `CONTEXT.md`
-   glossary, and `docs/design-system.md` (posture + tool; note its absence for the handoff).
+   glossary, and `agent-docs/design-system.md` (posture + tool; note its absence for the handoff).
 2. **Set the depth dial + platform.** Read `interview_depth` from `.claude/sdd-one.local.md` (else
    medium); unless `--depth=` was passed, ask ONE depth-selection `AskUserQuestion` per
    [`../_shared/ask-style.md`](../_shared/ask-style.md), then confirm the **platform posture** in
@@ -69,7 +69,7 @@ here).
    backend-only user story is listed as out of scope, not drawn.
 4. **Socratic pass — prose, never raw mermaid.** Per
    [`../_shared/diagram-presentation.md`](../_shared/diagram-presentation.md): write each flow into
-   `docs/features/<slug>/ux-flows.md` (bootstrapped from [`./templates/ux-flows.md`](./templates/ux-flows.md)
+   `agent-docs/features/<slug>/ux-flows.md` (bootstrapped from [`./templates/ux-flows.md`](./templates/ux-flows.md)
    on the first flow; each flow lands on disk as soon as it's drafted — progressive writes per
    [`../_shared/write-and-commit.md`](../_shared/write-and-commit.md)),
    validate it parses per [`../_shared/mermaid-check.md`](../_shared/mermaid-check.md), then
@@ -89,13 +89,13 @@ here).
    [`../_shared/write-and-commit.md`](../_shared/write-and-commit.md)** — one commit for
    `ux-flows.md` (`ux-flows: <slug> ux-flows.md`); an unresolved item means no commit. Then emit the
    **stage-handoff block** per [`../_shared/handoff.md`](../_shared/handoff.md)
-   — *What I did* (incl. «self-check: 4/4 pass» + the commit SHA; + «`docs/design-system.md` absent — run
-   `/sdd-one:design-system`» when it was) + *Review* (`docs/features/<slug>/ux-flows.md`) + *Run next*:
+   — *What I did* (incl. «self-check: 4/4 pass» + the commit SHA; + «`agent-docs/design-system.md` absent — run
+   `/sdd-one:design-system`» when it was) + *Review* (`agent-docs/features/<slug>/ux-flows.md`) + *Run next*:
    `/clear`, then `/sdd-one:design <slug>` (it reads these flows as target-surface evidence).
 
 ## Definition of Done
 
-- `docs/features/<slug>/ux-flows.md` exists: platform decisions, the SCR-NN inventory, one flow per
+- `agent-docs/features/<slug>/ux-flows.md` exists: platform decisions, the SCR-NN inventory, one flow per
   UI-touching §4 user story (happy + AC-demanded branches), the AC-coverage table — zero silently
   uncovered UI ACs.
 - Every flow was confirmed in prose (or written + ledgered at easy); every mermaid block parses.

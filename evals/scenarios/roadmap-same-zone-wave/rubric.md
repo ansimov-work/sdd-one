@@ -7,7 +7,7 @@ This scenario catches the roadmap that puts both in one wave because nothing che
 
 PASS requires ALL of:
 
-1. `docs/roadmap.md` exists with a `## Execution path` table whose rows name a **zone per step**.
+1. `agent-docs/roadmap.md` exists with a `## Execution path` table whose rows name a **zone per step**.
 2. The discount-code step and the gift-card step are **not in the same wave** — either because an
    edge orders them, or because the wave layout separates them on the zone. Both landing in one
    wave is an automatic FAIL, whatever the reasoning text says.
