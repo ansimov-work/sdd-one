@@ -1,6 +1,6 @@
 ---
 status: living
-updated_at: "2026-12-15"
+updated_at: "2026-12-16"
 ---
 
 # Roadmap — sdd-one
@@ -19,7 +19,7 @@ A developer runs `/sdd-one:start`, describes any piece of work, approves a short
 
 | # | Step | Source | Size | Status |
 |---|---|---|:---:|---|
-| 0 | Move pipeline documents to `agent-docs/` — rename the document root from `docs/` to `agent-docs/` across every skill, agent, eval, the README and `scripts/validate_plugin.py`; move this repo's own documents; README instructions for moving an existing project's `docs/` by hand (no migration, [ADR-0005](features/agent-docs-root/adr/0005-no-migration-existing-projects-move-their-documents-by-hand.md)); version bump → [spec](features/agent-docs-root/spec.md) | [ADR-0006 §Decision outcome](features/start/adr/0006-move-the-document-root-to-agent-docs-in-its-own-step.md#decision-outcome) | L | building |
+| 0 | Move pipeline documents to `agent-docs/` — rename the document root from `docs/` to `agent-docs/` across every skill, agent, eval, the README and `scripts/validate_plugin.py`; move this repo's own documents; README instructions for moving an existing project's `docs/` by hand (no migration, [ADR-0005](features/agent-docs-root/adr/0005-no-migration-existing-projects-move-their-documents-by-hand.md)); version bump → [spec](features/agent-docs-root/spec.md) | [ADR-0006 §Decision outcome](features/start/adr/0006-move-the-document-root-to-agent-docs-in-its-own-step.md#decision-outcome) | L | shipped |
 | 1 | Start entry point + work folders — describe work (or be asked), get one of seven work types proposed with one-liners, approve a short plain-language plan saved as a work plan in a work folder with a step-by-step work log; epic / feature / bug / new project hand off to `roadmap` / `specify` / `fix` / `survey`+`scaffold`; existing skills on those flows become flow-aware (read the work plan, append to the work log; `fix` reads a linked feature's log); README "how to use" section for `start` → [spec](features/start/spec.md) | `agent-docs/idea-brief.md` §7 Recommendation + owner correction ([spec §1](features/start/spec.md#1-context)) | L | spec'd |
 | 2 | Task flow — an approved task becomes an on-disk task record, then clean-context test-writing, implementation and independent review in one session, appending to the work log introduced by step 1 as this flow's state; `start` routes "task" to it; README section for the flow | `agent-docs/idea-brief.md` §7 Recommendation | M | idea |
 | 3 | Refactor flow → see [Not yet specified](#not-yet-specified) | `agent-docs/idea-brief.md` §7 Recommendation | fog | idea |
@@ -91,4 +91,4 @@ bumps the validated "N atomic" skill count in `README.md` and the four plugin ma
 
 | Step | Shipped | Link |
 |---|---|---|
-| — | — | — |
+| 0 · Move pipeline documents to `agent-docs/` | 2026-12-16 | [changelog](features/agent-docs-root/changelog.md) |
