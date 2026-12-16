@@ -105,6 +105,7 @@ Rules for filling it:
 
 | Stage | Review before continuing (files written) | Run next |
 |---|---|---|
+| `start` | the new work folder's `work-plan.md`, `work-log.md`, `work-status.md` | `/clear`, then the plan's first command ([`flows.md`](./flows.md)) |
 | `interview` | `agent-docs/idea-brief.md` (eight sections; conversation artifact when writes are prohibited) | Only `ready-for-roadmap` → `/sdd-one:roadmap`; `ready-for-specify` → `/sdd-one:specify <slug>`. Otherwise name the evidence action, reframe, or stop. `survey` is suggested separately if a repo map is needed. |
 | `survey` | `agent-docs/architecture-map.md` (+ scaffold `tasks.json` on greenfield) | `/sdd-one:roadmap` when a brief is on disk (the map supplies the zones) ↳ or brownfield → `/sdd-one:specify <slug>`; greenfield → `/sdd-one:scaffold` |
 | `scaffold` | the materialized skeleton (committed diff) + green smoke test | `/sdd-one:specify <slug>` |

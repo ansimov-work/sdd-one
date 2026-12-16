@@ -18,5 +18,5 @@
 
 **Next step.**
 ```
-<first-command>
+/clear, then <first-command>
 ```

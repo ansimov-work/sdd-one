@@ -14,7 +14,7 @@
 | T4 | Add the start skill's work-file templates | app | ansimov-work | S | — | done | — |
 | T5 | Write skills/start/references/classify.md | app | ansimov-work | M | T1 | done | — |
 | T6 | Create skills/start/SKILL.md dialogue + skill count 24 | ports | ansimov-work | L | T1, T2, T5 | done | — |
-| T7 | Finish start: plan, approve, run modes, credentials, save, handoff | ports | ansimov-work | L | T3, T4, T6 | todo | — |
+| T7 | Finish start: plan, approve, run modes, credentials, save, handoff | ports | ansimov-work | L | T3, T4, T6 | done | — |
 | T8 | Flow-aware: specify, clarify, ux-flows, design, sequences, data-model, api, screens | wiring | ansimov-work | M | T1, T3 | todo | — |
 | T9 | Flow-aware: tasks, plan-tests, implement, review, ship | wiring | ansimov-work | M | T1, T3 | todo | — |
 | T10 | Flow-aware: roadmap, survey, scaffold, interview | wiring | ansimov-work | M | T1, T3 | todo | — |

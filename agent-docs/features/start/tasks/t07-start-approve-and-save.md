@@ -9,8 +9,8 @@ files_hint: ["skills/start/SKILL.md", "skills/_shared/handoff.md"]
 owner: "ansimov-work"
 estimate: "L"
 context_budget: "M"
-status: "todo"
-step: ""
+status: "done"
+step: "—"
 ---
 
 # T7 — Finish skills/start/SKILL.md: plan, approve, run modes, credentials, save, handoff

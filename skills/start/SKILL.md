@@ -131,27 +131,111 @@ A typed slug must name a feature with a `spec.md`; otherwise ask once more, then
 
 ## The plan
 
-<!-- T7: plan lines, short name, Q-APPROVE, run modes, Q-CREDENTIAL -->
+Show it with `Q-APPROVE`. At most **10 lines**, each phase on one line:
 
-Not yet written. Until it is, `start` stops after the dialogue and saves nothing.
+```
+Plan — <type>
+Name: <NNN>__<short-name>
+Linked feature: <slug> | none
+Expected phases (each stage's handoff confirms skips):
+- <Phase>: <stage>, <stage>
+First command: <first command in host form>
+```
+
+- When type and flow differ, the first line is `Plan — <type> via the <flow> flow`.
+- `Linked feature` is printed for bug work only.
+- Phases and the first command come from the flow in [`flows.md`](../_shared/flows.md). Write the
+  command in the running host's form ([`../_shared/tool-adapters.md`](../_shared/tool-adapters.md)).
+
+### Short name
+
+Propose one from the description: `^[a-z0-9]+(-[a-z0-9]+)*$`, 1 to 40 characters, never built from
+credential-class text. It must be unused by every `agent-docs/work/*__<short-name>/` **and** every
+`agent-docs/features/<slug>/`, whether proposed or typed. Taken → print
+`Name <short-name> is taken — proposing <other>.` and use the fresh proposal. For feature-flow work
+the short name is also the feature slug.
+
+`<NNN>` is the highest existing work number plus 1, padded to 3 digits and never reused.
+
+### `Q-APPROVE`
+
+Approve this plan? Options:
+
+- **Approve and save**
+- **Change the name** — Other takes a typed short name; check it as above and show the plan again.
+- **Cancel** — print `Nothing was started — no work plan saved.` and stop.
+
+### Run modes
+
+| Mode | Detected by | What happens |
+|---|---|---|
+| interactive | a developer can answer | the dialogue, then [Save](#save) on approval |
+| planning-only | the host reports a planning or read-only mode, or the first write is refused | the dialogue runs; on approval print the plan and first command, then `Work plan not saved: <the host is in planning-only mode \| writing to <path> was refused>.` and stop. A refused write leaves no partial work folder behind |
+| non-interactive | the host reports that no one can answer | no questions; print the proposal and plan, or the menu when there is no description or it is too vague, then `Nothing saved — approving a plan needs an interactive run.` |
+
+When nothing is saved, a bug's first command is `/sdd-one:fix <linked_feature>` (or `/sdd-one:fix`)
+followed by the description. In a non-interactive run every echo of the description is masked as
+`[removed: <class>]`, and when anything was masked also print
+`Credential-class text was removed from this output.` A planning-only run echoes it as typed, with the
+`Q-CREDENTIAL` warning.
+
+### `Q-CREDENTIAL`
+
+After **Approve and save** and before any write, check the description against
+[`work.md`](../_shared/work.md) §Credential classes. Nothing found → no question. Otherwise name each
+found part by class and ask whether to remove it before saving:
+
+- **Remove them (Recommended)** — each part becomes `[removed: <class>]`.
+- **Keep as typed** — saved exactly as typed.
+- Other — an edited description, which is checked again.
+
+The plan holds only the confirmed text.
 
 ## Save
 
-<!-- T7: work folder, pause, pointer, commit -->
+Only after approval, in an interactive run that can write. Fill the templates; their `<!-- … -->`
+comments are not copied. Times are UTC, `YYYY-MM-DDTHH:MM:SSZ`, read from the system clock.
 
-Not yet written.
+1. `agent-docs/work/<NNN>__<short-name>/work-plan.md` from
+   [`templates/work-plan.md`](./templates/work-plan.md): every key, `feature` only for the feature
+   flow, `linked_feature` only for a bug. Written once, never rewritten.
+2. `…/work-log.md` from [`templates/work-log.md`](./templates/work-log.md): the header and record
+   `001 · start · approved`. Its **Next step.** is the handoff's *Run next*, word for word.
+3. `…/work-status.md` from [`templates/work-status.md`](./templates/work-status.md):
+   `state: active`, `current_point` = the flow's first stage.
+4. **Paused work** (`Q-PAUSE` → Pause): in its `work-status.md` only, set `state: paused` and
+   `paused_by: "<NNN>"` and add `## Pause reason`. Never touch its plan or log.
+5. `agent-docs/work/work_in_progress`: the new `<NNN>` and a newline.
+6. **One commit** of exactly these paths, the paused work's status included,
+   `git commit -- <paths>`: `start: <NNN>__<short-name> work plan`. The guards of
+   [`write-and-commit.md`](../_shared/write-and-commit.md) §3 apply: with `auto_commit: off` in
+   `.claude/sdd-one.local.md`, outside a git repository or during a merge, keep the files and print
+   the command or the reason. A failing hook stops here: report it and print no forward handoff. The
+   self-check below runs **before** this commit.
 
 ## Finish
 
-<!-- T7: self-check list and handoff -->
+Run the structural self-check ([`../_shared/self-check.md`](../_shared/self-check.md)), re-reading the
+files from disk before the commit:
 
-Run the structural self-check ([`../_shared/self-check.md`](../_shared/self-check.md)) on what was
-written, then emit the **stage-handoff block** per [`../_shared/handoff.md`](../_shared/handoff.md).
+1. The plan shown was at most 10 lines.
+2. `work-plan.md` has every required key ([`work.md`](../_shared/work.md) §Structure check) and only
+   confirmed text in `description`.
+3. `work-log.md` holds exactly one record, `001 · start · approved`.
+4. `work-status.md` is `active`, and a paused work has `paused_by` and `## Pause reason`.
+5. `work_in_progress` holds the new number.
+
+Then commit, and emit the **stage-handoff block** per [`../_shared/handoff.md`](../_shared/handoff.md):
+*What I did* names the work folder, the commit and `self-check: 5/5 pass`; *Review* lists the three
+work files; *Run next* is the host's fresh-context command and then the first command. `start` never
+runs that stage itself.
 
 ## Definition of Done
 
 - One work type was chosen by the developer, or nothing was started and `start` said so.
-- A non-interactive run asked nothing and wrote nothing.
+- An approved plan left three work files and the pointer, in one commit unless a guard held it back.
+- Cancel, planning-only and non-interactive runs left the working tree unchanged.
+- A non-interactive run asked nothing.
 
 ## Anti-patterns
 

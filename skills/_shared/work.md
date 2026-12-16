@@ -31,7 +31,8 @@ Run at the start of a flow-aware skill. The order is fixed; each step reads only
    silent (AC-17).
 4. **Validity**, for a matching run only (ADR-0007):
    1. the [structure check](#structure-check) passes;
-   2. `work-plan.md` has no working-tree or staged change against its committed version;
+   2. `work-plan.md` has no working-tree or staged change against its committed version; a plan with
+      no committed version (`auto_commit: off`, or not committed yet) passes;
    3. the committed `work-log.md` is an unchanged prefix of the current file; only records after it
       may be uncommitted.
 
