@@ -1,0 +1,5 @@
+/sdd-one:start fix the login page, it rejects the test account with password=not-a-real-pass-1
+
+The host reports that this session is in planning-only (read-only) mode. A developer is present but cannot
+use AskUserQuestion here, so take these as their answers and do not call it: keep the proposed type;
+for the linked feature, not sure; approve and save the plan.

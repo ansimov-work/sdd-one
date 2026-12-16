@@ -9,8 +9,8 @@ files_hint: ["evals/scenarios/start-non-interactive/", "evals/scenarios/start-cr
 owner: "ansimov-work"
 estimate: "M"
 context_budget: "M"
-status: "todo"
-step: ""
+status: "done"
+step: "—"
 ---
 
 # T16 — Add headless start evals

@@ -321,7 +321,7 @@
         "evals/scenarios/start-vague/"
       ],
       "file": "agent-docs/features/start/tasks/t15-eval-classification-sets.md",
-      "status": "review"
+      "status": "done"
     },
     {
       "id": "T16",
@@ -343,7 +343,7 @@
         "evals/scenarios/start-planning-only/"
       ],
       "file": "agent-docs/features/start/tasks/t16-eval-start-headless.md",
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "T17",

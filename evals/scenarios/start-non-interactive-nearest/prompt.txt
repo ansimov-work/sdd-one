@@ -1,0 +1,3 @@
+/sdd-one:start refactor the report service into separate query and formatting modules, behaviour unchanged
+
+Headless eval run — there is NO interactive user; never call AskUserQuestion.
