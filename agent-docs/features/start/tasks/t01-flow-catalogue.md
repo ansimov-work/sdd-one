@@ -9,8 +9,8 @@ files_hint: ["skills/_shared/flows.md"]
 owner: "ansimov-work"
 estimate: "M"
 context_budget: "M"
-status: "todo"
-step: ""
+status: "done"
+step: "—"
 ---
 
 # T1 — Write the flow catalogue skills/_shared/flows.md

@@ -8,7 +8,7 @@
 
 | # | Task | Layer | Owner | Estimate | Blocked by | Status | Step |
 |---|---|---|---|---|---|---|---|
-| T1 | Write the flow catalogue skills/_shared/flows.md | domain | ansimov-work | M | — | todo | — |
+| T1 | Write the flow catalogue skills/_shared/flows.md | domain | ansimov-work | M | — | done | — |
 | T2 | Write the entry half of skills/_shared/work.md | domain | ansimov-work | M | T1 | todo | — |
 | T3 | Write the record half of work.md + handoff/commit notes | domain | ansimov-work | M | T2 | todo | — |
 | T4 | Add the start skill's work-file templates | app | ansimov-work | S | — | todo | — |
@@ -30,5 +30,3 @@
 | T20 | E2E per flow, record variants, tamper, injection; evals README | tests | ansimov-work | L | T7, T18, T19 | todo | — |
 
 **Total:** 20 tasks, ~12 person-days (S ≈ ¼ day, M ≈ ½ day, L ≈ 1 day).
-
-**Blocked before start of implement:** the `agent-docs/` move step (ADR-0006) — not yet on the roadmap.
