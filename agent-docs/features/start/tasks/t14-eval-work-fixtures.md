@@ -9,8 +9,8 @@ files_hint: ["evals/fixtures/work/", "evals/run.sh", "evals/README.md"]
 owner: "ansimov-work"
 estimate: "M"
 context_budget: "M"
-status: "blocked"
-step: "GATE — real run of one existing eval scenario awaits owner OK"
+status: "done"
+step: "—"
 ---
 
 # T14 — Build shared eval fixtures for work folders and a post-baseline overlay in run.sh
@@ -98,3 +98,5 @@ Internal — no API surface.
 - [ ] The six fixture sets exist and their work files parse per cli.md §6 (YAML frontmatter loads, record headings equal metadata).
 - [ ] run.sh applies `base` and `post-baseline/`; an existing scenario still passes unchanged.
 - [ ] every Hard Rule inlined above still holds
+
+> **Deferred check (owner decision, 2026-12-16):** the real `claude` run of an existing eval scenario was not done for this task; it is covered by the full-suite run before release. `run.sh` was verified with a stand-in `claude` only.
