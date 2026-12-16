@@ -17,7 +17,7 @@
 | T7 | Finish start: plan, approve, run modes, credentials, save, handoff | ports | ansimov-work | L | T3, T4, T6 | done | — |
 | T8 | Flow-aware: specify, clarify, ux-flows, design, sequences, data-model, api, screens | wiring | ansimov-work | M | T1, T3 | done | — |
 | T9 | Flow-aware: tasks, plan-tests, implement, review, ship | wiring | ansimov-work | M | T1, T3 | done | — |
-| T10 | Flow-aware: roadmap, survey, scaffold, interview | wiring | ansimov-work | M | T1, T3 | todo | — |
+| T10 | Flow-aware: roadmap, survey, scaffold, interview | wiring | ansimov-work | M | T1, T3 | done | — |
 | T11 | Flow-aware: fix | wiring | ansimov-work | M | T1, T3 | todo | — |
 | T12 | README «Start here» + CI check against flows.md | docs | ansimov-work | M | T1, T6 | todo | — |
 | T13 | CONTEXT.md work terms | docs | ansimov-work | S | — | done | — |

@@ -43,6 +43,8 @@ Architect / Tech Lead — the same person who fixed the foundation in `survey`.
 
 ## Protocol
 
+Run the [entry check of `work.md`](../_shared/work.md#entry-check) before step 1.
+
 1. **Hard gate.** Both inputs must exist: `agent-docs/architecture-map.md` whose frontmatter says
    `mode: greenfield-bootstrap`, AND `agent-docs/features/_scaffold/tasks.json` parsing as the scaffold
    contract (`slug: "_scaffold"`, `layer: scaffold` tasks with `id`/`title`/`deps`/`dod`/`files_hint`).
@@ -87,6 +89,8 @@ Architect / Tech Lead — the same person who fixed the foundation in `survey`.
    continuing* (the committed skeleton diff + `agent-docs/architecture-map.md`) + *Run next*: `/clear`,
    then `/sdd-one:specify <slug>` — the first real feature, with a real repo to build into.
 
+On a bound run, [record per `work.md`](../_shared/work.md#record-step) after the commits and before the stage-handoff block. This stage is its flow's [terminal stage](../_shared/work.md#terminal-and-pause): the record has no next step, the work becomes `finished`, `work_in_progress` is emptied in the trailing commit, and the handoff's suggestion runs outside this work.
+
 ## Definition of Done
 
 - Every S-task from `agent-docs/features/_scaffold/tasks.json` is materialized (or explicitly dropped
@@ -94,6 +98,7 @@ Architect / Tech Lead — the same person who fixed the foundation in `survey`.
 - The skeleton smoke test is **green**: the project builds, boots, the empty test suite runs, the
   migration tool applies + reverts.
 - The map's machine keys reflect the commands that actually work; the skeleton is committed.
+- Bound run: record + status written per [`work.md`](../_shared/work.md#record-step).
 
 ## Anti-patterns
 

@@ -59,6 +59,8 @@ Never turn a hypothetical failure signal into an observed incident. Keep sources
 
 ## Protocol
 
+Run the [entry check of `work.md`](../_shared/work.md#entry-check) before step 1. On a bound run of a flow's first stage, take the description, as the raw idea, from the work plan and ask only what the plan does not know.
+
 1. **Gather context.** Apply the gates above. Preserve the raw idea verbatim. Classify product /
    feature / technical change. Read supplied material, the existing brief, instructions, and a
    relevant architecture map. Use scoped code reading to answer a named question; do not run a
@@ -102,6 +104,8 @@ Never turn a hypothetical failure signal into an observed incident. Keep sources
    Plan Mode, return the brief in the conversation, without settings, file writes, or a commit. Emit the utility stage-handoff block
    per [`../_shared/handoff.md`](../_shared/handoff.md): **What I did**, **Review**, **Run next**.
 
+On a bound run, [record per `work.md`](../_shared/work.md#record-step) after the commits and before the stage-handoff block. This stage is its flow's [terminal stage](../_shared/work.md#terminal-and-pause): the record has no next step, the work becomes `finished`, `work_in_progress` is emptied in the trailing commit, and the handoff's suggestion runs outside this work. A no-write run writes no record and no stop reason.
+
 ## Verification and Definition of Done
 
 Run the **five-item structural self-check** per
@@ -134,3 +138,5 @@ reframing question, or reason to stop. `specify` consumes the brief using
 
 Worked dialogue and interrupted-run behavior →
 [`references/annotated-pass.md`](references/annotated-pass.md).
+
+- Bound run: record + status written per [`work.md`](../_shared/work.md#record-step).
