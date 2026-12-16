@@ -142,6 +142,17 @@ the `↳ or` inverts), on `full` the `↳ or` line is dropped — per the *Route
   loop-back (you're iterating), optional after a utility.
 - **Format canonical here** — a skill that hand-rolls its own block shape has duplicated the contract.
 
+## Flow-aware handoff
+
+Only for a run bound to a work ([`work.md`](./work.md)). Direct use follows everything above
+unchanged, and the block format is the same in both.
+
+- Record **before** printing the block ([`work.md`](./work.md) §Record step).
+- *Run next* is printed word for word as the record's **Next step.**
+- *What I did* gains one line per trailing commit,
+  `- committed <sha> <stage>: <NNN__short-name> work-log`, and on the terminal stage
+  `- work <NNN__short-name> finished`.
+
 ## Where each skill calls this
 
 Every skill's final protocol step ends with: «emit the **stage-handoff block** per

@@ -57,6 +57,14 @@ protect against a lost session; commits mark a finished, checked document.
 | the whole `tasks/` directory + `tasks.json` | one model rendered twice (`tasks` contract) |
 | a skeleton materialized by `scaffold` | one bootable unit |
 
+A run bound to a work ([`work.md`](./work.md)) has two more indivisible sets, each its own commit
+under the same guards (§3):
+
+| Set | Message |
+|---|---|
+| a new work folder's `work-plan.md`, `work-log.md`, `work-status.md` and `work_in_progress`, plus the `work-status.md` of a work it paused | `start: <NNN__short-name> work plan` |
+| `work-log.md`, `work-status.md` (+ `work_in_progress` on the terminal stage), after the stage's document commits | `<stage>: <NNN__short-name> work-log` |
+
 An **ADR is always its own commit**, separate from `sad.md` / the architecture map that cites it.
 
 **Commands (per document):**

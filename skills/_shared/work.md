@@ -20,9 +20,15 @@ Run at the start of a flow-aware skill. The order is fixed; each step reads only
    `agent-docs/work/<NNN>__<short-name>/work-plan.md`. A missing folder, or fields that cannot be
    read → **direct use** and print the entry note (`unreadable plan`).
 3. **Match:** the skill is a stage of `flow` (the stage → flows index in [`flows.md`](./flows.md))
-   **and**, for a skill that takes a slug, the slug equals `feature`. `fix` in a bug work matches
-   whatever slug it starts from, since triage may change it. No match → **direct use**, with
-   no output, not even the entry note, so an unrelated run stays silent (AC-17).
+   **and**, for a skill that takes a slug, the slug equals `feature`. Three cases have no `feature`
+   to compare with (ADR-0002):
+   - `fix` in a bug work matches whatever slug it starts from, since triage may change it;
+   - `review` in a bug work: the slug equals the settled feature, which is the new slug of the latest
+     **Feature change.** in the work log, or `linked_feature` when there is none;
+   - `interview`: the slug equals the `<short-name>` of the work folder.
+
+   No match → **direct use**, with no output, not even the entry note, so an unrelated run stays
+   silent (AC-17).
 4. **Validity**, for a matching run only (ADR-0007):
    1. the [structure check](#structure-check) passes;
    2. `work-plan.md` has no working-tree or staged change against its committed version;
@@ -107,16 +113,124 @@ Another work's files are never written.
 
 ## Record step
 
-<!-- T3 -->
+A bound stage records **before** it prints its handoff, in this order (ADR-0004, AC-14):
+
+1. structural self-check;
+2. the stage's own document commits;
+3. one `skipped` record per bypassed stage, in `flows.md` order;
+4. the stage's own record;
+5. the [status rewrite](#status-rewrite), and on the terminal stage the pointer is emptied;
+6. the [trailing commit](#commits);
+7. the handoff.
+
+A stage is finished only when its self-check passed. Otherwise it appends **no** record (AC-15).
+
+### Which records
+
+A run is **on track** when the stage is the one the last record's next step names, or the next stage
+in `flows.md` after the last recorded stage (optional ones included). The second case covers a next
+step that names a utility, such as `glossary` after `clarify`. After the `approved` record, the
+flow's first stage is on track.
+
+| Situation | Records appended |
+|---|---|
+| on track | own `finished` |
+| this handoff auto-skips stages by route | `skipped` (`route-auto-skip — <N/A condition>`) per skipped stage, then own |
+| the stage is the skip alternative the last record offered (AC-23) | `skipped` (`developer-choice`) per stage bypassed between the expected stage and this one, then own `finished`; none bypassed → only own |
+| the stage already finished once for this work, such as a re-run or `review` back to `implement` (AC-24) | own `repeat`, which wins over `out-of-order` |
+| none of the above | own `out-of-order`, no back-filled skips |
+
+`approved` is written only by `start`, as record `001`. The finishing stage's record does not repeat
+what its `skipped` records say. No earlier record is ever changed: a correction is a new record.
+
+### Sequence numbers
+
+Re-read `work-log.md` **right before appending** and take `seq` = last `seq` + 1; no gaps. After a
+git merge conflict keep both sides' records byte for byte in `at` order. A repeated `seq` is valid
+only across such a merge (different `at`); records are never renumbered, and the next one continues
+from the highest.
+
+### Record layout
+
+Append at the end of the log:
+
+````markdown
+### <seq> · <stage> · <kind>
+
+- seq: <seq>
+- at: <utc, YYYY-MM-DDTHH:MM:SSZ>
+- stage: <stage>
+- kind: <kind>
+- commits:
+  - `<short-sha>` <commit message>
+- skip_reason: route-auto-skip — <N/A condition> | developer-choice
+
+**Summary.** <one short paragraph>
+
+**Files.**
+- `<path>`
+
+**Decisions / open items.** <text, or "none">
+
+**Feature change.** <old slug or none> → <new slug or none> — <reason>
+
+**Next step.**
+```
+<the handoff's Run next, word for word, including any ↳ or line>
+```
+````
+
+| Field | Rule |
+|---|---|
+| heading | equals the metadata values |
+| `commits` | the stage's document commits, never the trailing one (it does not exist yet). A `skipped` record has `- commits: []` |
+| `skip_reason` | only on a `skipped` record, and required there |
+| **Files.** | `- none` when there are none, always so for `skipped` |
+| **Decisions / open items.** | optional |
+| **Feature change.** | only on a `fix` record in a bug work, when triage changed the link |
+| **Next step.** | on every record except the terminal stage's, where the section is omitted. A `skipped` record carries the same text as the own record that follows it |
 
 ## Status rewrite
 
-<!-- T3 -->
+`work-status.md` is rewritten by each recording stage, never appended to.
+
+| Key / section | Rule |
+|---|---|
+| `state` | `active` · `paused` · `finished` |
+| `current_point` | a stage name: the stage the next step names, or the next stage in `flows.md` when it names a utility; the terminal stage when `finished` |
+| `paused_by` | present only when `paused` |
+| `## Running summary` | the work so far; the final summary when `finished` |
+| `## Stop reason` | only after a stopped stage; the next recording stage removes it |
+| `## Pause reason` | present only when `paused` |
+
+**Stopped stage** (self-check failed, or writing refused; AC-15): no record. Where writing is
+permitted, set `current_point` to this stage and add `## Stop reason`, uncommitted. Where writing is
+refused, change nothing.
+
+**Pointer and state.** The pointer wins. A status that says `active` while the pointer names another
+work or nothing (a branch switch, a hand re-activation) is tolerated: no run repairs another work's
+status.
 
 ## Terminal and pause
 
-<!-- T3 -->
+When the **terminal stage** of the flow records (`flows.md`; one-step flows included): omit
+**Next step.**, set `state` to `finished` with the final summary, and empty `work_in_progress`. The
+handoff's suggestion then runs outside this work.
+
+Only `start` pauses a work and writes `paused`, `paused_by` and `## Pause reason`. A paused work
+records nothing until the pointer names it again.
 
 ## Commits
 
-<!-- T3 -->
+One trailing commit per recording stage, after its document commits (ADR-0004):
+
+- message: `<stage>: <NNN__short-name> work-log`
+- paths, as one indivisible set: `work-log.md`, `work-status.md`, plus `work_in_progress` on the
+  terminal stage
+
+The guards of [`write-and-commit.md`](./write-and-commit.md) §3 apply unchanged. A stopped stage
+makes no commit; its `## Stop reason` rides in the next trailing commit.
+
+**One work, its own writers.** Append only into the work the pointer names at write time; no other
+work's files are touched (AC-18). The record step never writes `agent-docs/roadmap.md`,
+`tasks.json` or `tasks/tracker.md`: their owning skills stay the only writers (AC-16).
