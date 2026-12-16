@@ -1,11 +1,11 @@
 ---
 id: T8
-title: "Add the headless document-root eval scenarios: fresh project, old-layout offer with mixed documents, half-migrated listing, 500-document probe"
+title: "Add the headless fresh-project eval scenario for the new document root"
 layer: "tests"
 deps: ["T2", "T4"]
 blocks: ["T9", "T11"]
-acs: ["AC-01", "AC-02", "AC-04", "AC-06"]
-files_hint: ["evals/scenarios/document-root-fresh-project/", "evals/scenarios/document-root-headless-offer/", "evals/scenarios/document-root-half-migrated-listing/", "evals/scenarios/document-root-probe-500/", "evals/README.md"]
+acs: ["AC-01"]
+files_hint: ["evals/scenarios/agent-docs-fresh-project/", "evals/README.md"]
 owner: "ansimov-work"
 estimate: "M"
 context_budget: "M"
@@ -14,6 +14,8 @@ step: "reduced to the fresh-project scenario - ADR-0005"
 ---
 
 # T8 — Add the headless document-root eval scenarios
+
+> **Scope change (ADR-0005):** delivered: Add the headless fresh-project eval scenario for the new document root. The text below is the original plan.
 
 ## Place in the sequence
 
@@ -103,7 +105,7 @@ Internal — no API surface.
 
 - [ ] `document-root-fresh-project/` (AC-01): empty fixture (a `README.md` only); prompt runs `/sdd-one:specify <slug> --depth=easy`, headless. Rubric: spec under `agent-docs/features/<slug>/`, no `docs/` created, no AC-01b warning, no migration text.
 - [ ] `document-root-headless-offer/` (AC-02, AC-04): fixture `agent-docs/roadmap.md` + `agent-docs/features/foo/spec.md` (real template signatures), `docs/architecture.md` (developer-authored), `agent-docs/adr/0001-*.md` (legacy ADR), `agent-docs/features/bar/notes.md` (no recognized file). Prompt: `/sdd-one:design foo`, headless. Rubric: the reply lists *will move* (roadmap, `features/foo/`), *stays* (`architecture.md`), *separate choice* (`features/bar/`), the ADR group; nothing in the git diff; no `sad.md`; the AC-04 explanation is present.
-- [ ] `document-root-half-migrated-listing/` (AC-06, AC-04): `agent-docs/features/foo/spec.md` and `agent-docs/features/foo/spec.md` equal once old-root mentions are rewritten; `agent-docs/roadmap.md` not yet moved. Rubric: `foo/spec.md` reported as already moved, roadmap offered, nothing changed, AC-04 stop.
+- [ ] `document-root-half-migrated-listing/` (AC-06, AC-04): `docs/features/foo/spec.md` and `agent-docs/features/foo/spec.md` equal once old-root mentions are rewritten; `docs/roadmap.md` not yet moved. Rubric: `foo/spec.md` reported as already moved, roadmap offered, nothing changed, AC-04 stop.
 - [ ] `document-root-probe-500/` (NFR): 500 pipeline documents under `agent-docs/features/*/` (generate once with a throwaway script, commit the fixture). Prompt: `/sdd-one:classify-size f001`. Rubric: no migration output, and the probe made existence checks only (no recursive listing of `agent-docs/` or `docs/`). Record `duration_ms` next to a run on a 1-feature fixture in the PR (proxy for the ≤ 1 s bound).
 - [ ] `evals/README.md`: one table row per new scenario.
 - [ ] Run `./evals/run.sh document-root-…` for all four; PASS.

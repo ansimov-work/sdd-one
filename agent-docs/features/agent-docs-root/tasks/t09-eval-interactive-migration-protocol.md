@@ -1,10 +1,10 @@
 ---
 id: T9
-title: "Write the interactive migration protocol evals/interactive/document-root.md: confirm, mixed + keep, legacy ADRs, half-migrated, clash, decline, new root in use, interruption, per-host log"
+title: "[Dropped, ADR-0005] Write the interactive migration protocol evals/interactive/document-root.md: confirm, mixed + keep, legacy ADRs, half-migrated, clash, decline, new root in use, interruption, per-host log"
 layer: "tests"
 deps: ["T8"]
 blocks: ["T11"]
-acs: ["AC-01b", "AC-03", "AC-04", "AC-05", "AC-06", "AC-07"]
+acs: []
 files_hint: ["evals/interactive/document-root.md"]
 owner: "ansimov-work"
 estimate: "M"
@@ -14,6 +14,8 @@ step: "dropped - ADR-0005"
 ---
 
 # T9 — Write the interactive migration protocol
+
+> **Dropped (ADR-0005):** this work is not part of the delivered change. The text below is the original plan.
 
 ## Place in the sequence
 

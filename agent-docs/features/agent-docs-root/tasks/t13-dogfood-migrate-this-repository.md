@@ -1,6 +1,6 @@
 ---
 id: T13
-title: "Move this repository's pipeline documents to agent-docs/ by running the real migration, acknowledge the untracked handoff file, and verify every link"
+title: "Move this repository's pipeline documents to agent-docs/ by hand and verify every link"
 layer: "docs"
 deps: ["T11", "T12"]
 blocks: []
@@ -14,6 +14,8 @@ step: "COMMIT"
 ---
 
 # T13 — Move this repository's own pipeline documents
+
+> **Scope change (ADR-0005):** delivered: Move this repository's pipeline documents to agent-docs/ by hand and verify every link. The text below is the original plan.
 
 ## Place in the sequence
 

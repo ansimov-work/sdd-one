@@ -13,9 +13,12 @@ target_surfaces: [cli]
 > (detection at stage entry, the offer, the move, `kept-in-place.md`) was dropped. What remains of this SAD: the
 > `docs/` → `agent-docs/` rename in skills, agents, evals and README, the validator check, the version bump and this
 > repository's own move. §4 strategic choices 1–4, the §6 entry flow and the sections on the contract describe the
-> dropped design (ADR-0001 to 0004, Superseded) and are kept as the record.
+> dropped design (ADR-0001 to 0004, Superseded) and are kept as the record. So are the migration parts of
+> §1, §2, §3, §4, §7, §8, §10, §11 and §12; each of those sections carries a note.
 
 ## 1. Introduction and goals
+
+> **Dropped (ADR-0005):** delivered: the rename, the validator check, 4.0.0 and this repository's move. Quality goals 1 and 2 and the detection, offer and migration text below are not.
 
 **Intent.** Every sdd-one stage writes and reads its pipeline documents under one document root,
 `agent-docs/`, kept apart from the developer's own documentation under `docs/` (ADR-0006 of
@@ -57,6 +60,8 @@ references outside the document root, and anything belonging to `start`.
 - The old root also holds developer-authored documents that the plugin itself names: `docs/architecture.md`, which `survey` reads and never overwrites (`skills/survey/SKILL.md:34`), and the `.pen` library path that `design-system` records in `pen_file` (example `docs/design/library.pen`).
 - Maintainer tooling: `scripts/validate_plugin.py` runs in CI (`.github/workflows/validate.yml`) and already checks frontmatter, links, the skill-count literal and the invocation form. Evals run through `evals/run.sh` (`claude -p` plus an LLM judge over `fixture/` + `prompt.txt` + `rubric.md`), on Claude Code only.
 
+> **Dropped (ADR-0005):** the detection, migration-commit and file-move authorization rules below do not apply.
+
 **Organisational.**
 - One owner (ansimov-work), with no deadline or effort budget quoted. Size XS, route quick, chosen by the owner down from the roadmap's L; the spec's scope is unchanged by that choice (spec §1).
 - Roadmap step 0: `start`'s implement (roadmap step 1) is blocked until this step ships (ADR-0006, `start` SAD §11).
@@ -71,6 +76,8 @@ references outside the document root, and anything belonging to `start`.
 - The one authorization rule: files move only after the developer's explicit yes in the current run, and no unattended path moves anything (spec §6.1, AC-04).
 
 ## 3. Context and scope
+
+> **Dropped (ADR-0005):** stages neither detect the old layout nor offer to move it; a developer moves documents by hand (README «Upgrading to 4.0»).
 
 A developer runs any sdd-one stage inside their AI coding host, in their own project. The stage reads
 and writes pipeline documents under `agent-docs/`. If it finds them only under `docs/`, written by an
@@ -158,8 +165,10 @@ migration offer, the summary and the `kept-in-place.md` format as `contracts/cli
 
 **Inline tactical decisions (below the gate):**
 
+> **Dropped (ADR-0005):** the dogfood-by-migration decision, and the allowlist entries for `document-root.md` and its fixtures. The delivered allowlist is the validator itself and the README's upgrade section; this repository was moved by hand.
+
 - **One switch, no dual-root read path.** Every plugin path names `agent-docs/`; only the contract, its eval fixtures and the README's upgrade section name `docs/` as the old root (ADR-0006 of `start`, spec §3).
-- **The validator checks the catalogue's paths, not every `docs/`.** A new check in `scripts/validate_plugin.py` fails on an old-root path that names a catalogue location (`agent-docs/roadmap.md`, `agent-docs/idea-brief.md`, `agent-docs/architecture-map.md`, `agent-docs/design-system.md`, `agent-docs/adr/`, `agent-docs/features/`) or the bare root, in skills, agents, evals, scripts and the README. Other `docs/<name>` paths are references to developer-authored documents and pass. An explicit path allowlist names the files that must name the old root: `skills/_shared/document-root.md`, the `evals/scenarios/document-root-*` fixtures, the README's upgrade section and `scripts/validate_plugin.py` itself (§1 override). This is reversible in hours and stays maintainer-side, so it is inline.
+- **The validator checks the catalogue's paths, not every `docs/`.** A new check in `scripts/validate_plugin.py` fails on an old-root path that names a catalogue location (`docs/roadmap.md`, `docs/idea-brief.md`, `docs/architecture-map.md`, `docs/design-system.md`, `docs/adr/`, `docs/features/`) or the bare root, in skills, agents, evals, scripts and the README. Other `docs/<name>` paths are references to developer-authored documents and pass. An explicit path allowlist names the files that must name the old root: `skills/_shared/document-root.md`, the `evals/scenarios/document-root-*` fixtures, the README's upgrade section and `scripts/validate_plugin.py` itself (§1 override). This is reversible in hours and stays maintainer-side, so it is inline.
 - **This repository moves by running the real migration** (dogfood): the last implement task runs a stage on this repo after the contract exists, which also exercises AC-01b on the untracked `agent-docs/copilot-integration-handoff.md`.
 - **Version 4.0.0** in every manifest that carries the version (spec §1 owner default: major bump).
 
@@ -312,6 +321,8 @@ sequenceDiagram
 
 ## 7. Deployment view
 
+> **Dropped (ADR-0005):** no detection probe or migration ships, so their monitoring and scaling notes do not apply. AC-01 has no separate flow: a stage writes straight under `agent-docs/`.
+
 Nothing new is deployed. The change ships inside the existing plugin through the existing channels
 (the plugin manifests, `install.sh` / `install.cmd`, and the Copilot bundle that
 `scripts/build_copilot_bundle.sh` rebuilds), which already copy every file under `skills/` and
@@ -329,10 +340,12 @@ at the first stage run after the upgrade.
 
 ## 8. Crosscutting concepts
 
+> **Dropped (ADR-0005):** only the language convention applies; the rest of this table describes the migration.
+
 | Concept | Convention | Where defined |
 |---|---|---|
 | Recognition catalogue | Location → template signature (frontmatter keys + H1): `roadmap.md` (`status: living`, `# Roadmap —`), `idea-brief.md` (`depth:`, `# Idea brief —`), `architecture-map.md` (`reflects_commit:`), `design-system.md` (`tool:` + `pen_file:`), `features/<slug>/` (whole folder once it holds one recognized file, e.g. `spec.md` with `feature_size:` and `# Spec —`, `.size`, `.route`), `features/_scaffold/`. A `docs/work/` folder is not in the catalogue: no earlier version wrote one. Unmatched items at a known location are separate choices. A template that changes its signature updates its row in the same change | ADR-0002, `document-root.md` |
-| Legacy ADRs | Every file under `agent-docs/adr/` is offered as one grouped choice: move all, keep all, or choose per file | ADR-0002 |
+| Legacy ADRs | Every file under `docs/adr/` is offered as one grouped choice: move all, keep all, or choose per file | ADR-0002 |
 | Stays where it is | Repo-root `CONTEXT.md` (not under the root); developer-authored documents such as `docs/architecture.md`; the `.pen` library named in `pen_file` (a design-tool file, not a pipeline document; the moved `design-system.md` keeps its repo-relative path) | spec §1, glossary |
 | Detection probe | Existence checks on the catalogue locations, minus `kept-in-place.md` items; no probe hit means no further migration work and no output. Separately, a stage about to write lists the top level of `agent-docs/` for AC-01b, skipping catalogue names and acknowledged entries | ADR-0001, ADR-0003 |
 | Authorization | Files move only on a yes to the offer in the current run; a decline, a non-interactive run, or a host where nobody can answer means nothing moves and the stage stops with the AC-04 explanation | spec §6.1, AC-04, `tool-adapters.md` |
@@ -357,9 +370,11 @@ at the first stage run after the upgrade.
 | 0004 | Preflight, rewrite, then move, so a re-run finishes an interrupted migration | Superseded by 0005 | §4 |
 | 0005 | No migration: existing projects move their documents by hand | Accepted | §4 |
 
-ADR files live under `agent-docs/features/agent-docs-root/adr/NNNN-<title>.md` (they move to `agent-docs/features/agent-docs-root/adr/` when this step migrates the repository).
+ADR files live under `agent-docs/features/agent-docs-root/adr/NNNN-<title>.md` (under `docs/` until this step moved the repository).
 
 ## 10. Quality requirements
+
+> **Dropped (ADR-0005):** QG-1, QG-2 and the detection and host-coverage parts of QG-3 are not delivered. The leftover check and its self-test remain.
 
 **QG-1. The migration is safe**
 - **When:** a stage meets a project with pipeline documents under the old root, mixed with developer-authored documents. The developer confirms, declines or cannot answer, or a destination clashes, or the run is interrupted.
@@ -377,6 +392,8 @@ ADR files live under `agent-docs/features/agent-docs-root/adr/NNNN-<title>.md` (
 - **How verify:** "plugin validator run in CI" (spec §6), including a seeded-leftover test that must fail; the "timed eval run" on the 500-document fixture, compared with the same stage on a new-layout fixture; the "per-host eval run before release" — `evals/run.sh` on Claude Code, and the same scenario prompts run on the other four hosts, judged with the same rubrics and logged in the release notes.
 
 ## 11. Risks and technical debt
+
+> **Dropped (ADR-0005):** risks about the migration, detection and recognition no longer apply. The rename-misses-a-path risk remains.
 
 | Risk / debt | Severity | Mitigation | Owner |
 |---|---|---|---|
@@ -398,6 +415,8 @@ Spec §8 open questions resolved by this SAD: OQ1 → ADR-0002.
 - Host coverage outside Claude Code is a manual, logged run, not an automated eval.
 
 ## 12. Glossary
+
+> **Dropped (ADR-0005):** developer-authored document remains; recognition catalogue, template signature, kept-in-place list and migration describe the dropped design.
 
 | Term | Meaning |
 |---|---|

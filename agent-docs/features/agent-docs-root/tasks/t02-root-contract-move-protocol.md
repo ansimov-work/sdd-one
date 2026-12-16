@@ -1,10 +1,10 @@
 ---
 id: T2
-title: "Write the move half of skills/_shared/document-root.md: preflight, rewrite, git mv + re-stage, prune, AC-06 identity, clash stop, summary and outside-root scan"
+title: "[Dropped, ADR-0005] Write the move half of skills/_shared/document-root.md: preflight, rewrite, git mv + re-stage, prune, AC-06 identity, clash stop, summary and outside-root scan"
 layer: "domain"
 deps: ["T1"]
 blocks: ["T8", "T10"]
-acs: ["AC-03", "AC-06", "AC-07"]
+acs: []
 files_hint: ["skills/_shared/document-root.md"]
 owner: "ansimov-work"
 estimate: "M"
@@ -14,6 +14,8 @@ step: "superseded by ADR-0005 (migration dropped)"
 ---
 
 # T2 — Write the move half of `skills/_shared/document-root.md`
+
+> **Dropped (ADR-0005):** this work is not part of the delivered change. The text below is the original plan.
 
 ## Place in the sequence
 

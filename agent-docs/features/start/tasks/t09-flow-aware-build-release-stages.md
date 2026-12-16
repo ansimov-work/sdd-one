@@ -33,7 +33,7 @@ This task wires the five stages that own trackers (`tasks`, `implement`, `ship`)
 
 ## Inlined context
 
-> - One writer per tracker: the roadmap status (`agent-docs/roadmap.md`, today `agent-docs/roadmap.md`) (`specify` / `implement` / `ship`), `tasks.json` + `tasks/tracker.md` (`implement`) — spec AC-16 keeps the work log out of them.
+> - One writer per tracker: the roadmap status (`agent-docs/roadmap.md`, formerly `docs/roadmap.md`) (`specify` / `implement` / `ship`), `tasks.json` + `tasks/tracker.md` (`implement`) — spec AC-16 keeps the work log out of them.
 >
 > — `sad.md §2, Conventions, verbatim` · full text: [sad.md](../sad.md)
 

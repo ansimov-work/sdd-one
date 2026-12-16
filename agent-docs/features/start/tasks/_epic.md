@@ -13,7 +13,7 @@ Ship one way into sdd-one: `start` classifies a piece of work into one of seven 
 
 ## External prerequisite (blocks implement)
 
-The pipeline document root moves to `agent-docs/` in **its own roadmap step**, which must ship before this feature's implement (ADR-0006, SAD §11 risk «High»). **That step is not on `agent-docs/roadmap.md` yet.** Every work-file path in these tasks is under `agent-docs/`.
+The pipeline document root moves to `agent-docs/` in **its own roadmap step**, which must ship before this feature's implement (ADR-0006, SAD §11 risk «High»). That step is roadmap step 0 (`agent-docs/roadmap.md`). Every work-file path in these tasks is under `agent-docs/`.
 
 ## Task map
 

@@ -80,7 +80,7 @@ Internal — no API surface.
 | Case | Behaviour |
 |---|---|
 | README example output (`What I did — wrote agent-docs/features/…`) | Renamed — it shows what the new version prints |
-| README troubleshooting row «the folder under `agent-docs/features/`» | Renamed to `agent-docs/features/` |
+| README troubleshooting row «the folder under `docs/features/`» | Renamed to `agent-docs/features/` |
 | `pen_file` path mentioned in `pen-keeper.md` | Unchanged — not a pipeline document |
 
 ## Definition of Done

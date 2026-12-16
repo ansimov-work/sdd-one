@@ -1,10 +1,10 @@
 ---
 id: T3
-title: "Add the «migration happened → commit nothing» guard to write-and-commit.md and the migration line to handoff.md, and move handoff.md to agent-docs/ paths"
+title: "[Dropped, ADR-0005] Add the «migration happened → commit nothing» guard to write-and-commit.md and the migration line to handoff.md, and move handoff.md to agent-docs/ paths"
 layer: "domain"
 deps: ["T1"]
 blocks: ["T11"]
-acs: ["AC-03"]
+acs: []
 files_hint: ["skills/_shared/write-and-commit.md", "skills/_shared/handoff.md"]
 owner: "ansimov-work"
 estimate: "S"
@@ -14,6 +14,8 @@ step: "superseded by ADR-0005 (migration dropped)"
 ---
 
 # T3 — Add the commit guard and the handoff migration line
+
+> **Dropped (ADR-0005):** this work is not part of the delivered change. The text below is the original plan.
 
 ## Place in the sequence
 

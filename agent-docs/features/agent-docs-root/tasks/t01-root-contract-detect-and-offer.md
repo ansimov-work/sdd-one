@@ -1,10 +1,10 @@
 ---
 id: T1
-title: "Write the detection half of skills/_shared/document-root.md: probe, recognition catalogue, legacy-ADR choice, offer, unattended stop, AC-01b check, kept-in-place.md format"
+title: "[Dropped, ADR-0005] Write the detection half of skills/_shared/document-root.md: probe, recognition catalogue, legacy-ADR choice, offer, unattended stop, AC-01b check, kept-in-place.md format"
 layer: "domain"
 deps: []
 blocks: ["T2", "T3", "T4", "T5", "T6"]
-acs: ["AC-01b", "AC-02", "AC-04", "AC-05"]
+acs: []
 files_hint: ["skills/_shared/document-root.md"]
 owner: "ansimov-work"
 estimate: "M"
@@ -14,6 +14,8 @@ step: "superseded by ADR-0005 (migration dropped)"
 ---
 
 # T1 — Write the detection half of `skills/_shared/document-root.md`
+
+> **Dropped (ADR-0005):** this work is not part of the delivered change. The text below is the original plan.
 
 ## Place in the sequence
 

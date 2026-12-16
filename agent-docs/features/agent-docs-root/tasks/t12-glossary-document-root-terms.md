@@ -1,10 +1,10 @@
 ---
 id: T12
-title: "Add the four document-root terms to CONTEXT.md: developer-authored document, recognition catalogue, template signature, kept-in-place list"
+title: "[Dropped, ADR-0005] Add the four document-root terms to CONTEXT.md: developer-authored document, recognition catalogue, template signature, kept-in-place list"
 layer: "docs"
 deps: []
 blocks: ["T13"]
-acs: ["AC-05"]
+acs: []
 files_hint: ["CONTEXT.md"]
 owner: "ansimov-work"
 estimate: "S"
@@ -14,6 +14,8 @@ step: "superseded by ADR-0005 (migration dropped)"
 ---
 
 # T12 — Add the document-root terms to `CONTEXT.md`
+
+> **Dropped (ADR-0005):** this work is not part of the delivered change. The text below is the original plan.
 
 ## Place in the sequence
 

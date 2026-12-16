@@ -60,12 +60,12 @@ disagree, these win for every downstream stage):
 
 **Organisational.**
 - One owner (ansimov-work) who is also the main user; no external deadline and no effort budget quoted (spec §1). Size XL on the full route (`agent-docs/features/start/.size`, `.route`).
-- Roadmap step 1 of 6, plus a new step that moves the document root to `agent-docs/` and must ship first (ADR-0006); steps 2–6 (task flow, refactor, spike, per-flow adaptation, `resume`) build on the work folder, work log and work status introduced here (`agent-docs/roadmap.md` dependency graph — `agent-docs/roadmap.md` after ADR-0006).
+- Roadmap step 1 of 6, plus a new step that moves the document root to `agent-docs/` and must ship first (ADR-0006); steps 2–6 (task flow, refactor, spike, per-flow adaptation, `resume`) build on the work folder, work log and work status introduced here (`docs/roadmap.md` dependency graph — `agent-docs/roadmap.md` after ADR-0006).
 
 **Conventions.**
 - Shared contracts live once in `skills/_shared/` and each skill keeps a one-line pointer: `handoff.md` (the stage-handoff block, mandatory `/clear` on a forward handoff), `write-and-commit.md` (write as you go, one commit per document after the self-check, `git commit -- <paths>`, `auto_commit` guard), `self-check.md`, `ask-style.md`, `tool-adapters.md`, `size-matrix.md` (routes).
 - English-only pipeline documents; template comments are never copied into output (`write-and-commit.md` §5).
-- One writer per tracker: the roadmap status (`agent-docs/roadmap.md`, today `agent-docs/roadmap.md`) (`specify` / `implement` / `ship`), `tasks.json` + `tasks/tracker.md` (`implement`) — spec AC-16 keeps the work log out of them.
+- One writer per tracker: the roadmap status (`agent-docs/roadmap.md`, formerly `docs/roadmap.md`) (`specify` / `implement` / `ship`), `tasks.json` + `tasks/tracker.md` (`implement`) — spec AC-16 keeps the work log out of them.
 - Settings are changed only by `config` (`skills/_shared/settings-file.md`).
 
 **Regulatory / external.**
@@ -794,7 +794,7 @@ developer's repository, created at run time.
 | 0007 | Detect hand-edited work files by structure and git checks | Accepted | §4 |
 | 0008 | Keep one flow catalogue in skills/_shared/flows.md | Accepted | §4 |
 
-ADR files live under `agent-docs/features/start/adr/NNNN-<title>.md` (moving to `agent-docs/features/start/adr/` with ADR-0006).
+ADR files live under `agent-docs/features/start/adr/NNNN-<title>.md` (under `docs/` before ADR-0006).
 
 ## 10. Quality requirements
 
@@ -817,7 +817,7 @@ ADR files live under `agent-docs/features/start/adr/NNNN-<title>.md` (moving to 
 
 | Risk / debt | Severity | Mitigation | Owner |
 |---|---|---|---|
-| `start`'s implement is blocked by the separate `agent-docs/` rename step (ADR-0006) | High | Add the step to `agent-docs/roadmap.md` (today `agent-docs/roadmap.md`) before `tasks`; sequence it first in the execution path | ansimov-work |
+| `start`'s implement is blocked by the separate `agent-docs/` rename step (ADR-0006) | High | Add the step to `agent-docs/roadmap.md` (formerly `docs/roadmap.md`) before `tasks`; sequence it first in the execution path | ansimov-work |
 | Models drift from the record format across 18 skills (ADR-0003) | Medium | Per-skill flow-aware eval pairs (AC-20); structural self-check item in each flow-aware skill; ADR-0007 checks catch broken structure at the next stage | ansimov-work |
 | Two branches each start a work and mint the same `NNN` (ADR-0001) | Medium | `start` reads the highest number in the working tree; after a merge collision the later folder is renamed to the next free number in a dedicated commit; single-owner repos rarely hit it | ansimov-work |
 | A paused work cannot be re-activated until `resume` ships (ADR-0002) | Medium | README documents writing the id back into `work_in_progress` by hand; `resume` (roadmap step 6) replaces it | ansimov-work |

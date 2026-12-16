@@ -2,6 +2,8 @@
 
 > **Spec:** [spec.md](../spec.md) · **Design:** [sad.md](../sad.md) · **Data model:** none (no schema) · **API:** none — surface `cli`; no `contracts/cli.md` was produced on route `quick`, so the offer / summary / `kept-in-place.md` wording is defined in `skills/_shared/document-root.md` (T1, T2) · **ADRs:** [adr/](../adr/)
 
+> **Scope change (ADR-0005):** the migration was dropped. Delivered: the rename (T4–T7), the fresh-project eval (T8), README, agents and 4.0.0 (T10), the validator check (T11) and this repository's move by hand (T13). T1–T3, T9 and T12 are dropped. The plan below is the original one.
+
 ## Goal
 
 Every pipeline document lives under one root, `agent-docs/`, separate from the developer's own `docs/`. A project started on an earlier version keeps working: the first stage it runs offers to move the pipeline documents, moves them all or none after a yes, and never touches what the developer wrote. The validator stops the rename from regressing, and sdd-one itself moves too (spec §2 Goals 1–3, US-06).

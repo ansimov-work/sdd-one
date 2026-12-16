@@ -3,71 +3,62 @@
   "tasks": [
     {
       "id": "T1",
-      "title": "Write the detection half of skills/_shared/document-root.md: probe, recognition catalogue, legacy-ADR choice, offer, unattended stop, AC-01b check, kept-in-place.md format",
+      "title": "[Dropped, ADR-0005] Write the detection half of skills/_shared/document-root.md: probe, recognition catalogue, legacy-ADR choice, offer, unattended stop, AC-01b check, kept-in-place.md format",
       "layer": "domain",
       "deps": [],
-      "acs": [
-        "AC-01b",
-        "AC-02",
-        "AC-04",
-        "AC-05"
-      ],
+      "acs": [],
       "dod": "skills/_shared/document-root.md holds the probe, recognition catalogue (keys matching the current templates), legacy-ADR choice, offer, AC-04 stop, AC-01b check, kept-in-place.md format and the entry pointer line, and validate_plugin.py passes.",
       "files_hint": [
         "skills/_shared/document-root.md"
       ],
       "file": "agent-docs/features/agent-docs-root/tasks/t01-root-contract-detect-and-offer.md",
-      "status": "done"
+      "status": "done",
+      "dropped": "ADR-0005"
     },
     {
       "id": "T2",
-      "title": "Write the move half of skills/_shared/document-root.md: preflight, rewrite, git mv + re-stage, prune, AC-06 identity, clash stop, summary and outside-root scan",
+      "title": "[Dropped, ADR-0005] Write the move half of skills/_shared/document-root.md: preflight, rewrite, git mv + re-stage, prune, AC-06 identity, clash stop, summary and outside-root scan",
       "layer": "domain",
       "deps": [
         "T1"
       ],
-      "acs": [
-        "AC-03",
-        "AC-06",
-        "AC-07"
-      ],
+      "acs": [],
       "dod": "skills/_shared/document-root.md §Move protocol defines preflight, rewrite, git mv + re-stage, removal of identical copies, prune, record and summary, plus the identity and error rules, covering every AC-03/AC-06/AC-07 clause, and validate_plugin.py passes.",
       "files_hint": [
         "skills/_shared/document-root.md"
       ],
       "file": "agent-docs/features/agent-docs-root/tasks/t02-root-contract-move-protocol.md",
-      "status": "done"
+      "status": "done",
+      "dropped": "ADR-0005"
     },
     {
       "id": "T3",
-      "title": "Add the «migration happened → commit nothing» guard to write-and-commit.md and the migration line to handoff.md, and move handoff.md to agent-docs/ paths",
+      "title": "[Dropped, ADR-0005] Add the «migration happened → commit nothing» guard to write-and-commit.md and the migration line to handoff.md, and move handoff.md to agent-docs/ paths",
       "layer": "domain",
       "deps": [
         "T1"
       ],
-      "acs": [
-        "AC-03"
-      ],
+      "acs": [],
       "dod": "write-and-commit.md §3 has the «migration happened → commit nothing» guard row, handoff.md has the migration rule, handoff.md names no old-root pipeline path, and validate_plugin.py passes.",
       "files_hint": [
         "skills/_shared/write-and-commit.md",
         "skills/_shared/handoff.md"
       ],
       "file": "agent-docs/features/agent-docs-root/tasks/t03-commit-guard-and-handoff-note.md",
-      "status": "done"
+      "status": "done",
+      "dropped": "ADR-0005"
     },
     {
       "id": "T4",
-      "title": "Add the document-root entry pointer and move pipeline paths to agent-docs/ in the remaining _shared files and roadmap, survey, scaffold, interview, specify, clarify, glossary, classify-size",
+      "title": "Move pipeline paths to agent-docs/ in the remaining _shared files and roadmap, survey, scaffold, interview, specify, clarify, glossary, classify-size",
       "layer": "wiring",
       "deps": [
         "T1"
       ],
       "acs": [
-        "AC-01",
-        "AC-02"
+        "AC-01"
       ],
-      "dod": "The 8 entry/spec skills carry the document-root pointer before their gate, the grep for old-root catalogue paths over T4's files is empty, and validate_plugin.py passes.",
+      "dod": "The grep for old-root catalogue paths over T4's files is empty and validate_plugin.py passes.",
       "files_hint": [
         "skills/_shared/size-matrix.md",
         "skills/_shared/diagram-presentation.md",
@@ -88,16 +79,15 @@
     },
     {
       "id": "T5",
-      "title": "Add the document-root entry pointer and move pipeline paths to agent-docs/ in design, sequences, data-model, api, screens, ux-flows, design-system, decide-adr",
+      "title": "Move pipeline paths to agent-docs/ in design, sequences, data-model, api, screens, ux-flows, design-system, decide-adr",
       "layer": "wiring",
       "deps": [
         "T1"
       ],
       "acs": [
-        "AC-01",
-        "AC-02"
+        "AC-01"
       ],
-      "dod": "The 8 design-side skills carry the document-root pointer before their gate, the grep for old-root catalogue paths over T5's files is empty, and validate_plugin.py passes.",
+      "dod": "The grep for old-root catalogue paths over T5's files is empty and validate_plugin.py passes.",
       "files_hint": [
         "skills/design/",
         "skills/sequences/",
@@ -113,16 +103,15 @@
     },
     {
       "id": "T6",
-      "title": "Add the document-root entry pointer and move pipeline paths to agent-docs/ in tasks, plan-tests, implement, review, ship, fix",
+      "title": "Move pipeline paths to agent-docs/ in tasks, plan-tests, implement, review, ship, fix",
       "layer": "wiring",
       "deps": [
         "T1"
       ],
       "acs": [
-        "AC-01",
-        "AC-02"
+        "AC-01"
       ],
-      "dod": "The 6 build/release skills carry the document-root pointer before their gate, the grep for old-root catalogue paths over T6's files is empty, and validate_plugin.py passes.",
+      "dod": "The grep for old-root catalogue paths over T6's files is empty and validate_plugin.py passes.",
       "files_hint": [
         "skills/tasks/",
         "skills/plan-tests/",
@@ -169,24 +158,18 @@
     },
     {
       "id": "T8",
-      "title": "Add the headless document-root eval scenarios: fresh project, old-layout offer with mixed documents, half-migrated listing, 500-document probe",
+      "title": "Add the headless fresh-project eval scenario for the new document root",
       "layer": "tests",
       "deps": [
         "T2",
         "T4"
       ],
       "acs": [
-        "AC-01",
-        "AC-02",
-        "AC-04",
-        "AC-06"
+        "AC-01"
       ],
-      "dod": "Four document-root-* scenarios (fresh project, headless offer, half-migrated listing, 500-document probe) exist and pass evals/run.sh.",
+      "dod": "The agent-docs-fresh-project scenario exists and passes evals/run.sh.",
       "files_hint": [
-        "evals/scenarios/document-root-fresh-project/",
-        "evals/scenarios/document-root-headless-offer/",
-        "evals/scenarios/document-root-half-migrated-listing/",
-        "evals/scenarios/document-root-probe-500/",
+        "evals/scenarios/agent-docs-fresh-project/",
         "evals/README.md"
       ],
       "file": "agent-docs/features/agent-docs-root/tasks/t08-eval-headless-document-root.md",
@@ -194,25 +177,19 @@
     },
     {
       "id": "T9",
-      "title": "Write the interactive migration protocol evals/interactive/document-root.md: confirm, mixed + keep, legacy ADRs, half-migrated, clash, decline, new root in use, interruption, per-host log",
+      "title": "[Dropped, ADR-0005] Write the interactive migration protocol evals/interactive/document-root.md: confirm, mixed + keep, legacy ADRs, half-migrated, clash, decline, new root in use, interruption, per-host log",
       "layer": "tests",
       "deps": [
         "T8"
       ],
-      "acs": [
-        "AC-01b",
-        "AC-03",
-        "AC-04",
-        "AC-05",
-        "AC-06",
-        "AC-07"
-      ],
+      "acs": [],
       "dod": "evals/interactive/document-root.md holds the core confirmed-migration case, seven variants and the per-host log table, each with an observable PASS line, and one Claude Code pass is recorded.",
       "files_hint": [
         "evals/interactive/document-root.md"
       ],
       "file": "agent-docs/features/agent-docs-root/tasks/t09-eval-interactive-migration-protocol.md",
-      "status": "done"
+      "status": "done",
+      "dropped": "ADR-0005"
     },
     {
       "id": "T10",
@@ -263,22 +240,21 @@
     },
     {
       "id": "T12",
-      "title": "Add the four document-root terms to CONTEXT.md: developer-authored document, recognition catalogue, template signature, kept-in-place list",
+      "title": "[Dropped, ADR-0005] Add the four document-root terms to CONTEXT.md: developer-authored document, recognition catalogue, template signature, kept-in-place list",
       "layer": "docs",
       "deps": [],
-      "acs": [
-        "AC-05"
-      ],
+      "acs": [],
       "dod": "CONTEXT.md defines developer-authored document, recognition catalogue, template signature and kept-in-place list, each with a NOT-reference.",
       "files_hint": [
         "CONTEXT.md"
       ],
       "file": "agent-docs/features/agent-docs-root/tasks/t12-glossary-document-root-terms.md",
-      "status": "done"
+      "status": "done",
+      "dropped": "ADR-0005"
     },
     {
       "id": "T13",
-      "title": "Move this repository's pipeline documents to agent-docs/ by running the real migration, acknowledge the untracked handoff file, and verify every link",
+      "title": "Move this repository's pipeline documents to agent-docs/ by hand and verify every link",
       "layer": "docs",
       "deps": [
         "T11",

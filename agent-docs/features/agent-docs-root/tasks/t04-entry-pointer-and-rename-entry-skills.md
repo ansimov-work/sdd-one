@@ -1,10 +1,10 @@
 ---
 id: T4
-title: "Add the document-root entry pointer and move pipeline paths to agent-docs/ in the remaining _shared files and roadmap, survey, scaffold, interview, specify, clarify, glossary, classify-size"
+title: "Move pipeline paths to agent-docs/ in the remaining _shared files and roadmap, survey, scaffold, interview, specify, clarify, glossary, classify-size"
 layer: "wiring"
 deps: ["T1"]
 blocks: ["T7", "T8", "T11"]
-acs: ["AC-01", "AC-02"]
+acs: ["AC-01"]
 files_hint: ["skills/_shared/size-matrix.md", "skills/_shared/diagram-presentation.md", "skills/_shared/mermaid-check.md", "skills/_shared/tool-adapters.md", "skills/_shared/surfaces.md", "skills/roadmap/", "skills/survey/", "skills/scaffold/", "skills/interview/", "skills/specify/", "skills/clarify/", "skills/glossary/", "skills/classify-size/"]
 owner: "ansimov-work"
 estimate: "M"
@@ -14,6 +14,8 @@ step: "COMMIT"
 ---
 
 # T4 — Entry pointer + rename: `_shared` rest and the entry / spec skills
+
+> **Scope change (ADR-0005):** delivered: Move pipeline paths to agent-docs/ in the remaining _shared files and roadmap, survey, scaffold, interview, specify, clarify, glossary, classify-size. The text below is the original plan.
 
 ## Place in the sequence
 

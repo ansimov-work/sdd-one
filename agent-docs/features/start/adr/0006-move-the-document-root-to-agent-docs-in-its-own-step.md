@@ -9,7 +9,7 @@ ticket: "roadmap step 1 — start entry point + work folders"
 
 # 0006 — Move the pipeline document root to agent-docs/ in its own roadmap step first
 
-- **Status:** Accepted
+- **Status:** Accepted, partly superseded by [agent-docs-root ADR-0005](../../agent-docs-root/adr/0005-no-migration-existing-projects-move-their-documents-by-hand.md) (no migration; projects move documents by hand)
 - **Date:** 2026-12-15
 - **Deciders:** ansimov-work (owner), design session
 
@@ -39,7 +39,7 @@ existing user. The current `start` spec has no acceptance criterion for that mig
 step 1's implementation, with its own spec covering migration of existing projects, detection of the
 old layout and the version bump. This SAD writes every path under `agent-docs/`
 (`agent-docs/work/…`, `agent-docs/features/<slug>/…`, `agent-docs/roadmap.md`,
-`agent-docs/architecture-map.md`); this feature's own documents still sit under `agent-docs/features/start/`
+`agent-docs/architecture-map.md`); this feature's own documents still sit under `docs/features/start/`
 until that step moves them. Options 2 and 3 hide a framework-wide breaking change inside `start`'s
 acceptance criteria, which do not test it.
 

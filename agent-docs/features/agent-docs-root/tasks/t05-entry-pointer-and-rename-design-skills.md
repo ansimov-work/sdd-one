@@ -1,10 +1,10 @@
 ---
 id: T5
-title: "Add the document-root entry pointer and move pipeline paths to agent-docs/ in design, sequences, data-model, api, screens, ux-flows, design-system, decide-adr"
+title: "Move pipeline paths to agent-docs/ in design, sequences, data-model, api, screens, ux-flows, design-system, decide-adr"
 layer: "wiring"
 deps: ["T1"]
 blocks: ["T7", "T11"]
-acs: ["AC-01", "AC-02"]
+acs: ["AC-01"]
 files_hint: ["skills/design/", "skills/sequences/", "skills/data-model/", "skills/api/", "skills/screens/", "skills/ux-flows/", "skills/design-system/", "skills/decide-adr/"]
 owner: "ansimov-work"
 estimate: "M"
@@ -14,6 +14,8 @@ step: "COMMIT"
 ---
 
 # T5 — Entry pointer + rename: design-side skills
+
+> **Scope change (ADR-0005):** delivered: Move pipeline paths to agent-docs/ in design, sequences, data-model, api, screens, ux-flows, design-system, decide-adr. The text below is the original plan.
 
 ## Place in the sequence
 
@@ -85,7 +87,7 @@ Internal — no API surface.
 - [ ] Each of `design`, `sequences`, `data-model`, `api`, `screens`, `ux-flows`, `design-system`, `decide-adr`: paste the pointer line from `skills/_shared/document-root.md` §Entry pointer as the **first** protocol step, before the skill's own gate / hard refuse.
 - [ ] Same skills, in `SKILL.md`, `references/` and `templates/`: every pipeline path (`agent-docs/features/…`, `agent-docs/architecture-map.md`, `agent-docs/design-system.md`, `agent-docs/adr/`, `agent-docs/roadmap.md`) → `agent-docs/…`.
 - [ ] `data-model`: the staged migrations path becomes `agent-docs/features/<slug>/migrations/`; the live `migrations/` tree is not a pipeline path and is unchanged.
-- [ ] `design-system`: `agent-docs/design-system.md` → `agent-docs/design-system.md`; the `pen_file` example (`docs/design/library.pen`) stays — it is the developer's design-tool file.
+- [ ] `design-system`: `docs/design-system.md` → `agent-docs/design-system.md`; the `pen_file` example (`docs/design/library.pen`) stays — it is the developer's design-tool file.
 - [ ] Check: `grep -rnE 'docs/(features|roadmap|idea-brief|architecture-map|design-system|adr)' skills/{design,sequences,data-model,api,screens,ux-flows,design-system,decide-adr}` returns nothing; `python3 scripts/validate_plugin.py` passes.
 
 ## Edge cases
@@ -94,7 +96,7 @@ Internal — no API surface.
 |---|---|
 | `pen_file: docs/design/library.pen` | Unchanged — not a pipeline document |
 | Live `migrations/` directory named in `data-model` | Unchanged — only the staged copy under the feature folder moves |
-| `design` brownfield note naming `agent-docs/architecture-map.md` | Renamed to `agent-docs/architecture-map.md` |
+| `design` brownfield note naming `docs/architecture-map.md` | Renamed to `agent-docs/architecture-map.md` |
 | `decide-adr` writing feature ADRs | `agent-docs/features/<slug>/adr/` |
 
 ## Definition of Done

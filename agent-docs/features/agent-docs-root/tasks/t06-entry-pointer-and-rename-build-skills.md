@@ -1,10 +1,10 @@
 ---
 id: T6
-title: "Add the document-root entry pointer and move pipeline paths to agent-docs/ in tasks, plan-tests, implement, review, ship, fix"
+title: "Move pipeline paths to agent-docs/ in tasks, plan-tests, implement, review, ship, fix"
 layer: "wiring"
 deps: ["T1"]
 blocks: ["T7", "T11"]
-acs: ["AC-01", "AC-02"]
+acs: ["AC-01"]
 files_hint: ["skills/tasks/", "skills/plan-tests/", "skills/implement/", "skills/review/", "skills/ship/", "skills/fix/"]
 owner: "ansimov-work"
 estimate: "M"
@@ -14,6 +14,8 @@ step: "COMMIT"
 ---
 
 # T6 — Entry pointer + rename: build and release skills
+
+> **Scope change (ADR-0005):** delivered: Move pipeline paths to agent-docs/ in tasks, plan-tests, implement, review, ship, fix. The text below is the original plan.
 
 ## Place in the sequence
 
