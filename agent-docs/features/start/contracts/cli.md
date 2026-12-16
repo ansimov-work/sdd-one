@@ -112,7 +112,9 @@ Order is fixed; each step reads only what it needs:
 2. Read only `flow` and `feature` from the named work's `work-plan.md` frontmatter. Not parseable →
    **direct use** + note `work.plan_unreadable`.
 3. **Match:** the skill is a stage of `flow` (per `flows.md`) **and**, for a skill that takes a slug,
-   the slug equals `feature`. `fix` in a bug work matches whatever slug it starts from (ADR-0002).
+   the slug equals `feature`. `fix` in a bug work matches whatever slug it starts from; `review` in a bug work
+   matches the new slug of the latest **Feature change.** in the log, or `linked_feature` when there
+   is none; `interview` matches the work folder's `<short-name>` (ADR-0002).
    No match → **direct use**, no output (AC-17).
 4. **Validity** (matching runs only): structure (§6), plan unchanged since its commit, committed
    records an unchanged prefix of `work-log.md`. Any failure → **direct use** + note naming the
@@ -136,11 +138,11 @@ trailing commit (§7) → handoff.
 
 | Situation | Records appended | Status rewrite | Pointer |
 |---|---|---|---|
-| stage is the offered next step | own `finished` | `active`, `current_point` = next stage | unchanged |
+| stage is the offered next step, or the next stage in `flows.md` after the last recorded one | own `finished` | `active`, `current_point` = next stage | unchanged |
 | a route auto-skip happened in this handoff | `skipped` (`route-auto-skip`) per skipped stage, then own | as above | unchanged |
 | stage is the offered skip alternative (AC-23) | `skipped` (`developer-choice`) per bypassed stage, then own `finished` | as above | unchanged |
 | stage already finished once for this work (AC-24) | own `repeat` (wins over out-of-order) | as above | unchanged |
-| stage is neither next step nor skip alternative | own `out-of-order`, no back-filled skips | as above | unchanged |
+| stage is none of the above: not on the next step, the next stage or the skip alternative | own `out-of-order`, no back-filled skips | as above | unchanged |
 | terminal stage of the flow (one-step flows included) | own record, `next_step` omitted | `finished`, final summary | emptied |
 | self-check failed or writing refused (AC-15) | **none** | where writable: `current_point` = this stage + `stop_reason` (uncommitted; rides in the next trailing commit) | unchanged |
 
