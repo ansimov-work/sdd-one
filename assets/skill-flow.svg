@@ -47,17 +47,17 @@
   <rect class="box" x="40"  y="118" width="180" height="74" rx="4"/>
   <text x="130" y="144" text-anchor="middle" class="name">interview</text>
   <text x="130" y="162" text-anchor="middle" class="sub">optional</text>
-  <text x="130" y="180" text-anchor="middle" class="file">docs/idea-brief.md</text>
+  <text x="130" y="180" text-anchor="middle" class="file">agent-docs/idea-brief.md</text>
 
   <rect class="box" x="283" y="118" width="180" height="74" rx="4"/>
   <text x="373" y="144" text-anchor="middle" class="name">survey</text>
   <text x="373" y="162" text-anchor="middle" class="sub">once per repo</text>
-  <text x="373" y="180" text-anchor="middle" class="file">docs/architecture-map.md</text>
+  <text x="373" y="180" text-anchor="middle" class="file" style="font-size:9.5px">agent-docs/architecture-map.md</text>
 
   <rect class="box" x="526" y="118" width="180" height="74" rx="4"/>
   <text x="616" y="144" text-anchor="middle" class="name">roadmap</text>
   <text x="616" y="162" text-anchor="middle" class="sub">decomposition</text>
-  <text x="616" y="180" text-anchor="middle" class="file">docs/roadmap.md</text>
+  <text x="616" y="180" text-anchor="middle" class="file">agent-docs/roadmap.md</text>
 
   <rect class="box" x="769" y="118" width="180" height="74" rx="4"/>
   <text x="859" y="144" text-anchor="middle" class="name">scaffold</text>
@@ -170,6 +170,6 @@
   <rect class="tag" x="65" y="853" width="30" height="18" rx="3"/><text x="80" y="866" text-anchor="middle" class="tagt">UI</text>
   <text x="118" y="866" font-size="13" fill="#1f2328">UI features only — skipped</text>
   <text x="118" y="882" font-size="13" fill="#1f2328">for backend-only work</text>
-  <text x="56" y="906" class="file">docs/…</text>
-  <text x="118" y="906" font-size="13" fill="#1f2328">artifact the stage writes</text>
+  <text x="56" y="906" class="file">agent-docs/…</text>
+  <text x="150" y="906" font-size="13" fill="#1f2328">artifact the stage writes</text>
 </svg>

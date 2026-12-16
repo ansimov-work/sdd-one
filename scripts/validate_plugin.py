@@ -15,6 +15,7 @@ from __future__ import annotations
 import json
 import re
 import sys
+import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -575,6 +576,9 @@ def main() -> int:
 
     # --- pipeline documents live under agent-docs/: no old-root path left in plugin text ---
     print("== document root ==")
+    wrong = old_root_self_test()
+    check(not wrong, "old-root scan catches planted leftovers",
+          "old-root scan self-test failed for: " + ", ".join(wrong))
     leftovers = old_root_leftovers()
     check(not leftovers,
           "no old-root pipeline path outside the allowlist",
@@ -592,24 +596,26 @@ def main() -> int:
 # A catalogue location under the old root, or the bare root itself. `agent-docs/…` never matches, and
 # neither does any other `docs/<name>`: that is a document the developer wrote.
 OLD_ROOT = re.compile(
-    r"(?<![\w-])docs/(?:(?:roadmap|idea-brief|architecture-map|design-system)\.md|(?:adr|features)(?![\w-])"
+    r"(?<![\w-])docs/(?:(?:roadmap|idea-brief|architecture-map|design-system)\.md|(?:adr|features|work)(?![\w-])"
     r"|(?![\w.]))")
 # The only places that must name the old root (spec agent-docs-root AC-08).
 OLD_ROOT_ALLOWED = ("scripts/validate_plugin.py",)
 UPGRADE_HEADING = "## Upgrading to 4.0: the document root"
 
 
-def old_root_leftovers() -> list[str]:
-    """`path:line: match` for every old-root pipeline path in plugin text outside the allowlist."""
-    files = [f for d in ("skills", "agents", "evals", "scripts") for f in sorted((ROOT / d).rglob("*"))]
+def old_root_leftovers(root: Path = ROOT) -> list[str]:
+    """Every old-root pipeline path in plugin text or in plugin file paths, outside the allowlist."""
+    files = [f for d in ("skills", "agents", "evals", "scripts") for f in sorted((root / d).rglob("*"))]
     hits = []
-    extra = [ROOT / "README.md", ROOT / "CONTRIBUTING.md", ROOT / "package.json"] + sorted(
+    extra = [root / "README.md", root / "CONTRIBUTING.md", root / "package.json"] + sorted(
         f for d in (".claude-plugin", ".codex-plugin", ".cursor-plugin", ".copilot-plugin", ".opencode-plugin")
-        if (ROOT / d).is_dir() for f in (ROOT / d).rglob("*"))
+        if (root / d).is_dir() for f in (root / d).rglob("*")) + sorted((root / "assets").rglob("*.svg"))
     for f in files + extra:
-        rel = f.relative_to(ROOT).as_posix()
+        rel = f.relative_to(root).as_posix()
         if not f.is_file() or "__pycache__" in rel or rel.startswith(OLD_ROOT_ALLOWED):
             continue
+        if OLD_ROOT.search(rel):
+            hits.append(f"{rel}: file sits under the old root")
         try:
             lines = f.read_text(encoding="utf-8").splitlines()
         except (OSError, UnicodeDecodeError):
@@ -621,6 +627,30 @@ def old_root_leftovers() -> list[str]:
             if not in_upgrade:
                 hits += [f"{rel}:{n}: {m.group(0)}" for m in OLD_ROOT.finditer(line)]
     return hits
+
+
+def old_root_self_test() -> list[str]:
+    """Plant leftovers in a throwaway tree; return the cases the scan gets wrong."""
+    planted = {  # relative path: (content, must be reported)
+        "skills/a/SKILL.md": ("see docs/roadmap.md", True),
+        "agents/b.md": ("docs/work/x", True),
+        "assets/c.svg": ("<text>docs/idea-brief.md</text>", True),
+        "evals/s/fixture/docs/features/a/spec.md": ("clean", True),
+        "skills/ok/SKILL.md": ("agent-docs/roadmap.md and docs/architecture.md", False),
+        "README.md": (UPGRADE_HEADING + "\ngit mv docs/adr agent-docs/adr\n## Next\ndocs/roadmap.md", True),
+        "scripts/validate_plugin.py": ("docs/roadmap.md", False),
+    }
+    with tempfile.TemporaryDirectory() as tmp:
+        for rel, (content, _) in planted.items():
+            path = Path(tmp) / rel
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(content, encoding="utf-8")
+        hits = old_root_leftovers(Path(tmp))
+    reported = {hit.split(":")[0] for hit in hits}
+    wrong = [rel for rel, (_, expected) in planted.items() if (rel in reported) != expected]
+    if any(hit.startswith("README.md:3:") for hit in hits):
+        wrong.append("README.md upgrade section")
+    return wrong
 
 
 def _block_keys(path: Path) -> set[str]:

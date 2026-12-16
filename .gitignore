@@ -13,3 +13,6 @@
 
 # Built release artifacts (scripts/build_copilot_bundle.sh)
 dist/
+
+# Local working note, never committed
+agent-docs/copilot-integration-handoff.md

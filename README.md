@@ -169,11 +169,19 @@ Stages do **not** move anything for you and do not read the old location: a proj
 earlier version has to move its pipeline documents once, by hand, before running a stage:
 
 ```bash
-mkdir agent-docs
-git mv docs/roadmap.md docs/idea-brief.md docs/architecture-map.md docs/design-system.md agent-docs/   # those that exist
+mkdir -p agent-docs
+# run only the lines for what your project has
+git mv docs/roadmap.md agent-docs/
+git mv docs/idea-brief.md agent-docs/
+git mv docs/architecture-map.md agent-docs/
+git mv docs/design-system.md agent-docs/
 git mv docs/adr agent-docs/adr          # only if they are sdd-one's ADRs
 git mv docs/features agent-docs/features
 ```
+
+For files git does not track, or a project that is not a git repository, use `mv` instead of `git mv`.
+If `agent-docs/adr/` or `agent-docs/features/` already exists, move the contents of `docs/adr/` or
+`docs/features/` into it, not the folder itself, or you get a nested copy.
 
 Then replace the old paths named inside the moved files (`docs/features/…` → `agent-docs/features/…`).
 Leave your own documents (`docs/architecture.md`, the `.pen` library, the repo-root `CONTEXT.md`) where
