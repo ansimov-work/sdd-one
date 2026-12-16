@@ -76,6 +76,17 @@ def read_frontmatter(path: Path) -> dict[str, str]:
     return fm
 
 
+def work_type_rows(path: Path, heading: str) -> list[tuple[str, ...]]:
+    """Data rows of the work-type table under `heading`, whitespace-normalised."""
+    rows, inside = [], False
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if line.startswith("## "):
+            inside = line.strip() == heading
+        elif inside and re.match(r"\|\s*\d+\s*\|", line):
+            rows.append(tuple(" ".join(cell.split()) for cell in line.strip().strip("|").split("|")))
+    return rows
+
+
 def main() -> int:
     print("== manifests ==")
     plugin = load_json(".claude-plugin/plugin.json")
@@ -575,6 +586,17 @@ def main() -> int:
               f"_shared/{sf.name} is an orphan — nothing under skills/ or agents/ points to it")
 
     # --- pipeline documents live under agent-docs/: no old-root path left in plugin text ---
+    print("== README work types ==")
+    source = work_type_rows(ROOT / "skills/_shared/flows.md", "## Work types")
+    readme = work_type_rows(ROOT / "README.md", "## Start here")
+    check(bool(source), "flows.md work-type table found", "flows.md work-type table not found")
+    check(bool(readme), "README «Start here» table found", "README «Start here» work-type table not found")
+    for i in range(max(len(source), len(readme))):
+        want = source[i] if i < len(source) else None
+        got = readme[i] if i < len(readme) else None
+        check(want == got, f"README work type row {i + 1} equals flows.md",
+              f"README work type row {i + 1} differs: flows.md has {want}, README has {got}")
+
     print("== document root ==")
     wrong = old_root_self_test()
     check(not wrong, "old-root scan catches planted leftovers",

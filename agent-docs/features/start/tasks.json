@@ -268,7 +268,7 @@
         "scripts/validate_plugin.py"
       ],
       "file": "agent-docs/features/start/tasks/t12-readme-start-here-and-ci-check.md",
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "T13",

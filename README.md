@@ -187,6 +187,53 @@ Then replace the old paths named inside the moved files (`docs/features/…` →
 Leave your own documents (`docs/architecture.md`, the `.pen` library, the repo-root `CONTEXT.md`) where
 they are. Until you move them, a stage sees your project as having no pipeline documents.
 
+## Start here
+
+Don't know which stage to run first? Describe the work and let `start` work it out:
+
+```text
+/sdd-one:start add CSV export to the reports page
+```
+
+| Host | Form |
+|---|---|
+| Claude Code | `/sdd-one:start [description]` |
+| Codex CLI | `$sdd-one-start [description]` |
+| Cursor | type `/`, pick `sdd-one-start`, then the description |
+| OpenCode | `/sdd-one-start [description]` |
+| GitHub Copilot (CLI · app) | `/sdd-one:start [description]` (file install without the CLI: `/sdd-one-start [description]`) |
+
+`start` proposes a work type, you confirm or change it, and it shows a short plan. Once you approve,
+it saves the plan and prints the first command to run. It never runs a stage for you.
+
+| # | Work type | What it is for | Availability |
+|---|---|---|---|
+| 1 | epic | a large goal to break down into ordered steps before building any of them | available |
+| 2 | feature | new or changed behaviour that needs its own spec and acceptance criteria | available |
+| 3 | bug | something that already exists behaves wrongly and has to be fixed | available |
+| 4 | new-project | an empty repository that needs its stack, foundation and skeleton | available |
+| 5 | task | a small, well-understood change that adds no new behaviour to specify | not yet available — offers the feature flow |
+| 6 | refactor | restructuring code while its behaviour stays the same | not yet available — offers the feature flow |
+| 7 | spike | a time-boxed investigation that answers a question before anything is built | not yet available — offers interview |
+
+Each work has its own folder. Stages that belong to it read it and record what they did:
+
+```text
+agent-docs/work/
+  work_in_progress          # number of the active work, or empty
+  001__csv-export/
+    work-plan.md            # the approved plan, never rewritten
+    work-log.md             # one record per finished or skipped stage, append-only
+    work-status.md          # where the work stands now
+```
+
+A skill run that doesn't match the active work behaves as it always has and records nothing. The
+flows and their stages are listed in [`skills/_shared/flows.md`](./skills/_shared/flows.md).
+
+**Resume a paused work.** Starting a new work pauses the active one. There is no `resume` command
+yet: write the paused work's number (for example `001`) into `agent-docs/work/work_in_progress`.
+The next stage that records marks it active again.
+
 ## First run
 
 The flow is a straight line: **each stage writes a file the next one reads**, and refuses to run
