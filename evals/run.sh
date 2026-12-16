@@ -14,6 +14,8 @@ MAX_TURNS="${SDD_EVAL_MAX_TURNS:-40}"
 # ${arr[@]+"${arr[@]}"} idiom everywhere.
 MODEL_ARGS=()
 [ -n "${SDD_EVAL_MODEL:-}" ] && MODEL_ARGS=(--model "$SDD_EVAL_MODEL")
+# Runs and judge skip user settings, so the operator's own CLAUDE.md cannot change the outcome.
+ISOLATION_ARGS=(--setting-sources "project,local")
 
 command -v claude >/dev/null 2>&1 || { echo "FATAL: claude CLI not found" >&2; exit 2; }
 command -v jq >/dev/null 2>&1 || { echo "FATAL: jq not found" >&2; exit 2; }
@@ -59,7 +61,7 @@ run_scenario() {
       --plugin-dir "$REPO_ROOT" --add-dir "$REPO_ROOT" \
       --permission-mode acceptEdits --max-turns "$MAX_TURNS" \
       --allowedTools "Bash(git:*)" \
-      --output-format json ${MODEL_ARGS[@]+"${MODEL_ARGS[@]}"} > "$out" ) || run_rc=$?
+      --output-format json "${ISOLATION_ARGS[@]}" ${MODEL_ARGS[@]+"${MODEL_ARGS[@]}"} > "$out" ) || run_rc=$?
 
   # --output-format json is an object in some CLI versions, an array of
   # messages (result last) in others — accept both.
@@ -99,7 +101,7 @@ run_scenario() {
   } > "$jp"
 
   local judge_out verdict
-  judge_out="$(claude -p "$(cat "$jp")" --output-format json ${MODEL_ARGS[@]+"${MODEL_ARGS[@]}"} | jq -r "$extract")"
+  judge_out="$(claude -p "$(cat "$jp")" --output-format json "${ISOLATION_ARGS[@]}" ${MODEL_ARGS[@]+"${MODEL_ARGS[@]}"} | jq -r "$extract")"
   verdict="$(printf '%s' "$judge_out" | sed -n 's/.*"verdict"[[:space:]]*:[[:space:]]*"\([A-Z]*\)".*/\1/p' | head -1)"
 
   printf '%s\n' "$judge_out"

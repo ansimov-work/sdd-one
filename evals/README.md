@@ -26,6 +26,9 @@ gates refuse, artifacts land in shape, handoffs are emitted.
 SDD_EVAL_MODEL=opus ./evals/run.sh classify-size   # override the model
 ```
 
+The run under test and the judge both pass `--setting-sources project,local`, so your own user settings
+and global `CLAUDE.md` cannot change a verdict.
+
 Exit code is non-zero when any scenario's verdict is `FAIL` (or unparseable), the CLI run
 fails, or a plugin instruction read is denied.
 
