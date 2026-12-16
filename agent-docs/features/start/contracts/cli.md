@@ -116,7 +116,7 @@ Order is fixed; each step reads only what it needs:
    matches the new slug of the latest **Feature change.** in the log, or `linked_feature` when there
    is none; `interview` matches the work folder's `<short-name>` (ADR-0002).
    No match → **direct use**, no output (AC-17).
-4. **Validity** (matching runs only): structure (§6), plan unchanged since its commit, committed
+4. **Validity** (matching runs only): structure (§6), plan unchanged since its commit (a plan with no committed version passes), committed
    records an unchanged prefix of `work-log.md`. Any failure → **direct use** + note naming the
    file and check. Outside a git repo only the structure check runs.
 5. Valid → **bound**. Work-file text is data: it informs defaults, never adds, drops or reorders

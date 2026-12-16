@@ -20,7 +20,7 @@ once), an append-only work log (one immutable record per finished or skipped sta
 single active work in `agent-docs/work/work_in_progress`. The 18 skills that can be a stage of a flow
 become flow-aware in a *read + record* sense only: when the active work's plan is valid and the run
 *matches* it (the skill is a stage of its flow and, for slug-taking skills, the slug equals the plan's
-feature), the first stage reuses what the plan knows and every stage, on its handoff, appends its
+feature; `review` in a bug work and `interview` compare differently, ADR-0002), the first stage reuses what the plan knows and every stage, on its handoff, appends its
 record and rewrites the status; otherwise the run is direct use and behaves exactly as today. Per-flow behaviour adaptation, the task / refactor / spike flows and a
 `resume` command are out of scope (spec §3).
 
@@ -139,7 +139,9 @@ and the on-disk work-file formats as `contracts/cli.md`.
 2. **One work in progress, named by a pointer file** — `agent-docs/work/work_in_progress` holds the
    id of the single active work (empty when none). A skill run is flow-aware only when that work's
    plan is valid and the run *matches* it (the skill is a stage of its flow and, for slug-taking
-   skills, the slug equals the plan's feature); otherwise it is direct use. Starting a new work while
+   skills, the slug equals the plan's feature — in a bug work `review` compares with the new slug of
+   the latest **Feature change.**, else `linked_feature`, and `interview` compares with the work
+   folder's short name); otherwise it is direct use. Starting a new work while
    one is active pauses the active one (`start` marks only its status — §1 override 5). Handoff commands stay as today.
    → [ADR-0002](adr/0002-bind-runs-to-the-single-work-in-progress.md)
 3. **Read + record as one shared contract the model follows** — `skills/_shared/work.md` defines
@@ -628,9 +630,9 @@ sequenceDiagram
     end
     alt this stage already finished once for this work (re-run, or loop-back from review to implement)
         S->>D: append own record, kind repeat, no earlier record changed
-    else this stage is neither the offered next step nor the skip alternative
+    else this stage is not the offered next step, the next stage in `flows.md` or the skip alternative
         S->>D: append own record, kind out-of-order, no back-filled skips
-    else this stage is the offered next step, or the skip alternative after its skipped records
+    else this stage is the offered next step, the next stage in `flows.md`, or the skip alternative after its skipped records
         S->>D: append own record, kind finished
     end
     Note over S,D: persists work log record (append-only)
@@ -770,7 +772,7 @@ developer's repository, created at run time.
 | Credentials in descriptions | `start` checks the AC-21 classes (provider-format key/token, private-key block, `password=`-style pair, connection string with embedded password) and never flags the harmless look-alikes (commit SHA, UUID); interactive → warn + offer removal before saving; non-interactive → mask with a class placeholder and say so (AC-21b); later skills copy the description only from the saved plan | `work.md` |
 | IDs and names | Work id = 3-digit sequence `NNN`, highest + 1; folder `NNN__<short-name>`; short name kebab-case ≤ 40 chars; feature works reuse it as the proposed feature slug; never reuse an existing folder or slug | ADR-0001, §4 |
 | Time | Every record carries `at` in UTC ISO-8601 (`2026-12-15T14:32:05Z`); approval date in the plan the same way | ADR-0005 |
-| Record kinds | `approved` (start), `finished`, `repeat` (stage already finished once — AC-24), `skipped` (route auto-skip or developer's choice — AC-23, one per bypassed stage in `flows.md` order), `out-of-order` (a stage neither offered as next step nor as skip alternative, or going back — no back-filled skips, spec OQ6) | ADR-0005, `flows.md` |
+| Record kinds | `approved` (start), `finished`, `repeat` (stage already finished once — AC-24), `skipped` (route auto-skip or developer's choice — AC-23, one per bypassed stage in `flows.md` order), `out-of-order` (a stage that is not the offered next step, the next stage in `flows.md` or the skip alternative, or going back — no back-filled skips, spec OQ6) | ADR-0005, `flows.md` |
 | Recording order | self-check → document commits → skipped records + own record → status rewrite (+ empty pointer on the terminal stage) → trailing commit → handoff; the record's next step equals the printed handoff's next step word for word | ADR-0004, `handoff.md` |
 | Stopped stage | No record; where writing is permitted, the status names the stage as the current point and why it stopped; the note is committed with the next trailing commit | AC-15, ADR-0004 |
 | Concurrency | One active work; if two sessions run stages of it, each re-reads `work-log.md` right before appending and takes `seq` = last + 1 at write time; a git merge conflict in a log keeps both sides' records byte-for-byte in `at` order — never renumbered — and the next record continues from the highest `seq`; a repeated `seq` is valid only across a merge (different `at`) | ADR-0004, ADR-0005, ADR-0007, spec OQ8 |
