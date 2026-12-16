@@ -12,7 +12,7 @@
 | T2 | Write the entry half of skills/_shared/work.md | domain | ansimov-work | M | T1 | done | — |
 | T3 | Write the record half of work.md + handoff/commit notes | domain | ansimov-work | M | T2 | done | — |
 | T4 | Add the start skill's work-file templates | app | ansimov-work | S | — | done | — |
-| T5 | Write skills/start/references/classify.md | app | ansimov-work | M | T1 | todo | — |
+| T5 | Write skills/start/references/classify.md | app | ansimov-work | M | T1 | done | — |
 | T6 | Create skills/start/SKILL.md dialogue + skill count 24 | ports | ansimov-work | L | T1, T2, T5 | todo | — |
 | T7 | Finish start: plan, approve, run modes, credentials, save, handoff | ports | ansimov-work | L | T3, T4, T6 | todo | — |
 | T8 | Flow-aware: specify, clarify, ux-flows, design, sequences, data-model, api, screens | wiring | ansimov-work | M | T1, T3 | todo | — |
