@@ -9,8 +9,8 @@ files_hint: ["skills/start/SKILL.md", "README.md", ".claude-plugin/plugin.json",
 owner: "ansimov-work"
 estimate: "L"
 context_budget: "M"
-status: "todo"
-step: ""
+status: "done"
+step: "—"
 ---
 
 # T6 — Create skills/start/SKILL.md with the dialogue and bump the skill count to 24

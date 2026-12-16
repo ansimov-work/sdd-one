@@ -6,7 +6,7 @@
 </h1>
 
 A self-contained, harness-agnostic agentic framework that carries a feature from a one-line idea to
-**reviewed, verified, shipped** code through **23 atomic, stack-agnostic skills** and a
+**reviewed, verified, shipped** code through **24 atomic, stack-agnostic skills** and a
 **TDD implementation engine** — with a living decomposition roadmap above the per-feature flow and a
 **design pipeline** (design-system · ux-flows · screens) for UI features.
 
@@ -77,7 +77,7 @@ opencode plugin add github:ansimov-work/sdd-one
 Then type `/sdd-one-specify <slug>`, and `/new` between stages. Update: `opencode plugin update`;
 undo: `opencode plugin remove github:ansimov-work/sdd-one`. OpenCode has no `plugin.json`: a plugin
 is a package, so this repo's root `package.json` is the manifest and
-[`.opencode-plugin/index.js`](./.opencode-plugin/index.js) registers the 23 skills
+[`.opencode-plugin/index.js`](./.opencode-plugin/index.js) registers the 24 skills
 (`sdd-one-<skill>`), one `/sdd-one-<skill>` command per skill (OpenCode skills are not slash
 commands), and the 10 subagents. The subagents have no pinned model (they use the session's) and
 get permissions from their tool lists. No npm dependencies.
@@ -112,7 +112,7 @@ Start `copilot`, then type `/sdd-one:specify <slug>`, and `/new` between stages.
 `copilot plugin update sdd-one`; undo: `copilot plugin uninstall sdd-one`. There is no installer
 script and no Copilot-specific manifest: Copilot reads `.claude-plugin/plugin.json` and
 `marketplace.json` directly (see [`.copilot-plugin/`](./.copilot-plugin/README.md)). The 10 subagents
-appear as `sdd-one:<name>` in `/agent` (the 23 skills in `/skills`); their `model:` is advisory (an unavailable one falls back to
+appear as `sdd-one:<name>` in `/agent` (the 24 skills in `/skills`); their `model:` is advisory (an unavailable one falls back to
 the session's model). Copilot also reads `.agents/skills/`, where the Codex install goes, so use one
 route per repo. Verified on the CLI: install from GitHub, `/skills`, `/agent`. GitHub documents the
 same plugin format for the GitHub Copilot app and VS Code, but those are not verified here.

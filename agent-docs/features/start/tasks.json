@@ -126,7 +126,7 @@
         "package.json"
       ],
       "file": "agent-docs/features/start/tasks/t06-start-dialogue.md",
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "T7",
