@@ -1,6 +1,6 @@
 ---
 status: Living
-updated_at: "2026-12-15"
+updated_at: "2026-12-16"
 ---
 
 # Domain Context — sdd-one
@@ -12,10 +12,14 @@ updated_at: "2026-12-15"
 - flow — the named sequence of steps that delivers one work type (e.g. the feature flow is specify → … → ship); a step may reuse an existing skill or be flow-specific. NOT stage (one step inside a flow, such as design) and NOT route (which optional stages a feature flow skips).
 - phase — a named group of a flow's stages shown as one line of a work plan (e.g. "Spec: specify, clarify"), the same whichever route the flow later confirms. NOT stage (one step inside a flow) and NOT route (which optional stages a feature flow skips).
 - pipeline document — a document an sdd-one stage writes and later reads back: the roadmap, idea brief, architecture map, design system, foundational ADRs and everything in a feature folder or work folder. NOT a developer-authored document (e.g. a hand-written architecture doc), which the pipeline only reads and never moves.
+- paused work — a work whose work status is `paused` because `start` began another one; no stage records into it until it is made active again. NOT a finished work (whose flow is complete).
 - plugin maintainer — a person who changes sdd-one itself: its skills, agents, README and evals. NOT developer (who uses the plugin on their own project).
+- record — one immutable entry of a work log, with a sequence number, UTC time, stage, kind and the stage's commits. NOT work status (which is rewritten).
 - stage — one step inside a flow, which may reuse an existing skill or be flow-specific (e.g. design in the feature flow). NOT flow (the whole named sequence that delivers one work type; a stage is one step inside it).
-- work folder — the folder that holds everything for one piece of work: the documents its flow produces, its work plan and its work log. NOT a roadmap step (one step may lead to several pieces of work, each with its own work folder).
-- work identity — the identifier `start` creates for one piece of work and every flow-aware handoff passes on, tying a skill run to that work's folder, work plan and work log. NOT a feature slug (which names a feature folder; for `fix` it names the linked feature, never the bug's own work).
-- work log — the human-readable, step-by-step record of one piece of work: an entry per stage (short summary, files, commits, decisions or open items, next step), a running summary of the work so far and the current point of work; kept for people and for later fixes. NOT work plan (the approved intent, written once) and NOT the task tracker (which lists tasks and their status).
+- work folder — the folder `agent-docs/work/NNN__<short-name>/` of one piece of work: it holds the work plan, work log and work status, and cites the documents its flow produces (they stay where their stages write them). NOT a roadmap step (one step may lead to several pieces of work, each with its own work folder).
+- work identity — the `NNN` number `start` gives one piece of work; for the active work it is held in `work_in_progress`, which is how a skill run is tied to the work's folder without handoffs carrying it. NOT a feature slug (which names a feature folder; for `fix` it names the linked feature, never the bug's own work).
+- work in progress pointer — the file `agent-docs/work/work_in_progress`, holding the number of the single active work, or empty when there is none. NOT work identity (the number itself).
+- work log — `work-log.md`, the append-only history of one piece of work: one record per approval, finished stage or skipped stage (summary, files, commits, decisions or open items, next step); kept for people and for later fixes. NOT work status (rewritten by each stage), NOT work plan (the approved intent, written once) and NOT the task tracker (which lists tasks and their status).
 - work plan — the short, developer-approved summary `start` saves in a work folder: work type, flow followed, description, linked feature (bug work only), expected phases, first command and approval date; written once at approval. NOT work log (which records what has been done since) and NOT roadmap (which decomposes a whole idea into steps).
+- work status — `work-status.md`, the rewritten state of one piece of work: active, paused or finished, its current point of work, a running summary and why a stage stopped. NOT work log (never rewritten).
 - work type — the kind of work a developer brings to `start`, one of epic, feature, bug, new project, task, refactor, spike; it decides which flow runs, or the nearest available flow while its own is not built yet (the work plan then records both). NOT feature size (XS–XL, how big a feature is) and NOT route (quick/standard/full, how optional stages are skipped).

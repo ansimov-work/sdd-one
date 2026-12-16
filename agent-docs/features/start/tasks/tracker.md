@@ -20,7 +20,7 @@
 | T10 | Flow-aware: roadmap, survey, scaffold, interview | wiring | ansimov-work | M | T1, T3 | todo | — |
 | T11 | Flow-aware: fix | wiring | ansimov-work | M | T1, T3 | todo | — |
 | T12 | README «Start here» + CI check against flows.md | docs | ansimov-work | M | T1, T6 | todo | — |
-| T13 | CONTEXT.md work terms | docs | ansimov-work | S | — | todo | — |
+| T13 | CONTEXT.md work terms | docs | ansimov-work | S | — | done | — |
 | T14 | Eval work fixtures + run.sh post-baseline overlay | tests | ansimov-work | M | — | todo | — |
 | T15 | Classification (≥ 21) + too-vague (≥ 3) eval sets | tests | ansimov-work | M | T6 | todo | — |
 | T16 | Headless start evals | tests | ansimov-work | M | T7, T14 | todo | — |

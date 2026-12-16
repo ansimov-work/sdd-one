@@ -9,8 +9,8 @@ files_hint: ["CONTEXT.md"]
 owner: "ansimov-work"
 estimate: "S"
 context_budget: "S"
-status: "todo"
-step: ""
+status: "done"
+step: "—"
 ---
 
 # T13 — Update CONTEXT.md with the work-file terms
