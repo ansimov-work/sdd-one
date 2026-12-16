@@ -9,8 +9,8 @@ files_hint: ["skills/_shared/work.md"]
 owner: "ansimov-work"
 estimate: "M"
 context_budget: "M"
-status: "todo"
-step: ""
+status: "done"
+step: "—"
 ---
 
 # T2 — Write the entry half of skills/_shared/work.md
