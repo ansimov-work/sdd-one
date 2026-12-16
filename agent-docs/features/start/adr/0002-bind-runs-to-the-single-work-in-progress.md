@@ -2,7 +2,7 @@
 status: Accepted
 owner: "ansimov-work"
 reviewers: ["Tech Lead", "Security Lead"]
-updated_at: "2026-12-15"
+updated_at: "2026-12-16"
 feature_size: "XL"
 ticket: "roadmap step 1 — start entry point + work folders"
 ---
@@ -58,6 +58,12 @@ Option 3 won on the owner's "what am I on right now" model and on keeping comman
 matching rule keeps unrelated direct runs untouched. Options 1 and 4 keep several works active but
 lengthen every command and lose records when a command is retyped without the flag; option 2 allows
 parallel works but the owner preferred one active work.
+
+**Amendment, 2026-12-16 (owner).** Only feature-flow plans carry `feature`, so the slug rule above
+left two stages unable to match, and their works unable to finish. Besides `fix`: `review` in a bug
+work matches the settled feature (the new slug of the latest **Feature change.** in the work log, else
+`linked_feature`), and `interview` matches the work folder's `<short-name>`. A bug work with
+`linked_feature: none` and no Feature change still gives `review` no slug to match.
 
 ## Consequences
 
