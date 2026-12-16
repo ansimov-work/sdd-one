@@ -9,8 +9,8 @@ files_hint: ["evals/fixtures/work/", "evals/run.sh", "evals/README.md"]
 owner: "ansimov-work"
 estimate: "M"
 context_budget: "M"
-status: "todo"
-step: ""
+status: "blocked"
+step: "GATE — real run of one existing eval scenario awaits owner OK"
 ---
 
 # T14 — Build shared eval fixtures for work folders and a post-baseline overlay in run.sh

@@ -31,8 +31,9 @@ fails, or a plugin instruction read is denied.
 
 ## How a scenario works
 
-1. `run.sh` copies `scenarios/<name>/fixture/` into a `mktemp` dir and `git init && commit`s it
-   (the baseline).
+1. `run.sh` copies the `base` fixture set (if the scenario names one) and then
+   `scenarios/<name>/fixture/` into a `mktemp` dir, `git init && commit`s it (the baseline), and
+   only then copies `post-baseline/` (if present) on top, uncommitted.
 2. It runs `claude -p "$(cat prompt.txt)" --permission-mode acceptEdits --max-turns 40
    --output-format json` **inside that dir**. Interactive skill scenarios pin `--depth=easy` and state
    «headless — no interactive user», because a headless run cannot answer `AskUserQuestion`.
@@ -86,5 +87,13 @@ Create `scenarios/<name>/` with three parts:
   agent scenarios instead name the instruction file and explicit mode.
 - `rubric.md` — numbered PASS conditions the judge can verify from the diff/tree/final message
   only. Make every item observable; «the model tried» is not a rubric item.
+
+Two optional parts:
+
+- `base` — one line naming a shared set under [`fixtures/work/`](./fixtures/work/), e.g.
+  `active-feature` or `tampered/seq-gap`. It is copied before `fixture/`, which may then be omitted.
+  An unknown name is fatal.
+- `post-baseline/` — files copied after the baseline commit and left uncommitted, for hand-edited
+  work files (ready-made ones: `fixtures/work/tampered/overlays/`).
 
 For direct agent contract scenarios, `{{PLUGIN_ROOT}}` in `prompt.txt` resolves to the checkout under test. Cite successful instruction loading in the final report so a missing agent definition cannot silently pass the behavioral rubric.

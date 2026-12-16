@@ -21,7 +21,7 @@
 | T11 | Flow-aware: fix | wiring | ansimov-work | M | T1, T3 | todo | — |
 | T12 | README «Start here» + CI check against flows.md | docs | ansimov-work | M | T1, T6 | todo | — |
 | T13 | CONTEXT.md work terms | docs | ansimov-work | S | — | done | — |
-| T14 | Eval work fixtures + run.sh post-baseline overlay | tests | ansimov-work | M | — | todo | — |
+| T14 | Eval work fixtures + run.sh post-baseline overlay | tests | ansimov-work | M | — | blocked | GATE — real run of one existing eval scenario awaits owner OK |
 | T15 | Classification (≥ 21) + too-vague (≥ 3) eval sets | tests | ansimov-work | M | T6 | todo | — |
 | T16 | Headless start evals | tests | ansimov-work | M | T7, T14 | todo | — |
 | T17 | Interactive operator script evals/interactive/start.md | tests | ansimov-work | M | T7 | todo | — |

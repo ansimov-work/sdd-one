@@ -28,11 +28,21 @@ run_scenario() {
   meta="$(mktemp -d "${TMPDIR:-/tmp}/sdd-one-eval-$name-meta.XXXXXX")" # transcript + judge prompt live OUTSIDE the repo under test
   echo "== $name  (workdir: $work)"
 
-  # 1. Fixture → git baseline.
-  cp -R "$dir/fixture/." "$work/"
+  # 1. Fixture → git baseline. Optional `base` names a shared set under fixtures/work/,
+  #    copied first so the scenario's own fixture/ can override it.
+  local base_set=""
+  if [ -f "$dir/base" ]; then
+    read -r base_set < "$dir/base" || true
+    [ -n "$base_set" ] && [ -d "$EVALS_DIR/fixtures/work/$base_set" ] ||
+      { echo "FATAL: $name: no such fixture set: $base_set" >&2; return 2; }
+    cp -R "$EVALS_DIR/fixtures/work/$base_set/." "$work/"
+  fi
+  if [ -z "$base_set" ] || [ -d "$dir/fixture" ]; then cp -R "$dir/fixture/." "$work/"; fi
   git -C "$work" init -q
   git -C "$work" add -A
   git -C "$work" -c user.email=eval@sdd -c user.name=sdd-one-eval commit -qm baseline
+  # Optional post-baseline/ overlay: copied after the commit and left uncommitted.
+  if [ -d "$dir/post-baseline" ]; then cp -R "$dir/post-baseline/." "$work/"; fi
 
   # 2. The run under test — headless; the prompt pins --depth=easy (a headless
   #    run cannot answer AskUserQuestion). --plugin-dir loads the sdd-one plugin
