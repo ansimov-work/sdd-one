@@ -9,8 +9,8 @@ files_hint: ["skills/fix/SKILL.md", "skills/fix/references/triage.md"]
 owner: "ansimov-work"
 estimate: "M"
 context_budget: "M"
-status: "todo"
-step: ""
+status: "done"
+step: "—"
 ---
 
 # T11 — Make fix flow-aware
