@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="880" viewBox="0 0 1000 880" font-family="Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">sdd-one flows by work type</title>
+  <desc id="d">start proposes a work type and you approve a plan. Feature, task and refactor follow the feature flow from specify to ship; bug follows fix and an optional review; new-project follows survey and scaffold; epic runs roadmap; spike runs interview.</desc>
+  <defs>
+    <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#edf1f5" stroke-width="1"/>
+    </pattern>
+    <marker id="a" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1f2328"/>
+    </marker>
+    <marker id="ag" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#57606a"/>
+    </marker>
+    <style>
+      .box   { fill: #ffffff; stroke: #1f2328; stroke-width: 1.4; }
+      .bb    { fill: #ffffff; stroke: #0b5cad; stroke-width: 1.6; }
+      .name  { font-size: 14px; font-weight: 700; fill: #1f2328; }
+      .sub   { font-size: 12px; fill: #57606a; }
+      .file  { font-size: 11px; fill: #0b5cad; font-family: Menlo, Consolas, "DejaVu Sans Mono", monospace; }
+      .num   { font-size: 12px; fill: #0b5cad; font-family: Menlo, Consolas, "DejaVu Sans Mono", monospace; font-weight: 700; }
+      .sec   { font-size: 13px; font-weight: 700; fill: #1f2328; letter-spacing: 0.6px; }
+      .secs  { font-size: 12px; fill: #57606a; }
+      .lbl   { font-size: 11px; fill: #57606a; font-style: italic; }
+      .solid { fill: none; stroke: #1f2328; stroke-width: 1.4; }
+      .dash  { fill: none; stroke: #57606a; stroke-width: 1.4; stroke-dasharray: 5 4; }
+      .tag   { fill: #fff8e1; stroke: #9a6700; stroke-width: 1; }
+      .tagt  { font-size: 11px; font-weight: 700; fill: #9a6700; }
+      .opt   { fill: #ffffff; stroke: #57606a; stroke-width: 1.4; stroke-dasharray: 5 4; }
+    </style>
+  </defs>
+
+  <rect width="1000" height="880" fill="#ffffff"/>
+  <rect width="1000" height="880" fill="url(#grid)"/>
+  <rect x="12" y="12" width="976" height="856" fill="none" stroke="#1f2328" stroke-width="1.5"/>
+  <text x="40" y="50" font-size="22" font-weight="700" fill="#1f2328">sdd-one · Flows by work type</text>
+  <text x="960" y="50" text-anchor="end" class="secs">describe the work → approve a plan → follow its flow</text>
+  <line x1="12" y1="64" x2="988" y2="64" stroke="#1f2328" stroke-width="1"/>
+
+  <rect class="box" x="300" y="84" width="400" height="62" rx="4"/>
+  <text x="500" y="110" text-anchor="middle" class="name">start</text>
+  <text x="500" y="130" text-anchor="middle" class="sub">proposes a work type · you approve the plan · it picks the flow</text>
+  <line x1="12" y1="168" x2="988" y2="168" stroke="#8c959f" stroke-width="1"/>
+  <text x="40" y="198" class="sec">FEATURE</text>
+  <text x="40" y="216" class="secs">work types:</text>
+  <text x="40" y="231" class="secs">feature</text>
+  <text x="40" y="246" class="secs">task, refactor</text>
+  <g id="flow-feature">
+  <text x="160" y="213" class="num">Spec</text>
+  <rect class="bb" x="240" y="188" width="108" height="40" rx="4"/>
+  <text x="294" y="213" class="name" text-anchor="middle">specify</text>
+  <rect class="opt" x="362" y="188" width="108" height="40" rx="4"/>
+  <text x="416" y="213" class="name" text-anchor="middle">clarify</text>
+  <path class="solid" d="M 348 208 H 362" marker-end="url(#a)"/>
+  <text x="160" y="279" class="num">Design</text>
+  <rect class="opt" x="240" y="254" width="108" height="40" rx="4"/>
+  <text x="294" y="279" class="name" text-anchor="middle">ux-flows</text>
+  <rect class="bb" x="362" y="254" width="108" height="40" rx="4"/>
+  <text x="416" y="279" class="name" text-anchor="middle">design</text>
+  <path class="solid" d="M 348 274 H 362" marker-end="url(#a)"/>
+  <rect class="opt" x="484" y="254" width="108" height="40" rx="4"/>
+  <text x="538" y="279" class="name" text-anchor="middle">sequences</text>
+  <path class="solid" d="M 470 274 H 484" marker-end="url(#a)"/>
+  <rect class="opt" x="606" y="254" width="108" height="40" rx="4"/>
+  <text x="660" y="279" class="name" text-anchor="middle">data-model</text>
+  <path class="solid" d="M 592 274 H 606" marker-end="url(#a)"/>
+  <rect class="opt" x="728" y="254" width="108" height="40" rx="4"/>
+  <text x="782" y="279" class="name" text-anchor="middle">api</text>
+  <path class="solid" d="M 714 274 H 728" marker-end="url(#a)"/>
+  <rect class="opt" x="850" y="254" width="108" height="40" rx="4"/>
+  <text x="904" y="279" class="name" text-anchor="middle">screens</text>
+  <path class="solid" d="M 836 274 H 850" marker-end="url(#a)"/>
+  <path class="solid" d="M 416 228 V 241 H 294 V 254" marker-end="url(#a)"/>
+  <text x="160" y="345" class="num">Build</text>
+  <rect class="bb" x="240" y="320" width="108" height="40" rx="4"/>
+  <text x="294" y="345" class="name" text-anchor="middle">tasks</text>
+  <rect class="opt" x="362" y="320" width="108" height="40" rx="4"/>
+  <text x="416" y="345" class="name" text-anchor="middle">plan-tests</text>
+  <path class="solid" d="M 348 340 H 362" marker-end="url(#a)"/>
+  <rect class="bb" x="484" y="320" width="108" height="40" rx="4"/>
+  <text x="538" y="345" class="name" text-anchor="middle">implement</text>
+  <path class="solid" d="M 470 340 H 484" marker-end="url(#a)"/>
+  <path class="solid" d="M 904 294 V 307 H 294 V 320" marker-end="url(#a)"/>
+  <text x="160" y="411" class="num">Release</text>
+  <rect class="bb" x="240" y="386" width="108" height="40" rx="4"/>
+  <text x="294" y="411" class="name" text-anchor="middle">review</text>
+  <rect class="bb" x="362" y="386" width="108" height="40" rx="4"/>
+  <text x="416" y="411" class="name" text-anchor="middle">ship</text>
+  <path class="solid" d="M 348 406 H 362" marker-end="url(#a)"/>
+  <path class="solid" d="M 538 360 V 373 H 294 V 386" marker-end="url(#a)"/>
+  </g>
+  <text x="484" y="411" class="lbl">review asks for changes → back to implement</text>
+  <line x1="12" y1="452" x2="988" y2="452" stroke="#8c959f" stroke-width="1"/>
+  <text x="40" y="482" class="sec">BUG</text>
+  <text x="40" y="500" class="secs">work types:</text>
+  <text x="40" y="515" class="secs">bug</text>
+  <g id="flow-bug">
+  <rect class="bb" x="240" y="472" width="108" height="40" rx="4"/>
+  <text x="294" y="497" class="name" text-anchor="middle">fix</text>
+  <rect class="opt" x="362" y="472" width="108" height="40" rx="4"/>
+  <text x="416" y="497" class="name" text-anchor="middle">review</text>
+  <path class="solid" d="M 348 492 H 362" marker-end="url(#a)"/>
+  </g>
+  <path class="dash" d="M 416 512 V 532 H 294 V 512" marker-end="url(#ag)"/>
+  <text x="356" y="546" class="lbl" text-anchor="middle">changes requested</text>
+  <text x="484" y="497" class="lbl">review is offered when the fix is wide</text>
+  <line x1="12" y1="564" x2="988" y2="564" stroke="#8c959f" stroke-width="1"/>
+  <text x="40" y="594" class="sec">NEW PROJECT</text>
+  <text x="40" y="612" class="secs">work types:</text>
+  <text x="40" y="627" class="secs">new-project</text>
+  <g id="flow-new-project">
+  <rect class="bb" x="240" y="584" width="108" height="40" rx="4"/>
+  <text x="294" y="609" class="name" text-anchor="middle">survey</text>
+  <rect class="bb" x="362" y="584" width="108" height="40" rx="4"/>
+  <text x="416" y="609" class="name" text-anchor="middle">scaffold</text>
+  <path class="solid" d="M 348 604 H 362" marker-end="url(#a)"/>
+  </g>
+  <line x1="12" y1="646" x2="988" y2="646" stroke="#8c959f" stroke-width="1"/>
+  <text x="40" y="676" class="sec">EPIC</text>
+  <text x="40" y="694" class="secs">work types:</text>
+  <text x="40" y="709" class="secs">epic</text>
+  <g id="flow-epic">
+  <rect class="bb" x="240" y="666" width="108" height="40" rx="4"/>
+  <text x="294" y="691" class="name" text-anchor="middle">roadmap</text>
+  </g>
+  <line x1="12" y1="728" x2="988" y2="728" stroke="#8c959f" stroke-width="1"/>
+  <text x="40" y="758" class="sec">SPIKE</text>
+  <text x="40" y="776" class="secs">work types:</text>
+  <text x="40" y="791" class="secs">spike</text>
+  <g id="flow-interview">
+  <rect class="bb" x="240" y="748" width="108" height="40" rx="4"/>
+  <text x="294" y="773" class="name" text-anchor="middle">interview</text>
+  </g>
+  <line x1="12" y1="810" x2="988" y2="810" stroke="#8c959f" stroke-width="1"/>
+  <rect class="bb" x="40" y="826" width="30" height="18" rx="3"/><text x="80" y="839" class="secs">stage</text>
+  <rect class="opt" x="150" y="826" width="30" height="18" rx="3"/><text x="190" y="839" class="secs">optional stage</text>
+  <text x="330" y="839" class="secs">Each stage records its progress in</text>
+  <text x="535" y="839" class="file">agent-docs/work/</text>
+</svg>

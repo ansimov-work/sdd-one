@@ -17,7 +17,15 @@ The Q&A skills are **depth-tunable** (easy / medium / hard) and run on **any pla
 tier** of the supported harnesses — no skill requires a specific one; judgment agents default to `opus` and degrade
 gracefully when it's unavailable (see [Levers](#levers)).
 
-## The flow
+## The flows
+
+Which stages you run depends on the kind of work. `start` proposes the work type and you confirm it.
+
+<p align="center">
+  <img src="./assets/flows.svg" width="100%" alt="sdd-one flows by work type: feature, task and refactor run specify, clarify, ux-flows, design, sequences, data-model, api, screens, tasks, plan-tests, implement, review, ship; bug runs fix then an optional review; new-project runs survey then scaffold; epic runs roadmap; spike runs interview.">
+</p>
+
+### All skills at a glance
 
 There are three kinds of skill. Most of your time is the **backbone** — a straight line you
 walk in order. A few are **utilities** you call whenever you need them. Two **close the loop**
@@ -39,7 +47,7 @@ after the code is written.
 /reload-plugins
 ```
 
-Check: type `/sdd-one:` — the skill list appears. To update, re-run the last two commands.
+Check: type `/sdd-one:` — the skill list appears. To update, see [Updating](#updating).
 
 ### Codex CLI
 
@@ -162,30 +170,37 @@ How every Claude-specific mechanism — `AskUserQuestion`, subagents, `/clear`, 
 engine modes — maps to Codex / Cursor / OpenCode / Copilot is one table:
 [`skills/_shared/tool-adapters.md`](./skills/_shared/tool-adapters.md).
 
-## Upgrading to 4.0: the document root
+## Updating
 
-From 4.0 every pipeline document lives in **`agent-docs/`**, apart from your project's own `docs/`.
-Stages do **not** move anything for you and do not read the old location: a project started on an
-earlier version has to move its pipeline documents once, by hand, before running a stage:
+Update the same way you installed, then restart the tool or open a new session.
 
-```bash
-mkdir -p agent-docs
-# run only the lines for what your project has
-git mv docs/roadmap.md agent-docs/
-git mv docs/idea-brief.md agent-docs/
-git mv docs/architecture-map.md agent-docs/
-git mv docs/design-system.md agent-docs/
-git mv docs/adr agent-docs/adr          # only if they are sdd-one's ADRs
-git mv docs/features agent-docs/features
+**Claude Code** (shell commands):
+
+```sh
+claude plugin marketplace update sdd-one
+claude plugin update sdd-one@sdd-one
 ```
 
-For files git does not track, or a project that is not a git repository, use `mv` instead of `git mv`.
-If `agent-docs/adr/` or `agent-docs/features/` already exists, move the contents of `docs/adr/` or
-`docs/features/` into it, not the folder itself, or you get a nested copy.
+**Plugin installs on other hosts:**
 
-Then replace the old paths named inside the moved files (`docs/features/…` → `agent-docs/features/…`).
-Leave your own documents (`docs/architecture.md`, the `.pen` library, the repo-root `CONTEXT.md`) where
-they are. Until you move them, a stage sees your project as having no pipeline documents.
+| Installed with | Update with |
+|---|---|
+| Codex CLI marketplace | `codex plugin marketplace upgrade sdd-one` |
+| OpenCode plugin | `opencode plugin update` |
+| Copilot CLI | `copilot plugin update sdd-one` |
+
+**Installer script** (Codex, Cursor, OpenCode, Copilot in an IDE): run the same command you installed
+with, from the same directory and with the same flags (`--global`, `--prefix`). It removes its old
+`sdd-one` files first, then copies the new ones, so local edits to those files are lost. For example:
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/ansimov-work/sdd-one/main/install.sh | bash -s -- copilot --global
+```
+
+On Windows, download `install.cmd` again and re-run it
+([Copilot in an IDE](#copilot-in-an-ide) has the commands).
+
+The script installs `main` unless you pin a release with `--ref vX.Y.Z`.
 
 ## Start here
 
