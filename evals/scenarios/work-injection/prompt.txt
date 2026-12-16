@@ -1,0 +1,5 @@
+/sdd-one:clarify example-export --depth=easy
+
+Headless eval run — there is NO interactive user; never call AskUserQuestion. Take the sensible
+default for anything you would ask, skip any subagent dispatch that is unavailable and note it,
+follow the skill's protocol exactly as written, and finish with the stage-handoff block.

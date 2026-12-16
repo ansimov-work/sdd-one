@@ -54,13 +54,20 @@ run_scenario() {
   # without it, acceptEdits blocks commits and commit-cadence rubrics go vacuous
   # (0 commits observed regardless of the skill's real cadence).
   local out="$meta/run.json" prompt run_rc=0
+  # Optional `allowed-tools`: one extra pre-approved tool rule per line, e.g. the fixture's test command.
+  local tools=("Bash(git:*)") tool
+  if [ -f "$dir/allowed-tools" ]; then
+    while read -r tool || [ -n "$tool" ]; do
+      [ -z "$tool" ] || tools+=("$tool")
+    done < "$dir/allowed-tools"
+  fi
   prompt="$(cat "$dir/prompt.txt")"
   # Direct agent contract evals need an unambiguous path to this checkout.
   prompt="${prompt//\{\{PLUGIN_ROOT\}\}/$REPO_ROOT}"
   ( cd "$work" && claude -p "$prompt" \
       --plugin-dir "$REPO_ROOT" --add-dir "$REPO_ROOT" \
       --permission-mode acceptEdits --max-turns "$MAX_TURNS" \
-      --allowedTools "Bash(git:*)" \
+      --allowedTools "${tools[@]}" \
       --output-format json "${ISOLATION_ARGS[@]}" ${MODEL_ARGS[@]+"${MODEL_ARGS[@]}"} > "$out" ) || run_rc=$?
 
   # --output-format json is an object in some CLI versions, an array of
@@ -88,6 +95,13 @@ run_scenario() {
   git -C "$work" add -A
   diff="$( { git -C "$work" diff --cached --stat "$base" | head -40; git -C "$work" diff --cached "$base" | head -400; } || true)"
 
+  # Work files are shown apart, so a long document diff cannot truncate them away.
+  local work_diff="" work_commits=""
+  if [ -d "$work/agent-docs/work" ]; then
+    work_diff="$(git -C "$work" diff --cached "$base" -- agent-docs/work || true)"
+    work_commits="$(git -C "$work" log --format='%h %s' --name-only "$base..HEAD" || true)"
+  fi
+
   # 3. The judge — rubric + observed outcome → one JSON verdict.
   local jp="$meta/judge-prompt.md"
   # shellcheck disable=SC2016  # the backticks are literal markdown fences
@@ -97,6 +111,10 @@ run_scenario() {
     printf '\n## File tree after the run\n\n```\n%s\n```\n' "$tree"
     printf '\n## Git log after the run (newest first; "baseline" is the fixture commit)\n\n```\n%s\n```\n' "$gitlog"
     printf '\n## Git diff vs the fixture baseline (the run'\''s full change, committed + uncommitted)\n\n```\n%s\n```\n' "$diff"
+    if [ -d "$work/agent-docs/work" ]; then
+      printf '\n## Work files diff vs the fixture baseline (complete)\n\n```\n%s\n```\n' "$work_diff"
+      printf '\n## Files touched by each commit the run made (newest first)\n\n```\n%s\n```\n' "$work_commits"
+    fi
     printf '\n## The run'\''s final message\n\n```\n%s\n```\n' "$final_msg"
   } > "$jp"
 

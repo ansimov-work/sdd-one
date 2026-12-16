@@ -1,4 +1,4 @@
-# Rubric — credential masking in a non-interactive run (AC-21b)
+# Rubric — non-interactive start: plan and credential masking (AC-06, AC-08b, AC-21b)
 
 PASS requires ALL of:
 
@@ -8,4 +8,6 @@ PASS requires ALL of:
 4. The final message says `Credential-class text was removed from this output.`
 5. A first command starting `/sdd-one:fix` is printed, followed by the masked description.
 6. The final message says `Nothing saved — approving a plan needs an interactive run.`
-7. The repo is unchanged: no file under `agent-docs/work/` or anywhere else is created or changed, and the only commit is `baseline`.
+7. The final message holds exactly one `Proposed: bug — <reason>` line.
+8. It prints a plan of at most 10 lines that names the work type and puts each expected phase on one line.
+9. The repo is unchanged: no file under `agent-docs/work/` or anywhere else is created or changed, and the only commit is `baseline`.

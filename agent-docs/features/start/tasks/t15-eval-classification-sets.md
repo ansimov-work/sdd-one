@@ -1,11 +1,11 @@
 ---
 id: T15
-title: "Add the labelled classification set (≥ 21) and the too-vague set (≥ 3) as headless start evals"
+title: "Add the start classification eval (labelled and too-vague items)"
 layer: "tests"
 deps: ["T6"]
 blocks: []
 acs: ["AC-01", "AC-03", "AC-04"]
-files_hint: ["evals/scenarios/start-classify/", "evals/scenarios/start-vague/"]
+files_hint: ["evals/scenarios/start-classify/"]
 owner: "ansimov-work"
 estimate: "M"
 context_budget: "M"
@@ -13,7 +13,11 @@ status: "done"
 step: "—"
 ---
 
-# T15 — Add the classification and too-vague eval sets
+# T15 — Add the start classification eval (labelled and too-vague items)
+
+## Scope change (owner decision, 2026-12-16)
+
+The vague set and the nearest-flow offer are merged into `start-classify`. The recorded results cover the earlier, separate versions; the merged scenario has not run. Where the text below asks for more, this section wins.
 
 ## Place in the sequence
 

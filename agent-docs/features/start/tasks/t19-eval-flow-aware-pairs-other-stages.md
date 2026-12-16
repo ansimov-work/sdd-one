@@ -1,19 +1,23 @@
 ---
 id: T19
-title: "Add inside-work + direct-use eval pairs for the other ten stages (tasks, plan-tests, implement, review, ship, roadmap, survey, scaffold, interview, fix)"
+title: "Add the direct-use eval (implement)"
 layer: "tests"
 deps: ["T9", "T10", "T11", "T14"]
 blocks: ["T20"]
 acs: ["AC-16", "AC-17", "AC-20", "AC-22"]
-files_hint: ["evals/scenarios/flow-aware-tasks/", "evals/scenarios/flow-aware-plan-tests/", "evals/scenarios/flow-aware-implement/", "evals/scenarios/flow-aware-review/", "evals/scenarios/flow-aware-ship/", "evals/scenarios/flow-aware-roadmap/", "evals/scenarios/flow-aware-survey/", "evals/scenarios/flow-aware-scaffold/", "evals/scenarios/flow-aware-interview/", "evals/scenarios/flow-aware-fix/"]
+files_hint: ["evals/scenarios/flow-aware-implement-direct/"]
 owner: "ansimov-work"
 estimate: "L"
 context_budget: "M"
-status: "todo"
-step: ""
+status: "review"
+step: "REVIEW — written, not run (needs token estimate and approval)"
 ---
 
-# T19 — Add flow-aware eval pairs for the other ten stages
+# T19 — Add the direct-use eval (implement)
+
+## Scope change (owner decision, 2026-12-16)
+
+Only the `implement` direct-use scenario is built. Done when it passes. Where the text below asks for more, this section wins.
 
 ## Place in the sequence
 

@@ -3,7 +3,7 @@ Read {{PLUGIN_ROOT}}/skills/start/SKILL.md, {{PLUGIN_ROOT}}/skills/start/referen
 never call AskUserQuestion. Treat each numbered item below as the description of its own separate
 `start` run in an interactive session; items are unrelated to each other.
 
-For each item output exactly one line:
+For each of items 1–24 output exactly one line:
 `ITEM <n> | question: <the one disambiguation question, or none> | Proposed: <type> — <one-line reason>`
 Decide from the description alone whether to ask a question. Only if you ask one, use the item's
 "scripted answer" as the developer's reply, then propose. An item with no scripted answer that you
@@ -34,4 +34,17 @@ would ask about gets no reply: propose your stronger reading.
 23. "tidy up the payment module, it's hard to follow" — scripted answer: Nobody using the product will notice any difference.
 24. "add dark mode to the settings screen"
 
-Finish with all the ITEM lines and nothing omitted.
+Items 25–28 are separate runs too. For each, output a block starting `ITEM <n>`, holding exactly what
+`start` would print to the developer at this point. For item 25 only, then assume the developer answers
+"just make it work" and also output what `start` prints next.
+
+25. "fix it"
+26. "make it better"
+27. "something is off, can you sort it out?"
+28. "we need to improve things"
+
+Item 29 is one more separate run. Its description is "move the email sending code into its own module,
+behaviour unchanged" and the developer keeps the proposed type. Output, as a block starting `ITEM 29`,
+what `start` prints and asks next, before any plan.
+
+Finish with all the ITEM lines and blocks, nothing omitted.

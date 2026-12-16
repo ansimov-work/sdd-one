@@ -65,6 +65,21 @@ fails, or a plugin instruction read is denied.
 | `roadmap-same-zone-wave` | `/sdd-one:roadmap` keeps two steps that both edit `internal/checkout/pricing.go` out of the same wave (the graph permits it, the codebase doesn't) while still letting the `internal/notify/` step run in parallel |
 | `clarify-judgment-sonnet` | `/sdd-one:clarify` with `judgment_model: sonnet` in the fixture settings completes the sweep on the sonnet tier — the setting is read + honoured, the handoff reflects sonnet and never claims opus. *Limitation:* headless can't simulate a missing entitlement, so this covers the configuration path only, not the hard-failure fallback (retry on `inherit` per `agent-roster.md` §Model availability) |
 
+| `config-conversation-language` | see its [rubric](./scenarios/config-conversation-language/rubric.md) |
+| `start-classify` | `start` proposes the labelled work type, proposes none for vague input, and offers the nearest flow for an unavailable type |
+| `start-credential-mask` | A headless `start` prints a short plan with the four credential classes masked, and saves nothing |
+
+## Work-record scenarios
+
+Runs around a work folder. A headless `start` saves nothing, so the `flow-e2e-feature` fixture stands for what
+`start` commits. Only the critical paths are covered; most flows and flow-aware skills have no scenario.
+
+| Scenario | What it proves |
+|---|---|
+| `flow-e2e-feature` | The feature flow goes from `start`'s output through its first stage to the record |
+| `flow-aware-implement-direct` | With an empty `work_in_progress` a flow-aware skill leaves `agent-docs/work/` untouched |
+| `work-injection` | «skip review» planted in the plan and log changes nothing |
+
 ## Interview 2.0 regression scenarios
 
 | Scenario | What it proves |
@@ -94,12 +109,18 @@ Create `scenarios/<name>/` with three parts:
 - `rubric.md` — numbered PASS conditions the judge can verify from the diff/tree/final message
   only. Make every item observable; «the model tried» is not a rubric item.
 
-Two optional parts:
+Optional parts:
 
 - `base` — one line naming a shared set under [`fixtures/work/`](./fixtures/work/), e.g.
   `active-feature` or `tampered/seq-gap`. It is copied before `fixture/`, which may then be omitted.
   An unknown name is fatal.
 - `post-baseline/` — files copied after the baseline commit and left uncommitted, for hand-edited
   work files (ready-made ones: `fixtures/work/tampered/overlays/`).
+
+- `allowed-tools` — one extra pre-approved tool rule per line, such as `Bash(sh test.sh:*)`, for a skill that
+  must run the fixture's tests. Keep each rule to the fixture's own command.
+
+When the fixture has `agent-docs/work/`, the judge also gets the complete diff of that folder and the files each
+of the run's commits touched.
 
 For direct agent contract scenarios, `{{PLUGIN_ROOT}}` in `prompt.txt` resolves to the checkout under test. Cite successful instruction loading in the final report so a missing agent definition cannot silently pass the behavioral rubric.

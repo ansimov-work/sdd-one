@@ -1,11 +1,11 @@
 ---
 id: T16
-title: "Add headless start evals: non-interactive output, credential masking and look-alikes, planning-only no-save"
+title: "Add the headless start eval: plan and credential masking"
 layer: "tests"
 deps: ["T7", "T14"]
 blocks: []
 acs: ["AC-08", "AC-08b", "AC-21b"]
-files_hint: ["evals/scenarios/start-non-interactive/", "evals/scenarios/start-credential-mask/", "evals/scenarios/start-planning-only/"]
+files_hint: ["evals/scenarios/start-credential-mask/"]
 owner: "ansimov-work"
 estimate: "M"
 context_budget: "M"
@@ -13,7 +13,11 @@ status: "done"
 step: "—"
 ---
 
-# T16 — Add headless start evals
+# T16 — Add the headless start eval: plan and credential masking
+
+## Scope change (owner decision, 2026-12-16)
+
+One scenario, `start-credential-mask`, which also checks the plan. Planning-only is checked by run O of the operator script; the empty-description menu has no automated check. The merged scenario has not run. Where the text below asks for more, this section wins.
 
 ## Place in the sequence
 
