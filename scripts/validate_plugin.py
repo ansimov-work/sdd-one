@@ -78,6 +78,8 @@ def read_frontmatter(path: Path) -> dict[str, str]:
 
 def work_type_rows(path: Path, heading: str) -> list[tuple[str, ...]]:
     """Data rows of the work-type table under `heading`, whitespace-normalised."""
+    if not path.is_file():
+        return []
     rows, inside = [], False
     for line in path.read_text(encoding="utf-8").splitlines():
         if line.startswith("## "):
@@ -585,7 +587,6 @@ def main() -> int:
               f"_shared/{sf.name} is referenced by {len(referrers)} file(s)",
               f"_shared/{sf.name} is an orphan — nothing under skills/ or agents/ points to it")
 
-    # --- pipeline documents live under agent-docs/: no old-root path left in plugin text ---
     print("== README work types ==")
     source = work_type_rows(ROOT / "skills/_shared/flows.md", "## Work types")
     readme = work_type_rows(ROOT / "README.md", "## Start here")
@@ -597,6 +598,25 @@ def main() -> int:
         check(want == got, f"README work type row {i + 1} equals flows.md",
               f"README work type row {i + 1} differs: flows.md has {want}, README has {got}")
 
+    print("== flow catalogue ==")
+    flows_path = ROOT / "skills/_shared/flows.md"
+    flows_text = flows_path.read_text(encoding="utf-8") if flows_path.is_file() else ""
+    menu = re.search(r"^## Menu$.*?^```\n(.*?)^```$", flows_text, re.M | re.S)
+    want_menu = [f"{r[0]}. {r[1]} — {r[2]}" + ("" if r[3] == "available" else f" ({r[3]})")
+                 for r in source if len(r) == 4]
+    check(bool(menu) and menu.group(1).splitlines() == want_menu,
+          "flows.md menu equals the work-type table",
+          "flows.md «Menu» block differs from the «Work types» table")
+    index = flows_text.partition("## Stage → flows index")[2]
+    stages = re.findall(r"^\| `([a-z-]+)` \|", index, re.M)
+    check(bool(stages), "flows.md stage index found", "flows.md stage → flows index not found")
+    for name in stages:
+        skill = ROOT / "skills" / name / "SKILL.md"
+        text = skill.read_text(encoding="utf-8") if skill.is_file() else ""
+        for anchor in ("work.md#entry-check", "work.md#record-step"):
+            check(anchor in text, f"{name} links {anchor}", f"skills/{name}/SKILL.md does not link {anchor}")
+
+    # --- pipeline documents live under agent-docs/: no old-root path left in plugin text ---
     print("== document root ==")
     wrong = old_root_self_test()
     check(not wrong, "old-root scan catches planted leftovers",

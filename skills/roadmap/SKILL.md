@@ -197,7 +197,7 @@ Run the [entry check of `work.md`](../_shared/work.md#entry-check) before step 1
    first thing in the way is fog rather than work. When the run had no architecture map, add one
    line: the zones are unverified, `/sdd-one:survey` then a re-run re-cuts the waves.
 
-On a bound run, [record per `work.md`](../_shared/work.md#record-step) after the commits and before the stage-handoff block. This stage is its flow's [terminal stage](../_shared/work.md#terminal-and-pause): the record has no next step, the work becomes `finished`, `work_in_progress` is emptied in the trailing commit, and the handoff's suggestion runs outside this work. `agent-docs/roadmap.md` stays this skill's own write. A run invoked in-flow by a sync hook records nothing.
+On a bound run, [record per `work.md`](../_shared/work.md#record-step) after the commits and before the stage-handoff block. This stage is its flow's [terminal stage](../_shared/work.md#terminal-and-pause): the record has no next step, the work becomes `finished`, `work_in_progress`, if it still names this work, is emptied in the trailing commit, and the handoff's suggestion runs outside this work. `agent-docs/roadmap.md` stays this skill's own write. A run invoked in-flow by a sync hook records nothing.
 
 ## Sync hooks (delivery keeps it current — anti-drift)
 

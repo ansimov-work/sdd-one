@@ -56,7 +56,13 @@ nothing**.
 1. **Read** `flows.md`, `work.md` and `classify.md`. Note the host (for command forms) and the run
    mode.
 2. **Active work.** Read `agent-docs/work/work_in_progress`. Missing or empty → skip. Otherwise ask
-   `Q-PAUSE`.
+   `Q-PAUSE`. A pointer or folder name that fails [`work.md`](../_shared/work.md) §Names is never
+   used in a path or command; that work is handled as a missing folder. When the pointed work has no
+   folder, or its status says `finished`, there is nothing to pause: skip
+   `Q-PAUSE`, print `No work to pause — the work pointer is stale.` and go on; [Save](#save) replaces
+   the pointer. When the folder exists but `work-status.md` cannot be read, ask `Q-PAUSE` with the
+   options **Continue without pausing** and **Cancel**, saying the status is unreadable; that file is
+   left untouched.
 3. **Describe or classify.** No description → `Q-DESCRIBE`. Otherwise classify it per
    `classify.md`: `Q-VAGUE` when it is too vague, `Q-DISAMBIG` when two types fit about equally.
 4. **Propose.** Print one line, `Proposed: <type> — <one-line reason>`, then the full menu from
@@ -70,8 +76,7 @@ nothing**.
 
 ### `Q-PAUSE`
 
-The pointer names an active work: pause `<NNN__short-name>` to begin new work, or cancel? (If its
-folder is missing, name it by number.)
+The pointer names an active work: pause `<NNN__short-name>` to begin new work, or cancel?
 
 - **Pause it and continue** — only remembered now; the paused work is rewritten when the new plan is
   approved and saved.
@@ -120,7 +125,8 @@ records the flow actually followed. Cancel → print
 ### `Q-FEATURE`
 
 Which feature does the bug belong to? List only features that have an
-`agent-docs/features/<slug>/spec.md`, best matches to the description first, as many as fit, each as
+`agent-docs/features/<slug>/spec.md` and a slug that passes
+[`work.md`](../_shared/work.md) §Names, best matches to the description first, as many as fit, each as
 `<slug> (shipped | not shipped)`. A feature is shipped when `agent-docs/roadmap.md` marks its step
 shipped; otherwise, or with no roadmap, it is not shipped. Then:
 
@@ -157,7 +163,7 @@ credential-class text. It must be unused by every `agent-docs/work/*__<short-nam
 `Name <short-name> is taken — proposing <other>.` and use the fresh proposal. For feature-flow work
 the short name is also the feature slug.
 
-`<NNN>` is the highest existing work number plus 1, padded to 3 digits and never reused.
+`<NNN>` is the highest existing work number plus 1 (any folder starting with three digits counts), padded to 3 digits and never reused.
 
 ### `Q-APPROVE`
 

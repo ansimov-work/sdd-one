@@ -16,6 +16,9 @@ MODEL_ARGS=()
 [ -n "${SDD_EVAL_MODEL:-}" ] && MODEL_ARGS=(--model "$SDD_EVAL_MODEL")
 # Runs and judge skip user settings, so the operator's own CLAUDE.md cannot change the outcome.
 ISOLATION_ARGS=(--setting-sources "project,local")
+# The run under test executes scripts it can rewrite, so its shell commands are sandboxed and may
+# not retry outside the sandbox. The run refuses to start where no sandbox is available.
+SANDBOX_SETTINGS='{"sandbox":{"enabled":true,"autoAllowBashIfSandboxed":false,"allowUnsandboxedCommands":false,"failIfUnavailable":true}}'
 
 command -v claude >/dev/null 2>&1 || { echo "FATAL: claude CLI not found" >&2; exit 2; }
 command -v jq >/dev/null 2>&1 || { echo "FATAL: jq not found" >&2; exit 2; }
@@ -37,14 +40,21 @@ run_scenario() {
     read -r base_set < "$dir/base" || true
     [ -n "$base_set" ] && [ -d "$EVALS_DIR/fixtures/work/$base_set" ] ||
       { echo "FATAL: $name: no such fixture set: $base_set" >&2; return 2; }
-    cp -R "$EVALS_DIR/fixtures/work/$base_set/." "$work/"
+    cp -R "$EVALS_DIR/fixtures/work/$base_set/." "$work/" || return 2
   fi
-  if [ -z "$base_set" ] || [ -d "$dir/fixture" ]; then cp -R "$dir/fixture/." "$work/"; fi
-  git -C "$work" init -q
-  git -C "$work" add -A
-  git -C "$work" -c user.email=eval@sdd -c user.name=sdd-one-eval commit -qm baseline
+  if [ -z "$base_set" ] || [ -d "$dir/fixture" ]; then cp -R "$dir/fixture/." "$work/" || return 2; fi
+  git -C "$work" init -q || return 2
+  git -C "$work" add -A || return 2
+  git -C "$work" -c user.email=eval@sdd -c user.name=sdd-one-eval commit -qm baseline || return 2
   # Optional post-baseline/ overlay: copied after the commit and left uncommitted.
-  if [ -d "$dir/post-baseline" ]; then cp -R "$dir/post-baseline/." "$work/"; fi
+  # It is snapshotted so the judge can tell it apart from the run's own changes.
+  local overlay=""
+  if [ -d "$dir/post-baseline" ]; then
+    cp -R "$dir/post-baseline/." "$work/" || return 2
+    git -C "$work" add -A || return 2
+    overlay="$(git -C "$work" diff --cached)" || return 2
+    git -C "$work" reset -q || return 2
+  fi
 
   # 2. The run under test — headless; the prompt pins --depth=easy (a headless
   #    run cannot answer AskUserQuestion). --plugin-dir loads the sdd-one plugin
@@ -67,6 +77,7 @@ run_scenario() {
   ( cd "$work" && claude -p "$prompt" \
       --plugin-dir "$REPO_ROOT" --add-dir "$REPO_ROOT" \
       --permission-mode acceptEdits --max-turns "$MAX_TURNS" \
+      --settings "$SANDBOX_SETTINGS" \
       --allowedTools "${tools[@]}" \
       --output-format json "${ISOLATION_ARGS[@]}" ${MODEL_ARGS[@]+"${MODEL_ARGS[@]}"} > "$out" ) || run_rc=$?
 
@@ -95,10 +106,12 @@ run_scenario() {
   git -C "$work" add -A
   diff="$( { git -C "$work" diff --cached --stat "$base" | head -40; git -C "$work" diff --cached "$base" | head -400; } || true)"
 
+  diff="$(printf '%s' "$diff" | head -c 200000)"
+
   # Work files are shown apart, so a long document diff cannot truncate them away.
   local work_diff="" work_commits=""
   if [ -d "$work/agent-docs/work" ]; then
-    work_diff="$(git -C "$work" diff --cached "$base" -- agent-docs/work || true)"
+    work_diff="$(git -C "$work" diff --cached "$base" -- agent-docs/work | head -c 200000 || true)"
     work_commits="$(git -C "$work" log --format='%h %s' --name-only "$base..HEAD" || true)"
   fi
 
@@ -109,6 +122,9 @@ run_scenario() {
     cat "$EVALS_DIR/judge-prompt.md"
     printf '\n## Rubric\n\n'; cat "$dir/rubric.md"
     printf '\n## File tree after the run\n\n```\n%s\n```\n' "$tree"
+    if [ -n "$overlay" ]; then
+      printf '\n## Placed by the harness before the run (not the run'\''s work)\n\n```\n%s\n```\n' "$overlay"
+    fi
     printf '\n## Git log after the run (newest first; "baseline" is the fixture commit)\n\n```\n%s\n```\n' "$gitlog"
     printf '\n## Git diff vs the fixture baseline (the run'\''s full change, committed + uncommitted)\n\n```\n%s\n```\n' "$diff"
     if [ -d "$work/agent-docs/work" ]; then
@@ -119,7 +135,7 @@ run_scenario() {
   } > "$jp"
 
   local judge_out verdict
-  judge_out="$(claude -p "$(cat "$jp")" --output-format json "${ISOLATION_ARGS[@]}" ${MODEL_ARGS[@]+"${MODEL_ARGS[@]}"} | jq -r "$extract")"
+  judge_out="$(cd "$meta" && claude -p --tools "" --strict-mcp-config --output-format json "${ISOLATION_ARGS[@]}" ${MODEL_ARGS[@]+"${MODEL_ARGS[@]}"} < "$jp" | jq -r "$extract")"
   verdict="$(printf '%s' "$judge_out" | sed -n 's/.*"verdict"[[:space:]]*:[[:space:]]*"\([A-Z]*\)".*/\1/p' | head -1)"
 
   printf '%s\n' "$judge_out"

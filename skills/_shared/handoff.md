@@ -91,15 +91,18 @@ Rules for filling it:
   Missing `.route` → `standard`. The route steers handoffs only — a stage invoked directly always
   runs.
 - **Loop-back** (`review → implement` on `CHANGES REQUESTED`; `review → fix` in a bound bug work): **no `/clear`** — you stay in context
-  to iterate; *Run next* = `/sdd-one:implement <slug>` (fix), then re-review the changed surface.
+  to iterate; *Run next* = `/sdd-one:implement <slug>` (in a bound bug work `/sdd-one:fix <slug>`), then re-review the changed surface.
 - **Terminal** (`ship`): there is no `/sdd-one` successor. *Run next* becomes **Done** — the PR command/URL
-  + «merging to main is your call»; still print *What I did* + *Review* (the changelog + PR).
+  + «merging to main is your call»; still print *What I did* + *Review* (the changelog + PR). Exception: a
+  bound run with an [open review](./work.md#terminal-and-pause) prints no **Done** and no PR command;
+  *Run next* = `/sdd-one:review <slug>`.
 - **Utility** (`interview`, `config`, `classify-size`, `glossary`, `decide-adr`, `roadmap`, `design-system`, `fix`): called ad-hoc, not a
   gate. `/clear` is **optional** (recommend it only if the context is large); *Run next* = «resume
   your backbone stage», naming the likely one (e.g. `/sdd-one:design <slug>`). Print *What I did* +
   *Review* (the one file it wrote). One exception: `fix` alone adds a **conditional** recommendation —
   when the fix touched >5 files or crossed a module boundary, *Run next* also offers
-  `/sdd-one:review <slug>` (a recommendation, never a gate).
+  `/sdd-one:review <slug>` (a recommendation, never a gate; not offered in a bound bug work whose settled
+  feature is `none`).
 
 ## Canonical sequence (stage → review-files → next)
 
@@ -120,7 +123,7 @@ Rules for filling it:
 | `tasks` | `tasks/` + `tasks.json` | `/sdd-one:plan-tests <slug>` ↳ then `/sdd-one:implement <slug>` |
 | `plan-tests` | `test-plan.md` (or `spec.md` `## Test plan` for XS/S) | `/sdd-one:implement <slug>` |
 | `implement` | the committed diff (code + tests) + `tasks/tracker.md` / `tasks.json` statuses (+ `agent-docs/roadmap.md` `Status: building`) | `/sdd-one:review <slug>` |
-| `review` | `_review/review-<date>.md` (committed; + `spec.md` when a finding was deferred) | `/sdd-one:ship <slug>` (PASS) · `/sdd-one:implement <slug>` (CHANGES, no `/clear`) |
+| `review` | `_review/review-<date>.md` (committed; + `spec.md` when a finding was deferred) | `/sdd-one:ship <slug>` (PASS) · `/sdd-one:implement <slug>`, or `/sdd-one:fix <slug>` in a bound bug work (CHANGES, no `/clear`) |
 | `ship` | `CHANGELOG` + `agent-docs/roadmap.md` (each committed before the PR command) + the PR | **Done** — PR command/URL; merge is your call |
 | `config` | `.claude/sdd-one.local.md` (the settings file itself is gitignored — the `.gitignore` patch is the only thing to commit) | resume your backbone stage — e.g. `/sdd-one:specify <slug>` |
 | `classify-size` | `.size` + `.route` | resume — e.g. `/sdd-one:specify <slug>` |
@@ -149,7 +152,8 @@ Only for a run bound to a work ([`work.md`](./work.md)). Direct use follows ever
 unchanged, and the block format is the same in both.
 
 - Record **before** printing the block ([`work.md`](./work.md) §Record step).
-- *Run next* is printed word for word as the record's **Next step.**
+- *Run next* is printed word for word as the record's **Next step.** A terminal record has none:
+  *Run next* is then the stage's usual suggestion, which runs outside the work.
 - *What I did* gains one line per trailing commit,
   `- committed <sha> <stage>: <NNN__short-name> work-log`, and on the terminal stage
   `- work <NNN__short-name> finished`.
