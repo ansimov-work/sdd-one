@@ -56,6 +56,12 @@ run_scenario() {
     git -C "$work" reset -q || return 2
   fi
 
+  # The run gets a throwaway copy of the plugin, so it cannot change this checkout.
+  local plugin
+  plugin="$(mktemp -d "${TMPDIR:-/tmp}/sdd-one-eval-$name-plugin.XXXXXX")" || return 2
+  plugin="$(cd "$plugin" && pwd -P)" || return 2
+  cp -R "$REPO_ROOT/.claude-plugin" "$REPO_ROOT/skills" "$REPO_ROOT/agents" "$REPO_ROOT/assets" "$plugin/" || return 2
+
   # 2. The run under test — headless; the prompt pins --depth=easy (a headless
   #    run cannot answer AskUserQuestion). --plugin-dir loads the sdd-one plugin
   #    from THIS checkout, so the eval exercises the working tree, not whatever
@@ -73,9 +79,9 @@ run_scenario() {
   fi
   prompt="$(cat "$dir/prompt.txt")"
   # Direct agent contract evals need an unambiguous path to this checkout.
-  prompt="${prompt//\{\{PLUGIN_ROOT\}\}/$REPO_ROOT}"
+  prompt="${prompt//\{\{PLUGIN_ROOT\}\}/$plugin}"
   ( cd "$work" && claude -p "$prompt" \
-      --plugin-dir "$REPO_ROOT" --add-dir "$REPO_ROOT" \
+      --plugin-dir "$plugin" --add-dir "$plugin" \
       --permission-mode acceptEdits --max-turns "$MAX_TURNS" \
       --settings "$SANDBOX_SETTINGS" \
       --allowedTools "${tools[@]}" \
@@ -89,7 +95,7 @@ run_scenario() {
     echo "== $name: FAIL (CLI run failed; inspect $out)"
     return 1
   fi
-  if jq -e --arg root "$REPO_ROOT/" 'if type=="array" then last else . end |
+  if jq -e --arg root "$plugin/" 'if type=="array" then last else . end |
       any((.permission_denials // [])[]; .tool_name == "Read" and
         ((.tool_input.file_path // "") | startswith($root)))' "$out" >/dev/null; then
     echo "== $name: FAIL (plugin instruction read denied; inspect $out)"
