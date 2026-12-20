@@ -1,6 +1,6 @@
 ---
 status: living
-updated_at: "2026-12-16"
+updated_at: "2026-12-20"
 ---
 
 # Roadmap — sdd-one
@@ -26,6 +26,7 @@ A developer runs `/sdd-one:start`, describes any piece of work, approves a short
 | 4 | Spike flow → see [Not yet specified](#not-yet-specified) | `agent-docs/idea-brief.md` §7 Recommendation | fog | idea |
 | 5 | Per-flow adaptation in existing skills → see [Not yet specified](#not-yet-specified) | owner correction ([spec §3](features/start/spec.md#3-non-goals)) | fog | idea |
 | 6 | `resume` command → see [Not yet specified](#not-yet-specified) | owner correction ([spec §3](features/start/spec.md#3-non-goals)) | fog | idea |
+| 7 | Rename the document root from `agent-docs/` to `spec-docs/` across every skill, agent, eval, diagram, the README, the glossary and the validator; move this repository's own documents (work in progress included); no detection or migration in developer projects, README upgrade note; version 4.2.0 → [spec](features/rename-docs-root/spec.md) | owner request, work 001 ([spec §1](features/rename-docs-root/spec.md#1-context)) | XS | spec'd |
 
 ## Not yet specified
 
