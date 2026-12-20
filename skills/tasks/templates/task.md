@@ -91,7 +91,7 @@ the old list of links — it is never empty. -->
 
 <!-- instruction: only the schema this task touches — the entity/columns/constraints/indexes, as a
 slice of the data-model table, with the signature. A migration task also names its **staged** pair
-`agent-docs/features/<slug>/migrations/<NN>_*.up.sql` / `*.down.sql` (which `implement` promotes into the
+`spec-docs/features/<slug>/migrations/<NN>_*.up.sql` / `*.down.sql` (which `implement` promotes into the
 live `migrations/`). A task that changes nothing in the DB writes the sentence explicitly — an empty
 section is a defect, «No DB changes.» is an answer. -->
 

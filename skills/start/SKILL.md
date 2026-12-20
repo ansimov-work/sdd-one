@@ -55,7 +55,7 @@ nothing**.
 
 1. **Read** `flows.md`, `work.md` and `classify.md`. Note the host (for command forms) and the run
    mode.
-2. **Active work.** Read `agent-docs/work/work_in_progress`. Missing or empty → skip. Otherwise ask
+2. **Active work.** Read `spec-docs/work/work_in_progress`. Missing or empty → skip. Otherwise ask
    `Q-PAUSE`. A pointer or folder name that fails [`work.md`](../_shared/work.md) §Names is never
    used in a path or command; that work is handled as a missing folder. When the pointed work has no
    folder, or its status says `finished`, there is nothing to pause: skip
@@ -125,9 +125,9 @@ records the flow actually followed. Cancel → print
 ### `Q-FEATURE`
 
 Which feature does the bug belong to? List only features that have an
-`agent-docs/features/<slug>/spec.md` and a slug that passes
+`spec-docs/features/<slug>/spec.md` and a slug that passes
 [`work.md`](../_shared/work.md) §Names, best matches to the description first, as many as fit, each as
-`<slug> (shipped | not shipped)`. A feature is shipped when `agent-docs/roadmap.md` marks its step
+`<slug> (shipped | not shipped)`. A feature is shipped when `spec-docs/roadmap.md` marks its step
 shipped; otherwise, or with no roadmap, it is not shipped. Then:
 
 - **Not sure**
@@ -158,8 +158,8 @@ First command: <first command in host form>
 ### Short name
 
 Propose one from the description: `^[a-z0-9]+(-[a-z0-9]+)*$`, 1 to 40 characters, never built from
-credential-class text. It must be unused by every `agent-docs/work/*__<short-name>/` **and** every
-`agent-docs/features/<slug>/`, whether proposed or typed. Taken → print
+credential-class text. It must be unused by every `spec-docs/work/*__<short-name>/` **and** every
+`spec-docs/features/<slug>/`, whether proposed or typed. Taken → print
 `Name <short-name> is taken — proposing <other>.` and use the fresh proposal. For feature-flow work
 the short name is also the feature slug.
 
@@ -206,7 +206,7 @@ The plan holds only the confirmed text.
 Only after approval, in an interactive run that can write. Fill the templates; their `<!-- … -->`
 comments are not copied. Times are UTC, `YYYY-MM-DDTHH:MM:SSZ`, read from the system clock.
 
-1. `agent-docs/work/<NNN>__<short-name>/work-plan.md` from
+1. `spec-docs/work/<NNN>__<short-name>/work-plan.md` from
    [`templates/work-plan.md`](./templates/work-plan.md): every key, `feature` only for the feature
    flow, `linked_feature` only for a bug. Written once, never rewritten.
 2. `…/work-log.md` from [`templates/work-log.md`](./templates/work-log.md): the header and record
@@ -215,7 +215,7 @@ comments are not copied. Times are UTC, `YYYY-MM-DDTHH:MM:SSZ`, read from the sy
    `state: active`, `current_point` = the flow's first stage.
 4. **Paused work** (`Q-PAUSE` → Pause): in its `work-status.md` only, set `state: paused` and
    `paused_by: "<NNN>"` and add `## Pause reason`. Never touch its plan or log.
-5. `agent-docs/work/work_in_progress`: the new `<NNN>` and a newline.
+5. `spec-docs/work/work_in_progress`: the new `<NNN>` and a newline.
 6. **One commit** of exactly these paths, the paused work's status included,
    `git commit -- <paths>`: `start: <NNN>__<short-name> work plan`. The guards of
    [`write-and-commit.md`](../_shared/write-and-commit.md) §3 apply: with `auto_commit: off` in

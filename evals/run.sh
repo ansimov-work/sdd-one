@@ -116,8 +116,8 @@ run_scenario() {
 
   # Work files are shown apart, so a long document diff cannot truncate them away.
   local work_diff="" work_commits=""
-  if [ -d "$work/agent-docs/work" ]; then
-    work_diff="$(git -C "$work" diff --cached "$base" -- agent-docs/work | head -c 200000 || true)"
+  if [ -d "$work/spec-docs/work" ]; then
+    work_diff="$(git -C "$work" diff --cached "$base" -- spec-docs/work | head -c 200000 || true)"
     work_commits="$(git -C "$work" log --format='%h %s' --name-only "$base..HEAD" || true)"
   fi
 
@@ -133,7 +133,7 @@ run_scenario() {
     fi
     printf '\n## Git log after the run (newest first; "baseline" is the fixture commit)\n\n```\n%s\n```\n' "$gitlog"
     printf '\n## Git diff vs the fixture baseline (the run'\''s full change, committed + uncommitted)\n\n```\n%s\n```\n' "$diff"
-    if [ -d "$work/agent-docs/work" ]; then
+    if [ -d "$work/spec-docs/work" ]; then
       printf '\n## Work files diff vs the fixture baseline (complete)\n\n```\n%s\n```\n' "$work_diff"
       printf '\n## Files touched by each commit the run made (newest first)\n\n```\n%s\n```\n' "$work_commits"
     fi

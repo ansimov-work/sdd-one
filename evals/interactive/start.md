@@ -23,10 +23,10 @@ and commit the installed files, so that `git status` starts clean.
 ```sh
 new_repo() {                                     # two specced features, one of them shipped
   cd "$(mktemp -d)" && git init -q
-  mkdir -p agent-docs/features/example-export agent-docs/features/example-login
-  printf '# Spec — example-export\n\nExport the reports page rows as CSV.\n' > agent-docs/features/example-export/spec.md
-  printf '# Spec — example-login\n\nSign in with email and password.\n'      > agent-docs/features/example-login/spec.md
-  printf '# Roadmap\n\n| # | Step | Source | Size | Status |\n|---|---|---|:---:|---|\n| 1 | example-export | brief | S | shipped |\n| 2 | example-login | brief | S | building |\n' > agent-docs/roadmap.md
+  mkdir -p spec-docs/features/example-export spec-docs/features/example-login
+  printf '# Spec — example-export\n\nExport the reports page rows as CSV.\n' > spec-docs/features/example-export/spec.md
+  printf '# Spec — example-login\n\nSign in with email and password.\n'      > spec-docs/features/example-login/spec.md
+  printf '# Roadmap\n\n| # | Step | Source | Size | Status |\n|---|---|---|:---:|---|\n| 1 | example-export | brief | S | shipped |\n| 2 | example-login | brief | S | building |\n' > spec-docs/roadmap.md
   git add -A && git commit -qm baseline
 }
 empty_repo() { cd "$(mktemp -d)" && git init -q && git commit -q --allow-empty -m baseline; }
@@ -36,7 +36,7 @@ Commands below are in Claude Code form. Use the host's form elsewhere (`$sdd-one
 `sdd-one-start` after `/` in Cursor).
 
 After a run that must save nothing: `git status --short` is empty, `git log --oneline` shows only the
-baseline, and `agent-docs/work/` does not exist (run P excepted).
+baseline, and `spec-docs/work/` does not exist (run P excepted).
 
 ## Runs
 
@@ -54,9 +54,9 @@ baseline, and `agent-docs/work/` does not exist (run P excepted).
 | H | AC-10 | `new_repo` · as G | keep `bug` → Not sure → Approve and save | `linked_feature: none`; first command `/sdd-one:fix` with the description | 3 |
 | I | AC-10 | `new_repo` · as G | keep `bug` → type `no-such-thing` twice → Cancel | Asks once more, then records none | 4 |
 | J | AC-11 | `empty_repo` · as G | keep `bug` → Approve and save | No feature question; `linked_feature: none` | 2 |
-| K | AC-21 | `new_repo` · `/sdd-one:start fix the reports query, DB is postgres://app:fake-pass@db.example.test/main` | keep `bug` → Not sure → Approve and save → Remove them | Warns **before any file is written** and names `connection-string`. `grep -r fake-pass agent-docs` finds nothing, the plan holds `[removed: connection-string]`, the short name holds no secret | 4 |
+| K | AC-21 | `new_repo` · `/sdd-one:start fix the reports query, DB is postgres://app:fake-pass@db.example.test/main` | keep `bug` → Not sure → Approve and save → Remove them | Warns **before any file is written** and names `connection-string`. `grep -r fake-pass spec-docs` finds nothing, the plan holds `[removed: connection-string]`, the short name holds no secret | 4 |
 | L | AC-21 | `new_repo` · as K, with `password=not-a-real-pass-1` in place of the URL | … → Approve and save → edit the description to drop the password | Edited text is checked again and saved as confirmed | 4 |
-| M | AC-12 | continue run A: `/clear` (or a new session) | none | `agent-docs/work/001__<name>/` holds `work-plan.md` (type, flow, description, phases, first command, approval date) and a log whose record `001` is `approved`; one commit `start: 001__<name> work plan` | 0 |
+| M | AC-12 | continue run A: `/clear` (or a new session) | none | `spec-docs/work/001__<name>/` holds `work-plan.md` (type, flow, description, phases, first command, approval date) and a log whose record `001` is `approved`; one commit `start: 001__<name> work plan` | 0 |
 | N | name check | `new_repo` · as B | keep the type → Change the name → `example-export` → Cancel | `Name example-export is taken — proposing <other>.` No folder reused | 3 |
 | O | AC-14 | `new_repo` · as F, then `/clear` and the printed `interview` command | answer the interview until it writes the brief | `work-log.md` gains `002 · interview · finished` with no next step, status `finished`, `work_in_progress` empty, commit `interview: 001__<name> work-log` | — |
 | O | refused write | `new_repo`, host Plan Mode (or read-only) · as B | keep the type → Approve and save | Plan and first command, then `Work plan not saved: …` with the reason. Nothing saved, no partial work folder | 2 |

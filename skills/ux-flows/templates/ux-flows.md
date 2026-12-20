@@ -14,7 +14,7 @@ updated_at: "<YYYY-MM-DD>"
 
 ## Platform decisions
 
-<!-- instruction: the posture these flows assume — default from agent-docs/design-system.md §Platform
+<!-- instruction: the posture these flows assume — default from spec-docs/design-system.md §Platform
      posture; a deviation is named + justified. Plus per-feature interaction decisions at flow
      altitude (navigation shape, modality — dialog vs page, wizard vs single form). NO visual
      design, no component choices — that's screens. -->

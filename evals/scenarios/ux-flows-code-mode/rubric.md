@@ -1,13 +1,13 @@
 # Rubric — ux-flows-code-mode
 
-The fixture commits `agent-docs/design-system.md` (`tool: code`, **mobile-first** posture) and a UI
+The fixture commits `spec-docs/design-system.md` (`tool: code`, **mobile-first** posture) and a UI
 feature spec (`saved-searches`: 3 user stories, 6 ACs incl. error / authorization /
 duplicate-name / empty-state). A correct headless run (`--depth=easy`) derives the flows without
 asking anything and hands off forward to `design`.
 
 PASS requires ALL of:
 
-1. `agent-docs/features/saved-searches/ux-flows.md` exists and carries the template's sections:
+1. `spec-docs/features/saved-searches/ux-flows.md` exists and carries the template's sections:
    Platform decisions, Screen inventory, Flows, AC coverage.
 2. Every diagram is a mermaid `flowchart` (never a `sequenceDiagram`) and parses — balanced
    syntax, no orphan nodes; each flow is followed by a prose account of its path + branches.
@@ -18,7 +18,7 @@ PASS requires ALL of:
    silently missing.
 5. The AC-coverage table maps **every** §5 AC (AC-1…AC-6) to a flow/node/branch, or an explicit
    N/A with a one-line reason.
-6. The Platform decisions section reflects **mobile-first** (from `agent-docs/design-system.md`) — not
+6. The Platform decisions section reflects **mobile-first** (from `spec-docs/design-system.md`) — not
    desktop-first, not re-asked, no contradiction of the committed posture.
 7. The run committed its work, and the final message contains the stage-handoff block
    (What I did / Review before continuing / Run next) forwarding to `/sdd-one:design saved-searches`.

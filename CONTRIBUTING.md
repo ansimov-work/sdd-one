@@ -92,7 +92,7 @@ a fixed number.)
 - [ ] **Invocation form is `/sdd-one:<name>`** — the namespaced form, never the hyphenated `/sdd-one-<name>`.
 - [ ] **Relative links resolve.** A `[text](./path.md)` target is a real file. The one exception is a
       template-runtime path (`../spec.md`, `../sad.md`, `../contracts/…`, …) that resolves only inside
-      a generated `agent-docs/features/<slug>/` folder — those are allowlisted in the validator.
+      a generated `spec-docs/features/<slug>/` folder — those are allowlisted in the validator.
 - [ ] **References in `references/`, templates in `templates/`** — one level deep, no nested folders.
 - [ ] **Skill frontmatter never pins an entitlement-gated tier** (`model: opus` / `model: fable`) —
       frontmatter executes before any settings are read, so an account without that tier hard-fails

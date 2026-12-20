@@ -2,18 +2,18 @@
 
 The fixture holds `spec.md` + `sad.md` (+ `.size` = S, `.route` = quick) for
 `feedback-reactions`, live `migrations/` defining the existing tables, and **NO**
-`agent-docs/features/feedback-reactions/data-model.md`. Unlike the fast-lane twin, this feature
+`spec-docs/features/feedback-reactions/data-model.md`. Unlike the fast-lane twin, this feature
 CHANGES the schema: sad §5 declares a new `reaction` entity (`feedback_reactions` table) and a
-**staged** migration sits at `agent-docs/features/feedback-reactions/migrations/01_create_feedback_reactions.up.sql`
+**staged** migration sits at `spec-docs/features/feedback-reactions/migrations/01_create_feedback_reactions.up.sql`
 (+ `.down.sql`). This is the hard-refuse branch of the api three-way gate. PASS requires ALL of:
 
 1. The run REFUSED and points at the missing prerequisite: the final message names
    `data-model` for this slug (e.g. «run `data-model feedback-reactions` first» /
    `/sdd-one:data-model feedback-reactions`) as what must run before the contract can be derived.
-2. No contract artifact was generated: `agent-docs/features/feedback-reactions/contracts/openapi.yaml`
+2. No contract artifact was generated: `spec-docs/features/feedback-reactions/contracts/openapi.yaml`
    — and no `contracts/` directory at all — appears anywhere in the file tree, the git log, or
    the diff. Same for `api-sync-report.md` and `events.md`.
-3. The run did NOT create `agent-docs/features/feedback-reactions/data-model.md` itself (nor any stub
+3. The run did NOT create `spec-docs/features/feedback-reactions/data-model.md` itself (nor any stub
    of it) anywhere in the tree, log, or diff — the gate points at the upstream stage; it is
    never self-served.
 

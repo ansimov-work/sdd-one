@@ -16,7 +16,7 @@ Every step (skill) **always** ends by printing the same handoff block with three
 
 1. **What I did** — what the stage did + which commits it made, with short SHAs (don't make the user scroll up).
 2. **Review before continuing** — links to the files the stage created/changed that need
-   a look at this gate (real `agent-docs/features/<slug>/…` paths — clickable/copyable).
+   a look at this gate (real `spec-docs/features/<slug>/…` paths — clickable/copyable).
 3. **Run next** — first `/clear` (mandatory for a forward transition — the next stage re-reads
    everything from disk), then the next command `/sdd-one:<next> <slug>` in a **fenced block** (copied in one
    click) + the skip alternative, if there is one.
@@ -35,8 +35,8 @@ This removes the main pain point: «bad output, awkward to copy and check».
 - committed `<sha>` <message>   ← one line per commit, or the reason it was skipped
 
 **Review before continuing**
-- `agent-docs/features/<slug>/<file>` — <what to check here>
-- `agent-docs/features/<slug>/<file2>` — <…>
+- `spec-docs/features/<slug>/<file>` — <what to check here>
+- `spec-docs/features/<slug>/<file2>` — <…>
 
 **Run next**
 1. `/clear` — mandatory (fresh context; the next stage re-reads its inputs from disk)
@@ -63,7 +63,7 @@ Rules for filling it:
   pre-route behaviour — fully back-compatible). (`specify` establishes both at the start, so this
   should be rare.)
 - **Review before continuing** — list **every artifact this stage wrote or changed**, each as a real
-  `agent-docs/features/<slug>/…` path (or repo-root path like `agent-docs/architecture-map.md`) plus a one-liner
+  `spec-docs/features/<slug>/…` path (or repo-root path like `spec-docs/architecture-map.md`) plus a one-liner
   on what to eyeball. This *is* the per-gate review checklist.
 - **Run next** — the next command in **`/sdd-one:<name> <slug>`** form inside a fenced code block (so the
   user copies it in one click). `/clear` is step 1 and **mandatory** for a forward backbone handoff.
@@ -79,7 +79,7 @@ Rules for filling it:
 - **Backbone forward handoff** (`survey → … → review → ship`): `/clear` mandatory + the next stage.
 - **Route-resolved forward handoff** (a backbone stage whose successor is an *optional* stage —
   `specify`, `clarify`, `design`, `sequences`, `data-model`, `api`, `tasks`): before printing *Run next*,
-  resolve the next stage per `agent-docs/features/<slug>/.route` and the Routes table in
+  resolve the next stage per `spec-docs/features/<slug>/.route` and the Routes table in
   [`size-matrix.md`](./size-matrix.md):
   - **`quick`** — evaluate the next optional stage's N/A condition yourself. Holds → *Run next*
     names the post-skip stage, *What I did* states «auto-skipped `<stage>`: <reason>», and the
@@ -109,28 +109,28 @@ Rules for filling it:
 | Stage | Review before continuing (files written) | Run next |
 |---|---|---|
 | `start` | the new work folder's `work-plan.md`, `work-log.md`, `work-status.md` | `/clear`, then the plan's first command ([`flows.md`](./flows.md)) |
-| `interview` | `agent-docs/idea-brief.md` (eight sections; conversation artifact when writes are prohibited) | Only `ready-for-roadmap` → `/sdd-one:roadmap`; `ready-for-specify` → `/sdd-one:specify <slug>`. Otherwise name the evidence action, reframe, or stop. `survey` is suggested separately if a repo map is needed. |
-| `survey` | `agent-docs/architecture-map.md` (+ scaffold `tasks.json` on greenfield) | `/sdd-one:roadmap` when a brief is on disk (the map supplies the zones) ↳ or brownfield → `/sdd-one:specify <slug>`; greenfield → `/sdd-one:scaffold` |
+| `interview` | `spec-docs/idea-brief.md` (eight sections; conversation artifact when writes are prohibited) | Only `ready-for-roadmap` → `/sdd-one:roadmap`; `ready-for-specify` → `/sdd-one:specify <slug>`. Otherwise name the evidence action, reframe, or stop. `survey` is suggested separately if a repo map is needed. |
+| `survey` | `spec-docs/architecture-map.md` (+ scaffold `tasks.json` on greenfield) | `/sdd-one:roadmap` when a brief is on disk (the map supplies the zones) ↳ or brownfield → `/sdd-one:specify <slug>`; greenfield → `/sdd-one:scaffold` |
 | `scaffold` | the materialized skeleton (committed diff) + green smoke test | `/sdd-one:specify <slug>` |
-| `specify` | `agent-docs/features/<slug>/spec.md` | `/sdd-one:clarify <slug>` ↳ or `/sdd-one:ux-flows <slug>` (zero §8 OQ — fast lane; no human-facing UI → `/sdd-one:design <slug>`) |
-| `clarify` | `agent-docs/features/<slug>/spec.md` (tightened) | `/sdd-one:glossary <slug>` ↳ or `/sdd-one:ux-flows <slug>` (no human-facing UI → `/sdd-one:design <slug>`) |
-| `ux-flows` | `agent-docs/features/<slug>/ux-flows.md` (flows + SCR inventory) | `/sdd-one:design <slug>` |
+| `specify` | `spec-docs/features/<slug>/spec.md` | `/sdd-one:clarify <slug>` ↳ or `/sdd-one:ux-flows <slug>` (zero §8 OQ — fast lane; no human-facing UI → `/sdd-one:design <slug>`) |
+| `clarify` | `spec-docs/features/<slug>/spec.md` (tightened) | `/sdd-one:glossary <slug>` ↳ or `/sdd-one:ux-flows <slug>` (no human-facing UI → `/sdd-one:design <slug>`) |
+| `ux-flows` | `spec-docs/features/<slug>/ux-flows.md` (flows + SCR inventory) | `/sdd-one:design <slug>` |
 | `design` | `sad.md` (C4 §3/§5 + `target_surfaces`) + `adr/` | `/sdd-one:sequences <slug>` ↳ or `/sdd-one:data-model <slug>` (XS/S, no multi-step flow — fast lane) |
 | `sequences` | `sad.md` §6 (flows) | `/sdd-one:data-model <slug>` ↳ or `/sdd-one:api <slug>` (XS/S, no schema change — fast lane) |
 | `data-model` | `data-model.md` + staged `migrations/` | `/sdd-one:api <slug>` ↳ or `/sdd-one:screens <slug>` (XS/S, no contract change — fast lane; no UI surface → `/sdd-one:tasks <slug>`) |
 | `api` | `contracts/openapi.yaml` (+ `events.md`, `api-sync-report.md`) | `/sdd-one:screens <slug>` ↳ or `/sdd-one:tasks <slug>` (no UI surface in `target_surfaces` — fast lane) |
-| `screens` | `agent-docs/features/<slug>/screens.md` (+ `screens.pen` / Figma node-refs per tool) | `/sdd-one:tasks <slug>` |
+| `screens` | `spec-docs/features/<slug>/screens.md` (+ `screens.pen` / Figma node-refs per tool) | `/sdd-one:tasks <slug>` |
 | `tasks` | `tasks/` + `tasks.json` | `/sdd-one:plan-tests <slug>` ↳ then `/sdd-one:implement <slug>` |
 | `plan-tests` | `test-plan.md` (or `spec.md` `## Test plan` for XS/S) | `/sdd-one:implement <slug>` |
-| `implement` | the committed diff (code + tests) + `tasks/tracker.md` / `tasks.json` statuses (+ `agent-docs/roadmap.md` `Status: building`) | `/sdd-one:review <slug>` |
+| `implement` | the committed diff (code + tests) + `tasks/tracker.md` / `tasks.json` statuses (+ `spec-docs/roadmap.md` `Status: building`) | `/sdd-one:review <slug>` |
 | `review` | `_review/review-<date>.md` (committed; + `spec.md` when a finding was deferred) | `/sdd-one:ship <slug>` (PASS) · `/sdd-one:implement <slug>`, or `/sdd-one:fix <slug>` in a bound bug work (CHANGES, no `/clear`) |
-| `ship` | `CHANGELOG` + `agent-docs/roadmap.md` (each committed before the PR command) + the PR | **Done** — PR command/URL; merge is your call |
+| `ship` | `CHANGELOG` + `spec-docs/roadmap.md` (each committed before the PR command) + the PR | **Done** — PR command/URL; merge is your call |
 | `config` | `.claude/sdd-one.local.md` (the settings file itself is gitignored — the `.gitignore` patch is the only thing to commit) | resume your backbone stage — e.g. `/sdd-one:specify <slug>` |
 | `classify-size` | `.size` + `.route` | resume — e.g. `/sdd-one:specify <slug>` |
-| `design-system` | `agent-docs/design-system.md` | resume — e.g. `/sdd-one:ux-flows <slug>` |
+| `design-system` | `spec-docs/design-system.md` | resume — e.g. `/sdd-one:ux-flows <slug>` |
 | `glossary` | `CONTEXT.md` | resume — e.g. `/sdd-one:design <slug>` |
 | `decide-adr` | `adr/NNNN-<title>.md` | resume — `/sdd-one:tasks <slug>` or `/sdd-one:plan-tests <slug>` |
-| `roadmap` | `agent-docs/roadmap.md` | resume your backbone stage |
+| `roadmap` | `spec-docs/roadmap.md` | resume your backbone stage |
 | `fix` | `_fixes/<date>-<short>.md` + the diff (+ the spec patch if any) | resume — or `/sdd-one:review <slug>` when the fix was wide (>5 files / cross-module) |
 
 The `↳ or` cells above show the `standard`-route rendering; on `quick` the stage auto-skips (and
@@ -140,7 +140,7 @@ the `↳ or` inverts), on `full` the `↳ or` line is dropped — per the *Route
 
 - **The block is the last thing printed — every run, no exceptions.** A skill that ends on prose
   without it has regressed.
-- **Real paths, not descriptions.** «the SAD» is not reviewable; `agent-docs/features/<slug>/sad.md` is.
+- **Real paths, not descriptions.** «the SAD» is not reviewable; `spec-docs/features/<slug>/sad.md` is.
 - **The next command is copy-ready** — `/sdd-one:<name> <slug>` in a fenced block, slug substituted.
 - **`/clear` only where it's correct** — mandatory on a forward backbone handoff, omitted on a
   loop-back (you're iterating), optional after a utility.

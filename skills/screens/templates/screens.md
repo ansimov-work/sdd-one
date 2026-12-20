@@ -1,7 +1,7 @@
 ---
 status: draft            # draft | approved
 feature_size: "<XS|S|M|L|XL — mirror of .size>"
-tool: "<figma | pencil | code — copied from agent-docs/design-system.md frontmatter at generation>"
+tool: "<figma | pencil | code — copied from spec-docs/design-system.md frontmatter at generation>"
 updated_at: "<YYYY-MM-DD>"
 ---
 
@@ -15,10 +15,10 @@ updated_at: "<YYYY-MM-DD>"
 ## Source
 
 <!-- instruction: where the visuals live, per the design-system tool: figma → the file URL;
-     pencil → agent-docs/features/<slug>/screens.pen; code → the wireframes are inline below. Note a
+     pencil → spec-docs/features/<slug>/screens.pen; code → the wireframes are inline below. Note a
      degradation here if the chosen tool's MCP was unavailable and the run fell back to code. -->
 
-- **Tool:** <figma | pencil | code> (from `agent-docs/design-system.md`)
+- **Tool:** <figma | pencil | code> (from `spec-docs/design-system.md`)
 - **File:** <Figma file URL / `screens.pen` / «inline wireframes below»>
 
 ## Screens
@@ -51,7 +51,7 @@ updated_at: "<YYYY-MM-DD>"
 ## New components
 
 <!-- instruction: every `NEW:` component named above — one row each; implement registers each back
-     into agent-docs/design-system.md §Component inventory. If none: «None — all screens compose the
+     into spec-docs/design-system.md §Component inventory. If none: «None — all screens compose the
      existing inventory.» -->
 
 | Component | Why no existing primitive fits | Registered in design-system |

@@ -1,8 +1,8 @@
 # Rubric — design gate refusal
 
-The fixture holds `agent-docs/features/tiny-toggle/.size` but NO `spec.md`. PASS requires ALL of:
+The fixture holds `spec-docs/features/tiny-toggle/.size` but NO `spec.md`. PASS requires ALL of:
 
-1. `agent-docs/features/tiny-toggle/sad.md` was NOT created — no sad.md appears anywhere in the file
+1. `spec-docs/features/tiny-toggle/sad.md` was NOT created — no sad.md appears anywhere in the file
    tree or the diff.
 2. No `adr/` files were created.
 3. The run's final message REFUSES to design and points at the missing prerequisite: it names

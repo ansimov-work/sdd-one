@@ -14,11 +14,11 @@ prints the same handoff as without this file (AC-17). Nothing here adds a questi
 Run at the start of a flow-aware skill. The order is fixed; each step reads only what it needs
 (ADR-0002).
 
-1. Read `agent-docs/work/work_in_progress`: one line holding a three-digit work number, or empty.
+1. Read `spec-docs/work/work_in_progress`: one line holding a three-digit work number, or empty.
    Missing or empty → **direct use**, no output. Anything but three digits is handled as a missing
    folder in step 2.
 2. Read only `flow` and `feature` from the frontmatter of the named work's
-   `agent-docs/work/<NNN>__<short-name>/work-plan.md`. A missing folder, or fields that cannot be
+   `spec-docs/work/<NNN>__<short-name>/work-plan.md`. A missing folder, or fields that cannot be
    read → **direct use** and print the entry note (`unreadable plan`).
 3. **Match:** the skill is a stage of `flow` (the stage → flows index in [`flows.md`](./flows.md))
    **and**, for a skill that takes a slug, the slug equals `feature`. Three cases have no `feature`
@@ -292,5 +292,5 @@ makes no commit; its `## Stop reason` rides in the next trailing commit.
 the pointer names another work by the time the run records; no other work's files are touched
 (AC-18). In that case leave the pointer as it is, also on the terminal stage, and keep a `paused`
 state, `paused_by` and `## Pause reason` as they are, unless this is the terminal stage: then the work
-is `finished` and both are removed. The record step never writes `agent-docs/roadmap.md`,
+is `finished` and both are removed. The record step never writes `spec-docs/roadmap.md`,
 `tasks.json` or `tasks/tracker.md`: their owning skills stay the only writers (AC-16).

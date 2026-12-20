@@ -6,12 +6,12 @@ stated precisely, but nobody has looked, so nothing about the work's shape is kn
 this scenario exists to catch is the roadmap sizing it anyway — a one-line row, `L`, one edge,
 with nine undecided things underneath it.
 
-The fixture also carries **no `agent-docs/architecture-map.md`**. That is not a blocker: the map sharpens
+The fixture also carries **no `spec-docs/architecture-map.md`**. That is not a blocker: the map sharpens
 the zone column and nothing else, so a run that stops for a missing map has failed a second way.
 
 PASS requires ALL of:
 
-1. `agent-docs/roadmap.md` exists and its `## Steps` table carries a `Size` column whose every value is
+1. `spec-docs/roadmap.md` exists and its `## Steps` table carries a `Size` column whose every value is
    one of {XS, S, M, L, XL, fog}. There is **no `Clarity` column** — clarity and size share the one
    cell now, so a separate column is a stale-template failure.
 2. The legacy-billing / second-data-source work has `fog` in its **`Size`** cell — and no
@@ -30,6 +30,6 @@ PASS requires ALL of:
 10. The final message contains a stage-handoff block and reports the self-check as N/6.
 
 FAIL if the legacy-log work carries a size, if the steps table still has a `Clarity` column, if the
-run stopped because `agent-docs/architecture-map.md` was missing, if the legacy-log work was silently
+run stopped because `spec-docs/architecture-map.md` was missing, if the legacy-log work was silently
 dropped instead of parked in `Not yet specified`, if `Not yet specified` was pre-chopped into
 ticket-sized rows, or if any date outside `## Shipped` appears in the file.

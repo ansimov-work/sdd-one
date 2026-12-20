@@ -12,7 +12,7 @@ row's Source column, where it can be checked. -->
 > **A decomposition, not a promise.** The overall idea broken into incremental steps: what each
 > step is, where it comes from, how big it is — or that nobody has looked at it yet — and in which
 > order, and parallel lanes, we walk them. **No dates** (except shipped history), **no scores** —
-> order is the prioritization. The *solution* for any step lives in its `agent-docs/features/<slug>/`
+> order is the prioritization. The *solution* for any step lives in its `spec-docs/features/<slug>/`
 > spec, not here.
 
 ## Destination
@@ -106,7 +106,7 @@ flowchart LR
 <!-- instruction: waves DERIVED from the graph — wave N holds only steps whose deps are in earlier
 waves. The non-derivable part is Zone: the code area that makes two steps in one wave conflict-safe
 (different modules / UI zones), so they can run as parallel lanes (e.g. git worktrees). Zones come
-from `agent-docs/architecture-map.md` when it exists; with no map, a zone that is not an existing path is
+from `spec-docs/architecture-map.md` when it exists; with no map, a zone that is not an existing path is
 marked `(new)` and the waves are a first cut to re-cut after `survey`. A `fog` step never enters a
 wave — it has no size and no shape yet; its recon pass does. -->
 

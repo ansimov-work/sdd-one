@@ -8,9 +8,9 @@ Read [`../../_shared/critic.md`](../../_shared/critic.md) for the canonical disp
 - **`{{DRAFT}}`** = the final post-Socratic `sad.md` (all 12 sections, just written to disk).
 - **`{{EDITS_LOG}}`** = the Socratic edits-log. Inline the **ADR-spawns log** alongside it (`{adr_id, title, section, triggered_by}` per spawn) so the critic can cross-check which decisions became ADRs.
 - **`{{UPSTREAM_FILES}}`** (the critic Reads these itself — paths only, never bodies):
-  - `agent-docs/features/<slug>/spec.md` — §2 Goals, §3 Non-goals, §6 NFR (numeric targets + measurement), §6.1 Security/privacy + abuse cases, §7 KPIs, §8 Open questions, and any §1 ¶4 «Decision override» bullets.
-  - `agent-docs/features/<slug>/CONTEXT.md` — canonical glossary (roles, domain terms).
-  - `agent-docs/features/<slug>/adr/` — `ls` it, then read each ADR's Status / Title / Considered options / Decision outcome.
+  - `spec-docs/features/<slug>/spec.md` — §2 Goals, §3 Non-goals, §6 NFR (numeric targets + measurement), §6.1 Security/privacy + abuse cases, §7 KPIs, §8 Open questions, and any §1 ¶4 «Decision override» bullets.
+  - `spec-docs/features/<slug>/CONTEXT.md` — canonical glossary (roles, domain terms).
+  - `spec-docs/features/<slug>/adr/` — `ls` it, then read each ADR's Status / Title / Considered options / Decision outcome.
 
 ## F5 structural floor (this artifact)
 
