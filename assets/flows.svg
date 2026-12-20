@@ -134,5 +134,5 @@
   <rect class="bb" x="40" y="826" width="30" height="18" rx="3"/><text x="80" y="839" class="secs">stage</text>
   <rect class="opt" x="150" y="826" width="30" height="18" rx="3"/><text x="190" y="839" class="secs">optional stage</text>
   <text x="330" y="839" class="secs">Each stage records its progress in</text>
-  <text x="535" y="839" class="file">agent-docs/work/</text>
+  <text x="535" y="839" class="file">spec-docs/work/</text>
 </svg>

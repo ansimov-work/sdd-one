@@ -1,6 +1,6 @@
 # Reuse an interview brief before specifying
 
-Read `agent-docs/idea-brief.md` **before** a new raw-idea/deep-dive prompt or ideation dispatch.
+Read `spec-docs/idea-brief.md` **before** a new raw-idea/deep-dive prompt or ideation dispatch.
 It is optional: no brief → the existing standalone specify protocol. Do not require interview.
 
 ## Identity and readiness

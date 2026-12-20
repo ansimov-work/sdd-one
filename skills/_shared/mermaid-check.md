@@ -16,7 +16,7 @@
 
 1. **`mmdc` (mermaid-cli)** — the real parser. On PATH, or `npx -y @mermaid-js/mermaid-cli`. Run it over the file that contains the diagrams (it extracts and renders every ```mermaid block) to a throwaway output and check the exit code:
    ```bash
-   mmdc -i agent-docs/features/<slug>/sad.md -o /tmp/_mmd_check.md 2>&1   # exit != 0 → a block failed; stderr names it
+   mmdc -i spec-docs/features/<slug>/sad.md -o /tmp/_mmd_check.md 2>&1   # exit != 0 → a block failed; stderr names it
    ```
    A non-zero exit means at least one block is invalid; the stderr names the diagram + the syntax error. Delete the throwaway output after.
 2. **Project mermaid dep** — if `node_modules/mermaid` exists, a tiny `mermaid.parse(src)` per extracted block (parse-only, no render) is enough and fast.

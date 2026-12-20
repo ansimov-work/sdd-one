@@ -9,7 +9,7 @@ description: >
   canonical definition plus a NOT-reference so a homonym can't bite you in six months.
   Triggers on "add term {X}", "what is {X} in our domain", "add to CONTEXT", "fix the
   glossary", "define {X}", "/sdd-one:glossary {term}". Two-level contract: repo-root CONTEXT.md holds project-wide terms,
-  agent-docs/features/{slug}/CONTEXT.md holds feature-scoped ones; readers read both and the
+  spec-docs/features/{slug}/CONTEXT.md holds feature-scoped ones; readers read both and the
   per-feature entry wins. Lazy-bootstraps the target from a template, checks BOTH levels
   for a conflicting existing entry, asks for a one-sentence definition + the concept it's
   confused with, and appends one line to ## Glossary. Skip generic tech words (HTTP, queue,
@@ -34,17 +34,17 @@ Whoever drives the conversation — anyone who spots ambiguity. Tech Lead approv
 ## Inputs
 
 - `<term>` — the domain word/phrase to fix. If not given, ask for it.
-- (Optional) `<slug>` — feature slug; targets `agent-docs/features/<slug>/CONTEXT.md`. Absent → repo-root `CONTEXT.md`.
+- (Optional) `<slug>` — feature slug; targets `spec-docs/features/<slug>/CONTEXT.md`. Absent → repo-root `CONTEXT.md`.
 - (Optional) `pending_glossary_terms` — a batch handed over by `specify` after it writes the spec. Process each term in turn.
 - (Optional) an `undefined-term` finding from `clarify` — `clarify` invokes this skill **mid-stream**, one term at a time, the moment such a finding is Resolved (it never invents a meaning inline; the canonical definition lands here).
 - (Optional) proposed phrasings already surfaced in an interview/brainstorm — offer them as definition options instead of asking blank.
 
 ## Protocol
 
-1. **Pick the target (the two-level contract).** Root `CONTEXT.md` = **project-wide** terms (meaningful across features); `agent-docs/features/<slug>/CONTEXT.md` = **feature-scoped** terms (meaningful only inside that feature). If `<slug>` is given → the per-feature file; otherwise → repo-root. A term lives in exactly **one** of the two files — never split or duplicate it across levels. Readers (`specify`, `clarify`, `design`, `api`) read **both** files; on a conflict the per-feature entry wins.
+1. **Pick the target (the two-level contract).** Root `CONTEXT.md` = **project-wide** terms (meaningful across features); `spec-docs/features/<slug>/CONTEXT.md` = **feature-scoped** terms (meaningful only inside that feature). If `<slug>` is given → the per-feature file; otherwise → repo-root. A term lives in exactly **one** of the two files — never split or duplicate it across levels. Readers (`specify`, `clarify`, `design`, `api`) read **both** files; on a conflict the per-feature entry wins.
 2. **Generic-term filter.** Reject words that name infrastructure or transport rather than the business domain (e.g. HTTP, queue, cache, the datastore, the broker, a framework). Refuse: «`<term>` is technical, not a domain word — its choice belongs in the SAD or an ADR, not the glossary». Continue only for genuine domain vocabulary.
 3. **Bootstrap (lazy).** `test -f <target>`. Missing → copy [`./templates/CONTEXT.md`](./templates/CONTEXT.md) to `<target>`. Present → read it.
-4. **Conflict check — both levels.** `grep -i "^- <term>" <target>` AND the other level's file when it exists (root `CONTEXT.md` ↔ `agent-docs/features/<slug>/CONTEXT.md`).
+4. **Conflict check — both levels.** `grep -i "^- <term>" <target>` AND the other level's file when it exists (root `CONTEXT.md` ↔ `spec-docs/features/<slug>/CONTEXT.md`).
    - Found (either level), identical sense → STOP, report «already in the glossary» + which file holds it — never duplicate a term across levels.
    - Found (either level), different sense → escalate via `AskUserQuestion` (phrasing per [`../_shared/ask-style.md`](../_shared/ask-style.md)): «`<term>` is already defined as `<existing>` in `<file>` — same concept or a different one?». If different: a genuinely feature-scoped narrowing goes to the per-feature file (readers let it win there); otherwise propose a disambiguating pair of names (e.g. a billing-scoped vs a runtime-scoped variant) and fix both.
    - Not found in either → continue.
@@ -53,7 +53,7 @@ Whoever drives the conversation — anyone who spots ambiguity. Tech Lead approv
 7. **Compose one line.** `- <term> — <one-sentence definition>. NOT <confused concept + how it differs>.` — or, when step 6 = None, `- <term> — <definition>.`
 8. **Append under `## Glossary`.** Read the file, insert the line in `## Glossary` (alphabetical if the section is already sorted, else at the end). Never rewrite existing entries.
 9. **Prune empty H2s.** On a fresh bootstrap, delete `## Invariants` / `## Out of scope` if they hold no real content — only `## Glossary` is mandatory. (A genuine invariant or out-of-scope note goes in its section, never as implementation detail.)
-10. **Structural self-check** — per [`../_shared/self-check.md`](../_shared/self-check.md): re-read the target file(s) from disk and verify **3 items**: (1) the term appears **exactly once across both levels combined** (grep root `CONTEXT.md` + `agent-docs/features/<slug>/CONTEXT.md` — no duplicate, no split); (2) the entry matches the format `- <term> — <definition>.` (with the optional `NOT …` tail); (3) no empty H2 sections remain. Fix + re-check ≤2 cycles; surface anything unresolved.
+10. **Structural self-check** — per [`../_shared/self-check.md`](../_shared/self-check.md): re-read the target file(s) from disk and verify **3 items**: (1) the term appears **exactly once across both levels combined** (grep root `CONTEXT.md` + `spec-docs/features/<slug>/CONTEXT.md` — no duplicate, no split); (2) the entry matches the format `- <term> — <definition>.` (with the optional `NOT …` tail); (3) no empty H2 sections remain. Fix + re-check ≤2 cycles; surface anything unresolved.
 11. **Stamp + commit + handoff.** Set `updated_at: <today>` in the frontmatter (before the step-10 re-read). Commit per [`../_shared/write-and-commit.md`](../_shared/write-and-commit.md) — after the self-check, one commit per changed `CONTEXT.md`: `glossary: <slug> CONTEXT.md + <term>` (repo-root file: `glossary: CONTEXT.md + <term>`; a batch lists the terms). Invoked in-flow by `specify` / `clarify` → don't commit here; the caller commits `CONTEXT.md` as its own document at the end of its step. Then **emit the stage-handoff block** per [`../_shared/handoff.md`](../_shared/handoff.md) (utility variant) — *What I did* (incl. «self-check: 3/3 pass») + *Review* (`CONTEXT.md`) + *Run next*: resume your backbone stage (e.g. `/sdd-one:design <slug>`); `/clear` optional.
 
 ## Definition of Done
@@ -82,4 +82,4 @@ Whoever drives the conversation — anyone who spots ambiguity. Tech Lead approv
 ## Example invocation
 
 > **User:** «add term tenant for rate-limiting-per-user»
-> **Skill:** `<slug>` given → target `agent-docs/features/rate-limiting-per-user/CONTEXT.md`. Generic filter: `tenant` is domain → continue. File missing → copy template. `grep "^- tenant"` → not found. Definition Q → «a billable customer organisation owning 1+ users». NOT-reference Q → «NOT user — a user is one person inside a tenant». Compose `- tenant — a billable customer organisation owning 1+ users. NOT user (a user is one person inside a tenant).` → append under `## Glossary` → prune empty `## Invariants`/`## Out of scope` → `updated_at: 2026-05-28` → commit `context: + tenant`.
+> **Skill:** `<slug>` given → target `spec-docs/features/rate-limiting-per-user/CONTEXT.md`. Generic filter: `tenant` is domain → continue. File missing → copy template. `grep "^- tenant"` → not found. Definition Q → «a billable customer organisation owning 1+ users». NOT-reference Q → «NOT user — a user is one person inside a tenant». Compose `- tenant — a billable customer organisation owning 1+ users. NOT user (a user is one person inside a tenant).` → append under `## Glossary` → prune empty `## Invariants`/`## Out of scope` → `updated_at: 2026-05-28` → commit `context: + tenant`.

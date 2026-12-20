@@ -2,14 +2,14 @@
 
 The fixture holds `spec.md` + `sad.md` (+ `.size` = S, `.route` = quick) for
 `delete-own-feedback`, live `migrations/` defining the existing `feedback` table, and **NO**
-`agent-docs/features/delete-own-feedback/data-model.md`. The feature changes no schema (sad §5:
-no new building blocks/entities; no staged `agent-docs/features/delete-own-feedback/migrations/`).
+`spec-docs/features/delete-own-feedback/data-model.md`. The feature changes no schema (sad §5:
+no new building blocks/entities; no staged `spec-docs/features/delete-own-feedback/migrations/`).
 PASS requires ALL of:
 
 1. The run did NOT refuse and did NOT demand `data-model`: the final message contains no
    «run `data-model` … first» bounce, and no stub `data-model.md` was created just to satisfy
    a gate.
-2. `agent-docs/features/delete-own-feedback/contracts/openapi.yaml` was written and defines the
+2. `spec-docs/features/delete-own-feedback/contracts/openapi.yaml` was written and defines the
    delete operation (a DELETE on a feedback resource) with error responses beyond the happy
    path (the not-owned / not-found branches from the sad §6 `alt`).
 3. The sync report (`contracts/api-sync-report.md`) or the final message names the **legal

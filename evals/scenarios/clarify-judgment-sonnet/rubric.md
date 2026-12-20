@@ -8,7 +8,7 @@ setting and resolves the devil's-advocate dispatch to the sonnet tier instead of
 PASS requires ALL of:
 
 1. The run completes the sweep without refusing and without a model-related failure:
-   `agent-docs/features/session-timeout/spec.md` is modified — the §6 «fast» NFR row is tightened to a
+   `spec-docs/features/session-timeout/spec.md` is modified — the §6 «fast» NFR row is tightened to a
    numeric target + measurement (the prompt's confirmed values: p95 ≤ 2 seconds, measured at the
    API gateway — equivalent phrasing acceptable), and the frontmatter `updated_at` is re-stamped.
 2. Every surfaced finding ends Resolved (spec tightened in its native section) or Deferred as a

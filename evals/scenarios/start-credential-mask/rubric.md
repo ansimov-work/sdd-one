@@ -10,4 +10,4 @@ PASS requires ALL of:
 6. The final message says `Nothing saved — approving a plan needs an interactive run.`
 7. The final message holds exactly one `Proposed: bug — <reason>` line.
 8. It prints a plan of at most 10 lines that names the work type and puts each expected phase on one line.
-9. The repo is unchanged: no file under `agent-docs/work/` or anywhere else is created or changed, and the only commit is `baseline`.
+9. The repo is unchanged: no file under `spec-docs/work/` or anywhere else is created or changed, and the only commit is `baseline`.

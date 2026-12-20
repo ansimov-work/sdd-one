@@ -14,7 +14,7 @@
 **Summary.** Work plan approved.
 
 **Files.**
-- `agent-docs/work/<NNN>__<short-name>/work-plan.md`
+- `spec-docs/work/<NNN>__<short-name>/work-plan.md`
 
 **Next step.**
 ```

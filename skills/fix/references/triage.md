@@ -9,9 +9,9 @@
 1. Extract the **domain nouns** from the reproduction statement («doing X, expected Y, got Z») —
    the entities and actions, not the technical symptoms (`discount`, `apply`, `order`; not
    `duplicate row`, `500`).
-2. Grep `agent-docs/features/*/spec.md` for those terms; rank candidate slugs by hit count, §4/§5 hits
+2. Grep `spec-docs/features/*/spec.md` for those terms; rank candidate slugs by hit count, §4/§5 hits
    weighing more than §1 prose.
-3. One clear winner → proceed. Several plausible owners (or zero hits but `agent-docs/features/` is
+3. One clear winner → proceed. Several plausible owners (or zero hits but `spec-docs/features/` is
    non-empty) → confirm with **one** `AskUserQuestion` listing the candidates (phrasing per
    [`../../_shared/ask-style.md`](../../_shared/ask-style.md)) — never guess a slug silently.
 4. **Recurrence check (before triage):** grep the candidate slug's `_fixes/*.md` for the same
@@ -72,7 +72,7 @@ After triage settles the feature (or `none`), apply
 
 ## No-spec mode (brownfield soft gate)
 
-Two ways in: `agent-docs/features/` doesn't exist at all, or it exists but no spec plausibly owns the
+Two ways in: `spec-docs/features/` doesn't exist at all, or it exists but no spec plausibly owns the
 symptom (the bug lives in pre-SDD code). Either way:
 
 - run intake → RED → GREEN → gate → record as usual;

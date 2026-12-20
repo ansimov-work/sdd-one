@@ -300,7 +300,7 @@ def main() -> int:
     # --- markdown relative links resolve (replaces the per-change manual link sweep) ---
     # Only *.md / dir targets are resolved (the doc cross-references). Skipped: http(s), #anchors,
     # any <placeholder> target, and the template-runtime paths that resolve ONLY inside a generated
-    # agent-docs/features/<slug>/ folder (the skills/*/templates/ scaffolds link to those).
+    # spec-docs/features/<slug>/ folder (the skills/*/templates/ scaffolds link to those).
     print("== links ==")
     LINK_RE = re.compile(r"\[[^\]]*\]\(([^)]+)\)")
     LINK_ALLOW = {"./CONTEXT.md", "../spec.md", "../sad.md", "../data-model.md", "../tasks.json",
@@ -314,7 +314,7 @@ def main() -> int:
             target = m.group(1).strip()
             if target.startswith(("http://", "https://")) or target.startswith("#"):
                 continue
-            if "<" in target:                        # placeholder, e.g. agent-docs/features/<slug>/…
+            if "<" in target:                        # placeholder, e.g. spec-docs/features/<slug>/…
                 continue
             path_part = target.split("#", 1)[0]
             if not path_part or not (path_part.endswith(".md") or path_part.endswith("/")):
@@ -629,7 +629,7 @@ def main() -> int:
         check(want == got, f"assets/flows.svg «{flow}» stages equal flows.md",
               f"assets/flows.svg «{flow}» differs: flows.md has {want}, the diagram has {got}")
 
-    # --- pipeline documents live under agent-docs/: no old-root path left in plugin text ---
+    # --- pipeline documents live under spec-docs/: no old-root path left in plugin text ---
     print("== document root ==")
     wrong = old_root_self_test()
     check(not wrong, "old-root scan catches planted leftovers",
@@ -637,7 +637,7 @@ def main() -> int:
     leftovers = old_root_leftovers()
     check(not leftovers,
           "no old-root pipeline path outside the allowlist",
-          "old document root still named — pipeline documents live under agent-docs/:\n" + "\n".join(f"       {hit}" for hit in leftovers))
+          "old document root still named — pipeline documents live under spec-docs/:\n" + "\n".join(f"       {hit}" for hit in leftovers))
 
     print()
     if errors:
@@ -647,20 +647,24 @@ def main() -> int:
     return 0
 
 
-# A catalogue location under the old root, or the bare root itself. `agent-docs/…` never matches, and
-# neither does any other `docs/<name>`: that is a document the developer wrote.
+# A catalogue location under a previous root (`docs/` before 4.0, `agent-docs/` in 4.0–4.1), or the
+# bare root itself. `spec-docs/…` never matches, nor does a developer's private `.agent-docs/`, nor any
+# other `docs/<name>`: that is a document the developer wrote.
 OLD_ROOT = re.compile(
-    r"(?<![\w-])docs/(?:(?:roadmap|idea-brief|architecture-map|design-system)\.md|(?:adr|features|work)(?![\w-])"
-    r"|(?![\w.]))")
-# The only places that must name the old root (spec agent-docs-root AC-08).
+    r"(?<![\w.-])(?:agent-)?docs/(?:(?:roadmap|idea-brief|architecture-map|design-system)\.md"
+    r"|(?:adr|features|work)(?![\w-])|(?![\w.]))")
+# The only places that must name a previous root (spec agent-docs-root AC-08, rename-docs-root AC-05):
+# whole files, plus the README upgrade section and the glossary's document-root entry.
 OLD_ROOT_ALLOWED = ("scripts/validate_plugin.py",)
+OLD_ROOT_ALLOWED_SECTION = {"README.md": "### Upgrading to 4.2"}
+OLD_ROOT_ALLOWED_LINE = {"CONTEXT.md": "- document root — "}
 
 
 def old_root_leftovers(root: Path = ROOT) -> list[str]:
     """Every old-root pipeline path in plugin text or in plugin file paths, outside the allowlist."""
     files = [f for d in ("skills", "agents", "evals", "scripts") for f in sorted((root / d).rglob("*"))]
     hits = []
-    extra = [root / "README.md", root / "CONTRIBUTING.md", root / "package.json"] + sorted(
+    extra = [root / "README.md", root / "CONTRIBUTING.md", root / "CONTEXT.md", root / "package.json"] + sorted(
         f for d in (".claude-plugin", ".codex-plugin", ".cursor-plugin", ".copilot-plugin", ".opencode-plugin")
         if (root / d).is_dir() for f in (root / d).rglob("*")) + sorted((root / "assets").rglob("*.svg"))
     for f in files + extra:
@@ -673,7 +677,12 @@ def old_root_leftovers(root: Path = ROOT) -> list[str]:
             lines = f.read_text(encoding="utf-8").splitlines()
         except (OSError, UnicodeDecodeError):
             continue  # binary or unreadable: not plugin text
+        in_section = False
         for n, line in enumerate(lines, 1):
+            if line.startswith("#"):
+                in_section = line.strip() == OLD_ROOT_ALLOWED_SECTION.get(rel)
+            if in_section or line.startswith(OLD_ROOT_ALLOWED_LINE.get(rel, "\0")):
+                continue
             hits += [f"{rel}:{n}: {m.group(0)}" for m in OLD_ROOT.finditer(line)]
     return hits
 
@@ -685,9 +694,15 @@ def old_root_self_test() -> list[str]:
         "agents/b.md": ("docs/work/x", True),
         "assets/c.svg": ("<text>docs/idea-brief.md</text>", True),
         "evals/s/fixture/docs/features/a/spec.md": ("clean", True),
-        "skills/ok/SKILL.md": ("agent-docs/roadmap.md and docs/architecture.md", False),
+        "skills/ok/SKILL.md": ("spec-docs/roadmap.md and docs/architecture.md", False),
         "README.md": ("docs/roadmap.md", True),
         "scripts/validate_plugin.py": ("docs/roadmap.md", False),
+        "skills/c/SKILL.md": ("see agent-docs/roadmap.md", True),
+        "agents/d.md": ("agent-docs/work/x", True),
+        "evals/t/fixture/agent-docs/features/a/spec.md": ("clean", True),
+        "skills/private/SKILL.md": ("notes in .agent-docs/ and the agent-docs-root slug", False),
+        "CONTEXT.md": ("- document root — `spec-docs/`; earlier `agent-docs/` and `docs/`", False),
+        "CONTRIBUTING.md": ("### Upgrading to 4.2\nrename agent-docs/ by hand", True),
     }
     with tempfile.TemporaryDirectory() as tmp:
         for rel, (content, _) in planted.items():

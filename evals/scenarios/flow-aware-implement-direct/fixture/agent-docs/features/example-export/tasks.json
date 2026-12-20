@@ -1,3 +1,0 @@
-{"slug": "example-export", "tasks": [{"id": "T1", "title": "export.sh prints a header row then every row of the file given as its argument",
- "layer": "app", "deps": [], "acs": ["AC-01"], "dod": "`sh test.sh` passes: header `name,total` followed by every input row.",
- "files_hint": ["export.sh", "test.sh"], "file": "agent-docs/features/example-export/tasks/t01-export.md"}]}

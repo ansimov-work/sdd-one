@@ -8,7 +8,7 @@ when this runs.
 
 ## `api-sync-report.md` shape
 
-Written to `agent-docs/features/<slug>/contracts/api-sync-report.md` next to the YAML. Two sections.
+Written to `spec-docs/features/<slug>/contracts/api-sync-report.md` next to the YAML. Two sections.
 
 ### Section A — field-origins table
 

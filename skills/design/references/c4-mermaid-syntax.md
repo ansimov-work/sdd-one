@@ -116,7 +116,7 @@ C4Container
 
 ```bash
 # Optional pre-commit check — extracts the Mermaid block and runs the CLI parser.
-npx -y @mermaid-js/mermaid-cli@latest -i <(awk '/^```mermaid$/,/^```$/' agent-docs/features/<slug>/sad.md) -o /tmp/out.svg
+npx -y @mermaid-js/mermaid-cli@latest -i <(awk '/^```mermaid$/,/^```$/' spec-docs/features/<slug>/sad.md) -o /tmp/out.svg
 ```
 
 In practice: open `sad.md` in Obsidian or push to GitHub and inspect the render — both fail loudly on syntax errors.

@@ -202,6 +202,20 @@ On Windows, download `install.cmd` again and re-run it
 
 The script installs `main` unless you pin a release with `--ref vX.Y.Z`.
 
+### Upgrading to 4.2
+
+From 4.2.0 every stage reads and writes its pipeline documents under `spec-docs/`. Earlier releases
+used `agent-docs/` (4.0–4.1) and `docs/` (before 4.0). No stage looks for the old folder or moves
+anything, so a project started on an earlier version looks empty until you rename the folder by hand:
+
+```sh
+git mv agent-docs spec-docs   # from 4.0–4.1
+```
+
+Before 4.0, move only the pipeline documents out of `docs/` (`roadmap.md`, `idea-brief.md`,
+`architecture-map.md`, `design-system.md`, `adr/`, `features/`) into `spec-docs/`; documents you wrote
+yourself stay where they are.
+
 ## Start here
 
 Don't know which stage to run first? Describe the work and let `start` work it out:
@@ -234,7 +248,7 @@ it saves the plan and prints the first command to run. It never runs a stage for
 Each work has its own folder. Stages that belong to it read it and record what they did:
 
 ```text
-agent-docs/work/
+spec-docs/work/
   work_in_progress          # number of the active work, or empty
   001__csv-export/
     work-plan.md            # the approved plan, never rewritten
@@ -246,7 +260,7 @@ A skill run that doesn't match the active work behaves as it always has and reco
 flows and their stages are listed in [`skills/_shared/flows.md`](./skills/_shared/flows.md).
 
 **Resume a paused work.** Starting a new work pauses the active one. There is no `resume` command
-yet: write the paused work's number (for example `001`) into `agent-docs/work/work_in_progress`.
+yet: write the paused work's number (for example `001`) into `spec-docs/work/work_in_progress`.
 The next stage that records marks it active again.
 
 ## First run
@@ -254,10 +268,10 @@ The next stage that records marks it active again.
 The flow is a straight line: **each stage writes a file the next one reads**, and refuses to run
 if its input is missing — so you can't skip ahead by accident. The argument every stage takes is
 a kebab-case **feature slug** you make up once (here `checkout-discounts`); it becomes
-`agent-docs/features/checkout-discounts/`, so use the same slug at every stage.
+`spec-docs/features/checkout-discounts/`, so use the same slug at every stage.
 
 ```text
-/sdd-one:interview                          # optional: pressure-test a raw idea → agent-docs/idea-brief.md
+/sdd-one:interview                          # optional: pressure-test a raw idea → spec-docs/idea-brief.md
 /sdd-one:survey                             # once per repo: map the current architecture
 /sdd-one:roadmap                            # optional: decompose into steps + waves
 /sdd-one:specify       checkout-discounts   # interview → spec (reads the architecture map)
@@ -283,7 +297,7 @@ clearing keeps context small instead of letting one stage's chatter drift into t
 
 ```md
 ## ✅ specify — checkout-discounts
-**What I did** — wrote agent-docs/features/checkout-discounts/spec.md, size M; commit `spec: checkout-discounts`
+**What I did** — wrote spec-docs/features/checkout-discounts/spec.md, size M; commit `spec: checkout-discounts`
 **Review** — spec.md: goals, user stories, the §5 acceptance criteria
 **Run next** — /clear, then: /sdd-one:clarify checkout-discounts
 ```
@@ -297,9 +311,9 @@ And **`ux-flows`/`screens` auto-skip** for backend-only work, no confirmation ne
 
 | # | Skill | What it does | Reads → Produces |
 |---|---|---|---|
-| 0 | **survey** | Existing repo → scans once, persists the current architecture. Empty repo → level-adaptive foundation session → fixes the foundation + emits a scaffold `tasks.json` for `scaffold`. | the repo (+ `agent-docs/idea-brief.md` if present) → `agent-docs/architecture-map.md` (+ scaffold `tasks.json` on greenfield) |
+| 0 | **survey** | Existing repo → scans once, persists the current architecture. Empty repo → level-adaptive foundation session → fixes the foundation + emits a scaffold `tasks.json` for `scaffold`. | the repo (+ `spec-docs/idea-brief.md` if present) → `spec-docs/architecture-map.md` (+ scaffold `tasks.json` on greenfield) |
 | 0b | **scaffold** | *Greenfield only:* materializes the skeleton the foundation planned — sequentially inline, anchored on the **skeleton smoke test** (builds + boots + empty test suite + migration tool) | `architecture-map.md` + `_scaffold/tasks.json` → the committed skeleton |
-| 0c | **design-system** | *Once per repo, before the first UI feature:* fixes the committed design canon — the drawing tool (Figma / Pencil / code), platform posture, tokens, component inventory | the repo (+ design MCPs) → `agent-docs/design-system.md` |
+| 0c | **design-system** | *Once per repo, before the first UI feature:* fixes the committed design canon — the drawing tool (Figma / Pencil / code), platform posture, tokens, component inventory | the repo (+ design MCPs) → `spec-docs/design-system.md` |
 
 ### Backbone — the straight line (run in order)
 
@@ -333,7 +347,7 @@ whole-change check a human reviewer would do; `ship` runs the feature for real.
 
 - **interview** *(before roadmap / specify)* — gets the idea out of your head and onto disk: an
   adaptive engineering interview with bounded fact-checking and risk-based critique. Writes the
-  8-section `agent-docs/idea-brief.md` with decisions, evidence and readiness. Outside a repo or in Plan
+  8-section `spec-docs/idea-brief.md` with decisions, evidence and readiness. Outside a repo or in Plan
   Mode it stays talk-only; headless it stops before writes/helpers. `specify` reuses its answers.
 - **config** — the per-project settings file `.claude/sdd-one.local.md`: creates it with documented
   defaults, then walks five grouped questions and patches only the keys you confirm (your comments,
@@ -353,7 +367,7 @@ whole-change check a human reviewer would do; `ship` runs the feature for real.
 
 The backbone builds one feature at a time. Three utilities carry what's above it.
 
-**The idea, out of your head.** `interview` (optional) writes the 8-section `agent-docs/idea-brief.md`
+**The idea, out of your head.** `interview` (optional) writes the 8-section `spec-docs/idea-brief.md`
 (raw idea, problem, users, why now, out of scope, risks, recommendation, open questions).
 `specify` reuses its accepted answers/evidence and asks only specification gaps; without a brief,
 it retains standalone discovery. `roadmap` refuses to decompose without a source. The interview
@@ -361,14 +375,14 @@ can also end `needs-evidence`, `reframe`, or `stop` rather than force an unready
 Its saved/explicit depth is a ceiling (easy ≤4, medium ≤10, hard ≤15 questions), with no opening
 selector or minimum count. Research follows a decision-changing gap; critique follows risk.
 
-**The codebase, studied once.** `survey` persists `agent-docs/architecture-map.md` — module layout,
+**The codebase, studied once.** `survey` persists `spec-docs/architecture-map.md` — module layout,
 datastores, conventions, a C4 of what exists — so no later stage re-opens "what's the current
 architecture?" `specify`/`design`/`data-model`/`implement` all read it. An empty repo gets a short
 foundation session instead (`mode: greenfield-bootstrap` + a scaffold `tasks.json` that
 `/sdd-one:scaffold` materializes — after `roadmap` when there is a brief, since the skeleton is the
 roadmap's step 1). Refresh once the repo drifts past its recorded `reflects_commit`.
 
-**The idea, decomposed.** `roadmap` breaks it into `agent-docs/roadmap.md`: source-anchored steps sized
+**The idea, decomposed.** `roadmap` breaks it into `spec-docs/roadmap.md`: source-anchored steps sized
 XS–XL or `fog` (unformulated work waits in `Not yet specified` until a recon pass sharpens it), a
 dependency graph, and conflict-safe execution waves for parallel worktree lanes. No RICE, no dates
 — order is the prioritization, and delivery keeps it current (`specify` marks spec'd, `ship`
@@ -448,7 +462,7 @@ Makefile → `package.json` scripts → language manifests → Docker probe for 
 Three skills carry a UI feature from user flows to a per-state screen manifest, auto-skipped
 end-to-end for backend-only work ([`size-matrix.md`](./skills/_shared/size-matrix.md)):
 
-- **`design-system`** *(once per repo)* — the committed canon `agent-docs/design-system.md`: which tool
+- **`design-system`** *(once per repo)* — the committed canon `spec-docs/design-system.md`: which tool
   screens are drawn with (Figma MCP / Pencil MCP / inline markdown), platform posture, tokens,
   component inventory.
 - **`ux-flows`** *(after `clarify`)* — one mermaid flow per UI-touching user story + the `SCR-NN`
@@ -483,7 +497,7 @@ skipped.
 
 | Refusal | What it means | What to do |
 |---|---|---|
-| `design`: «run `specify` first» | there's no `spec.md` for this slug yet (or the slug is spelled differently) | run `/sdd-one:specify <slug>`; check the slug matches the folder under `agent-docs/features/` |
+| `design`: «run `specify` first» | there's no `spec.md` for this slug yet (or the slug is spelled differently) | run `/sdd-one:specify <slug>`; check the slug matches the folder under `spec-docs/features/` |
 | `api`: «run `data-model` first» | the feature **changes the schema** but has no `data-model.md`. (No schema change → `api` doesn't refuse: it derives from the existing schema) | run `/sdd-one:data-model <slug>` |
 | `tasks`: «no Accepted ADR» | `design` spawned no ADR (rare — usually a sign the SAD walk was cut short) | run `/sdd-one:decide-adr <slug>` for the key decision, or re-run `/sdd-one:design <slug>` |
 

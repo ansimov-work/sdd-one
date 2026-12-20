@@ -2,7 +2,7 @@
 
 ## Summary
 
-<1–3 sentences: what this PR ships and why. Link [spec](agent-docs/features/<slug>/spec.md).>
+<1–3 sentences: what this PR ships and why. Link [spec](spec-docs/features/<slug>/spec.md).>
 
 ## Acceptance criteria
 
@@ -13,11 +13,11 @@
 
 ## Design
 
-- Spec: `agent-docs/features/<slug>/spec.md`
-- Architecture: `agent-docs/features/<slug>/sad.md`
-- Decisions: `agent-docs/features/<slug>/adr/`
-- Data model + migration: `agent-docs/features/<slug>/data-model.md` (migration `<NNNN>`)
-- API: `agent-docs/features/<slug>/contracts/openapi.yaml`
+- Spec: `spec-docs/features/<slug>/spec.md`
+- Architecture: `spec-docs/features/<slug>/sad.md`
+- Decisions: `spec-docs/features/<slug>/adr/`
+- Data model + migration: `spec-docs/features/<slug>/data-model.md` (migration `<NNNN>`)
+- API: `spec-docs/features/<slug>/contracts/openapi.yaml`
 
 ## Tasks (SDD-Task trailers)
 

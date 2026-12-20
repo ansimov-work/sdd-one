@@ -4,7 +4,7 @@ model: inherit
 effort: medium
 agents: [explorer, pen-keeper]
 description: >
-  Use to establish the project's design canon — agent-docs/design-system.md: the design-tool choice
+  Use to establish the project's design canon — spec-docs/design-system.md: the design-tool choice
   (Figma MCP / Pencil MCP / code-only markdown), the platform posture (mobile-first /
   desktop-first / responsive), the token source, and the reusable component inventory. Once per
   repo, like survey. Triggers on "set up the design system", "design canon", "which design tool",
@@ -18,7 +18,7 @@ description: >
 # Skill: design-system
 
 The design-side twin of `survey`: **once per repo** it fixes the **design canon** in
-`agent-docs/design-system.md` — which tool screens are drawn with (`figma` / `pencil` / `code`), the
+`spec-docs/design-system.md` — which tool screens are drawn with (`figma` / `pencil` / `code`), the
 platform posture, where tokens come from, and the component inventory new screens must compose.
 `architecture-map.md` §Frontend stays the inventory of the **code**; this file is the **design**
 canon the design pipeline (`ux-flows` → `screens`) and `implement`/`review` read. The tool choice
@@ -33,14 +33,14 @@ Whoever owns the product's look (designer / frontend lead / the solo maintainer)
 
 ## Inputs
 
-- (Optional) `agent-docs/architecture-map.md` §Frontend / UI foundation + the `frontend:` machine key —
+- (Optional) `spec-docs/architecture-map.md` §Frontend / UI foundation + the `frontend:` machine key —
   the code-side inventory this canon cites.
-- (Optional) an existing `agent-docs/design-system.md` — updated, never silently overwritten.
+- (Optional) an existing `spec-docs/design-system.md` — updated, never silently overwritten.
 - The design-tool MCPs available in this session (Figma / Pencil), if any → detected in step 3.
 
 ## Protocol
 
-1. **Check existing.** If `agent-docs/design-system.md` exists, show its `tool` + posture + inventory
+1. **Check existing.** If `spec-docs/design-system.md` exists, show its `tool` + posture + inventory
    summary and ask: reuse as-is (STOP — nothing to do) / update (continue, edits land in place) /
    rebuild. Never overwrite silently.
 2. **Scan the code side.** Read `architecture-map.md` §Frontend / UI foundation + the `frontend:`
@@ -58,7 +58,7 @@ Whoever owns the product's look (designer / frontend lead / the solo maintainer)
    **(b) platform posture** — mobile-first / desktop-first / responsive-both;
    **(c) token source** — the code file(s) found in step 2 / the tool's variables / «none yet».
 4. **Write the canon, section by section.** Right after the step-3 answers, bootstrap
-   [`./templates/design-system.md`](./templates/design-system.md) → `agent-docs/design-system.md`, then
+   [`./templates/design-system.md`](./templates/design-system.md) → `spec-docs/design-system.md`, then
    write each part to disk as soon as it is decided (progressive writes per
    [`../_shared/write-and-commit.md`](../_shared/write-and-commit.md)): frontmatter `tool` + `figma_file`/`pen_file` (the one matching the
    tool; the other stays `""`), posture, token source, the component inventory — each row citing
@@ -88,17 +88,17 @@ Whoever owns the product's look (designer / frontend lead / the solo maintainer)
    unresolved.
 7. **Commit + handoff.** On a passing self-check, **commit per
    [`../_shared/write-and-commit.md`](../_shared/write-and-commit.md)** — one commit for
-   `agent-docs/design-system.md` (`design-system: <tool> canon design-system.md`) and, on pencil, a
+   `spec-docs/design-system.md` (`design-system: <tool> canon design-system.md`) and, on pencil, a
    separate one for the seeded `pen_file` (`design-system: <tool> canon <pen_file>`) when it
    changed on disk. An unresolved item means no commits. Then **emit the
    stage-handoff block** per [`../_shared/handoff.md`](../_shared/handoff.md) (utility variant) —
-   *What I did* (incl. «self-check: 5/5 pass» + the commit SHAs) + *Review* (`agent-docs/design-system.md`) + *Run next*:
+   *What I did* (incl. «self-check: 5/5 pass» + the commit SHAs) + *Review* (`spec-docs/design-system.md`) + *Run next*:
    resume your backbone stage (typically `/sdd-one:ux-flows <slug>` for the UI feature in flight);
    `/clear` optional.
 
 ## Definition of Done
 
-- `agent-docs/design-system.md` exists with `tool` ∈ {figma, pencil, code}, a stated platform posture,
+- `spec-docs/design-system.md` exists with `tool` ∈ {figma, pencil, code}, a stated platform posture,
   a token source, and an inventory whose every row cites its source.
 - The tool ↔ `figma_file`/`pen_file` fields are consistent; the file is committed (team-wide canon,
   not a local setting).
