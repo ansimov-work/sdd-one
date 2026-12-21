@@ -16,6 +16,7 @@
 <p align="left">
   <a href="#claude-code"><img src="./assets/badges/claude-code.svg" alt="Claude Code"></a>
   <a href="#codex-cli"><img src="./assets/badges/codex-cli.svg" alt="Codex CLI"></a>
+  <a href="#codex-cli"><img src="./assets/badges/cursor.svg" alt="Cursor"></a>
   <a href="#opencode"><img src="./assets/badges/opencode.svg" alt="OpenCode"></a>
   <a href="#github-copilot"><img src="./assets/badges/github-copilot.svg" alt="GitHub Copilot"></a>
 </p>
@@ -80,6 +81,8 @@ then **inside codex** `/plugins` → the `sdd-one` tab → **Install plugin** �
 both** — running both shows every skill twice. Undo: `install.sh codex --uninstall` (script) or
 `/plugins` → uninstall (marketplace). Windows: run the installer from Git Bash or WSL — the
 dot-directories it writes are hidden by default in Explorer.
+
+### Cursor
 
 **Cursor** (2.4+) — the same script (`.cursor/skills/` + `.cursor/agents/`); restart Cursor (or
 **Developer: Reload Window**), then type `/` and pick `sdd-one-specify`:
