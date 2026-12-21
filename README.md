@@ -5,6 +5,21 @@
   </picture>
 </h1>
 
+<p align="left">
+  <a href="./package.json"><img src="https://img.shields.io/github/package-json/v/ansimov-work/sdd-one?label=version&color=blue" alt="version"></a>
+  <a href="./LICENSE"><img src="https://img.shields.io/github/license/ansimov-work/sdd-one" alt="license: Apache-2.0"></a>
+  <a href="https://github.com/ansimov-work/sdd-one/actions/workflows/validate.yml"><img src="https://img.shields.io/github/actions/workflow/status/ansimov-work/sdd-one/validate.yml?branch=main&label=validate" alt="validate"></a>
+  <a href="#all-skills-at-a-glance"><img src="./assets/badges/skills.svg" alt="24 skills"></a>
+  <a href="./agents"><img src="./assets/badges/agents.svg" alt="10 agents"></a>
+</p>
+
+<p align="left">
+  <a href="#claude-code"><img src="./assets/badges/claude-code.svg" alt="Claude Code"></a>
+  <a href="#codex-cli"><img src="./assets/badges/codex-cli.svg" alt="Codex CLI"></a>
+  <a href="#opencode"><img src="./assets/badges/opencode.svg" alt="OpenCode"></a>
+  <a href="#github-copilot"><img src="./assets/badges/github-copilot.svg" alt="GitHub Copilot"></a>
+</p>
+
 A self-contained, harness-agnostic agentic framework that carries a feature from a one-line idea to
 **reviewed, verified, shipped** code through **24 atomic, stack-agnostic skills** and a
 **TDD implementation engine** — with a living decomposition roadmap above the per-feature flow and a
