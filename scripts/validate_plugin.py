@@ -656,7 +656,7 @@ OLD_ROOT = re.compile(
 # The only places that must name a previous root (spec agent-docs-root AC-08, rename-docs-root AC-05):
 # whole files, plus the README upgrade section and the glossary's document-root entry.
 OLD_ROOT_ALLOWED = ("scripts/validate_plugin.py",)
-OLD_ROOT_ALLOWED_SECTION = {"README.md": "### Upgrading to 4.2"}
+OLD_ROOT_ALLOWED_SECTION = {"README.md": "### Coming from 4.x"}
 OLD_ROOT_ALLOWED_LINE = {"CONTEXT.md": "- document root — "}
 
 
@@ -702,7 +702,7 @@ def old_root_self_test() -> list[str]:
         "evals/t/fixture/agent-docs/features/a/spec.md": ("clean", True),
         "skills/private/SKILL.md": ("notes in .agent-docs/ and the agent-docs-root slug", False),
         "CONTEXT.md": ("- document root — `spec-docs/`; earlier `agent-docs/` and `docs/`", False),
-        "CONTRIBUTING.md": ("### Upgrading to 4.2\nrename agent-docs/ by hand", True),
+        "CONTRIBUTING.md": ("### Coming from 4.x\nrename agent-docs/ by hand", True),
     }
     with tempfile.TemporaryDirectory() as tmp:
         for rel, (content, _) in planted.items():
