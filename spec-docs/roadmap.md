@@ -1,6 +1,6 @@
 ---
 status: living
-updated_at: "2026-12-20"
+updated_at: "2026-12-22"
 ---
 
 # Roadmap — sdd-one
@@ -63,6 +63,7 @@ A developer runs `/sdd-one:start`, describes any piece of work, approves a short
 - Reversal of brief §5 / the §7 rejected "flow mode": existing skills become flow-aware (read + record only); every piece of work gets a work folder with a work plan and a work log; adaptation deferred to step 5 → [spec §1](features/start/spec.md#1-context)
 - The pipeline document root becomes `agent-docs/` in its own step, shipped before step 1's implement → [ADR-0006](features/start/adr/0006-move-the-document-root-to-agent-docs-in-its-own-step.md)
 - Claude Code docs: a plugin skill is also invokable by its bare name unless another command claims it → [code.claude.com/docs/en/skills](https://code.claude.com/docs/en/skills) (confirmation tracked as D4)
+- `1.0.0` is released once all seven work types have their own released flow (steps 2–4 still to come; steps 5 and 6 don't block it); until then versions stay on `0.x`, restarted at `0.1.0` → owner decision, 2026-12-22
 
 ## Dependency graph
 
