@@ -1,6 +1,6 @@
 ---
 status: Living
-updated_at: "2026-12-16"
+updated_at: "2026-12-23"
 ---
 
 # Domain Context — sdd-one
@@ -16,7 +16,8 @@ updated_at: "2026-12-16"
 - plugin maintainer — a person who changes sdd-one itself: its skills, agents, README and evals. NOT developer (who uses the plugin on their own project).
 - record — one immutable entry of a work log, with a sequence number, UTC time, stage, kind and the stage's commits. NOT work status (which is rewritten).
 - stage — one step inside a flow, which may reuse an existing skill or be flow-specific (e.g. design in the feature flow). NOT flow (the whole named sequence that delivers one work type; a stage is one step inside it).
-- work folder — the folder `spec-docs/work/NNN__<short-name>/` of one piece of work: it holds the work plan, work log and work status, and cites the documents its flow produces (they stay where their stages write them). NOT a roadmap step (one step may lead to several pieces of work, each with its own work folder).
+- task record — the one-page on-disk record of one small change: goal, criteria, files, how to verify, and steps ticked with their evidence; it is `task.md` in the work folder when the work was started through `start`, and `spec-docs/tasks/<short-name>.md` for a standalone run. NOT work plan (the approved intent, written once), NOT work log (the history of a work) and NOT a feature's task files and `tasks.json` (the breakdown of a designed feature).
+- work folder — the folder `spec-docs/work/NNN__<short-name>/` of one piece of work: it holds the work plan, work log and work status, and cites the documents its flow produces (they stay where their stages write them); task work also keeps its task record there, as `task.md`. NOT a roadmap step (one step may lead to several pieces of work, each with its own work folder).
 - work identity — the `NNN` number `start` gives one piece of work; for the active work it is held in `work_in_progress`, which is how a skill run is tied to the work's folder without handoffs carrying it. NOT a feature slug (which names a feature folder; for `fix` it names the linked feature, never the bug's own work).
 - work in progress pointer — the file `spec-docs/work/work_in_progress`, holding the number of the single active work, or empty when there is none. NOT work identity (the number itself).
 - work log — `work-log.md`, the append-only history of one piece of work: one record per approval, finished stage or skipped stage (summary, files, commits, decisions or open items, next step); kept for people and for later fixes. NOT work status (rewritten by each stage), NOT work plan (the approved intent, written once) and NOT the task tracker (which lists tasks and their status).

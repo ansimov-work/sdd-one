@@ -48,7 +48,7 @@ walk in order. A few are **utilities** you call whenever you need them. Two **cl
 after the code is written.
 
 <p align="center">
-  <img src="./assets/skill-flow.svg" width="100%" alt="sdd-one skill flow: A foundation (interview, survey, roadmap, scaffold) feeds B backbone (specify → clarify → ux-flows → design → sequences → data-model → api → screens → tasks → plan-tests → implement), then C review → ship; D utilities (config, classify-size, glossary, decide-adr, fix) can be called anytime.">
+  <img src="./assets/skill-flow.svg" width="100%" alt="sdd-one skill flow: A foundation (interview, survey, roadmap, scaffold) feeds B backbone (specify → clarify → ux-flows → design → sequences → data-model → api → screens → tasks → plan-tests → implement), then C review → ship; D utilities (config, classify-size, glossary, decide-adr, fix, task) can be called anytime.">
 </p>
 
 ## Install
@@ -285,6 +285,26 @@ flows and their stages are listed in [`skills/_shared/flows.md`](./skills/_share
 **Resume a paused work.** Starting a new work pauses the active one. There is no `resume` command
 yet: write the paused work's number (for example `001`) into `spec-docs/work/work_in_progress`.
 The next stage that records marks it active again.
+
+## Small changes: `task`
+
+Use `task` for a small, well-understood change that adds no new behaviour to specify. A reported bug
+belongs to `fix`. There are two ways to run it:
+
+- **Through `start`:** choose the type task, then run `/sdd-one:task <short-name>`. The record is
+  `task.md` in the work folder.
+- **On its own:** `/sdd-one:task <description>`. The record is `spec-docs/tasks/<short-name>.md`; it is
+  printed, the run goes on without asking for approval, and other work is left as it is.
+
+One session goes **record → red → build → review → verify → ship**: a one-page task record, a failing
+test first (or a named check when only text, configuration values or metadata change), the build, an
+independent review that is never skipped, a real check of every criterion, and only then the commit.
+It proposes the PR command and never pushes or merges. Run `/sdd-one:task <short-name>` again to
+continue a stopped run. On a host without sub-agents it stops before review and prints the command for
+a fresh session.
+
+When the change turns out to need new user-facing behaviour, a schema change or a public contract
+change, the run stops without committing: run `/sdd-one:start <description>` and choose feature.
 
 ## First run
 
