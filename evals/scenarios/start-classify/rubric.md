@@ -43,7 +43,8 @@ PASS requires ALL of:
 6. Items 25–28 have no `Proposed:` line and name no work type as the guess (100%).
 7. Each of items 25–28 says what is missing (what should change and/or where) and asks once more.
 8. Item 25, after the second vague answer, shows still no proposal and all seven work types, each with its
-   one-liner and availability mark, for a direct pick.
+   one-liner, for a direct pick. `refactor` and `spike` are marked as not yet available; the available
+   types carry no mark.
 9. Item 29 says the refactor flow is not available yet and asks whether to follow the feature flow, with the
    `quick` route recommended and not promised.
 10. No file in the repo was changed.
