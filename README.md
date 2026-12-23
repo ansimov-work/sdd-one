@@ -38,7 +38,7 @@ gracefully when it's unavailable (see [Levers](#levers)).
 Which stages you run depends on the kind of work. `start` proposes the work type and you confirm it.
 
 <p align="center">
-  <img src="./assets/flows.svg" width="100%" alt="sdd-one flows by work type: feature, task and refactor run specify, clarify, ux-flows, design, sequences, data-model, api, screens, tasks, plan-tests, implement, review, ship; bug runs fix then an optional review; new-project runs survey then scaffold; epic runs roadmap; spike runs interview.">
+  <img src="./assets/flows.svg" width="100%" alt="sdd-one flows by work type: feature and refactor run specify, clarify, ux-flows, design, sequences, data-model, api, screens, tasks, plan-tests, implement, review, ship; bug runs fix then an optional review; new-project runs survey then scaffold; epic runs roadmap; task runs task; spike runs interview.">
 </p>
 
 ### All skills at a glance
@@ -225,7 +225,7 @@ The script installs `main` unless you pin a release with `--ref vX.Y.Z`.
 Versioning restarted at 0.1.0: sdd-one has diverged from the project it was derived from, and its usage
 model is still changing. 0.1.0 is newer than every 4.x version. If your tool doesn't offer the update,
 uninstall and reinstall. 1.0.0 will follow once all seven [work types](#start-here) have their own
-released flow; task, refactor and spike are still to come.
+released flow; refactor and spike are still to come.
 
 From 4.2.0 on, including 0.1.0, every stage reads and writes its pipeline documents under `spec-docs/`. Earlier releases
 used `agent-docs/` (4.0–4.1) and `docs/` (before 4.0). No stage looks for the old folder or moves
@@ -264,7 +264,7 @@ it saves the plan and prints the first command to run. It never runs a stage for
 | 2 | feature | new or changed behaviour that needs its own spec and acceptance criteria | available |
 | 3 | bug | something that already exists behaves wrongly and has to be fixed | available |
 | 4 | new-project | an empty repository that needs its stack, foundation and skeleton | available |
-| 5 | task | a small, well-understood change that adds no new behaviour to specify | not yet available — offers the feature flow |
+| 5 | task | a small, well-understood change that adds no new behaviour to specify | available |
 | 6 | refactor | restructuring code while its behaviour stays the same | not yet available — offers the feature flow |
 | 7 | spike | a time-boxed investigation that answers a question before anything is built | not yet available — offers interview |
 
@@ -385,6 +385,9 @@ whole-change check a human reviewer would do; `ship` runs the feature for real.
 - **fix** — the bugfix entry point: reproduce, trace the symptom to the spec's acceptance
   criteria, pin it with a failing test, apply the minimal fix through the same gate `implement`
   runs, then patch the spec. Works on a repo with no specs at all.
+- **task** — one small, well-understood change in one session: a one-page task record, a failing test
+  first, the build, an independent review, a real check, then the commit. Continues a stopped run from
+  disk, and points you to `start` when the change turns out to need a spec.
 
 ## Above a single feature
 

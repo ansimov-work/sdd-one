@@ -17,7 +17,7 @@ print them in the running host's form ([`tool-adapters.md`](./tool-adapters.md))
 | 2 | feature | new or changed behaviour that needs its own spec and acceptance criteria | available |
 | 3 | bug | something that already exists behaves wrongly and has to be fixed | available |
 | 4 | new-project | an empty repository that needs its stack, foundation and skeleton | available |
-| 5 | task | a small, well-understood change that adds no new behaviour to specify | not yet available — offers the feature flow |
+| 5 | task | a small, well-understood change that adds no new behaviour to specify | available |
 | 6 | refactor | restructuring code while its behaviour stays the same | not yet available — offers the feature flow |
 | 7 | spike | a time-boxed investigation that answers a question before anything is built | not yet available — offers interview |
 
@@ -30,7 +30,7 @@ Always all seven rows, in this order and numbering:
 2. feature — new or changed behaviour that needs its own spec and acceptance criteria
 3. bug — something that already exists behaves wrongly and has to be fixed
 4. new-project — an empty repository that needs its stack, foundation and skeleton
-5. task — a small, well-understood change that adds no new behaviour to specify (not yet available — offers the feature flow)
+5. task — a small, well-understood change that adds no new behaviour to specify
 6. refactor — restructuring code while its behaviour stays the same (not yet available — offers the feature flow)
 7. spike — a time-boxed investigation that answers a question before anything is built (not yet available — offers interview)
 ```
@@ -45,7 +45,7 @@ The work plan records `type` (what the developer chose) and `flow` (what is actu
 | feature | `feature` | — |
 | bug | `bug` | — |
 | new-project | `new-project` | — |
-| task | `feature` | the feature flow, `quick` route recommended |
+| task | `task` | — |
 | refactor | `feature` | the feature flow, `quick` route recommended |
 | spike | `interview` | `interview` as a one-step flow |
 
@@ -100,6 +100,15 @@ work is finished when the **terminal stage** records.
 - **Terminal stage:** `scaffold` — the `specify` it suggests next starts a new work
 - **First command:** `/sdd-one:survey`
 
+### `task` flow
+
+- **Stages:** `task`
+- **Phases:**
+  - Task: task
+- **First stage:** `task`
+- **Terminal stage:** `task` (one-step flow)
+- **First command:** `/sdd-one:task <short-name>`
+
 ### `interview` flow
 
 - **Stages:** `interview`
@@ -133,6 +142,7 @@ A run can belong to a work only if the skill is listed here under the work plan'
 | `review` | `feature`, `bug` |
 | `ship` | `feature` |
 | `fix` | `bug` |
+| `task` | `task` |
 
 The utilities `config`, `classify-size`, `glossary`, `decide-adr` and `design-system` are in no flow
 and record nothing of their own.

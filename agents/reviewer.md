@@ -21,6 +21,8 @@ A task or feature scope (which `acs`, which files) and access to the repo + arti
 - `spec-docs/features/<slug>/spec.md §5` — the acceptance criteria the change claims to satisfy.
 - `spec-docs/features/<slug>/data-model.md`, `contracts/openapi.yaml`, Accepted `adr/`, `sad.md` — the contracts and decisions the change must respect.
 
+**When the prompt gives you a task record** (from the `task` skill), the record is the source of truth in place of `spec.md`, and no design document exists. You also get `base` and the full file list: diff against `base`, and read new files in full, since a plain diff does not show them.
+
 ## Two stages
 
 **Stage 1 — spec/AC compliance.** For each AC the change claims (`SDD-AC` trailers / task `acs`): does the code actually produce the business-observable outcome the AC names? Is there a test that asserts it, and does that test exercise the real behaviour (not a tautology)? Flag any claimed AC that isn't genuinely satisfied, and any AC in scope that's silently uncovered.

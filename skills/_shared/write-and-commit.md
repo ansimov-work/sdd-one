@@ -40,7 +40,7 @@
 
 ## 2. Commit at the end of the step — one commit per document
 
-**Code stages differ.** `implement` and `fix` commit **per task / per fix** after that unit's GATE (with `SDD-Task` / `SDD-Fix` trailers) — their own SKILL.md rules govern; the guards in §3 and the `git commit -- <paths>` discipline still apply. Everything below is about **document** stages.
+**Code stages differ.** `implement` and `fix` commit **per task / per fix** after that unit's GATE (with `SDD-Task` / `SDD-Fix` trailers) — their own SKILL.md rules govern. `task` commits only after its review passed and its verification is recorded, with `SDD-Task` and `SDD-AC` trailers. The guards in §3 and the `git commit -- <paths>` discipline still apply. Everything below is about **document** stages.
 
 **Order is fixed:** structural self-check passes → commits → stage-handoff block. A failed or
 unresolved self-check means **zero commits** — say so in the handoff and leave the files
@@ -86,7 +86,7 @@ git commit -m "<stage>: <slug> <doc>" -- <paths>
 - **The `.gitignore` patch** from the settings-file procedure ([`settings-file.md`](./settings-file.md))
   rides in the step's **first** commit. The settings file itself is never committed.
 - **Branch:** document stages commit to the **current** branch. `branch_strategy` is an
-  `implement` rule only.
+  `implement` and `task` rule only.
 
 ## 3. Guards — when not to commit
 

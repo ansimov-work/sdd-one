@@ -150,7 +150,7 @@ This is the exception to "never block the stage": an inline review would not be 
 
 | Mode | Do |
 |---|---|
-| planning-only, or the first write is refused | explore and clarify if needed, print the draft record and `Task record not saved: <reason>.`, and stop. Change nothing, work files included |
+| planning-only, or the first write is refused | explore and clarify if needed, print the draft record and `Task record not saved: <reason>.`, and stop. A new standalone run has no record to continue, so *Run next* is `/sdd-one:task <description>`, masked. Change nothing, work files included |
 | non-interactive | ask nothing. New, standalone and bound runs proceed; where a question is needed, stop with the question as the reason |
 
 ## Stops

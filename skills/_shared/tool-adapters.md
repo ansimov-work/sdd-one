@@ -63,7 +63,10 @@ Inline helper fallback is a self-check, never an independent clean-context criti
 ## The rule
 
 When a mechanism is unavailable in the host tool, **degrade to the inline sequential
-equivalent — never block the stage** on a missing host feature. The same rule covers a missing
+equivalent — never block the stage** on a missing host feature. One named exception: without
+sub-agents, `task` stops before its review, and a fresh session reviews. An inline review by the session
+that wrote the change would not be independent
+([`run-rules.md`](../task/references/run-rules.md#hosts-without-sub-agents)). The same rule covers a missing
 **model tier**: when the selected model is unavailable to the account, retry the dispatch once on
 `inherit` and continue — canonical in [`agent-roster.md`](./agent-roster.md) §Model availability.
 The stage-handoff block ([`handoff.md`](./handoff.md)) is still printed in full every run; only

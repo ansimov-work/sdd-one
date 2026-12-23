@@ -96,6 +96,13 @@ Rules for filling it:
   + «merging to main is your call»; still print *What I did* + *Review* (the changelog + PR). Exception: a
   bound run with an [open review](./work.md#terminal-and-pause) prints no **Done** and no PR command;
   *Run next* = `/sdd-one:review <slug>`.
+  `task` is terminal too: *Review* lists the changed files and the task record, *Run next* is the PR command,
+  and *What I did* names no size or route, because a task has none.
+- **Stopped** (`task` only, when it ends before its last step): *What I did* gives the reason and the
+  uncommitted files. *Run next* = `/sdd-one:task <short-name>`, with no `/clear`. Three cases differ:
+  - a new standalone record was not saved → `/sdd-one:task <description>`;
+  - it stopped before review on a host without sub-agents → the fresh-context command first (mandatory);
+  - the change needs the feature flow → `/sdd-one:start <description>`, with the advice to choose type feature.
 - **Utility** (`interview`, `config`, `classify-size`, `glossary`, `decide-adr`, `roadmap`, `design-system`, `fix`): called ad-hoc, not a
   gate. `/clear` is **optional** (recommend it only if the context is large); *Run next* = «resume
   your backbone stage», naming the likely one (e.g. `/sdd-one:design <slug>`). Print *What I did* +
@@ -125,6 +132,7 @@ Rules for filling it:
 | `implement` | the committed diff (code + tests) + `tasks/tracker.md` / `tasks.json` statuses (+ `spec-docs/roadmap.md` `Status: building`) | `/sdd-one:review <slug>` |
 | `review` | `_review/review-<date>.md` (committed; + `spec.md` when a finding was deferred) | `/sdd-one:ship <slug>` (PASS) · `/sdd-one:implement <slug>`, or `/sdd-one:fix <slug>` in a bound bug work (CHANGES, no `/clear`) |
 | `ship` | `CHANGELOG` + `spec-docs/roadmap.md` (each committed before the PR command) + the PR | **Done** — PR command/URL; merge is your call |
+| `task` | the changed files + the task record (`task.md` in the work folder, or `spec-docs/tasks/<short-name>.md`) | **Done** — PR command; pushing and merging are your call. Ended early → the *Stopped* variant |
 | `config` | `.claude/sdd-one.local.md` (the settings file itself is gitignored — the `.gitignore` patch is the only thing to commit) | resume your backbone stage — e.g. `/sdd-one:specify <slug>` |
 | `classify-size` | `.size` + `.route` | resume — e.g. `/sdd-one:specify <slug>` |
 | `design-system` | `spec-docs/design-system.md` | resume — e.g. `/sdd-one:ux-flows <slug>` |
