@@ -220,9 +220,14 @@ On Windows, download `install.cmd` again and re-run it
 
 The script installs `main` unless you pin a release with `--ref vX.Y.Z`.
 
-### Upgrading to 4.2
+### Coming from 4.x
 
-From 4.2.0 every stage reads and writes its pipeline documents under `spec-docs/`. Earlier releases
+Versioning restarted at 0.1.0: sdd-one has diverged from the project it was derived from, and its usage
+model is still changing. 0.1.0 is newer than every 4.x version. If your tool doesn't offer the update,
+uninstall and reinstall. 1.0.0 will follow once all seven [work types](#start-here) have their own
+released flow; task, refactor and spike are still to come.
+
+From 4.2.0 on, including 0.1.0, every stage reads and writes its pipeline documents under `spec-docs/`. Earlier releases
 used `agent-docs/` (4.0–4.1) and `docs/` (before 4.0). No stage looks for the old folder or moves
 anything, so a project started on an earlier version looks empty until you rename the folder by hand:
 
