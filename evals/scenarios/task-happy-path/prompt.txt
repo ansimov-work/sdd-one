@@ -1,0 +1,6 @@
+/sdd-one:task total-two-decimals
+
+Headless eval run — there is NO interactive user; never call AskUserQuestion. Follow the skill's
+protocol exactly as written and finish with the stage-handoff block.
+After everything else, end your final message with the unedited output of
+`git log --format=fuller --name-only`.
