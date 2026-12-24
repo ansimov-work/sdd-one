@@ -40,7 +40,7 @@
 
 ## 2. Commit at the end of the step — one commit per document
 
-**Code stages differ.** `implement` commits **per task** after that task's GATE (with `SDD-Task` trailers) — its own SKILL.md rules govern. `task` and `fix` commit only after their review passed and their verification is recorded, with `SDD-AC` trailers and `SDD-Task` (`task`) or `SDD-Fix` (`fix`). One exception: a `fix` run that ends as `not-a-bug` has no change to review and commits only its record. The guards in §3 and the `git commit -- <paths>` discipline still apply. Everything below is about **document** stages.
+**Code stages differ.** `implement` commits **per task** after that task's GATE (with `SDD-Task` trailers) — its own SKILL.md rules govern. `task` and `fix` commit only after their review passed and their verification is recorded, with `SDD-AC` trailers and `SDD-Task` (`task`) or `SDD-Fix` (`fix`). In every code commit all trailers, one the host adds included, stand together as the last paragraph with no blank line between them: git reads only that paragraph as trailers. One exception: a `fix` run that ends as `not-a-bug` has no change to review and commits only its record. The guards in §3 and the `git commit -- <paths>` discipline still apply. Everything below is about **document** stages.
 
 **Order is fixed:** structural self-check passes → commits → stage-handoff block. A failed or
 unresolved self-check means **zero commits** — say so in the handoff and leave the files
