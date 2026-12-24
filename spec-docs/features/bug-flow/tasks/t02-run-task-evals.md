@@ -9,8 +9,8 @@ files_hint: ["evals/results/"]
 owner: "ansimov-work"
 estimate: "S"
 context_budget: "S"
-status: "todo"
-step: ""
+status: "done"
+step: "COMMIT"
 ---
 
 # T2 — Run the task evals on the moved run rules
@@ -69,10 +69,10 @@ Internal — no API surface.
 
 ## Checklist
 
-- [ ] Give the owner the token estimate per scenario and ask for the model and the token limit. Do not start without an answer.
-- [ ] Run one scenario at a time with `SDD_EVAL_MAX_TURNS=80 ./evals/run.sh <name>`, in the order `task-happy-path`, `task-exit-to-feature`, `task-standalone`.
-- [ ] On `FAIL`, find out whether the moved text, the rubric or chance caused it. A text defect goes back to T1; then run that scenario again.
-- [ ] Write verdicts, failed checks, tokens and turns — `evals/results/<date>-run-rules-move.md`.
+- [x] Give the owner the token estimate per scenario and ask for the model and the token limit. Do not start without an answer.
+- [x] Run one scenario at a time with `SDD_EVAL_MAX_TURNS=80 ./evals/run.sh <name>`, in the order `task-happy-path`, `task-exit-to-feature`, `task-standalone`.
+- [x] On `FAIL`, find out whether the moved text, the rubric or chance caused it. A text defect goes back to T1; then run that scenario again.
+- [x] Write verdicts, failed checks, tokens and turns — `evals/results/<date>-run-rules-move.md`.
 
 ## Edge cases
 
@@ -84,6 +84,6 @@ Internal — no API surface.
 
 ## Definition of Done
 
-- [ ] the three verdicts are in the results file, with the commit that was tested
-- [ ] no scenario that passed before fails now
-- [ ] every hard rule quoted above still holds
+- [x] the three verdicts are in the results file, with the commit that was tested
+- [x] no scenario that passed before fails now
+- [x] every hard rule quoted above still holds
