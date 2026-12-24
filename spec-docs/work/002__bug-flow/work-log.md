@@ -111,3 +111,45 @@
 ```
 /clear, then /sdd-one:sequences bug-flow
 ```
+
+### 006 · data-model · skipped
+
+- seq: 006
+- at: 2026-12-24T10:58:24Z
+- stage: data-model
+- kind: skipped
+- commits: []
+- skip_reason: route-auto-skip — no schema change
+
+**Summary.** Skipped by the quick route.
+
+**Files.**
+- none
+
+**Next step.**
+```
+/clear, then /sdd-one:api bug-flow
+↳ or /sdd-one:data-model bug-flow to run the full path
+```
+
+### 007 · sequences · finished
+
+- seq: 007
+- at: 2026-12-24T10:58:24Z
+- stage: sequences
+- kind: finished
+- commits:
+  - `167ad96` sequences: bug-flow sad.md runtime flows
+
+**Summary.** Eight flows added to the runtime view after the existing main flow, at easy depth: choose the record, reproduce and diagnose, red and fix, review and verify, continue a stopped run, ship, bug works from the old rules, and change a shared rule. Every user story and all 19 acceptance criteria have a flow or a branch. All diagrams parse with the Mermaid parser.
+
+**Files.**
+- `spec-docs/features/bug-flow/sad.md`
+
+**Decisions / open items.** The owner decided to skip data-model: there is no database, and the fields of the bug record are fixed in ADR-0002 and SAD §5. `api` can rely on this. Two points for the later stages are listed at the end of SAD §6: how a run sees that only the log record is missing in a bug work from the old rules, and where such a run starts when the old fix record is incomplete.
+
+**Next step.**
+```
+/clear, then /sdd-one:api bug-flow
+↳ or /sdd-one:data-model bug-flow to run the full path
+```
