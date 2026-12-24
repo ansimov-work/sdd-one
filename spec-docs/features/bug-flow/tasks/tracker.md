@@ -17,7 +17,7 @@
 | T7 | Make fix the only stage of the bug flow in flows.md, work.md and start | wiring | ansimov-work | M | T2 | done | COMMIT |
 | T8 | Give fix the task wording in handoff.md, the other shared contracts and the three agents | wiring | ansimov-work | M | T2 | done | COMMIT |
 | T9 | Rewrite skills/fix/SKILL.md as the seven-step bug flow | app | ansimov-work | M | T5, T6, T8 | done | COMMIT |
-| T10 | Write the bug eval scenarios and the operator script | tests | ansimov-work | M | T5 | todo | — |
+| T10 | Write the bug eval scenarios and the operator script | tests | ansimov-work | M | T5 | done | COMMIT |
 | T11 | Describe the bug flow in the README | docs | ansimov-work | S | T9 | done | COMMIT |
 | T12 | Run the bug evals and the regression evals | tests | ansimov-work | M | T10, T11 | todo | — |
 

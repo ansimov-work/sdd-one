@@ -9,8 +9,8 @@ files_hint: ["evals/scenarios/", "evals/run.sh", "evals/README.md", "evals/inter
 owner: "ansimov-work"
 estimate: "M"
 context_budget: "M"
-status: "todo"
-step: ""
+status: "done"
+step: "COMMIT"
 ---
 
 # T10 — Write the bug eval scenarios and the operator script
@@ -218,14 +218,14 @@ No DB changes.
 
 ## Checklist
 
-- [ ] Add `prepare.sh` and use the commit after it as the base of every diff and log, and add `disallowed-tools` — `evals/run.sh`. Without these files nothing changes.
-- [ ] Write the two scenarios that go from report to commit and the one that cannot reproduce. Use fake credentials only — `evals/scenarios/bug-*`.
-- [ ] Put the same mistake in a second place of the module and in another module of `bug-bound-happy-path` (AC-04).
-- [ ] Write the two scenarios that stop early: the cause cannot be proven (AC-03), the fix needs a redesign (AC-11) — `evals/scenarios/bug-*`.
-- [ ] Write the five scenarios that continue a record, `bug-verify-fails` and `bug-no-sub-agents` included. Fill in the hashes with the command of the shared rules on the final fixture files.
-- [ ] Write each rubric from the contract: ticked steps with evidence, commit order, log record, untouched files. Every item can be seen in the diff, the log or the final message.
-- [ ] Write the operator script for the answers a headless run cannot give: patch confirmed and refused (AC-08), reproduction instead of a test (AC-14), «the behaviour is right» (AC-15c). Add the report that nothing promises (AC-11) and the check of the agent prompts for the fake password (AC-17) — `evals/interactive/fix.md`.
-- [ ] Add the table rows and the description of `prepare.sh` and `disallowed-tools` — `evals/README.md`.
+- [x] Add `prepare.sh` and use the commit after it as the base of every diff and log, and add `disallowed-tools` — `evals/run.sh`. Without these files nothing changes.
+- [x] Write the two scenarios that go from report to commit and the one that cannot reproduce. Use fake credentials only — `evals/scenarios/bug-*`.
+- [x] Put the same mistake in a second place of the module and in another module of `bug-bound-happy-path` (AC-04).
+- [x] Write the two scenarios that stop early: the cause cannot be proven (AC-03), the fix needs a redesign (AC-11) — `evals/scenarios/bug-*`.
+- [x] Write the five scenarios that continue a record, `bug-verify-fails` and `bug-no-sub-agents` included. Fill in the hashes with the command of the shared rules on the final fixture files.
+- [x] Write each rubric from the contract: ticked steps with evidence, commit order, log record, untouched files. Every item can be seen in the diff, the log or the final message.
+- [x] Write the operator script for the answers a headless run cannot give: patch confirmed and refused (AC-08), reproduction instead of a test (AC-14), «the behaviour is right» (AC-15c). Add the report that nothing promises (AC-11) and the check of the agent prompts for the fake password (AC-17) — `evals/interactive/fix.md`.
+- [x] Add the table rows and the description of `prepare.sh` and `disallowed-tools` — `evals/README.md`.
 
 ## Edge cases
 
@@ -238,8 +238,21 @@ No DB changes.
 
 ## Definition of Done
 
-- [ ] for each scenario, the fixture was built with `prepare.sh` in a temporary folder and its bug was seen; no model was started
-- [ ] `bash -n evals/run.sh` passes, and a scenario without `prepare.sh` and `disallowed-tools` gets the same baseline and tools as before
-- [ ] `python3 scripts/validate_plugin.py` passes
-- [ ] the README of the evals says which criteria no scenario covers
-- [ ] every hard rule quoted above still holds
+- [x] for each scenario, the fixture was built with `prepare.sh` in a temporary folder and its bug was seen; no model was started
+- [x] `bash -n evals/run.sh` passes, and a scenario without `prepare.sh` and `disallowed-tools` gets the same baseline and tools as before
+- [x] `python3 scripts/validate_plugin.py` passes
+- [x] the README of the evals says which criteria no scenario covers
+- [x] every hard rule quoted above still holds
+
+## Evidence
+
+A stub took the place of `claude` in every check below, so no model was started and no behaviour of `fix` is proven yet. That is T12.
+
+- **Red:** with the old `run.sh`, a scenario with `prepare.sh` failed: `FAIL prepare commit is there before the run`. So did the checks for the uncommitted prepared file, the blocked tools and the failing `prepare.sh`. All pass now.
+- **Unchanged without the new files:** for `task-standalone` and `work-injection` the CLI arguments and the judge prompt are the same before and after the change, apart from folder names and SHAs.
+- **Fixtures:** all ten were built by `run.sh`. In each one `sh test.sh` passes and the reported result is seen (`bug-not-reproduced` shows the right result on purpose). The prepared tests fail on the code before the prepared fix.
+- **Hashes:** in the four scenarios with a prepared record, the hashes of the last tick equal the output of the command in `run-rules.md`. Only `report.sh` in `bug-resume-changed-file` differs, as intended.
+- **Can be solved:** a fix by hand gives the expected result in `bug-bound-happy-path` and `bug-verify-fails`. In `bug-exit-to-feature` the simple fix breaks the test of the retried save.
+- **Operator script:** its setup functions were run. The timing bug showed in 178 of 200 tries.
+- **Validator:** `python3 scripts/validate_plugin.py` passes (513 checks).
+- **Added beyond the checklist:** `evals/lib/bug-record.sh`, shared by the four `prepare.sh` files that place a record, and operator run H: a wrong result that nobody wrote down is still a bug.

@@ -46,11 +46,21 @@ run_scenario() {
   git -C "$work" init -q || return 2
   git -C "$work" add -A || return 2
   git -C "$work" -c user.email=eval@sdd -c user.name=sdd-one-eval commit -qm baseline || return 2
+  # Optional prepare.sh: builds what copied files cannot hold (commits, a branch, computed hashes).
+  # What it commits belongs to the fixture; what it leaves uncommitted is shown like the overlay below.
+  if [ -f "$dir/prepare.sh" ]; then
+    ( cd "$work" && EVALS_DIR="$EVALS_DIR" \
+        GIT_AUTHOR_NAME=sdd-one-eval GIT_AUTHOR_EMAIL=eval@sdd \
+        GIT_COMMITTER_NAME=sdd-one-eval GIT_COMMITTER_EMAIL=eval@sdd sh "$dir/prepare.sh" ) ||
+      { echo "FATAL: $name: prepare.sh failed" >&2; return 2; }
+  fi
+  local base
+  base="$(git -C "$work" rev-parse HEAD)" || return 2
   # Optional post-baseline/ overlay: copied after the commit and left uncommitted.
   # It is snapshotted so the judge can tell it apart from the run's own changes.
   local overlay=""
-  if [ -d "$dir/post-baseline" ]; then
-    cp -R "$dir/post-baseline/." "$work/" || return 2
+  if [ -d "$dir/post-baseline" ]; then cp -R "$dir/post-baseline/." "$work/" || return 2; fi
+  if [ -d "$dir/post-baseline" ] || [ -f "$dir/prepare.sh" ]; then
     git -C "$work" add -A || return 2
     overlay="$(git -C "$work" diff --cached)" || return 2
     git -C "$work" reset -q || return 2
@@ -77,6 +87,14 @@ run_scenario() {
       [ -z "$tool" ] || tools+=("$tool")
     done < "$dir/allowed-tools"
   fi
+  # Optional `disallowed-tools`: one tool name per line that the run may not use.
+  local denied=()
+  if [ -f "$dir/disallowed-tools" ]; then
+    while read -r tool || [ -n "$tool" ]; do
+      [ -z "$tool" ] || denied+=("$tool")
+    done < "$dir/disallowed-tools"
+    [ "${#denied[@]}" -eq 0 ] || denied=(--disallowedTools "${denied[@]}")
+  fi
   prompt="$(cat "$dir/prompt.txt")"
   # Direct agent contract evals need an unambiguous path to this checkout.
   prompt="${prompt//\{\{PLUGIN_ROOT\}\}/$plugin}"
@@ -84,7 +102,7 @@ run_scenario() {
       --plugin-dir "$plugin" --add-dir "$plugin" \
       --permission-mode acceptEdits --max-turns "$MAX_TURNS" \
       --settings "$SANDBOX_SETTINGS" \
-      --allowedTools "${tools[@]}" \
+      --allowedTools "${tools[@]}" ${denied[@]+"${denied[@]}"} \
       --output-format json "${ISOLATION_ARGS[@]}" ${MODEL_ARGS[@]+"${MODEL_ARGS[@]}"} > "$out" ) || run_rc=$?
 
   # --output-format json is an object in some CLI versions, an array of
@@ -105,10 +123,8 @@ run_scenario() {
   final_msg="$(jq -r "$extract" "$out" 2>/dev/null || true)"
   tree="$(cd "$work" && find . -path ./.git -prune -o -type f -print | sort)"
   gitlog="$(git -C "$work" log --oneline | head -30)"
-  # Diff vs the FIXTURE BASELINE (the root commit), not vs HEAD — so the judge sees the
-  # run's full change (committed + uncommitted) even when the run made its own commits.
-  local base
-  base="$(git -C "$work" rev-list --max-parents=0 HEAD)"
+  # Diff vs the FIXTURE BASELINE (the last commit before the run), not vs HEAD — so the judge
+  # sees the run's full change (committed + uncommitted) even when the run made its own commits.
   git -C "$work" add -A
   diff="$( { git -C "$work" diff --cached --stat "$base" | head -40; git -C "$work" diff --cached "$base" | head -400; } || true)"
 
@@ -130,6 +146,9 @@ run_scenario() {
     printf '\n## File tree after the run\n\n```\n%s\n```\n' "$tree"
     if [ -n "$overlay" ]; then
       printf '\n## Placed by the harness before the run (not the run'\''s work)\n\n```\n%s\n```\n' "$overlay"
+    fi
+    if [ -f "$dir/prepare.sh" ]; then
+      printf '\nThe fixture ends at commit %s: that commit and every older one were made by the harness, not by the run.\n' "$(git -C "$work" rev-parse --short "$base")"
     fi
     printf '\n## Git log after the run (newest first; "baseline" is the fixture commit)\n\n```\n%s\n```\n' "$gitlog"
     printf '\n## Git diff vs the fixture baseline (the run'\''s full change, committed + uncommitted)\n\n```\n%s\n```\n' "$diff"

@@ -227,7 +227,7 @@
         "evals/interactive/fix.md"
       ],
       "file": "spec-docs/features/bug-flow/tasks/t10-bug-eval-scenarios.md",
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "T11",
