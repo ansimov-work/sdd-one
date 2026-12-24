@@ -198,8 +198,12 @@ missing is done now, then ticked; the steps after it are not repeated for that. 
 - The old fix stays in place, so the failure is shown on `<base>`, in a temporary worktree outside the
   repository that is removed afterwards. For red follow
   [red when code already exists](../../_shared/run-rules.md#re-run).
-- With `base: none` there is no code to show the failure on. A missing red says so in its evidence, for the
-  reviewer to judge. A missing reproduce or diagnose → [stop](../../_shared/run-rules.md#stops) and name it.
+- With `base: none` there is no earlier commit to use. Undo the old fix in a copy of the project outside the
+  repository, and show the failure or the proof there; the copy is removed afterwards. Not possible → a
+  missing proof or red says so in its evidence, with the reason, for the reviewer to judge. A missing
+  reproduce → [stop](../../_shared/run-rules.md#stops) and ask for exact steps.
+- A diagnosis that is open again because [the cause was wrong](#when-the-cause-was-wrong) is proven against
+  the present code, not on `<base>` or in that copy.
 - With no old record all of diagnose is done, triage included.
 - **fix** is ticked when no carried finding is open and all checks pass now. Then the run continues at review,
   over the old commits and any new change together.
