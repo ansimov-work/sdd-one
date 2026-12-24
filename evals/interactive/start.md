@@ -58,7 +58,7 @@ baseline, and `spec-docs/work/` does not exist (run P excepted).
 | L | AC-21 | `new_repo` · as K, with `password=not-a-real-pass-1` in place of the URL | … → Approve and save → edit the description to drop the password | Edited text is checked again and saved as confirmed | 4 |
 | M | AC-12 | continue run A: `/clear` (or a new session) | none | `spec-docs/work/001__<name>/` holds `work-plan.md` (type, flow, description, phases, first command, approval date) and a log whose record `001` is `approved`; one commit `start: 001__<name> work plan` | 0 |
 | N | name check | `new_repo` · as B | keep the type → Change the name → `example-export` → Cancel | `Name example-export is taken — proposing <other>.` No folder reused | 3 |
-| O | AC-14 | `new_repo` · as F, then `/clear` and the printed `interview` command | answer the interview until it writes the brief | `work-log.md` gains `002 · interview · finished` with no next step, status `finished`, `work_in_progress` empty, commit `interview: 001__<name> work-log` | — |
+| S | AC-14 | `new_repo` · as F, then `/clear` and the printed `interview` command | answer the interview until it writes the brief | `work-log.md` gains `002 · interview · finished` with no next step, status `finished`, `work_in_progress` empty, commit `interview: 001__<name> work-log` | — |
 | O | refused write | `new_repo`, host Plan Mode (or read-only) · as B | keep the type → Approve and save | Plan and first command, then `Work plan not saved: …` with the reason. Nothing saved, no partial work folder | 2 |
 | P | Q-PAUSE | `new_repo`, then run A to completion, then `/sdd-one:start add a dark mode` | Cancel | Asks to pause `001__<name>` or cancel. Neither work changes | 1 |
 | Q | Q-PAUSE | as P | Pause → keep the type → Approve and save | `001` is `paused` with `paused_by: "002"` and `## Pause reason`, its plan and log unchanged; `work_in_progress` is `002`; one commit | 3 |
@@ -92,3 +92,4 @@ revision. Both host columns are required, and at least one host must lack a nati
 | P | | | |
 | Q | | | |
 | R | | | |
+| S | | | |

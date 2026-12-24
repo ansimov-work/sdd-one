@@ -24,7 +24,9 @@
 A self-contained, harness-agnostic agentic framework that carries a feature from a one-line idea to
 **reviewed, verified, shipped** code through **25 atomic, stack-agnostic skills** and a
 **TDD implementation engine** — with a living decomposition roadmap above the per-feature flow and a
-**design pipeline** (design-system · ux-flows · screens) for UI features.
+**design pipeline** (design-system · ux-flows · screens) for UI features. A small, well-understood
+change takes a shorter path: one [`task`](#small-changes-task) session, still test-first and
+independently reviewed.
 
 Every skill is Socratic (it walks decisions with you, it doesn't dump a wall of output),
 gated (a stage hard-refuses when its prerequisite artifact is missing), and stack-agnostic
@@ -38,7 +40,7 @@ gracefully when it's unavailable (see [Levers](#levers)).
 Which stages you run depends on the kind of work. `start` proposes the work type and you confirm it.
 
 <p align="center">
-  <img src="./assets/flows.svg" width="100%" alt="sdd-one flows by work type: feature and refactor run specify, clarify, ux-flows, design, sequences, data-model, api, screens, tasks, plan-tests, implement, review, ship; bug runs fix then an optional review; new-project runs survey then scaffold; epic runs roadmap; task runs task; spike runs interview.">
+  <img src="./assets/flows.svg" width="100%" alt="sdd-one flows by work type: feature and refactor run specify, clarify, ux-flows, design, sequences, data-model, api, screens, tasks, plan-tests, implement, review, ship; bug runs fix then an optional review; new-project runs survey then scaffold; epic runs roadmap; task runs task, one session with the steps record, red, build, review, verify, ship; spike runs interview for now.">
 </p>
 
 ### All skills at a glance
@@ -277,7 +279,11 @@ spec-docs/work/
     work-plan.md            # the approved plan, never rewritten
     work-log.md             # one record per finished or skipped stage, append-only
     work-status.md          # where the work stands now
+    task.md                 # only for type task: the task record
 ```
+
+A task run on its own, without `start`, keeps its record in `spec-docs/tasks/` instead
+(see [Small changes](#small-changes-task)).
 
 A skill run that doesn't match the active work behaves as it always has and records nothing. The
 flows and their stages are listed in [`skills/_shared/flows.md`](./skills/_shared/flows.md).
@@ -293,20 +299,50 @@ belongs to `fix`. There are two ways to run it:
 
 - **Through `start`:** choose the type task, then run `/sdd-one:task <short-name>`. The record is
   `task.md` in the work folder.
-- **On its own:** `/sdd-one:task <description>`. The record is `spec-docs/tasks/<short-name>.md`; it is
-  printed, the run goes on without asking for approval, and other work is left as it is.
+- **On its own:** `/sdd-one:task <description>`. The record is `spec-docs/tasks/<short-name>.md`, and
+  other work is left as it is.
+
+Either way the run prints the record and goes on without asking you to approve it. You can stop it at
+any time.
+
+| Host | Form |
+|---|---|
+| Claude Code | `/sdd-one:task [description or short-name]` |
+| Codex CLI | `$sdd-one-task [description or short-name]` |
+| Cursor | type `/`, pick `sdd-one-task`, then the description or short name, if any |
+| OpenCode | `/sdd-one-task [description or short-name]` |
+| GitHub Copilot (CLI · app) | `/sdd-one:task [description or short-name]` (file install without the CLI: `/sdd-one-task [description or short-name]`) |
 
 One session goes **record → red → build → review → verify → ship**: a one-page task record, a failing
 test first (or a named check when only text, configuration values or metadata change), the build, an
 independent review that is never skipped, a real check of every criterion, and only then the commit.
-It proposes the PR command and never pushes or merges. Run `/sdd-one:task <short-name>` again to
-continue a stopped run. On a host without sub-agents it stops before review and prints the command for
+It proposes the PR command and never pushes or merges.
+
+**Continue a stopped run** with `/sdd-one:task <short-name>`. Without an argument, `task` continues the
+active task work or, when there is none, the only open record in `spec-docs/tasks/`; if there are
+several, it asks which. On a host without sub-agents it stops before review and prints the command for
 a fresh session.
+
+What a run records, shortened:
+
+```text
+/sdd-one:task show the order total with two decimals in the CSV export
+
+record   spec-docs/tasks/csv-total-decimals.md: goal, criteria, files, how to verify
+red      got "12.5", want "12.50"
+build    checks clean
+review   PASS, round 1
+verify   exported a real order, read 12.50
+ship     code commit, record commit, PR command
+```
 
 When the change turns out to need new user-facing behaviour, a schema change or a public contract
 change, the run stops without committing: run `/sdd-one:start <description>` and choose feature.
 
 ## First run
+
+This is the feature flow. For a small change use [`task`](#small-changes-task), for a bug use `fix`;
+if you're not sure, [`start`](#start-here) picks the flow.
 
 The flow is a straight line: **each stage writes a file the next one reads**, and refuses to run
 if its input is missing — so you can't skip ahead by accident. The argument every stage takes is
@@ -500,8 +536,12 @@ Grouped the way `/sdd-one:config` asks about them — one answer per group, seve
 | **Execution & commits** | `team_mode`, `workflow_mode`, `max_parallel_agents`, `isolation`, `auto_commit`, `branch_strategy` | `false` / `auto` / `3` / `worktree` / `per_task` / `feature` | sequential vs. agent team vs. dynamic workflow, how wide it fans out, and how finely the work commits (every document stage also commits its own documents, one commit per document; `auto_commit: off` turns that off too). `team_mode` / `workflow_mode` need Claude Code — on Codex CLI, Cursor and OpenCode they clamp to sequential |
 | **Commands** *(never asked)* | `cmd_test_unit`, `cmd_test_integration`, `cmd_lint`, `cmd_vet` | `""` | empty means autodetect, which beats a pinned command that goes stale. Fill one only for a repo the cascade can't read |
 
-Command detection (for `implement`'s gate) is a stack-agnostic cascade: settings override →
-Makefile → `package.json` scripts → language manifests → Docker probe for integration.
+**What `task` uses.** `task` reads this file but never creates it. It uses the commands, `gate_lint`,
+`gate_vet`, `require_integration`, `max_red_retries`, `auto_commit`, `branch_strategy`, and the model and
+effort keys. The other keys have no effect on it: `tdd: false` doesn't turn off its test-first step.
+
+Command detection (for the checks `implement`, `fix` and `task` run) is a stack-agnostic cascade: settings override →
+`test_cmd` / `lint_cmd` in `spec-docs/architecture-map.md` → Makefile → `package.json` scripts → language manifests → Docker probe for integration.
 
 ## The design pipeline (UI features)
 
@@ -547,6 +587,18 @@ skipped.
 | `api`: «run `data-model` first» | the feature **changes the schema** but has no `data-model.md`. (No schema change → `api` doesn't refuse: it derives from the existing schema) | run `/sdd-one:data-model <slug>` |
 | `tasks`: «no Accepted ADR» | `design` spawned no ADR (rare — usually a sign the SAD walk was cut short) | run `/sdd-one:decide-adr <slug>` for the key decision, or re-run `/sdd-one:design <slug>` |
 
+`task` needs no earlier artifact, but it can stop too. Whatever the reason, it names it and prints the
+command to run next. The most common cases:
+
+| `task` stops because | What it means | What to do |
+|---|---|---|
+| the name is unknown | a single word, or words joined only by hyphens, matches no task; it may be a typo, so nothing is built | check the name, or describe the change in several words |
+| a file it has to change already has uncommitted changes | the two changes couldn't be committed apart | commit or stash only that file, not the changes the task made, then run the command the stop message prints |
+| three reviews are done and findings are still open | the change isn't good enough to commit yet | choose two more review rounds, the feature flow, or stop |
+| a commit hook fails, or a merge, rebase or cherry-pick is in progress | the change is ready, but it can't be committed now | fix the cause or finish the Git operation, then run the printed command |
+| no unit test command is found | nothing can run the test the change needs | set `cmd_test_unit` with `/sdd-one:config` |
+| the change needs new user-facing behaviour, a schema change or a public contract change | it is a feature, not a small change; nothing is committed, and code already written stays in place | run `/sdd-one:start <description>` and choose feature |
+
 ## Repository layout
 
 ```
@@ -560,7 +612,7 @@ package.json      OpenCode plugin manifest — `opencode plugin add github:ansim
 install.sh        Codex CLI / Cursor / OpenCode / Copilot installer — copies the subtree, prefixes skill names, generates functional agents (+ OpenCode commands)
 agents/           explorer, test-author, implementer, reviewer, critic, devils-advocate, researcher, strategist, analyst, pen-keeper
 scripts/          check_opencode_plugin.mjs (CI: what the OpenCode plugin registers) + check_copilot_plugin.sh (CI: Copilot CLI installs the plugin and finds every skill) + build_copilot_bundle.sh / check_install_cmd.cmd (the Windows bundle + its cmd.exe test) + validate_plugin.py (CI gate: manifests + skill/agent frontmatter + the consistency invariants — links resolve, /sdd-one: form, handoff block, single-source taxonomy, no _shared orphans)
-skills/_shared/   canonical agent-roster / ask-style / critic / diagram-presentation / handoff / interview-depth / mermaid-check / self-check / settings-file / size-matrix / socratic-loop / surfaces / tool-adapters (referenced, not duplicated)
+skills/_shared/   canonical agent-roster / ask-style / critic / diagram-presentation / flows / handoff / interview-depth / mermaid-check / self-check / settings-file / size-matrix / socratic-loop / surfaces / tool-adapters / work / write-and-commit (referenced, not duplicated)
 skills/<name>/    SKILL.md spine + references/ (heavy detail) + templates/ (output scaffolds)
 ```
 

@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="962" viewBox="0 0 1000 962" font-family="Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="994" viewBox="0 0 1000 994" font-family="Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
   <title id="t">sdd-one flows by work type</title>
-  <desc id="d">start proposes a work type and you approve a plan. Feature and refactor follow the feature flow from specify to ship; bug follows fix and an optional review; new-project follows survey and scaffold; epic runs roadmap; task runs task; spike runs interview.</desc>
+  <desc id="d">start proposes a work type and you approve a plan. Feature and refactor follow the feature flow from specify to ship; bug follows fix and an optional review; new-project follows survey and scaffold; epic runs roadmap; task runs task, one session with the steps record, red, build, review, verify and ship, where review findings go back to build; spike runs interview for now.</desc>
   <defs>
     <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
       <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#edf1f5" stroke-width="1"/>
@@ -25,13 +25,15 @@
       .dash  { fill: none; stroke: #57606a; stroke-width: 1.4; stroke-dasharray: 5 4; }
       .tag   { fill: #fff8e1; stroke: #9a6700; stroke-width: 1; }
       .tagt  { font-size: 11px; font-weight: 700; fill: #9a6700; }
+      .step  { fill: #f7fbff; stroke: #8c959f; stroke-width: 1; }
+      .stept { font-size: 12px; font-weight: 700; fill: #1f2328; }
       .opt   { fill: #ffffff; stroke: #57606a; stroke-width: 1.4; stroke-dasharray: 5 4; }
     </style>
   </defs>
 
-  <rect width="1000" height="962" fill="#ffffff"/>
-  <rect width="1000" height="962" fill="url(#grid)"/>
-  <rect x="12" y="12" width="976" height="938" fill="none" stroke="#1f2328" stroke-width="1.5"/>
+  <rect width="1000" height="994" fill="#ffffff"/>
+  <rect width="1000" height="994" fill="url(#grid)"/>
+  <rect x="12" y="12" width="976" height="970" fill="none" stroke="#1f2328" stroke-width="1.5"/>
   <text x="40" y="50" font-size="22" font-weight="700" fill="#1f2328">sdd-one · Flows by work type</text>
   <text x="960" y="50" text-anchor="end" class="secs">describe the work → approve a plan → follow its flow</text>
   <line x1="12" y1="64" x2="988" y2="64" stroke="#1f2328" stroke-width="1"/>
@@ -43,7 +45,7 @@
   <text x="40" y="198" class="sec">FEATURE</text>
   <text x="40" y="216" class="secs">work types:</text>
   <text x="40" y="231" class="secs">feature</text>
-  <text x="40" y="246" class="secs">refactor</text>
+  <text x="40" y="246" class="secs">refactor (for now)</text>
   <g id="flow-feature">
   <text x="160" y="213" class="num">Spec</text>
   <rect class="bb" x="240" y="188" width="108" height="40" rx="4"/>
@@ -130,18 +132,44 @@
   <rect class="bb" x="240" y="748" width="108" height="40" rx="4"/>
   <text x="294" y="773" class="name" text-anchor="middle">task</text>
   </g>
-  <text x="362" y="773" class="lbl">one session: record → red → build → review → verify → ship</text>
-  <line x1="12" y1="810" x2="988" y2="810" stroke="#8c959f" stroke-width="1"/>
-  <text x="40" y="840" class="sec">SPIKE</text>
-  <text x="40" y="858" class="secs">work types:</text>
-  <text x="40" y="873" class="secs">spike</text>
+  <!-- steps inside the task stage, not stages of their own -->
+  <path d="M 348 768 H 372" fill="none" stroke="#8c959f" stroke-width="1"/>
+  <rect x="372" y="742" width="600" height="86" rx="4" fill="none" stroke="#8c959f" stroke-width="1"/>
+  <rect class="step" x="382" y="753" width="82" height="30" rx="4"/>
+  <text x="423" y="772" class="stept" text-anchor="middle">record</text>
+  <rect class="step" x="480" y="753" width="82" height="30" rx="4"/>
+  <text x="521" y="772" class="stept" text-anchor="middle">red</text>
+  <path class="solid" d="M 464 768 H 480" marker-end="url(#a)"/>
+  <rect class="step" x="578" y="753" width="82" height="30" rx="4"/>
+  <text x="619" y="772" class="stept" text-anchor="middle">build</text>
+  <path class="solid" d="M 562 768 H 578" marker-end="url(#a)"/>
+  <rect class="step" x="676" y="753" width="82" height="30" rx="4"/>
+  <text x="717" y="772" class="stept" text-anchor="middle">review</text>
+  <path class="solid" d="M 660 768 H 676" marker-end="url(#a)"/>
+  <rect class="step" x="774" y="753" width="82" height="30" rx="4"/>
+  <text x="815" y="772" class="stept" text-anchor="middle">verify</text>
+  <path class="solid" d="M 758 768 H 774" marker-end="url(#a)"/>
+  <rect class="step" x="872" y="753" width="82" height="30" rx="4"/>
+  <text x="913" y="772" class="stept" text-anchor="middle">ship</text>
+  <path class="solid" d="M 856 768 H 872" marker-end="url(#a)"/>
+  <path class="dash" d="M 717 783 V 800 H 619 V 783" marker-end="url(#ag)"/>
+  <text x="668" y="816" class="lbl" text-anchor="middle">findings: fix, review again</text>
+  <text x="382" y="816" class="lbl">inside one session</text>
+  <text x="954" y="816" class="lbl" text-anchor="end">commits only at ship</text>
+  <line x1="12" y1="842" x2="988" y2="842" stroke="#8c959f" stroke-width="1"/>
+  <text x="40" y="872" class="sec">SPIKE</text>
+  <text x="40" y="890" class="secs">work types:</text>
+  <text x="40" y="905" class="secs">spike</text>
   <g id="flow-interview">
-  <rect class="bb" x="240" y="830" width="108" height="40" rx="4"/>
-  <text x="294" y="855" class="name" text-anchor="middle">interview</text>
+  <rect class="bb" x="240" y="862" width="108" height="40" rx="4"/>
+  <text x="294" y="887" class="name" text-anchor="middle">interview</text>
   </g>
-  <line x1="12" y1="892" x2="988" y2="892" stroke="#8c959f" stroke-width="1"/>
-  <rect class="bb" x="40" y="908" width="30" height="18" rx="3"/><text x="80" y="921" class="secs">stage</text>
-  <rect class="opt" x="150" y="908" width="30" height="18" rx="3"/><text x="190" y="921" class="secs">optional stage</text>
-  <text x="330" y="921" class="secs">Each stage records its progress in</text>
-  <text x="535" y="921" class="file">spec-docs/work/</text>
+  <text x="362" y="887" class="lbl">for now: spike has no flow of its own yet, and neither has refactor</text>
+  <line x1="12" y1="924" x2="988" y2="924" stroke="#8c959f" stroke-width="1"/>
+  <rect class="bb" x="40" y="940" width="30" height="18" rx="3"/><text x="80" y="953" class="secs">stage</text>
+  <rect class="opt" x="150" y="940" width="30" height="18" rx="3"/><text x="190" y="953" class="secs">optional stage</text>
+  <text x="330" y="953" class="secs">Each stage records its progress in</text>
+  <text x="535" y="953" class="file">spec-docs/work/</text>
+  <text x="655" y="953" class="secs">a task run without start:</text>
+  <text x="800" y="953" class="file">spec-docs/tasks/</text>
 </svg>

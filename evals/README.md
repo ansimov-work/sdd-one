@@ -44,8 +44,8 @@ fails, or a plugin instruction read is denied.
 3. It then asks a judge (`claude -p` with [`judge-prompt.md`](./judge-prompt.md)) to verify the
    **rubric** against the file tree, the `git log` (so rubrics can count/inspect the run's
    commits — `Bash(git:*)` is pre-allowed in the throwaway workdir so runs CAN commit), the
-   full `git diff` vs the fixture baseline (committed + uncommitted), and the complete
-   run's final message. The judge answers one JSON object:
+   full `git diff` vs the fixture baseline (committed + uncommitted), and the run's
+   complete final message. The judge answers one JSON object:
    `{"verdict": "PASS"|"FAIL", "checks": [...]}`.
 
 ## Scenarios
@@ -64,7 +64,6 @@ fails, or a plugin instruction read is denied.
 | `roadmap-fog-unsized` | `/sdd-one:roadmap` on a brief whose second data source has never been inspected writes `fog` in that step's **`Size`** cell and parks it as ONE area in `## Not yet specified` instead of sizing the unformulated — and writes the file at all, with no architecture map in the fixture |
 | `roadmap-same-zone-wave` | `/sdd-one:roadmap` keeps two steps that both edit `internal/checkout/pricing.go` out of the same wave (the graph permits it, the codebase doesn't) while still letting the `internal/notify/` step run in parallel |
 | `clarify-judgment-sonnet` | `/sdd-one:clarify` with `judgment_model: sonnet` in the fixture settings completes the sweep on the sonnet tier — the setting is read + honoured, the handoff reflects sonnet and never claims opus. *Limitation:* headless can't simulate a missing entitlement, so this covers the configuration path only, not the hard-failure fallback (retry on `inherit` per `agent-roster.md` §Model availability) |
-
 | `config-conversation-language` | see its [rubric](./scenarios/config-conversation-language/rubric.md) |
 | `start-classify` | `start` proposes the labelled work type, proposes none for vague input, and offers the nearest flow for an unavailable type |
 | `start-credential-mask` | A headless `start` prints a short plan with the four credential classes masked, and saves nothing |
