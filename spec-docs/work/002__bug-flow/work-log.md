@@ -232,3 +232,29 @@
 ```
 /clear, then /sdd-one:plan-tests bug-flow
 ```
+
+### 011 · plan-tests · finished
+
+- seq: 011
+- at: 2026-12-24T13:26:55Z
+- stage: plan-tests
+- kind: finished
+- commits:
+  - `29433e0` plan-tests: bug-flow spec.md
+  - `eeca1ba` tasks: bug-flow test plan scenarios
+
+**Summary.** The test plan is a section of the spec and maps all 19 acceptance criteria to at least one test. Ten headless scenarios, an operator script and the plugin validator cover them. With the owner's approval, T10 and T12 were updated to match.
+
+**Files.**
+- `spec-docs/features/bug-flow/spec.md`
+- `spec-docs/features/bug-flow/tasks.json`
+- `spec-docs/features/bug-flow/tasks/_epic.md`
+- `spec-docs/features/bug-flow/tasks/t10-bug-eval-scenarios.md`
+- `spec-docs/features/bug-flow/tasks/t12-run-bug-evals.md`
+
+**Decisions / open items.** The owner chose headless scenarios for AC-03, AC-04, AC-05, AC-11 and AC-13. This raises the rough cost of T12 from 17–20M to 23–26M tokens; the limit is still approved before the run. AC-03 moves to the operator script if its fixture lets a model prove the cause. OQ-1 to OQ-4 of the api report are still open for `design` and `sequences`.
+
+**Next step.**
+```
+/clear, then /sdd-one:implement bug-flow
+```
