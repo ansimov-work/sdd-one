@@ -27,7 +27,7 @@ A developer runs `/sdd-one:start`, describes any piece of work, approves a short
 | 5 | Per-flow adaptation in existing skills → see [Not yet specified](#not-yet-specified) | owner correction ([spec §3](features/start/spec.md#3-non-goals)) | fog | idea |
 | 6 | `resume` command → see [Not yet specified](#not-yet-specified) | owner correction ([spec §3](features/start/spec.md#3-non-goals)) | fog | idea |
 | 7 | Rename the document root from `agent-docs/` to `spec-docs/` across every skill, agent, eval, diagram, the README, the glossary and the validator; move this repository's own documents (work in progress included); no detection or migration in developer projects, README upgrade note; version 4.2.0 → [spec](features/rename-docs-root/spec.md) | owner request, work 001 ([spec §1](features/rename-docs-root/spec.md#1-context)) | XS | shipped |
-| 8 | Bug flow — `fix` becomes the whole bug flow in one session (reproduce, diagnose, red, fix, independent review, verify, ship) with one resumable bug record on disk; works with or without a linked feature; the `bug` flow no longer uses `review`; the rules `fix` and `task` share are written once → [spec](features/bug-flow/spec.md) | owner request, work 002 ([spec §1](features/bug-flow/spec.md#1-context)) | S | spec'd |
+| 8 | Bug flow — `fix` becomes the whole bug flow in one session (reproduce, diagnose, red, fix, independent review, verify, ship) with one resumable bug record on disk; works with or without a linked feature; the `bug` flow no longer uses `review`; the rules `fix` and `task` share are written once → [spec](features/bug-flow/spec.md) | owner request, work 002 ([spec §1](features/bug-flow/spec.md#1-context)) | S | building |
 
 ## Not yet specified
 
