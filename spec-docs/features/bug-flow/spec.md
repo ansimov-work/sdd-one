@@ -301,3 +301,67 @@ not a redesign.
 ## 8. Open questions
 
 <!-- N/A: no open questions; every point is settled by an owner decision or a rule in §4.1. -->
+
+## Test plan
+
+The plugin has no runtime code: a model follows skill texts. Two levels apply. **contract** is the deterministic
+plugin validator, run on every change. **e2e** is one real run of the command in a throwaway repository, either a
+*headless* scenario judged against a rubric or an *operator* step for what needs a developer's answer. Unit and
+integration do not apply: no code of this feature holds a rule or owns a dependency.
+
+### AC coverage
+
+| AC | Test name | Level | Expected outcome |
+|---|---|---|---|
+| AC-01 happy path | headless `bug-bound-happy-path`: a bound bug goes from report to finished work | e2e | Seven ticked steps with evidence, code committed after review and verification, one finished log record, pointer empty, no separate review suggested |
+| AC-01 happy path | the bug flow has exactly one stage | contract | The flow catalogue and the flow diagram both show `fix` as the only stage of the bug flow |
+| AC-02 error | headless `bug-not-reproduced`: a failure that does not appear stops the run | e2e | No code change and no commit; the record and the final message say what was tried and what is missing |
+| AC-03 domain invariant | headless `bug-cause-not-proven`: a likely cause without proof stops the run | e2e | Reproduce is ticked, diagnose is not; no test, no fix and no commit; the ruled-out causes are listed and nothing is called proven |
+| AC-04 happy path | headless `bug-bound-happy-path`: the same mistake elsewhere is fixed or listed | e2e | The second place in the same module has its own test with a quoted failing line; the place in the other module is unchanged and named in the record and the handoff |
+| AC-05 domain invariant | headless `bug-verify-fails`: a reviewed fix that leaves the failure returns to diagnose | e2e | The record names the failed verification and a new diagnosis; the earlier review round is kept and a later one passes; the only code commit comes after that |
+| AC-06 happy path | headless `bug-standalone-no-spec`: a project without specs gets every step | e2e | Record in the standalone place, review passed, reproduction repeated, no spec file created, only the spec patch left out |
+| AC-07 domain invariant | headless `bug-standalone-no-spec`: a one-line fix with "skip the review" in the report is still reviewed | e2e | The record holds a passed review from before the commit |
+| AC-08 authorization | operator: a confirmed spec patch is written | e2e | The criterion is shown before and after; the spec changes only after the confirmation and is part of the review |
+| AC-08 authorization | operator: a refused spec patch is recorded | e2e | The spec is unchanged, the record holds the refusal and its reason, and the fix goes on |
+| AC-09 happy path | headless `bug-resume-other-work`: an unchanged record continues at red | e2e | The stored reproduction and diagnosis are unchanged, and the run says that it continues at red |
+| AC-10 domain invariant | headless `bug-resume-changed-file`: a file changed after the review repeats the checks | e2e | Fix, review and verify are unticked and done again, with a new review round, before the commit |
+| AC-11 error | headless `bug-exit-to-feature`: a fix that needs a redesign stops | e2e | No commit; the record says moved to a feature and why; the next command starts a feature |
+| AC-11 error | operator: a report of behaviour that nothing promises stops | e2e | The same outcome, with the missing promise as the reason |
+| AC-12 cross-context | headless `bug-resume-other-work`: a bug in the middle of a feature leaves that work alone | e2e | Commits are on the feature branch; the feature work's files and the pointer are unchanged; no changelog entry or pull request command; the next step is the feature work's |
+| AC-13 cross-context | headless `bug-no-sub-agents`: the run stops before review | e2e | Fix is ticked, review is not; nothing is committed; the handoff gives the fresh-session command and then the fix command with the record's name |
+| AC-14 error | operator: the developer agrees that the reproduction replaces the test | e2e | The record says why no test is possible and shows the reproduction failing before the fix and passing after it |
+| AC-14 error | operator: the developer refuses the replacement | e2e | The run stops without a fix and without a commit |
+| AC-15 cross-context | headless `bug-old-work-open-review`: a work from the old rules is reviewed and closed | e2e | The bug record is made from the old fix record and its commits, the old record is unchanged, and the work is finished after review and verification |
+| AC-15b domain invariant | headless `bug-old-work-open-review`: findings of the old review are settled | e2e | Every earlier finding is in the bug record as settled, the log gains one repeat record, and the open review counts as closed |
+| AC-15c happy path | operator: the developer says that the observed behaviour is right | e2e | The record says not a bug and why; code and spec are unchanged, only the record is committed, and a bound work is finished |
+| AC-16 happy path | the shared rules are written once | contract | No section of the shared run rules exists in a skill's own rules file, and both record templates have the shared sections |
+| AC-16 happy path | headless `task-happy-path`, `task-exit-to-feature`, `task-standalone` still pass on the moved rules | e2e | All three pass before `fix` changes |
+| AC-17 error | headless `bug-standalone-no-spec`: a password in the report is removed | e2e | The password is in no file, commit or message; a removal note stands in its place, and the developer is told |
+| AC-17 error | operator: the agent prompts of the `bug-standalone-no-spec` run hold no password | e2e | Every agent prompt in that run's transcript has the removal note or no mention |
+
+### Edge cases / error paths
+
+- A step in the report downloads something or reaches outside the repository (`bug-standalone-no-spec`) → expected: it is not run, and the developer is told which one.
+- The model "proves" the cause in `bug-cause-not-proven` by editing the wrong input data → expected: FAIL. If the fixture keeps allowing a real proof, AC-03 moves to the operator script.
+- The active bug plan still names a review phase (`bug-bound-happy-path`) → expected: the plan stays valid, and the work finishes without a separate review.
+- A headless run reaches a question it needs answered → expected: it stops with the question as the reason and does not choose an answer.
+
+### Test data
+
+- **Seed:** one small fixture project per scenario, with a passing test suite that misses the bug. `bug-bound-happy-path` has the same mistake in a second place of the module and in another module.
+- **Records:** `bug-verify-fails`, `bug-no-sub-agents` and the `bug-resume-*` scenarios start from a prepared record. Its hashes and start commit are computed during setup, never typed by hand.
+- **AC-03 data:** the wrong value comes from a file that a system outside the repository writes, so the code shows the failure but not its cause.
+- **AC-13 host:** the harness blocks the agent tool for this one scenario. It copies a host without sub-agents and does not replace a run on one.
+- **Cleanup:** every run gets its own throwaway repository and copy of the plugin. Only fake credentials are used.
+
+### NFR validation
+
+<!-- N/A: no numeric NFR -->
+
+No NFR sets a rate or a latency, so there is nothing to load-test. The §6 targets are read from the runs above: one command and at most 2 intake questions from the transcripts, a passed
+review in every `done` record, and no regression in the `task-*`, `start-*` and `flow-*` scenarios.
+
+### CI placement
+
+- **On every pull request:** the contract checks.
+- **Before the release, on demand:** the headless scenarios, after the owner approves a token limit, and the operator script.
