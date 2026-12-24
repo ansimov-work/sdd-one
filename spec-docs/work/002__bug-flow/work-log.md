@@ -369,3 +369,45 @@
 ```
 /sdd-one:implement bug-flow
 ```
+
+### 014 · implement · repeat
+
+- seq: 014
+- at: 2026-12-24T22:22:56Z
+- stage: implement
+- kind: repeat
+- commits:
+  - `91a94d5` fix(bug-flow): settle the 17 findings of the 2026-12-24 review
+
+**Summary.** All 17 findings of the review are fixed in one commit. A continued run no longer repeats a ticked step, a refused spec patch is followed by all agents, a failed verification counts against the review limit, the validator compares the hash lines with the templates and the eval helper, and the eval judge gets a trace of the run. The validator passes (518 checks). No eval has run on the new wording yet.
+
+**Files.**
+- `agents/implementer.md`
+- `agents/reviewer.md`
+- `agents/test-author.md`
+- `evals/README.md`
+- `evals/interactive/fix.md`
+- `evals/judge-prompt.md`
+- `evals/lib/run-trace.sh`
+- `evals/run.sh`
+- `evals/scenarios/bug-bound-happy-path/rubric.md`
+- `evals/scenarios/bug-no-sub-agents/rubric.md`
+- `evals/scenarios/bug-resume-changed-file/rubric.md`
+- `evals/scenarios/bug-resume-other-work/rubric.md`
+- `evals/scenarios/bug-standalone-no-spec/rubric.md`
+- `scripts/validate_plugin.py`
+- `skills/_shared/run-rules.md`
+- `skills/fix/SKILL.md`
+- `skills/fix/references/bug-rules.md`
+- `skills/fix/references/triage.md`
+- `skills/fix/templates/bug.md`
+- `spec-docs/features/bug-flow/contracts/api-sync-report.md`
+- `spec-docs/features/bug-flow/contracts/cli.md`
+- `spec-docs/features/bug-flow/sad.md`
+
+**Decisions / open items.** The review report was the brief, so `tasks.json` and the tracker are unchanged. A refused `spec-bug` patch now leaves out the `SDD-AC` trailer, as a refused `gap` already did. Open: a repeat of `bug-resume-other-work`, `bug-bound-happy-path` and `task-happy-path` on the new wording (about 9M tokens, needs its own approval), and the operator runs A to I and K of `evals/interactive/fix.md`.
+
+**Next step.**
+```
+/clear, then /sdd-one:review bug-flow
+```
