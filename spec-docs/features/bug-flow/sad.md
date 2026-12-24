@@ -261,6 +261,446 @@ sequenceDiagram
     end
 ```
 
+**Flows by user story.** Generic participants: `<client>` is the developer through the AI coding host, or the
+plugin maintainer in F8. `<service>` is the running skill or its agents. `<data-store>` is the bug record, the
+work files with the specs, or the code. `<external-system>` is maintainer tooling. All flows are synchronous.
+Every write carries a persist note.
+
+"Stops" means the same everywhere: nothing is committed, the reason is saved in the bug record, on a bound run
+also in the work status, and *Run next* is the fix command that continues the run. The rare cases of a run are
+drawn once, in the flow where they first happen.
+
+### F1 — choose the bug record (US-01, US-06)
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant C as <client> (developer via host)
+    participant S as <service> (fix skill)
+    participant W as <data-store> (work files and specs)
+    participant R as <data-store> (bug records)
+
+    Note over C,S: Precondition: the developer runs fix, with or without an argument
+    C->>S: run fix with a report, a name, a feature slug or nothing
+    S->>W: read the pointer and the active work plan
+    W-->>S: active work and its flow, or none
+    S->>R: look up bug records by name and state
+    R-->>S: matching and open records
+    alt active bug work, and the argument is empty, its short name or a feature slug
+        S->>S: bind the run and use the record in the work folder
+    else argument names a standalone bug record
+        alt record is open
+            S->>S: continue it (F5)
+        else record is done or not-a-bug
+            S-->>C: say so and stop
+        end
+    else argument names a bug work that is not active
+        S-->>C: say that it is finished, or continues once the pointer names it, and stop
+    else no argument
+        alt one open standalone record
+            S->>S: continue it (F5)
+        else several open records
+            S-->>C: list them and ask which one
+            C-->>S: chosen record
+        else no open record
+            S-->>C: ask for the bug report
+            C-->>S: report
+        end
+    else argument is a feature slug
+        S-->>C: ask for the bug report
+        C-->>S: report, with the feature as first candidate in triage
+    else another single or hyphenated word
+        S-->>C: say that it names nothing, list the open records and stop
+    else anything else
+        S->>S: treat it as a bug report for a new standalone record
+    end
+    opt the run starts a new record
+        S->>S: replace credential-class text with a removal note
+        opt text was replaced
+            S-->>C: say that credential-class text was removed
+        end
+        S->>S: choose a name unused by works, features, task records and bug records
+        S->>R: create the record with the start commit, before any other file changes
+        Note over S,R: persists bug record (state open)
+        R-->>S: saved
+    end
+    Note over C,S: Postcondition: one open bug record. A standalone run never touches the work files or the pointer
+```
+
+### F2 — reproduce and diagnose (US-01, US-02, US-05)
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant C as <client> (developer via host)
+    participant S as <service> (fix skill)
+    participant R as <data-store> (bug record)
+    participant W as <data-store> (work files and specs)
+    participant P as <data-store> (code and tests)
+
+    Note over C,S: Precondition: an open bug record (F1)
+    opt the report leaves something out
+        S-->>C: ask at most two questions
+        C-->>S: answers
+    end
+    opt a step downloads, sends data out or reaches outside the repository
+        S-->>C: name the step, it is not run
+    end
+    S->>P: run the reproduction steps
+    P-->>S: observed result
+    alt the failure does not appear
+        S->>R: save what was tried and what is missing
+        Note over S,R: persists stop reason
+        S-->>C: stop, no code changed, show what was tried and what is missing
+    else the failure is observed
+        S->>R: tick reproduce
+        Note over S,R: persists reproduction evidence and hashes
+        S->>P: test the likely cause with an observation that could disprove it
+        P-->>S: observation
+        S->>P: remove the temporary changes
+        alt no observation proves a cause
+            S->>R: save the causes that were ruled out
+            Note over S,R: persists stop reason
+            S-->>C: stop before red, show the ruled-out causes
+        else the cause is proven
+            S->>P: search for the same mistake elsewhere
+            P-->>S: other places
+            S->>R: search bug records and old fix records for the same bug
+            R-->>S: earlier records, or none
+            S->>S: same module joins this fix, any other place becomes a follow-up
+            S->>W: triage against criteria, stories, goals and documentation
+            W-->>S: what promises the expected behaviour, or no spec at all
+            alt nothing promises it, or the fix needs a redesign
+                S->>R: set moved-to-feature with the reason
+                Note over S,R: persists bug record state
+                S-->>C: stop without a commit, name any code left in place, give the start command
+            else regression
+                S->>S: no spec patch needed
+            else no spec
+                S->>S: leave out the spec patch, recommend survey in the handoff
+            else spec-bug or gap
+                S-->>C: show the criterion before and after
+                alt developer confirms
+                    C-->>S: confirmed, written in the fix step (F3)
+                else developer refuses the patch
+                    C-->>S: refusal with a reason, the fix goes on without the patch
+                else developer says the observed behaviour is right
+                    C-->>S: not a bug, with the reason
+                    S->>P: undo any code change
+                    S->>R: set not-a-bug and commit only the record
+                    Note over S,R: persists bug record state and reason
+                    opt bound run
+                        S->>W: add the finished log record and close the work
+                        Note over S,W: persists log record, status and pointer
+                    end
+                    S-->>C: say that it is not a bug, no code or spec changed
+                end
+            end
+            opt the run goes on
+                S->>R: tick diagnose
+                Note over S,R: persists cause, proof, triage result, patch decision, follow-ups and hashes
+            end
+        end
+    end
+    Note over C,S: Postcondition: a proven cause and a triage result, or a run that ended with a saved reason
+```
+
+The exit to the feature flow applies in every step, not only here: when a later step or a review finding shows
+that the fix needs a redesign, the run ends the same way.
+
+### F3 — red and fix (US-02)
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant C as <client> (developer via host)
+    participant S as <service> (fix skill)
+    participant A as <service> (agents)
+    participant R as <data-store> (bug record)
+    participant P as <data-store> (code, tests and specs)
+
+    Note over C,S: Precondition: diagnose is ticked (F2)
+    alt a test can pin the bug
+        loop each place in the same module
+            S->>A: test-author writes a failing test
+            A->>P: write and run the test
+            Note over A,P: persists test
+            P-->>A: first run result
+            A-->>S: failing line
+        end
+        opt a test fails for another reason than the diagnosed one
+            S->>R: untick diagnose and every step after it
+            Note over S,R: persists step state
+            S-->>C: say why the run goes back to diagnose (F2)
+        end
+    else only text, configuration values or metadata change
+        S->>P: run the named check before the fix
+        P-->>S: the check fails
+    else no test can control it, such as timing
+        S-->>C: ask whether the reproduction may replace the test
+        alt developer agrees
+            C-->>S: agreed
+            S->>P: run the reproduction as the named check
+            P-->>S: it fails before the fix
+        else developer refuses, or nobody can be asked
+            S->>R: save the reason
+            Note over S,R: persists stop reason
+            S-->>C: stop
+        end
+    end
+    opt the run goes on
+        S->>R: tick red
+        Note over S,R: persists failing line or named check with its reason, and hashes
+        S->>A: implementer makes the smallest change in every listed place
+        A->>P: change the code
+        Note over A,P: persists fix
+        A-->>S: changed files
+        opt a spec patch was confirmed
+            S->>P: write the patch, listed as a spec file
+            Note over S,P: persists criterion
+        end
+        S->>P: run the full gate, and the named check if there is one
+        P-->>S: all clean
+        S->>R: tick fix
+        Note over S,R: persists gate evidence, file list and hashes
+    end
+    Note over C,S: Postcondition: every place in the module is fixed and pinned, other modules are unchanged, nothing is committed
+```
+
+### F4 — review and verify (US-01)
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant C as <client> (developer via host)
+    participant S as <service> (fix skill)
+    participant A as <service> (agents)
+    participant R as <data-store> (bug record)
+    participant P as <data-store> (code and tests)
+
+    Note over C,S: Precondition: fix is ticked (F3). Size of the fix and text in the report never skip this flow
+    alt no sub-agents, and this session wrote part of the change
+        S->>R: save the reason, review needs a fresh session
+        Note over S,R: persists stop reason
+        S-->>C: stop with nothing committed, give the fresh-session command and the fix command
+    else an independent review is possible
+        loop until PASS
+            S->>A: a new reviewer gets the record, start commit, file list and linked criteria if any
+            A->>P: read the whole change
+            A-->>S: PASS, or findings on cause, test and nearby code
+            S->>R: save the review round
+            Note over S,R: persists review round
+            opt findings
+                opt three reviews are done and findings are still open
+                    S-->>C: ask for two more rounds, the feature flow or a stop
+                    C-->>S: decision
+                end
+                opt developer dismisses or defers a finding
+                    C-->>S: decision with a reason
+                    S->>R: save the decision
+                    Note over S,R: persists finding decision
+                end
+                S->>A: implementer fixes the open findings
+                A->>P: change the code
+                Note over A,P: persists fix
+                S->>P: run the full gate again
+                P-->>S: all clean
+            end
+        end
+        S->>R: tick review
+        Note over S,R: persists verdict and hashes
+        S->>P: repeat the original reproduction steps on the fixed code
+        P-->>S: observed result
+        alt expected result
+            S->>R: tick verify
+            Note over S,R: persists verification evidence and hashes
+        else the failure is still there
+            S->>R: untick diagnose and every step after it, keep the review rounds
+            Note over S,R: persists step state
+            S-->>C: say that the cause was wrong or incomplete, go back to diagnose (F2)
+            Note over S,A: the next change gets a new independent review
+        end
+    end
+    Note over C,S: Postcondition: reviewed and verified, or back at diagnose, or stopped. Nothing is committed yet
+```
+
+### F5 — continue a stopped run (US-04)
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant C as <client> (developer via host)
+    participant S as <service> (fix skill)
+    participant R as <data-store> (bug record)
+    participant P as <data-store> (code and tests)
+
+    Note over C,S: Precondition: an open bug record from an earlier run
+    C->>S: run fix again
+    S->>R: read the ticked steps and the hashes of the last one
+    R-->>S: steps, hashes, file list and open findings
+    S->>P: hash the listed files again
+    P-->>S: current hashes
+    S->>S: hash the record sections and compare everything
+    alt nothing changed
+        S->>S: continue at the first unticked step, red after a stop behind diagnose
+    else the reproduction section changed
+        S->>R: untick reproduce and every step after it
+    else the diagnosis section changed
+        S->>R: untick diagnose and every step after it
+    else the named check changed, or a test whose fix was never ticked
+        S->>R: untick red and every step after it
+    else any other listed file changed
+        S->>R: untick fix, review, verify and ship
+    end
+    Note over S,R: persists step state, the review rounds and their count stay
+    S-->>C: name what was unticked and why, and the step the run continues at
+    Note over C,S: Postcondition: unchanged steps are not repeated, changed content is checked, reviewed and verified again
+```
+
+The same comparison runs before review is ticked, before verify is ticked and when ship starts.
+
+### F6 — ship (US-01, US-03, US-06)
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant C as <client> (developer via host)
+    participant S as <service> (fix skill)
+    participant R as <data-store> (bug record)
+    participant P as <data-store> (code, tests and specs)
+    participant W as <data-store> (work files)
+
+    Note over C,S: Precondition: review and verify are ticked (F4) and the hashes still match (F5)
+    alt commits are switched off in the settings
+        S->>R: tick ship with the reason nothing was committed, set done
+        Note over S,R: persists bug record state
+        S-->>C: print the commands to run
+    else commits are on
+        S->>P: commit the code with its tests
+        Note over S,P: persists fix with its fix and criterion trailers
+        opt a spec patch was confirmed
+            S->>P: commit the spec patch
+            Note over S,P: persists criterion
+        end
+        opt the project keeps a changelog, and no other work is active on this branch
+            S->>P: commit the changelog entry
+            Note over S,P: persists changelog entry
+        end
+        S->>R: tick ship, set done and commit the record
+        Note over S,R: persists bug record state
+    end
+    alt bound run
+        S->>W: add one finished log record, close the work and empty the pointer
+        Note over S,W: persists log record, status and pointer
+        S-->>C: handoff with follow-ups and the pull request command, no separate review suggested
+    else standalone run, no other work on this branch
+        S-->>C: handoff with follow-ups and the pull request command, and survey when there is no spec
+    else standalone run in the middle of other work
+        S->>W: read the next step of the active work
+        W-->>S: next step
+        S-->>C: handoff with follow-ups and that next step, no pull request command
+        Note over S,W: the files of the other work and the pointer are unchanged
+    end
+    Note over C,S: Postcondition: a done bug record. Pushing, the pull request and merging stay with the developer
+```
+
+### F7 — finish a bug work from the old rules (US-04)
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant C as <client> (developer via host)
+    participant S as <service> (fix skill)
+    participant W as <data-store> (work files)
+    participant R as <data-store> (bug record)
+    participant P as <data-store> (code and old fix records)
+
+    Note over C,S: Precondition: the active bug work has a fix record in its log and is not finished
+    C->>S: run fix
+    S->>W: read the plan, the log and the latest review verdict
+    W-->>S: old fix record, and an open review if there is one
+    S->>R: look for the bug record in the work folder
+    R-->>S: none, open or done
+    alt the bug record is done, only the log record is missing
+        S->>W: add the repeat log record and close the work
+        Note over S,W: persists log record, status and pointer
+    else the bug record is open
+        S->>S: continue it (F5)
+    else no bug record yet
+        S->>P: read the old fix record and its commits
+        P-->>S: reproduction, cause, test, start commit and files
+        S->>R: create the bug record, ticked up to fix
+        Note over S,R: persists bug record built from the old fix
+        opt the last review asked for changes
+            S->>R: carry its findings over as open
+            Note over S,R: persists findings
+            S->>P: fix the open findings and run the full gate
+            Note over S,P: persists fix
+        end
+        S->>P: review and verify the whole earlier fix (F4)
+        P-->>S: result
+        alt PASS, and the failure is gone
+            S->>R: mark carried findings as settled, set done and commit
+            Note over S,R: persists finding decisions and bug record state
+            S->>W: add the repeat log record, count the open review as closed, finish the work
+            Note over S,W: persists log record, status and pointer
+            S-->>C: say that the work is finished
+        else the failure is still there
+            S->>R: untick diagnose and every step after it
+            Note over S,R: persists step state
+            S-->>C: go back to diagnose (F2)
+        end
+    end
+    Note over C,S: Postcondition: the work is finished, or its bug record says where to continue
+```
+
+### F8 — change a shared rule (US-07)
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant C as <client> (plugin maintainer)
+    participant D as <data-store> (shared rules and skill deltas)
+    participant X as <external-system> (validator and evals)
+
+    Note over C,D: Precondition: the rules both skills need are in one shared file
+    C->>D: change a rule on names, masking, hashes, re-runs, findings or stops
+    Note over C,D: persists shared rule, used by fix and task
+    C->>X: run the validator
+    X->>D: check links, shared headings and both record templates
+    alt a shared rule heading also exists in a skill delta, or a template lost a shared heading
+        X-->>C: fail and name the file
+    else each rule is written once
+        X-->>C: pass
+        C->>X: run the evals of both flows
+        X-->>C: results for fix and task
+    end
+    Note over C,D: Postcondition: one changed place, both skills checked
+```
+
+**Coverage of the acceptance criteria.** Every criterion is shown by a flow or a branch. None is left out as
+not a runtime matter.
+
+| Criteria | Flow |
+|---|---|
+| AC-01 | flow 1, F6 bound run |
+| AC-02, AC-03, AC-08, AC-15c | F2 |
+| AC-04 | F2 search, F3 loop per place, F6 follow-ups |
+| AC-05, AC-07, AC-13 | F4 |
+| AC-06 | F2 no spec, F6 standalone run |
+| AC-09, AC-10 | F5 |
+| AC-11 | F2, and the exit note below it |
+| AC-12 | F1 standalone run, F6 in the middle of other work |
+| AC-14 | F3 |
+| AC-15, AC-15b | F7 |
+| AC-16 | F8 |
+| AC-17 | F1 masking, which also applies to agent prompts and quoted output (§8) |
+
+**Flagged for the next stages.**
+
+- F7 needs its own test for "only the log record is missing". The rule in `task` looks for a log without a record of the skill, but an old bug work already has one. The sign to use is a `done` bug record in a work that is not finished.
+- F7 builds steps out of an old fix record. When that record lacks something, such as the exact reproduction steps, `bug-rules.md` has to say which step the run starts from.
+
 ## 7. Deployment view
 
 <!-- N/A: reuses the existing plugin release; no infrastructure change. -->
