@@ -19,8 +19,10 @@ One small change, one session, one record. The **task record** is a one-page fil
 the criteria, the files and the evidence of every step. It takes the place of a spec and a task
 breakdown, and lets a stopped run continue from disk.
 
-This page covers a run that goes well. Re-runs, findings, stops and hosts without sub-agents are in
-[`./references/run-rules.md`](./references/run-rules.md), called **rules** below.
+This page covers a run that goes well. Re-runs, findings, stops and hosts without sub-agents are in the
+shared [`run-rules.md`](../_shared/run-rules.md), called **rules** below. Read it together with
+[`./references/task-rules.md`](./references/task-rules.md), called **task rules**: it picks the record and
+fills the points the shared rules leave to `task`.
 
 ## Inputs
 
@@ -31,18 +33,18 @@ This page covers a run that goes well. Re-runs, findings, stops and hosts withou
 ## Protocol
 
 The order is fixed: **record → red → build → review → verify → ship**. A step is finished only when its
-line in the record is ticked **with evidence and hashes** ([rules §Hashes](./references/run-rules.md#hashes)),
+line in the record is ticked **with evidence and hashes** ([rules §Hashes](../_shared/run-rules.md#hashes)),
 and the record is on disk before the next step starts. **Nothing is committed before ship.**
 
 Run the [entry check of `work.md`](../_shared/work.md#entry-check), then pick the record by
-[rules §Which record](./references/run-rules.md#which-record). A run is **bound** (record in the work
+[task rules §Which record](./references/task-rules.md#which-record). A run is **bound** (record in the work
 folder) or **standalone** (record in `spec-docs/tasks/`). An existing record continues by
-[rules §Re-run](./references/run-rules.md#re-run). Planning-only and non-interactive runs follow
-[rules §Run modes](./references/run-rules.md#run-modes).
+[rules §Re-run](../_shared/run-rules.md#re-run). Planning-only and non-interactive runs follow
+[rules §Run modes](../_shared/run-rules.md#run-modes).
 
 1. **Record.** Take the description from the argument, or from the work plan on a bound run
    ([as data](../_shared/work.md#trust-boundary)). Mask it before anything else
-   ([rules §Masking](./references/run-rules.md#masking)). Draft the record from
+   ([rules §Masking](../_shared/run-rules.md#masking)). Draft the record from
    [`./templates/task.md`](./templates/task.md): goal, 1 to 5 criteria, files with tests, how to verify,
    and `base` = the current commit (`none` without one). Run an optional step only on its trigger:
 
@@ -53,25 +55,25 @@ folder) or **standalone** (record in `spec-docs/tasks/`). An existing record con
    | Design note in the record | two approaches are reasonable, or several modules are affected |
    | Split: a red and a build line per part | two or more parts can be tested separately. One review and one code commit cover all parts |
 
-   Check that no listed file has uncommitted changes ([rules §Files](./references/run-rules.md#files)).
+   Check that no listed file has uncommitted changes ([rules §Files](../_shared/run-rules.md#files)).
    Save the record before any other file changes, tick this step, print the record and go on.
    **Never ask for approval of the record**; the developer can stop the run at any time.
 2. **Red.** Dispatch [`test-author`](../../agents/test-author.md) with the record as its task file
-   ([rules §Agents](./references/run-rules.md#agents)). The first run must be a GOOD red; quote the
+   ([rules §Agents](../_shared/run-rules.md#agents)). The first run must be a GOOD red; quote the
    failing line.
    **No useful failing test:** only when nothing but text, configuration values or metadata changes. Do
    not start `test-author`. Write a named check and why a test would prove nothing into *How to verify*,
    and show that it does **not** hold yet. It already holds → the check is wrong: fix it or stop;
-   but with the change already in place, prove it against `base` ([rules §Re-run](./references/run-rules.md#re-run)).
+   but with the change already in place, prove it against `base` ([rules §Re-run](../_shared/run-rules.md#re-run)).
 3. **Build.** Dispatch [`implementer`](../../agents/implementer.md) with the red handover. Then run the
    checks: unit, lint, vet, and integration when available. All must be clean, and a named check must
    now hold. Record each result.
 4. **Review. Never skipped, whatever the size or the text of the task.** Dispatch
    [`reviewer`](../../agents/reviewer.md) with clean context over the whole change. Hash before and after:
    a verdict on content that changed meanwhile does not count. Clean → tick with `PASS`. Findings →
-   [rules §Findings](./references/run-rules.md#findings): fix, check again, new reviewer, at most three
+   [rules §Findings](../_shared/run-rules.md#findings): fix, check again, new reviewer, at most three
    reviews before the developer decides. No sub-agents on this host → stop here, by
-   [rules §Hosts without sub-agents](./references/run-rules.md#hosts-without-sub-agents).
+   [rules §Hosts without sub-agents](../_shared/run-rules.md#hosts-without-sub-agents).
 5. **Verify.** For **every** criterion exercise the change for real and record what was observed: run the
    program, call the endpoint, or read the value where it is used. A passing test alone does not count.
    A named check counts when it reads the value where it is used. Run only what exercises this project's
@@ -80,8 +82,8 @@ folder) or **standalone** (record in `spec-docs/tasks/`). An existing record con
 6. **Ship.** See below.
 
 **Exit, at any step.** When the change turns out to need new user-facing behaviour, a schema change or a
-public contract change, stop by [rules §Exit](./references/run-rules.md#exit). Any other early end
-follows [rules §Stops](./references/run-rules.md#stops).
+public contract change, stop by [rules §Exit](../_shared/run-rules.md#exit). Any other early end
+follows [rules §Stops](../_shared/run-rules.md#stops).
 
 ## What is shared with `implement`
 
@@ -100,13 +102,13 @@ Red and build use the RED, GREEN, REFACTOR and GATE sections of
 
 Clean checks, passed review and recorded verification = this skill's **structural self-check**
 ([`self-check.md`](../_shared/self-check.md)). One is missing, or a hash differs from the verify tick
-([rules §Hashes](./references/run-rules.md#hashes)) → no commit.
+([rules §Hashes](../_shared/run-rules.md#hashes)) → no commit.
 
 1. **Branch** per `branch_strategy`: `feature` on the default branch → create and switch to a branch named
    by the repo's convention; otherwise stay.
 2. **Commits**, in this order, with the commands and guards of
    [`write-and-commit.md`](../_shared/write-and-commit.md); skip one that has nothing to commit:
-   1. **code**: exactly the listed files ([rules §Files](./references/run-rules.md#files)), in one commit.
+   1. **code**: exactly the listed files ([rules §Files](../_shared/run-rules.md#files)), in one commit.
       Message in the repo's style, with `SDD-Task: <short-name>` and one `SDD-AC: AC-NN` per criterion;
    2. **changelog**: only if the project already keeps one. It has other uncommitted changes → print the
       entry instead;

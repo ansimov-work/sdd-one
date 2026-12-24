@@ -8,7 +8,7 @@
 
 | # | Task | Layer | Owner | Estimate | Blocked by | Status | Step |
 |---|---|---|---|---|---|---|---|
-| T1 | Move the run rules shared by fix and task to skills/_shared/run-rules.md | domain | ansimov-work | M | — | todo | — |
+| T1 | Move the run rules shared by fix and task to skills/_shared/run-rules.md | domain | ansimov-work | M | — | done | COMMIT |
 | T2 | Run the task evals on the moved run rules | tests | ansimov-work | S | T1 | todo | — |
 | T3 | Create the bug record template and check the shared record sections | domain | ansimov-work | S | T2 | todo | — |
 | T4 | Write bug-rules.md with everything that differs from the shared run rules | domain | ansimov-work | M | T3 | todo | — |

@@ -9,8 +9,8 @@ files_hint: ["skills/_shared/run-rules.md", "skills/task/SKILL.md", "skills/task
 owner: "ansimov-work"
 estimate: "M"
 context_budget: "M"
-status: "todo"
-step: ""
+status: "done"
+step: "COMMIT"
 ---
 
 # T1 — Move the run rules shared by fix and task to skills/_shared/run-rules.md
@@ -87,13 +87,13 @@ The validator fails when a rule is written twice:
 
 ## Checklist
 
-- [ ] Red: add the heading check with a self-test that plants a repeated heading in a temporary folder, as `old_root_self_test()` does — `scripts/validate_plugin.py`. It fails while the shared file is missing.
-- [ ] Before moving, run the current hash command on a sample task record and keep the output for the comparison.
-- [ ] Create the shared file with the sections every short flow needs: name of a new record, masking, files, hashes, re-run, red when code already exists, agents, findings, hosts without sub-agents, run modes, stops, how an exit is recorded. Start it with the list of what a skill supplies — `skills/_shared/run-rules.md`.
-- [ ] Replace the fixed words of `task` (step names, record path, `/sdd-one:task`) with «the skill's …», and let the hash command take the names and sections of the hash lines from the skill — same file.
-- [ ] Move what only `task` needs to the delta: which record, the `record` hash line, which step a difference unticks, splits, a failed verification, the exit list. Use headings that do not exist in the shared file — `skills/task/references/task-rules.md`.
-- [ ] Delete `skills/task/references/run-rules.md` and point every link at the right one of the two files — `skills/task/SKILL.md`, `skills/_shared/tool-adapters.md`.
-- [ ] Read the old text next to the two new files, rule by rule: nothing is lost, nothing is written twice.
+- [x] Red: add the heading check with a self-test that plants a repeated heading in a temporary folder, as `old_root_self_test()` does — `scripts/validate_plugin.py`. It fails while the shared file is missing.
+- [x] Before moving, run the current hash command on a sample task record and keep the output for the comparison.
+- [x] Create the shared file with the sections every short flow needs: name of a new record, masking, files, hashes, re-run, red when code already exists, agents, findings, hosts without sub-agents, run modes, stops, how an exit is recorded. Start it with the list of what a skill supplies — `skills/_shared/run-rules.md`.
+- [x] Replace the fixed words of `task` (step names, record path, `/sdd-one:task`) with «the skill's …», and let the hash command take the names and sections of the hash lines from the skill — same file.
+- [x] Move what only `task` needs to the delta: which record, the `record` hash line, which step a difference unticks, splits, a failed verification, the exit list. Use headings that do not exist in the shared file — `skills/task/references/task-rules.md`.
+- [x] Delete `skills/task/references/run-rules.md` and point every link at the right one of the two files — `skills/task/SKILL.md`, `skills/_shared/tool-adapters.md`.
+- [x] Read the old text next to the two new files, rule by rule: nothing is lost, nothing is written twice.
 
 ## Edge cases
 
@@ -105,8 +105,15 @@ The validator fails when a rule is written twice:
 
 ## Definition of Done
 
-- [ ] the self-test reports the planted heading; the validator passes on the repository
-- [ ] `grep -rn 'references/run-rules.md' skills agents` finds nothing
-- [ ] the hash command gives the same output before and after for the same sample record
-- [ ] no rule changed its meaning (rule-by-rule comparison noted in the task's evidence)
-- [ ] every hard rule quoted above still holds
+- [x] the self-test reports the planted heading; the validator passes on the repository
+- [x] `grep -rn 'references/run-rules.md' skills agents` finds nothing
+- [x] the hash command gives the same output before and after for the same sample record
+- [x] no rule changed its meaning (rule-by-rule comparison noted in the task's evidence)
+- [x] every hard rule quoted above still holds
+
+## Evidence
+
+- **Red:** `FAIL missing skills/_shared/run-rules.md`, with the self-test for a planted heading already passing. **Green:** validator passes, 508 checks.
+- **Hash command:** for `task` it is the same text as before, and gives the same output on a sample record with a plain path, a path with a space and an absent path.
+- **Rule-by-rule comparison:** every sentence of the old file stands in exactly one of the two new files. Reworded only where `task` words became points the skill supplies: record and input name, command, build step, hash line, agent brief, exit list.
+- **Moved to `task-rules.md`:** which record, the list above a new record, the `record` hash line, the four rules on splits, a failed verification, the exit list.

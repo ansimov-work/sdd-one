@@ -629,6 +629,17 @@ def main() -> int:
         check(want == got, f"assets/flows.svg «{flow}» stages equal flows.md",
               f"assets/flows.svg «{flow}» differs: flows.md has {want}, the diagram has {got}")
 
+    # --- run rules: a rule the short flows share is written once (bug-flow AC-16) ---
+    print("== run rules ==")
+    wrong = repeated_rules_self_test()
+    check(not wrong, "repeated-heading scan catches a planted repeat",
+          "repeated-heading scan self-test failed for: " + ", ".join(wrong))
+    if check((ROOT / SHARED_RULES).is_file(), f"{SHARED_RULES} exists", f"missing {SHARED_RULES}"):
+        repeated = repeated_rules()
+        check(not repeated, "no shared run rule is repeated in a skill's own rules",
+              "heading of the shared run rules repeated — write the rule once:\n"
+              + "\n".join(f"       {hit}" for hit in repeated))
+
     # --- pipeline documents live under spec-docs/: no old-root path left in plugin text ---
     print("== document root ==")
     wrong = old_root_self_test()
@@ -712,6 +723,45 @@ def old_root_self_test() -> list[str]:
         hits = old_root_leftovers(Path(tmp))
     reported = {hit.split(":")[0] for hit in hits}
     wrong = [rel for rel, (_, expected) in planted.items() if (rel in reported) != expected]
+    return wrong
+
+
+# The run rules shared by the short flows, and the file each skill keeps for its differences. A delta
+# file that does not exist yet is skipped.
+SHARED_RULES = "skills/_shared/run-rules.md"
+SKILL_RULES = ("skills/task/references/task-rules.md", "skills/fix/references/bug-rules.md")
+
+
+def repeated_rules(root: Path = ROOT) -> list[str]:
+    """`file: heading` for every `## ` heading of the shared run rules that a skill's own rules repeat."""
+    def headings(rel: str) -> list[str]:
+        path = root / rel
+        text = path.read_text(encoding="utf-8") if path.is_file() else ""
+        return [h.strip() for h in re.findall(r"^## (.+)$", text, re.M)]
+
+    shared = {h.lower() for h in headings(SHARED_RULES)}
+    return [f"{rel}: {h}" for rel in SKILL_RULES for h in headings(rel) if h.lower() in shared]
+
+
+def repeated_rules_self_test() -> list[str]:
+    """Plant a repeated heading in a throwaway tree; return the cases the scan gets wrong."""
+    shared = "# Rules\n\n## Masking\n\n## Hashes\n\n### Detail\n"
+    task, fix = SKILL_RULES
+    cases = {  # name: (planted files, expected hits)
+        "repeat": ({SHARED_RULES: shared, task: "## Splits\n\n## Hashes\n", fix: "## Masking\n"},
+                   [f"{task}: Hashes", f"{fix}: Masking"]),
+        "own headings only": ({SHARED_RULES: shared, task: "## Splits\n\n### Detail\n"}, []),
+        "no delta file": ({SHARED_RULES: shared}, []),
+    }
+    wrong = []
+    for name, (files, expected) in cases.items():
+        with tempfile.TemporaryDirectory() as tmp:
+            for rel, content in files.items():
+                path = Path(tmp) / rel
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text(content, encoding="utf-8")
+            if repeated_rules(Path(tmp)) != expected:
+                wrong.append(name)
     return wrong
 
 
