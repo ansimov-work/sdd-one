@@ -9,8 +9,8 @@ files_hint: ["skills/fix/references/triage.md"]
 owner: "ansimov-work"
 estimate: "S"
 context_budget: "M"
-status: "todo"
-step: ""
+status: "done"
+step: "COMMIT"
 ---
 
 # T6 — Extend triage.md with new behaviour, full no-spec runs and all earlier records
@@ -116,12 +116,12 @@ The questions `Q-FEATURE` and `Q-PATCH`, and the results:
 
 ## Checklist
 
-- [ ] Named check: `grep -n 'new behaviour' skills/fix/references/triage.md` finds nothing before.
-- [ ] Add the question «does anything already promise it?» between «no criterion» and «gap» in the decision table; «no» leads to the exit in `bug-rules.md` — `skills/fix/references/triage.md`.
-- [ ] Move the confirmation of the patch to the end of diagnose and write down the three answers and what each does.
-- [ ] Rewrite the no-spec section: all seven steps, no spec patch, `survey` in the handoff.
-- [ ] Search `_fixes/`, `spec-docs/bugs/` and `spec-docs/work/*/bug.md` for a recurrence, and fill `recurrence_of`.
-- [ ] Replace «fix record» with «bug record» in the linked-feature section. Keep the `added-by-fix` marker as it is.
+- [x] Named check: `grep -n 'new behaviour' skills/fix/references/triage.md` finds nothing before.
+- [x] Add the question «does anything already promise it?» between «no criterion» and «gap» in the decision table; «no» leads to the exit in `bug-rules.md` — `skills/fix/references/triage.md`.
+- [x] Move the confirmation of the patch to the end of diagnose and write down the three answers and what each does.
+- [x] Rewrite the no-spec section: all seven steps, no spec patch, `survey` in the handoff.
+- [x] Search `_fixes/`, `spec-docs/bugs/` and `spec-docs/work/*/bug.md` for a recurrence, and fill `recurrence_of`.
+- [x] Replace «fix record» with «bug record» in the linked-feature section. Keep the `added-by-fix` marker as it is.
 
 ## Edge cases
 
@@ -135,6 +135,22 @@ The questions `Q-FEATURE` and `Q-PATCH`, and the results:
 
 ## Definition of Done
 
-- [ ] walk-through: for each criterion below, the row or paragraph that produces the outcome is named
-- [ ] `python3 scripts/validate_plugin.py` passes
-- [ ] every hard rule quoted above still holds
+- [x] walk-through: for each criterion below, the row or paragraph that produces the outcome is named
+- [x] `python3 scripts/validate_plugin.py` passes
+- [x] every hard rule quoted above still holds
+
+## Evidence
+
+- **Named check:** `grep -n 'new behaviour' skills/fix/references/triage.md` found nothing before; now it finds question 4 of the decision table and the section «Without a spec». The validator passes (510 checks).
+- **Links:** every link and anchor of the file resolves.
+- **Walk-through:**
+
+| Criterion | Produced by |
+|---|---|
+| AC-06 | «Without a spec»: all seven steps, only the spec patch left out; the standalone place is row 7 of «Which bug record» in `bug-rules.md` |
+| AC-08 | «The spec patch»: the question with before and after, rows «confirm» and «refuse» |
+| AC-11 | «The decision table», question 4 → «new behaviour» → shared Exit; the redesign line below it → exit list in `bug-rules.md` |
+| AC-15c | «The spec patch», row «the observed behaviour is right» → «Not a bug» in `bug-rules.md` |
+
+- **Settled here:** question 4 also applies to a project without a spec. A criterion that says the opposite of another promise is a spec-bug. A refused spec-bug patch keeps the trailer of the traced criterion. An earlier `not-a-bug`, `open` or `moved-to-feature` record is named, but is not a recurrence.
+- **Also added:** the section «The same mistake elsewhere», because no other rules file held that rule.
