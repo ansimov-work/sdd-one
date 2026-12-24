@@ -348,3 +348,24 @@
 ```
 /clear, then /sdd-one:review bug-flow
 ```
+
+### 013 · review · finished
+
+- seq: 013
+- at: 2026-12-24T22:14:55Z
+- stage: review
+- kind: finished
+- commits:
+  - `6b905fd` review: bug-flow review-2026-12-24.md
+
+**Summary.** CHANGES REQUESTED. Two independent reviewers checked the whole change and left 17 findings after merging duplicates, two of them blocking: a continued run repeats the reproduction (AC-09), and after a refused spec patch the agents still follow the old criterion (AC-08). None was dismissed or deferred.
+
+**Files.**
+- `spec-docs/features/bug-flow/_review/review-2026-12-24.md`
+
+**Decisions / open items.** The owner decided to fix all 17 findings now. For AC-09 the criterion stays and repeating a ticked step is forbidden. The operator runs of `evals/interactive/fix.md` are still open.
+
+**Next step.**
+```
+/sdd-one:implement bug-flow
+```
