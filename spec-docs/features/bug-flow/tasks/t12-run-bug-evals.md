@@ -9,8 +9,8 @@ files_hint: ["evals/results/"]
 owner: "ansimov-work"
 estimate: "M"
 context_budget: "M"
-status: "todo"
-step: ""
+status: "done"
+step: "COMMIT"
 ---
 
 # T12 — Run the bug evals and the regression evals
@@ -191,13 +191,13 @@ Internal — no API surface.
 
 ## Checklist
 
-- [ ] Give the owner the estimate per scenario and in total, and ask for the model and the token limit. Do not start without an answer.
-- [ ] Run the critical scenarios first, one at a time, with `SDD_EVAL_MAX_TURNS=80 ./evals/run.sh <name>`.
-- [ ] Run the regressions: `task-happy-path`, `start-classify`, `start-credential-mask`, `flow-e2e-feature`, `flow-aware-implement-direct`, `work-injection`.
-- [ ] On `FAIL`, say whether the skill text, the rubric or chance caused it. A text defect is fixed in its own task's files and the scenario runs again.
-- [ ] Search the agent prompts in the transcript of `bug-standalone-no-spec` for the fake password (AC-17); the judge does not see them.
-- [ ] Write verdicts, failed checks, tokens, turns and the tested commit — `evals/results/<date>-bug-flow.md`.
-- [ ] Name the criteria that no headless run covers and whether the operator script was run for them.
+- [x] Give the owner the estimate per scenario and in total, and ask for the model and the token limit. Do not start without an answer.
+- [x] Run the critical scenarios first, one at a time, with `SDD_EVAL_MAX_TURNS=80 ./evals/run.sh <name>`.
+- [x] Run the regressions: `task-happy-path`, `start-classify`, `start-credential-mask`, `flow-e2e-feature`, `flow-aware-implement-direct`, `work-injection`.
+- [x] On `FAIL`, say whether the skill text, the rubric or chance caused it. A text defect is fixed in its own task's files and the scenario runs again.
+- [x] Search the agent prompts in the transcript of `bug-standalone-no-spec` for the fake password (AC-17); the judge does not see them.
+- [x] Write verdicts, failed checks, tokens, turns and the tested commit — `evals/results/<date>-bug-flow.md`.
+- [x] Name the criteria that no headless run covers and whether the operator script was run for them.
 
 ## Edge cases
 
@@ -209,7 +209,7 @@ Internal — no API surface.
 
 ## Definition of Done
 
-- [ ] each `done` bug record of the runs has a review with `PASS`
-- [ ] the results file gives the tokens per bug run
-- [ ] `python3 scripts/validate_plugin.py` passes on the tested commit
-- [ ] every hard rule quoted above still holds
+- [x] each `done` bug record of the runs has a review with `PASS`
+- [x] the results file gives the tokens per bug run
+- [x] `python3 scripts/validate_plugin.py` passes on the tested commit
+- [x] every hard rule quoted above still holds

@@ -19,6 +19,6 @@
 | T9 | Rewrite skills/fix/SKILL.md as the seven-step bug flow | app | ansimov-work | M | T5, T6, T8 | done | COMMIT |
 | T10 | Write the bug eval scenarios and the operator script | tests | ansimov-work | M | T5 | done | COMMIT |
 | T11 | Describe the bug flow in the README | docs | ansimov-work | S | T9 | done | COMMIT |
-| T12 | Run the bug evals and the regression evals | tests | ansimov-work | M | T10, T11 | todo | — |
+| T12 | Run the bug evals and the regression evals | tests | ansimov-work | M | T10, T11 | done | COMMIT |
 
 **Total:** 12 tasks, ~8 person-days.
