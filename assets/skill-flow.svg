@@ -165,7 +165,7 @@
   <text x="704" y="542" font-size="14" font-weight="700" fill="#1f2328">fix</text>
   <text x="704" y="559" class="sub">spec-first bug fix: RED test → GREEN</text>
   <text x="704" y="588" font-size="14" font-weight="700" fill="#1f2328">task</text>
-  <text x="704" y="605" class="sub">small change: RED test → review</text>
+  <text x="704" y="605" class="sub">one session: test → build → review → commit</text>
 
   <!-- ============ LEGEND ============ -->
   <rect x="40" y="760" width="300" height="160" rx="4" fill="#ffffff" stroke="#1f2328" stroke-width="1.2"/>

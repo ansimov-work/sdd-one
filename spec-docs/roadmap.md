@@ -8,7 +8,7 @@ updated_at: "2026-12-24"
 > **A decomposition, not a promise.** The overall idea broken into incremental steps: what each
 > step is, where it comes from, how big it is — or that nobody has looked at it yet — and in which
 > order, and parallel lanes, we walk them. **No dates** (except shipped history), **no scores** —
-> order is the prioritization. The *solution* for any step lives in its `agent-docs/features/<slug>/`
+> order is the prioritization. The *solution* for any step lives in its `spec-docs/features/<slug>/`
 > spec, not here.
 
 ## Destination
@@ -26,7 +26,7 @@ A developer runs `/sdd-one:start`, describes any piece of work, approves a short
 | 4 | Spike flow → see [Not yet specified](#not-yet-specified) | `spec-docs/idea-brief.md` §7 Recommendation | fog | idea |
 | 5 | Per-flow adaptation in existing skills → see [Not yet specified](#not-yet-specified) | owner correction ([spec §3](features/start/spec.md#3-non-goals)) | fog | idea |
 | 6 | `resume` command → see [Not yet specified](#not-yet-specified) | owner correction ([spec §3](features/start/spec.md#3-non-goals)) | fog | idea |
-| 7 | Rename the document root from `agent-docs/` to `spec-docs/` across every skill, agent, eval, diagram, the README, the glossary and the validator; move this repository's own documents (work in progress included); no detection or migration in developer projects, README upgrade note; version 4.2.0 → [spec](features/rename-docs-root/spec.md) | owner request, work 001 ([spec §1](features/rename-docs-root/spec.md#1-context)) | XS | spec'd |
+| 7 | Rename the document root from `agent-docs/` to `spec-docs/` across every skill, agent, eval, diagram, the README, the glossary and the validator; move this repository's own documents (work in progress included); no detection or migration in developer projects, README upgrade note; version 4.2.0 → [spec](features/rename-docs-root/spec.md) | owner request, work 001 ([spec §1](features/rename-docs-root/spec.md#1-context)) | XS | shipped |
 
 ## Not yet specified
 
@@ -79,7 +79,7 @@ flowchart LR
 
 ## Execution path
 
-Zones are a first cut: there is no `agent-docs/architecture-map.md`. Every step that adds a skill also
+Zones are a first cut: there is no `spec-docs/architecture-map.md`. Every step that adds a skill also
 bumps the validated "N atomic" skill count in `README.md` and the four plugin manifests
 (`scripts/validate_plugin.py:276`) — a one-line conflict if two such lanes ever run in parallel.
 
@@ -94,4 +94,5 @@ bumps the validated "N atomic" skill count in `README.md` and the four plugin ma
 | Step | Shipped | Link |
 |---|---|---|
 | 0 · Move pipeline documents to `agent-docs/` | 2026-12-16 | [changelog](features/agent-docs-root/changelog.md) |
+| 7 · Rename the document root to `spec-docs/` | 2026-12-20 | [PR #13](https://github.com/ansimov-work/sdd-one/pull/13) |
 | 2 · Task flow | 2026-12-24 | [changelog](features/task-flow/changelog.md) |
