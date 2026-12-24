@@ -258,3 +258,93 @@
 ```
 /clear, then /sdd-one:implement bug-flow
 ```
+
+### 012 · implement · finished
+
+- seq: 012
+- at: 2026-12-24T21:59:45Z
+- stage: implement
+- kind: finished
+- commits:
+  - `2badc89` implement: bug-flow roadmap.md building
+  - `46864bb` refactor(bug-flow): move the run rules shared by fix and task to skills/_shared/run-rules.md
+  - `22b553e` test(bug-flow): record the task evals on the moved run rules
+  - `d8105e0` implement: bug-flow spec.md run rules link
+  - `683ec36` feat(bug-flow): add the bug record template
+  - `0086cc0` feat(bug-flow): add the rules that only fix has
+  - `f7f7d82` feat(bug-flow): tell a bug from a request for new behaviour in triage
+  - `57e1172` feat(bug-flow): make fix the only stage of the bug flow
+  - `5157781` feat(bug-flow): make the review of a fix mandatory in the shared contracts and agents
+  - `4cee70d` feat(bug-flow): let fix finish bug works that started under the old rules
+  - `21055cd` feat(bug-flow): rewrite fix as one session from reproduction to reviewed commit
+  - `c747dc9` docs(bug-flow): describe the one-session bug flow in the README
+  - `86dc58a` test(bug-flow): add the bug eval scenarios and the operator script
+  - `aa46c4a` fix(bug-flow): keep commit trailers in one paragraph and bound the eval fixtures
+  - `1d0b76d` test(bug-flow): record the bug eval and regression results
+
+**Summary.** All 12 tasks are done. `fix` now takes a bug from the report to a reviewed commit in one session, and shares its run rules with `task`. All ten bug scenarios pass, one of them after its fixture was corrected; a full bug run costs 3.7–4.0M tokens. Of the regressions, `flow-aware-implement-direct` and `flow-e2e-feature` fail; both also fail on `main`.
+
+**Files.**
+- `README.md`
+- `agents/implementer.md`
+- `agents/reviewer.md`
+- `agents/test-author.md`
+- `assets/flows.svg`
+- `evals/README.md`
+- `evals/interactive/fix.md`
+- `evals/lib/bug-record.sh`
+- `evals/results/2026-12-24-bug-flow.md`
+- `evals/results/2026-12-24-run-rules-move.md`
+- `evals/run.sh`
+- `evals/scenarios/bug-bound-happy-path/`
+- `evals/scenarios/bug-cause-not-proven/`
+- `evals/scenarios/bug-exit-to-feature/`
+- `evals/scenarios/bug-no-sub-agents/`
+- `evals/scenarios/bug-not-reproduced/`
+- `evals/scenarios/bug-old-work-open-review/`
+- `evals/scenarios/bug-resume-changed-file/`
+- `evals/scenarios/bug-resume-other-work/`
+- `evals/scenarios/bug-standalone-no-spec/`
+- `evals/scenarios/bug-verify-fails/`
+- `scripts/validate_plugin.py`
+- `skills/_shared/agent-roster.md`
+- `skills/_shared/flows.md`
+- `skills/_shared/handoff.md`
+- `skills/_shared/run-rules.md`
+- `skills/_shared/self-check.md`
+- `skills/_shared/settings-file.md`
+- `skills/_shared/tool-adapters.md`
+- `skills/_shared/work.md`
+- `skills/_shared/write-and-commit.md`
+- `skills/fix/SKILL.md`
+- `skills/fix/references/bug-rules.md`
+- `skills/fix/references/triage.md`
+- `skills/fix/templates/bug.md`
+- `skills/fix/templates/fix-record.md`
+- `skills/start/SKILL.md`
+- `skills/task/SKILL.md`
+- `skills/task/references/run-rules.md`
+- `skills/task/references/task-rules.md`
+- `spec-docs/features/bug-flow/spec.md`
+- `spec-docs/features/bug-flow/tasks.json`
+- `spec-docs/features/bug-flow/tasks/t01-shared-run-rules.md`
+- `spec-docs/features/bug-flow/tasks/t02-run-task-evals.md`
+- `spec-docs/features/bug-flow/tasks/t03-bug-record-template.md`
+- `spec-docs/features/bug-flow/tasks/t04-bug-rules.md`
+- `spec-docs/features/bug-flow/tasks/t05-old-bug-works.md`
+- `spec-docs/features/bug-flow/tasks/t06-triage.md`
+- `spec-docs/features/bug-flow/tasks/t07-work-contracts.md`
+- `spec-docs/features/bug-flow/tasks/t08-handoff-and-agents.md`
+- `spec-docs/features/bug-flow/tasks/t09-fix-skill.md`
+- `spec-docs/features/bug-flow/tasks/t10-bug-eval-scenarios.md`
+- `spec-docs/features/bug-flow/tasks/t11-readme.md`
+- `spec-docs/features/bug-flow/tasks/t12-run-bug-evals.md`
+- `spec-docs/features/bug-flow/tasks/tracker.md`
+- `spec-docs/roadmap.md`
+
+**Decisions / open items.** The two failing flow scenarios are follow-ups outside this feature, listed in the results file. Runs A to I of `evals/interactive/fix.md` (AC-08, AC-14, AC-15c and half of AC-11) are not done yet and need a person. OQ-1 to OQ-4 of the api report have no recorded answer here; review should check them.
+
+**Next step.**
+```
+/clear, then /sdd-one:review bug-flow
+```
