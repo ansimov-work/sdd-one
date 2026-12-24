@@ -61,7 +61,8 @@ folder) or **standalone** (record in `spec-docs/tasks/`). An existing record con
    failing line.
    **No useful failing test:** only when nothing but text, configuration values or metadata changes. Do
    not start `test-author`. Write a named check and why a test would prove nothing into *How to verify*,
-   and show that it does **not** hold yet. It already holds → the check is wrong: fix it or stop.
+   and show that it does **not** hold yet. It already holds → the check is wrong: fix it or stop;
+   but with the change already in place, prove it against `base` ([rules §Re-run](./references/run-rules.md#re-run)).
 3. **Build.** Dispatch [`implementer`](../../agents/implementer.md) with the red handover. Then run the
    checks: unit, lint, vet, and integration when available. All must be clean, and a named check must
    now hold. Record each result.
@@ -98,14 +99,15 @@ Red and build use the RED, GREEN, REFACTOR and GATE sections of
 ## Ship
 
 Clean checks, passed review and recorded verification = this skill's **structural self-check**
-([`self-check.md`](../_shared/self-check.md)). One is missing → no commit.
+([`self-check.md`](../_shared/self-check.md)). One is missing, or a hash differs from the verify tick
+([rules §Hashes](./references/run-rules.md#hashes)) → no commit.
 
 1. **Branch** per `branch_strategy`: `feature` on the default branch → create and switch to a branch named
    by the repo's convention; otherwise stay.
 2. **Commits**, in this order, with the commands and guards of
    [`write-and-commit.md`](../_shared/write-and-commit.md); skip one that has nothing to commit:
-   1. **code**: exactly the listed files, in one commit. Message in the repo's style, with the trailer
-      `SDD-Task: <short-name>` and one `SDD-AC: AC-NN` per criterion;
+   1. **code**: exactly the listed files ([rules §Files](./references/run-rules.md#files)), in one commit.
+      Message in the repo's style, with `SDD-Task: <short-name>` and one `SDD-AC: AC-NN` per criterion;
    2. **changelog**: only if the project already keeps one. It has other uncommitted changes → print the
       entry instead;
    3. **record**: tick ship with the SHAs, set `state: done`, commit as `task: <short-name> record`.
@@ -120,10 +122,13 @@ Clean checks, passed review and recorded verification = this skill's **structura
    printed in a run uses the host's form ([`tool-adapters.md`](../_shared/tool-adapters.md)).
 
 **`auto_commit: off`, or no git repository:** the run still finishes. Tick ship with that reason, set
-`state: done`, do point 3 without its commit, and print the ready-to-run commit commands, the trailing one
-included, **before** the PR command; without git print only the reason.
+`state: done`, do point 3 without its commit, and print the ready-to-run commands **before** the PR
+command: the new branch when point 1 needs one, then the commits, trailing one included. Without git
+print only the reason.
 **A failing hook, or a merge, rebase or cherry-pick in progress:** ship is unticked and `state` is `open`
-(set them back if needed), even if the code commit landed. Show the output and stop.
+(set them back if needed), even if the code commit landed. Show the output and stop. But when only the
+trailing commit of a bound run is left, the work is already logged as finished: the record stays `done`,
+and the run prints that commit command.
 
 ## Definition of Done
 

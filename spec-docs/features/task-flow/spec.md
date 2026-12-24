@@ -154,7 +154,7 @@ does not reset it.
 
 - **Verify.** For every criterion, exercise the change for real and record what was observed: run the program, call the endpoint, or read the value where it is used. A passing test alone does not count. A named check counts when it reads the value where it is used. What cannot be run is recorded as "not verified here" with the reason, and the handoff repeats it. A failed verification returns to build, so the review runs again.
 - **Commit.** Nothing is committed before the review passes and verification is recorded; together with the checks they are the skill's structural self-check. Then come: one code commit of exactly the listed files, with `SDD-Task: <short-name>` and `SDD-AC` trailers; a changelog commit, only if the project already keeps one; the record commit; and, on a bound run, the usual trailing commit. The branch follows `branch_strategy`.
-- **Guards.** `write-and-commit.md` §3 applies. With `auto_commit: off` or outside a git repository, the run prints the commands or the reason and still counts as finished. A failing hook or a merge in progress leaves ship unticked.
+- **Guards.** `write-and-commit.md` §3 applies. With `auto_commit: off` or outside a git repository, the run prints the commands or the reason and still counts as finished. A failing hook or a merge in progress leaves ship unticked, except when only the trailing commit of a bound run is left: the work is already logged as finished, so the record stays `done` and the run prints the commit command.
 - **PR.** The run proposes the PR command and never pushes or merges.
 
 ## 5. Acceptance criteria

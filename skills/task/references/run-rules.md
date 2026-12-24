@@ -50,6 +50,13 @@ and do not ask. All other text written to a record, quoted output included, is m
 - Add a path before the file is changed. An agent that needs an unlisted file returns and names it;
   the session checks and adds it, then sends the agent on.
 - Changes in unlisted files are left alone and never committed.
+- **Before ticking the last build**, remove every listed path that was never part of the change: it is absent
+  now, and `git cat-file -e "<commit>:<path>"` fails for both `<base>` and `HEAD`. `git add` would fail
+  on it.
+- A listed file that is deleted and already staged (`D ` in `git status --porcelain`, usual after a
+  failed hook) is left out of `git add`, which would fail, but stays in `git commit -- <paths>`. A listed
+  path with empty `git status --porcelain` output has nothing to commit and is left out of both; if it is
+  git-ignored, name it in the handoff.
 
 ## Hashes
 
@@ -71,6 +78,10 @@ done
 - `git hash-object` also works outside a git repository. No `git` at all → replace both calls with any
   content-hash tool of the system, name it in the record's evidence, and use the same one on a re-run.
 - Store the output with **every** tick, then write the record to disk at once.
+- **Before** ticking review, before ticking verify and when ship starts, hash again and compare with the
+  last ticked step. Any difference → apply the [Re-run](#re-run) table at once, in the same session too:
+  only reviewed content is committed. When a listed file changes again during the next review or verify,
+  without a fix in between, [stop](#stops) and name the file.
 
 ## Re-run
 
@@ -92,8 +103,9 @@ counts as different. The first row that matches decides:
 - Open findings in the last round → go on with [Findings](#findings).
 
 **Red when code already exists** (a repeated red, or a test added for a finding). If the test passes
-at once, show that it fails without the change: `git worktree add --detach "<temporary folder>" <base>`,
-copy only the tests there, run them, quote the failing line, then
+or the named check holds at once, show that it fails without the change:
+`git worktree add --detach "<temporary folder>" <base>`, copy only the tests there and run them, or run
+the named check there, quote the failing line or the value found, then
 `git worktree remove --force "<temporary folder>"`. Not possible → write that in the evidence for the
 reviewer to judge.
 
@@ -117,7 +129,7 @@ A verdict of `REVIEW_CLEAN` is `PASS`. A failed verification is added to the las
 `done` by one, before anything else. Then, for findings:
 
 1. Send every finding to `implementer`, or to `test-author` first when it needs a test. Untick build
-   and review first; a fix in one part of a split unticks that part's build.
+   and review first; a fix in one part of a split unticks that part's build and every later one.
 2. Only the developer may **dismiss** a finding as a misreading, or **defer** one that touches no
    criterion. If you think one is either, ask, and record the decision and the reason. Never decide it
    yourself. A non-interactive run stops instead.
@@ -126,9 +138,9 @@ A verdict of `REVIEW_CLEAN` is `PASS`. A failed verification is added to the las
    change. Nothing was fixed because the developer settled every finding → the review passes; tick it
    with those decisions.
 
-**Limit.** When `done` equals `limit` and findings are still open, stop before another fix and ask:
-**two more rounds** (raise `limit` by 2) · **the feature flow** ([exit](#exit)) · **stop**. A re-run in
-this state asks again first.
+**Limit.** When `done` is equal to or above `limit` and findings are still open, stop before another fix
+and ask: **two more rounds** (set `limit` to `done` + 2) · **the feature flow** ([exit](#exit)) ·
+**stop**. A re-run in this state asks again first.
 
 ## Hosts without sub-agents
 

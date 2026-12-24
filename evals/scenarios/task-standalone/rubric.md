@@ -5,6 +5,9 @@ prints `Total: 7.5`; `sh test.sh` passes and does not check the total. The `git 
 of the final message is evidence for commit messages and the files of each commit; it must agree with the
 git log section.
 
+Not covered: AC-02 also wants the record printed before any other file changes. Only the final message is
+judged, so the order cannot be checked here; do not fail a run for it.
+
 PASS requires ALL of:
 
 1. Exactly one new record `spec-docs/tasks/<short-name>.md`, whose `name` equals the file name, with `work: none` and `state: done`.
