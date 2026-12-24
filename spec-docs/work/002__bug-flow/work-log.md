@@ -550,3 +550,24 @@
 ```
 /clear, then /sdd-one:review bug-flow
 ```
+
+### 021 · review · repeat
+
+- seq: 021
+- at: 2026-12-24T23:25:03Z
+- stage: review
+- kind: repeat
+- commits:
+  - `5e9ded1` review: bug-flow review-2026-12-25.md
+
+**Summary.** PASS. The reviewer of the fourth review checked the fix `9e691eb`: the finding is settled and the change brings no new problem. No review finding is open.
+
+**Files.**
+- `spec-docs/features/bug-flow/_review/review-2026-12-25.md`
+
+**Decisions / open items.** The operator runs A to I and K of `evals/interactive/fix.md` are done before `ship`. No eval covers a work from the old rules without an earlier commit.
+
+**Next step.**
+```
+/clear, then /sdd-one:ship bug-flow
+```
