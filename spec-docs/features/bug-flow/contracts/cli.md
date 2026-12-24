@@ -85,7 +85,7 @@ The first matching row decides (spec R2, F1). "Bound" means that the run belongs
 | `Q-FEATURE` | triage finds several plausible features | which feature does the bug belong to? | a candidate · none of them |
 | `Q-PATCH` | end of diagnose, spec-bug or gap | change the criterion? Shows it before and after | confirm · refuse, with a reason · the observed behaviour is right, with a reason |
 | `Q-NAMED-CHECK` | red, and no test can control the bug | may the reproduction replace the test? Gives the reason | agree · refuse |
-| `Q-OLD-COMMITS` | a work from the old rules (§6), and no usable commit of the old fix is found | which commits hold the old fix, or which commit did it start from? With only a start commit it also asks which of the files changed since then belong to the fix | commits · a start commit, then the files |
+| `Q-OLD-COMMITS` | a work from the old rules (§6), and no usable commit of the old fix is found | which commits hold the old fix, which commit did it start from, or is there no earlier commit? With only a start commit it also asks which of the files changed since then belong to the fix, with no earlier commit which files do | commits · a start commit, then the files · no earlier commit, then the files |
 | `Q-FINDING` | the session thinks a finding is a misreading, or touches no criterion | dismiss or defer this finding? | dismiss · defer, each with a reason · fix it |
 | `Q-LIMIT` | the review limit is reached and findings are open | how to go on? | two more rounds · the feature flow · stop |
 
@@ -208,7 +208,7 @@ separate review. The run never pushes, opens the pull request, merges or changes
 | Bug record in the work folder | Result |
 |---|---|
 | none | built from the old fix record and its commits (`Q-OLD-COMMITS` when none is found), ticked up to `fix`. Findings of an open review are carried over as open and fixed first. Continues at `review` |
-| `open` | continues by §3.2; with `base: none` it asks `Q-OLD-COMMITS` again first |
+| `open` | continues by §3.2; with `base: none` and no line under Files it asks `Q-OLD-COMMITS` again first |
 | `done` | only the missing log record is added |
 
 The files in `_fixes/` are read to find a recurrence. No new file is written there.

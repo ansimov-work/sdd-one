@@ -155,7 +155,7 @@ Earlier rules committed a fix first and left its review to a later command. Such
 | `bug.md` | Do |
 |---|---|
 | none | build it as below, then continue |
-| `open`, with `base: none` | the question about the old commits is still open: ask it again, as below, then continue |
+| `open`, with `base: none` and no line under Files | the question about the old commits is still open: ask it again, as below, then continue |
 | `open` | [Re-run](../../_shared/run-rules.md#re-run); a step before fix that is still open is done on `<base>`, as below |
 | `done` or `not-a-bug` | only the [record step](../../_shared/work.md#record-step) is left; do it |
 
@@ -175,10 +175,12 @@ names under **Files.**
 | `base` | the parent of the oldest of these commits that changed code, tests or a spec |
 | Files | what these commits changed, without the old record and the work files |
 
-**No such commit, or no parent** → ask **one** question: which commits hold the old fix, or which commit did it
-start from? Check an answer like a commit from the table, a start commit also by
-[rules §Files](../../_shared/run-rules.md#files). With only a start commit, list the files changed since then
-and take the ones the developer confirms. Write the result into `base` and Files, so that the next run does not
+**No such commit, or no parent** → ask **one** question: which commits hold the old fix, which commit did it
+start from, or is there no earlier commit (no git, or the fix is in the first commit)? Check an answer like a
+commit from the table, a start commit also by [rules §Files](../../_shared/run-rules.md#files). With only a
+start commit, list the files changed since then and take the ones the developer confirms. With no earlier
+commit, also when the oldest commit named has no parent, keep `base: none` and take the files the developer
+names, at least one. Write the result into `base` and Files, so that the next run does not
 ask again. No usable answer, or nobody can be asked → save the record with `base: none`, no line under Files
 and no step ticked, and [stop](../../_shared/run-rules.md#stops) with the question as the reason.
 
@@ -196,6 +198,8 @@ missing is done now, then ticked; the steps after it are not repeated for that. 
 - The old fix stays in place, so the failure is shown on `<base>`, in a temporary worktree outside the
   repository that is removed afterwards. For red follow
   [red when code already exists](../../_shared/run-rules.md#re-run).
+- With `base: none` there is no code to show the failure on. A missing red says so in its evidence, for the
+  reviewer to judge. A missing reproduce or diagnose → [stop](../../_shared/run-rules.md#stops) and name it.
 - With no old record all of diagnose is done, triage included.
 - **fix** is ticked when no carried finding is open and all checks pass now. Then the run continues at review,
   over the old commits and any new change together.

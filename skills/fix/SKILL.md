@@ -132,6 +132,8 @@ Red and fix use the RED, GREEN, REFACTOR and GATE sections of
 - **`stop_on_red` and roll back to the last green commit.** When the ladder is used up, undo only this
   run's production and spec changes in listed files, keep the test, and stop with the failing line.
 - **Stopping on a missing unit runner**, when a named check replaces the test.
+- **The unit-level RED next to a NON-red test, and `require_integration` for red.** A dependency of a bug's
+  test is absent → the run stops (step 3).
 
 ## Ship
 
