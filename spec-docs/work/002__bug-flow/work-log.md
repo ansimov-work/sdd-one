@@ -197,3 +197,38 @@
 /clear, then /sdd-one:tasks bug-flow
 ↳ or /sdd-one:screens bug-flow to run the full path
 ```
+
+### 010 · tasks · finished
+
+- seq: 010
+- at: 2026-12-24T13:01:15Z
+- stage: tasks
+- kind: finished
+- commits:
+  - `88682ef` tasks: bug-flow breakdown + tasks.json
+
+**Summary.** The feature is split into 12 tasks in 8 waves. The shared run rules move first, and the `task-*` evals must pass before `fix` changes. All 19 acceptance criteria are covered by at least one task, and every quote in the task files was compared with its source.
+
+**Files.**
+- `spec-docs/features/bug-flow/tasks.json`
+- `spec-docs/features/bug-flow/tasks/_epic.md`
+- `spec-docs/features/bug-flow/tasks/tracker.md`
+- `spec-docs/features/bug-flow/tasks/t01-shared-run-rules.md`
+- `spec-docs/features/bug-flow/tasks/t02-run-task-evals.md`
+- `spec-docs/features/bug-flow/tasks/t03-bug-record-template.md`
+- `spec-docs/features/bug-flow/tasks/t04-bug-rules.md`
+- `spec-docs/features/bug-flow/tasks/t05-old-bug-works.md`
+- `spec-docs/features/bug-flow/tasks/t06-triage.md`
+- `spec-docs/features/bug-flow/tasks/t07-work-contracts.md`
+- `spec-docs/features/bug-flow/tasks/t08-handoff-and-agents.md`
+- `spec-docs/features/bug-flow/tasks/t09-fix-skill.md`
+- `spec-docs/features/bug-flow/tasks/t10-bug-eval-scenarios.md`
+- `spec-docs/features/bug-flow/tasks/t11-readme.md`
+- `spec-docs/features/bug-flow/tasks/t12-run-bug-evals.md`
+
+**Decisions / open items.** The owner settled OQ-5: a bug work from the old rules starts at the first step whose content is missing in the old fix record. Evals run only in T2 and T12, and the owner approves a token limit before each. AC-03, AC-04, AC-05, AC-11 and AC-13 have no eval scenario yet; `plan-tests` decides how they are tested. OQ-1 to OQ-4 of the api report are still open for `design` and `sequences`.
+
+**Next step.**
+```
+/clear, then /sdd-one:plan-tests bug-flow
+```
