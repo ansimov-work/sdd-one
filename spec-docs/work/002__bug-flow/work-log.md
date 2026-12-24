@@ -485,3 +485,26 @@
 ```
 /sdd-one:implement bug-flow
 ```
+
+### 018 · implement · repeat
+
+- seq: 018
+- at: 2026-12-24T22:56:05Z
+- stage: implement
+- kind: repeat
+- commits:
+  - `e54e470` fix(bug-flow): settle the 2 findings of the third 2026-12-24 review
+
+**Summary.** Both findings of the third review are fixed in one commit. `fix` no longer takes over the unit-test advice of `tdd-loop.md` when the dependency of a bug's test is absent, and a work from the old rules without an earlier commit can go on with the files the developer names. The validator passes (518 checks). No eval has run on the new wording yet.
+
+**Files.**
+- `skills/fix/SKILL.md`
+- `skills/fix/references/bug-rules.md`
+- `spec-docs/features/bug-flow/contracts/cli.md`
+
+**Decisions / open items.** The review report was the brief, so `tasks.json` and the tracker are unchanged. The owner decided that the next review runs after the eval repeats of `bug-resume-other-work`, `bug-bound-happy-path` and `task-happy-path` (about 9M tokens, needs its own approval) and covers this commit and any fixes they lead to. Open: a work without an earlier commit whose old record lacks the reproduction or the cause still stops; the operator runs A to I and K of `evals/interactive/fix.md`.
+
+**Next step.**
+```
+/clear, then /sdd-one:review bug-flow
+```
