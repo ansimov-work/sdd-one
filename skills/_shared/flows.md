@@ -81,15 +81,15 @@ work is finished when the **terminal stage** records.
 
 ### `bug` flow
 
-- **Stages:** `fix` → `review` (optional)
+- **Stages:** `fix`
 - **Phases:**
   - Fix: fix
-  - Review: review (optional)
 - **First stage:** `fix`
-- **Terminal stage:** `review`, only on `PASS`; when `fix`'s handoff does not offer a review (the fix is not wide), or the settled feature is `none`, `fix` is terminal
-- **Loop-back:** `review` with `CHANGES REQUESTED` → `fix`. From then on only a `review` `PASS` finishes the work: `fix`
-  is not terminal, and its next step is `review` whatever the size of the change (unless the settled feature is `none`)
+- **Terminal stage:** `fix` (one-step flow)
 - **First command:** `/sdd-one:fix <linked_feature>`, or `/sdd-one:fix` when the linked feature is `none`
+
+A plan written by an earlier version may name a second phase. It stays valid and is not rewritten: the
+stages above decide.
 
 ### `new-project` flow
 
@@ -139,7 +139,7 @@ A run can belong to a work only if the skill is listed here under the work plan'
 | `tasks` | `feature` |
 | `plan-tests` | `feature` |
 | `implement` | `feature` |
-| `review` | `feature`, `bug` |
+| `review` | `feature` |
 | `ship` | `feature` |
 | `fix` | `bug` |
 | `task` | `task` |

@@ -14,7 +14,7 @@
 | T4 | Write bug-rules.md with everything that differs from the shared run rules | domain | ansimov-work | M | T3 | done | COMMIT |
 | T5 | Add the rules for bug works that started before the new flow | domain | ansimov-work | S | T4, T7 | todo | — |
 | T6 | Extend triage.md with new behaviour, full no-spec runs and all earlier records | domain | ansimov-work | S | T2 | done | COMMIT |
-| T7 | Make fix the only stage of the bug flow in flows.md, work.md and start | wiring | ansimov-work | M | T2 | todo | — |
+| T7 | Make fix the only stage of the bug flow in flows.md, work.md and start | wiring | ansimov-work | M | T2 | done | COMMIT |
 | T8 | Give fix the task wording in handoff.md, the other shared contracts and the three agents | wiring | ansimov-work | M | T2 | todo | — |
 | T9 | Rewrite skills/fix/SKILL.md as the seven-step bug flow | app | ansimov-work | M | T5, T6, T8 | todo | — |
 | T10 | Write the bug eval scenarios and the operator script | tests | ansimov-work | M | T5 | todo | — |

@@ -9,8 +9,8 @@ files_hint: ["skills/_shared/flows.md", "skills/_shared/work.md", "skills/start/
 owner: "ansimov-work"
 estimate: "M"
 context_budget: "M"
-status: "todo"
-step: ""
+status: "done"
+step: "COMMIT"
 ---
 
 # T7 — Make fix the only stage of the bug flow in flows.md, work.md and start
@@ -97,12 +97,12 @@ No DB changes.
 
 ## Checklist
 
-- [ ] Red: change the stage line of the `bug` flow; the diagram check fails — `skills/_shared/flows.md`.
-- [ ] Finish `flows.md`: one phase, `fix` first and terminal, no loop-back, `review` only under `feature` in the index.
-- [ ] Remove the `review` box, its arrows and its label from the bug lane, and change the `<desc>` text — `assets/flows.svg`.
-- [ ] Entry check: `fix` matches an empty argument, the work's short name or a feature slug. Remove the two cases for `review` in a bug work and «fix matches whatever slug it starts from» — `skills/_shared/work.md`.
-- [ ] Terminal and pause: remove the bug paragraphs, keep «Open review» for the feature flow, and add that a `PASS` in the bug record closes an open review of a bug work. Add `fix` to the stopped stage and say «bug record» where a new record is meant — same file.
-- [ ] Add `spec-docs/bugs/<short-name>.md` to the names that are taken — `skills/start/SKILL.md`. Check the template and the bug rows of the operator script for a second phase — `skills/start/templates/work-plan.md`, `evals/interactive/start.md`.
+- [x] Red: change the stage line of the `bug` flow; the diagram check fails — `skills/_shared/flows.md`.
+- [x] Finish `flows.md`: one phase, `fix` first and terminal, no loop-back, `review` only under `feature` in the index.
+- [x] Remove the `review` box, its arrows and its label from the bug lane, and change the `<desc>` text — `assets/flows.svg`.
+- [x] Entry check: `fix` matches an empty argument, the work's short name or a feature slug. Remove the two cases for `review` in a bug work and «fix matches whatever slug it starts from» — `skills/_shared/work.md`.
+- [x] Terminal and pause: remove the bug paragraphs, keep «Open review» for the feature flow, and add that a `PASS` in the bug record closes an open review of a bug work. Add `fix` to the stopped stage and say «bug record» where a new record is meant — same file.
+- [x] Add `spec-docs/bugs/<short-name>.md` to the names that are taken — `skills/start/SKILL.md`. Check the template and the bug rows of the operator script for a second phase — `skills/start/templates/work-plan.md`, `evals/interactive/start.md`.
 
 ## Edge cases
 
@@ -115,8 +115,24 @@ No DB changes.
 
 ## Definition of Done
 
-- [ ] the diagram check failed after the first step and passes at the end
-- [ ] `awk '/^### .bug. flow/{p=1;next} /^### /{p=0} p' skills/_shared/flows.md | grep -c review` prints 0
-- [ ] `python3 scripts/validate_plugin.py` passes; the changed SVG was looked at once as an image
-- [ ] no file under `skills/review/`, `skills/ship/` or `skills/implement/` changed
-- [ ] every hard rule quoted above still holds
+- [x] the diagram check failed after the first step and passes at the end
+- [x] `awk '/^### .bug. flow/{p=1;next} /^### /{p=0} p' skills/_shared/flows.md | grep -c review` prints 0
+- [x] `python3 scripts/validate_plugin.py` passes; the changed SVG was looked at once as an image
+- [x] no file under `skills/review/`, `skills/ship/` or `skills/implement/` changed
+- [x] every hard rule quoted above still holds
+
+## Evidence
+
+- **Red:** with only the stage line changed, the validator failed: `assets/flows.svg «bug» differs: flows.md has [('fix', False)], the diagram has [('fix', False), ('review', True)]`. Now it passes (510 checks).
+- **`grep -c review`** on the `bug` flow of `flows.md` prints 0. Every link and anchor of `flows.md` and `work.md` resolves.
+- **Diagram:** rendered and looked at once as an image.
+- **Untouched:** no file under `skills/review/`, `skills/ship/` or `skills/implement/` changed. `skills/start/templates/work-plan.md` and `evals/interactive/start.md` name no second phase, so they needed no change.
+- **Walk-through:**
+
+| Criterion | Produced by |
+|---|---|
+| AC-01 | `flows.md` `bug` flow: `fix` is first and terminal; `work.md` «Bug work»: its record finishes the work and no separate review follows |
+| AC-15b | `work.md` «Bug work»: the `PASS` in the bug record closes an open review from earlier rules; «Which records»: a stage that finished before records `repeat` |
+
+- **Settled here:** the result `not-a-bug` also closes an open review, because `contracts/cli.md` §6 finishes the work for it.
+- **Also changed:** the bug lane of the diagram shows the seven steps inside `fix`, like the task lane, and its legend names `spec-docs/bugs/`.
