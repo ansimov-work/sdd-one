@@ -529,3 +529,24 @@
 ```
 /sdd-one:implement bug-flow
 ```
+
+### 020 · implement · repeat
+
+- seq: 020
+- at: 2026-12-24T23:16:18Z
+- stage: implement
+- kind: repeat
+- commits:
+  - `9e691eb` fix(bug-flow): settle the finding of the 2026-12-25 review
+
+**Summary.** The finding of the fourth review is fixed. Without an earlier commit, a missing failure or proof is shown in a copy of the project with the old fix undone; when that is not possible, the evidence says so for the reviewer. The run stops only when the steps to reproduce are missing. A diagnosis reopened by a wrong cause is proven against the present code. The validator passes (518 checks). No eval covers this path.
+
+**Files.**
+- `skills/fix/references/bug-rules.md`
+
+**Decisions / open items.** The review report was the brief, so `tasks.json` and the tracker are unchanged. Open: the operator runs of `evals/interactive/fix.md`.
+
+**Next step.**
+```
+/clear, then /sdd-one:review bug-flow
+```
