@@ -464,3 +464,24 @@
 ```
 /clear, then /sdd-one:review bug-flow
 ```
+
+### 017 · review · repeat
+
+- seq: 017
+- at: 2026-12-24T22:56:05Z
+- stage: review
+- kind: repeat
+- commits:
+  - `82a1780` review: bug-flow review-2026-12-24-3.md
+
+**Summary.** CHANGES REQUESTED. One independent reviewer checked the fixes in `a78f24c`: all 11 findings of the second review are settled. It left 2 new findings, both about quality and neither blocking: `fix` takes over an instruction from `tdd-loop.md` that contradicts its own stop rule, and a work from the old rules without a possible start commit is asked the same question on every run.
+
+**Files.**
+- `spec-docs/features/bug-flow/_review/review-2026-12-24-3.md`
+
+**Decisions / open items.** The owner decided to fix both findings now. The eval repeats and the operator runs of `evals/interactive/fix.md` are still open.
+
+**Next step.**
+```
+/sdd-one:implement bug-flow
+```
