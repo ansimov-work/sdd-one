@@ -86,3 +86,28 @@
 /clear, then /sdd-one:design bug-flow
 ↳ or /sdd-one:clarify bug-flow to run the full path
 ```
+
+### 005 · design · finished
+
+- seq: 005
+- at: 2026-12-24T10:52:42Z
+- stage: design
+- kind: finished
+- commits:
+  - `8843a78` design: bug-flow ADR-0001 move the run rules to a shared contract
+  - `4375f0f` design: bug-flow ADR-0002 give the bug record its own template
+  - `76775ff` design: bug-flow sad.md
+
+**Summary.** Architecture document and two ADRs written at easy depth, target surface `cli`. The rules `fix` and `task` share move to `skills/_shared/run-rules.md`, with a small delta file per skill. The bug record gets its own template with separate hashes for reproduction, diagnosis and named check. The clean-context critic returned 5 findings; all were fixed.
+
+**Files.**
+- `spec-docs/features/bug-flow/sad.md`
+- `spec-docs/features/bug-flow/adr/0001-move-the-run-rules-to-a-shared-contract.md`
+- `spec-docs/features/bug-flow/adr/0002-give-the-bug-record-its-own-template.md`
+
+**Decisions / open items.** Move the shared rules first and run the `task-*` evals before changing `fix`. No eval covers `fix` today. `skills/review/SKILL.md` keeps one sentence without effect, because the spec leaves that skill unchanged. No open questions.
+
+**Next step.**
+```
+/clear, then /sdd-one:sequences bug-flow
+```
