@@ -9,8 +9,8 @@ files_hint: ["README.md"]
 owner: "ansimov-work"
 estimate: "S"
 context_budget: "M"
-status: "todo"
-step: ""
+status: "done"
+step: "COMMIT"
 ---
 
 # T11 — Describe the bug flow in the README
@@ -92,11 +92,11 @@ No DB changes.
 
 ## Checklist
 
-- [ ] Named check: `grep -c '^## Bugs' README.md` prints 0 before and at least 1 after.
-- [ ] Add the section «Bugs: `fix`» next to «Small changes: `task`», in the same form: two ways to run it, host forms, the seven steps, continuing, a short example — `README.md`.
-- [ ] Change the alt text of the flow picture, the entry of `fix` in the list of utilities and the sentence on command detection where they no longer fit.
-- [ ] Add the stops of `fix` to the troubleshooting tables: cannot reproduce, cause not proven, no test possible, moved to a feature.
-- [ ] Search the README for «optional review» and «wide» and correct what is left.
+- [x] Named check: `grep -c '^## Bugs' README.md` prints 0 before and at least 1 after.
+- [x] Add the section «Bugs: `fix`» next to «Small changes: `task`», in the same form: two ways to run it, host forms, the seven steps, continuing, a short example — `README.md`.
+- [x] Change the alt text of the flow picture, the entry of `fix` in the list of utilities and the sentence on command detection where they no longer fit.
+- [x] Add the stops of `fix` to the troubleshooting tables: cannot reproduce, cause not proven, no test possible, moved to a feature.
+- [x] Search the README for «optional review» and «wide» and correct what is left.
 
 ## Edge cases
 
@@ -108,7 +108,14 @@ No DB changes.
 
 ## Definition of Done
 
-- [ ] the named check passes, and `grep -n -i 'optional review' README.md` finds nothing about bugs
-- [ ] `python3 scripts/validate_plugin.py` passes, links and work-type table included
-- [ ] the README says nothing the skill does not do (compared with `skills/fix/SKILL.md`)
-- [ ] every hard rule quoted above still holds
+- [x] the named check passes, and `grep -n -i 'optional review' README.md` finds nothing about bugs
+- [x] `python3 scripts/validate_plugin.py` passes, links and work-type table included
+- [x] the README says nothing the skill does not do (compared with `skills/fix/SKILL.md`)
+- [x] every hard rule quoted above still holds
+
+## Evidence
+
+- **Red:** `grep -c '^## Bugs' README.md` printed 0. Now it prints 1. `grep -n -i 'optional review' README.md` finds nothing.
+- **Validator:** `python3 scripts/validate_plugin.py` passes (513 checks), links and work-type table included.
+- **Compared with the skill** (by reading): every statement of the section has its rule in `skills/fix/SKILL.md`, `bug-rules.md`, `triage.md` or `run-rules.md`. AC-11 is in the last paragraph and the last row of the `fix` stop table, AC-13 in «Continue a stopped run».
+- **Added beyond the checklist:** `bug.md` in the picture of the work folder, `fix` in the paragraph on the settings that `task` uses, and `run-rules` in the list of shared files.
