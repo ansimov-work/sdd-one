@@ -411,3 +411,24 @@
 ```
 /clear, then /sdd-one:review bug-flow
 ```
+
+### 015 · review · repeat
+
+- seq: 015
+- at: 2026-12-24T22:31:24Z
+- stage: review
+- kind: repeat
+- commits:
+  - `21a8993` review: bug-flow review-2026-12-24-2.md
+
+**Summary.** CHANGES REQUESTED. One independent reviewer checked the fixes in `91a94d5`: 16 of the 17 findings are settled, and finding 1 (AC-09) partly, because the Definition of Done still demands a failure observed in the current run. It left 11 new findings, that one blocking; one is older than the change. None was dismissed or deferred.
+
+**Files.**
+- `spec-docs/features/bug-flow/_review/review-2026-12-24-2.md`
+
+**Decisions / open items.** The owner decided to fix all 11 findings now. The eval repeats and the operator runs of `evals/interactive/fix.md` are still open and come after the fixes.
+
+**Next step.**
+```
+/sdd-one:implement bug-flow
+```
