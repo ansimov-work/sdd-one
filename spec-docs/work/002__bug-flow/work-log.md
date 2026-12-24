@@ -432,3 +432,35 @@
 ```
 /sdd-one:implement bug-flow
 ```
+
+### 016 · implement · repeat
+
+- seq: 016
+- at: 2026-12-24T22:47:30Z
+- stage: implement
+- kind: repeat
+- commits:
+  - `a78f24c` fix(bug-flow): settle the 11 findings of the second 2026-12-24 review
+
+**Summary.** All 11 findings of the second review are fixed in one commit. The Definition of Done accepts a failure observed in an earlier session (AC-09), the contract holds the question about old commits and the exceptions for other work, a new `started` line marks when listed files may hold the run's own changes, and the eval trace survives its size limit and shows a background agent as returned only when its report arrives. The validator passes (518 checks). No eval has run on the new wording yet.
+
+**Files.**
+- `agents/test-author.md`
+- `evals/judge-prompt.md`
+- `evals/lib/run-trace.sh`
+- `evals/run.sh`
+- `evals/scenarios/bug-resume-changed-file/record.md`
+- `evals/scenarios/bug-verify-fails/record.md`
+- `skills/_shared/run-rules.md`
+- `skills/fix/SKILL.md`
+- `skills/fix/references/bug-rules.md`
+- `skills/fix/templates/bug.md`
+- `spec-docs/features/bug-flow/contracts/api-sync-report.md`
+- `spec-docs/features/bug-flow/contracts/cli.md`
+
+**Decisions / open items.** The review report was the brief, so `tasks.json` and the tracker are unchanged. The owner decided that a run stops when the dependency of a bug's test is absent. Open: a repeat of `bug-resume-other-work`, `bug-bound-happy-path` and `task-happy-path` on the new wording (about 9M tokens, needs its own approval), and the operator runs A to I and K of `evals/interactive/fix.md`.
+
+**Next step.**
+```
+/clear, then /sdd-one:review bug-flow
+```
