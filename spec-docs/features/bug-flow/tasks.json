@@ -190,7 +190,7 @@
         "skills/fix/templates/fix-record.md"
       ],
       "file": "spec-docs/features/bug-flow/tasks/t09-fix-skill.md",
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "T10",

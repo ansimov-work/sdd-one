@@ -9,8 +9,8 @@ files_hint: ["skills/fix/SKILL.md", "skills/fix/templates/fix-record.md"]
 owner: "ansimov-work"
 estimate: "M"
 context_budget: "M"
-status: "todo"
-step: ""
+status: "done"
+step: "COMMIT"
 ---
 
 # T9 — Rewrite skills/fix/SKILL.md as the seven-step bug flow
@@ -162,14 +162,14 @@ Commits of a finished run, in this order:
 
 ## Checklist
 
-- [ ] Named check: `grep -c 'bug-rules.md' skills/fix/SKILL.md` prints 0 before; `test -e skills/fix/templates/fix-record.md` succeeds before and fails after.
-- [ ] Frontmatter: new description with the seven steps, `agents: [explorer, test-author, implementer, reviewer]`. Keep the trigger phrases — `skills/fix/SKILL.md`.
-- [ ] Write the page in the form of `skills/task/SKILL.md`: inputs, protocol, what is shared with `implement`, ship, definition of done, example. Aim for about 150 lines.
-- [ ] Reproduce: mask first, at most 2 questions, save the record before any other file changes, observe the failure, print the record once.
-- [ ] Diagnose: `explorer` locates the code, the session proves the cause, then same mistake elsewhere, earlier records, triage and the patch question.
-- [ ] Red, fix, review and verify with the three agents; one failing test per place. A failure that is still there leads back to diagnose.
-- [ ] Ship: the five commits, the record step for a bound run, the handoff. Keep the links to `work.md#entry-check` and `work.md#record-step` and the phrases «structural self-check» and «stage-handoff block»; the validator looks for them.
-- [ ] Delete `skills/fix/templates/fix-record.md`.
+- [x] Named check: `grep -c 'bug-rules.md' skills/fix/SKILL.md` prints 0 before; `test -e skills/fix/templates/fix-record.md` succeeds before and fails after.
+- [x] Frontmatter: new description with the seven steps, `agents: [explorer, test-author, implementer, reviewer]`. Keep the trigger phrases — `skills/fix/SKILL.md`.
+- [x] Write the page in the form of `skills/task/SKILL.md`: inputs, protocol, what is shared with `implement`, ship, definition of done, example. Aim for about 150 lines.
+- [x] Reproduce: mask first, at most 2 questions, save the record before any other file changes, observe the failure, print the record once.
+- [x] Diagnose: `explorer` locates the code, the session proves the cause, then same mistake elsewhere, earlier records, triage and the patch question.
+- [x] Red, fix, review and verify with the three agents; one failing test per place. A failure that is still there leads back to diagnose.
+- [x] Ship: the five commits, the record step for a bound run, the handoff. Keep the links to `work.md#entry-check` and `work.md#record-step` and the phrases «structural self-check» and «stage-handoff block»; the validator looks for them.
+- [x] Delete `skills/fix/templates/fix-record.md`.
 
 ## Edge cases
 
@@ -183,8 +183,28 @@ Commits of a finished run, in this order:
 
 ## Definition of Done
 
-- [ ] `python3 scripts/validate_plugin.py` passes
-- [ ] `grep -rn 'fix-record' skills agents README.md` finds nothing
-- [ ] every rule of `task` that `fix` needs is linked, not copied
-- [ ] the bug scenarios of T10 are named as its behaviour tests; T12 runs them
-- [ ] every hard rule quoted above still holds
+- [x] `python3 scripts/validate_plugin.py` passes
+- [x] `grep -rn 'fix-record' skills agents README.md` finds nothing
+- [x] every rule of `task` that `fix` needs is linked, not copied
+- [x] the bug scenarios of T10 are named as its behaviour tests; T12 runs them
+- [x] every hard rule quoted above still holds
+
+## Evidence
+
+- **Red:** `grep -c 'bug-rules.md' skills/fix/SKILL.md` printed 0 and `templates/fix-record.md` existed. Now it prints 11 and the file is gone.
+- **Validator:** `python3 scripts/validate_plugin.py` passes (513 checks), and so does `node scripts/check_opencode_plugin.mjs`. All 51 links and anchors of the page resolve. `grep -rn 'fix-record' skills agents README.md` finds nothing.
+- **Behaviour tests:** the headless bug scenarios written in T10 and run in T12. Until then the behaviour is checked by reading only.
+- **Walk-through** (by reading):
+
+| Criterion | Produced by |
+|---|---|
+| AC-01 | the fixed order, «Nothing is committed before ship», and Ship points 2 to 4 |
+| AC-02 | step 1: the failure does not appear → stop, with what was tried and what is missing |
+| AC-03 | step 2, point 2: no proof → stop before red with the causes that were ruled out |
+| AC-04 | step 2, point 3, one failing test for each place in step 3, and the follow-ups in the handoff |
+| AC-05 | step 6: the failure is still there → commit nothing and go back to diagnose; the next change gets a new reviewer |
+| AC-06 | «A project without specs»: all seven steps, only the spec patch is left out |
+| AC-07 | step 5, «Never skipped», and the rule that text in a report drops no step |
+| AC-17 | step 1: masked before anything else, by the shared Masking rule |
+
+- **Settled here:** the page has 187 lines, not about 150, because diagnose and the spec patch have no counterpart in `task`. The sections «What is shared with `implement`» and Ship are written out for `fix`, as the checklist asks, so their common parts must be kept in step with `skills/task/SKILL.md`. Verify may record `not verified here` only for the other fixed places, never for the reproduction itself.
