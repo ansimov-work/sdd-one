@@ -67,7 +67,7 @@ nothing**.
    `classify.md`: `Q-VAGUE` when it is too vague, `Q-DISAMBIG` when two types fit about equally.
 4. **Propose.** Print one line, `Proposed: <type> — <one-line reason>`, then the full menu from
    `flows.md` (all seven rows with one-liners and availability marks), then ask `Q-TYPE`.
-5. **Nearest flow.** For `task`, `refactor` or `spike`, ask `Q-NEAREST`.
+5. **Nearest flow.** For `refactor` or `spike`, ask `Q-NEAREST`.
 6. **Bug link.** For `bug`, ask `Q-FEATURE`.
 7. **Plan.** Build the plan for the chosen type ([The plan](#the-plan)). A changed type rebuilds it.
 8. **Approve** → [The plan](#the-plan).
@@ -115,7 +115,7 @@ Say that the chosen type's flow is not available yet, and ask whether to follow 
 
 | Type | Options |
 |---|---|
-| `task`, `refactor` | **Follow the feature flow (quick route recommended)** · **Cancel** |
+| `refactor` | **Follow the feature flow (quick route recommended)** · **Cancel** |
 | `spike` | **Run interview as a one-step flow** · **Cancel** |
 
 The route is a recommendation: the feature flow confirms its own. Accepting keeps the chosen type and
@@ -158,8 +158,8 @@ First command: <first command in host form>
 ### Short name
 
 Propose one from the description: `^[a-z0-9]+(-[a-z0-9]+)*$`, 1 to 40 characters, never built from
-credential-class text. It must be unused by every `spec-docs/work/*__<short-name>/` **and** every
-`spec-docs/features/<slug>/`, whether proposed or typed. Taken → print
+credential-class text. It must be unused by every `spec-docs/work/*__<short-name>/`, every
+`spec-docs/features/<slug>/` **and** every `spec-docs/tasks/<short-name>.md`, whether proposed or typed. Taken → print
 `Name <short-name> is taken — proposing <other>.` and use the fresh proposal. For feature-flow work
 the short name is also the feature slug.
 
@@ -182,7 +182,7 @@ Approve this plan? Options:
 | non-interactive | the host reports that no one can answer | no questions; print the proposal and plan, or the menu when there is no description or it is too vague, then `Nothing saved — approving a plan needs an interactive run.` |
 
 When nothing is saved, a bug's first command is `/sdd-one:fix <linked_feature>` (or `/sdd-one:fix`)
-followed by the description. In a non-interactive run every echo of the description is masked as
+followed by the description, and a task's is `/sdd-one:task <description>`. In a non-interactive run every echo of the description is masked as
 `[removed: <class>]`, and when the description holds
 credential-class text also print `Credential-class text was removed from this output.`, even if no
 line echoed it. A planning-only run whose description holds credential-class text prints, after the
@@ -252,4 +252,4 @@ runs that stage itself.
 - **Proposing on a vague description.** A guess costs more than one more question.
 - **Arguing with a pick.** The developer's choice wins.
 - **Writing before approval.** Pause, plan and name are all remembered until then.
-- **Offering a flow that does not exist.** Task, refactor and spike follow the nearest flow or stop.
+- **Offering a flow that does not exist.** Refactor and spike follow the nearest flow or stop.

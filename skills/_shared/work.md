@@ -21,12 +21,13 @@ Run at the start of a flow-aware skill. The order is fixed; each step reads only
    `spec-docs/work/<NNN>__<short-name>/work-plan.md`. A missing folder, or fields that cannot be
    read → **direct use** and print the entry note (`unreadable plan`).
 3. **Match:** the skill is a stage of `flow` (the stage → flows index in [`flows.md`](./flows.md))
-   **and**, for a skill that takes a slug, the slug equals `feature`. Three cases have no `feature`
+   **and**, for a skill that takes a slug, the slug equals `feature`. Four cases have no `feature`
    to compare with (ADR-0002):
    - `fix` in a bug work matches whatever slug it starts from, since triage may change it;
    - `review` in a bug work: the slug equals the settled feature, which is the new slug of the latest
      **Feature change.** in the work log, or `linked_feature` when there is none;
-   - `interview`: the slug equals the `<short-name>` of the work folder.
+   - `interview`: the slug equals the `<short-name>` of the work folder;
+   - `task`: the argument is empty or equals the `<short-name>` of the work folder.
 
    No match → **direct use**, with no output, not even the entry note, so an unrelated run stays
    silent (AC-17).
@@ -135,8 +136,8 @@ A description is checked before it is saved or echoed (AC-21).
 
 Later skills copy the description only from the confirmed plan.
 
-Every other text a run writes into a work file or fix record (summaries, decisions, stop and pause
-reasons, quoted output) is masked the same way, without asking.
+Every other text a run writes into a work file, fix record or task record (summaries, decisions, stop and pause
+reasons, quoted output, the description of a standalone `task` run) is masked the same way, without asking.
 
 ## Linked-feature read
 
@@ -244,7 +245,7 @@ Append at the end of the log:
 | `## Stop reason` | only after a stopped stage; the next recording stage removes it |
 | `## Pause reason` | present only when `paused` |
 
-**Stopped stage** (self-check failed, or writing refused; AC-15): no record. Where writing is
+**Stopped stage** (self-check failed, writing refused, or a `task` run that stops before its last step; AC-15): no record. Where writing is
 permitted, set `current_point` to this stage and add `## Stop reason`, uncommitted. Where writing is
 refused, change nothing.
 

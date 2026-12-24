@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="880" viewBox="0 0 1000 880" font-family="Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="962" viewBox="0 0 1000 962" font-family="Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
   <title id="t">sdd-one flows by work type</title>
-  <desc id="d">start proposes a work type and you approve a plan. Feature, task and refactor follow the feature flow from specify to ship; bug follows fix and an optional review; new-project follows survey and scaffold; epic runs roadmap; spike runs interview.</desc>
+  <desc id="d">start proposes a work type and you approve a plan. Feature and refactor follow the feature flow from specify to ship; bug follows fix and an optional review; new-project follows survey and scaffold; epic runs roadmap; task runs task; spike runs interview.</desc>
   <defs>
     <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
       <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#edf1f5" stroke-width="1"/>
@@ -29,9 +29,9 @@
     </style>
   </defs>
 
-  <rect width="1000" height="880" fill="#ffffff"/>
-  <rect width="1000" height="880" fill="url(#grid)"/>
-  <rect x="12" y="12" width="976" height="856" fill="none" stroke="#1f2328" stroke-width="1.5"/>
+  <rect width="1000" height="962" fill="#ffffff"/>
+  <rect width="1000" height="962" fill="url(#grid)"/>
+  <rect x="12" y="12" width="976" height="938" fill="none" stroke="#1f2328" stroke-width="1.5"/>
   <text x="40" y="50" font-size="22" font-weight="700" fill="#1f2328">sdd-one · Flows by work type</text>
   <text x="960" y="50" text-anchor="end" class="secs">describe the work → approve a plan → follow its flow</text>
   <line x1="12" y1="64" x2="988" y2="64" stroke="#1f2328" stroke-width="1"/>
@@ -43,7 +43,7 @@
   <text x="40" y="198" class="sec">FEATURE</text>
   <text x="40" y="216" class="secs">work types:</text>
   <text x="40" y="231" class="secs">feature</text>
-  <text x="40" y="246" class="secs">task, refactor</text>
+  <text x="40" y="246" class="secs">refactor</text>
   <g id="flow-feature">
   <text x="160" y="213" class="num">Spec</text>
   <rect class="bb" x="240" y="188" width="108" height="40" rx="4"/>
@@ -123,16 +123,25 @@
   <text x="294" y="691" class="name" text-anchor="middle">roadmap</text>
   </g>
   <line x1="12" y1="728" x2="988" y2="728" stroke="#8c959f" stroke-width="1"/>
-  <text x="40" y="758" class="sec">SPIKE</text>
+  <text x="40" y="758" class="sec">TASK</text>
   <text x="40" y="776" class="secs">work types:</text>
-  <text x="40" y="791" class="secs">spike</text>
-  <g id="flow-interview">
+  <text x="40" y="791" class="secs">task</text>
+  <g id="flow-task">
   <rect class="bb" x="240" y="748" width="108" height="40" rx="4"/>
-  <text x="294" y="773" class="name" text-anchor="middle">interview</text>
+  <text x="294" y="773" class="name" text-anchor="middle">task</text>
   </g>
+  <text x="362" y="773" class="lbl">one session: record → red → build → review → verify → ship</text>
   <line x1="12" y1="810" x2="988" y2="810" stroke="#8c959f" stroke-width="1"/>
-  <rect class="bb" x="40" y="826" width="30" height="18" rx="3"/><text x="80" y="839" class="secs">stage</text>
-  <rect class="opt" x="150" y="826" width="30" height="18" rx="3"/><text x="190" y="839" class="secs">optional stage</text>
-  <text x="330" y="839" class="secs">Each stage records its progress in</text>
-  <text x="535" y="839" class="file">spec-docs/work/</text>
+  <text x="40" y="840" class="sec">SPIKE</text>
+  <text x="40" y="858" class="secs">work types:</text>
+  <text x="40" y="873" class="secs">spike</text>
+  <g id="flow-interview">
+  <rect class="bb" x="240" y="830" width="108" height="40" rx="4"/>
+  <text x="294" y="855" class="name" text-anchor="middle">interview</text>
+  </g>
+  <line x1="12" y1="892" x2="988" y2="892" stroke="#8c959f" stroke-width="1"/>
+  <rect class="bb" x="40" y="908" width="30" height="18" rx="3"/><text x="80" y="921" class="secs">stage</text>
+  <rect class="opt" x="150" y="908" width="30" height="18" rx="3"/><text x="190" y="921" class="secs">optional stage</text>
+  <text x="330" y="921" class="secs">Each stage records its progress in</text>
+  <text x="535" y="921" class="file">spec-docs/work/</text>
 </svg>

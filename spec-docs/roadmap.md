@@ -1,6 +1,6 @@
 ---
 status: living
-updated_at: "2026-12-22"
+updated_at: "2026-12-24"
 ---
 
 # Roadmap — sdd-one
@@ -21,7 +21,7 @@ A developer runs `/sdd-one:start`, describes any piece of work, approves a short
 |---|---|---|:---:|---|
 | 0 | Move pipeline documents to `agent-docs/` — rename the document root from `docs/` to `agent-docs/` across every skill, agent, eval, the README and `scripts/validate_plugin.py`; move this repo's own documents; README instructions for moving an existing project's `docs/` by hand (no migration, [ADR-0005](features/agent-docs-root/adr/0005-no-migration-existing-projects-move-their-documents-by-hand.md)); version bump → [spec](features/agent-docs-root/spec.md) | [ADR-0006 §Decision outcome](features/start/adr/0006-move-the-document-root-to-agent-docs-in-its-own-step.md#decision-outcome) | L | shipped |
 | 1 | Start entry point + work folders — describe work (or be asked), get one of seven work types proposed with one-liners, approve a short plain-language plan saved as a work plan in a work folder with a step-by-step work log; epic / feature / bug / new project hand off to `roadmap` / `specify` / `fix` / `survey`+`scaffold`; existing skills on those flows become flow-aware (read the work plan, append to the work log; `fix` reads a linked feature's log); README "how to use" section for `start` → [spec](features/start/spec.md) | `spec-docs/idea-brief.md` §7 Recommendation + owner correction ([spec §1](features/start/spec.md#1-context)) | L | building |
-| 2 | Task flow — an approved task becomes an on-disk task record, then clean-context test-writing, implementation and independent review in one session, appending to the work log introduced by step 1 as this flow's state; `start` routes "task" to it; README section for the flow | `spec-docs/idea-brief.md` §7 Recommendation | M | idea |
+| 2 | Task flow — an approved task becomes an on-disk task record, then clean-context test-writing, implementation and independent review in one session, with the record holding the run's state; a run started through `start` adds one record to the work log introduced by step 1; `start` routes "task" to it; README section for the flow → [spec](features/task-flow/spec.md) | `spec-docs/idea-brief.md` §7 Recommendation | M | shipped |
 | 3 | Refactor flow → see [Not yet specified](#not-yet-specified) | `spec-docs/idea-brief.md` §7 Recommendation | fog | idea |
 | 4 | Spike flow → see [Not yet specified](#not-yet-specified) | `spec-docs/idea-brief.md` §7 Recommendation | fog | idea |
 | 5 | Per-flow adaptation in existing skills → see [Not yet specified](#not-yet-specified) | owner correction ([spec §3](features/start/spec.md#3-non-goals)) | fog | idea |
@@ -33,7 +33,7 @@ A developer runs `/sdd-one:start`, describes any piece of work, approves a short
 | Area | What we'd have to learn | Blocks | How it gets sharpened |
 |---|---|:---:|---|
 | Refactor flow shape | What a refactor run does that a task run doesn't (e.g. behaviour-pinning tests first, "no behaviour change" as the review bar), and where "small refactor" (one session) ends and a feature-sized refactor begins | 3 | Recon pass once the task flow exists: walk one real refactor through it and list what was missing |
-| Per-flow adaptation | Which existing skills should behave differently per flow, and how (e.g. lighter `specify` when reached through the task fallback) — none is named yet | 5 | Owner lists concrete adaptations once step 1 has run on real work; each becomes a spec item |
+| Per-flow adaptation | Which existing skills should behave differently per flow, and how — none is named yet | 5 | Owner lists concrete adaptations once step 1 has run on real work; each becomes a spec item |
 | `resume` command | How unfinished work is listed and picked, and how finished work is reopened for changes or bugs from its work folder and work log | 6 | Short grilling with the owner after step 1 ships, reading real work logs |
 | Spike flow shape | What a spike produces (findings doc? throwaway code? an ADR draft?), what "done" and "reviewed" mean without shipped code, and how its result feeds the next flow | 4 | Short grilling with the owner on two past spikes, then a recon pass against the task flow |
 
@@ -46,8 +46,6 @@ A developer runs `/sdd-one:start`, describes any piece of work, approves a short
 
 | # | Question | Type | Owner | Blocks |
 |---|---|:---:|:---:|:---:|
-| D1 | Can the lead session chain skills in one session on each supported host, and what "in-flow" handoff replaces the mandatory `/clear` + next-command block mid-flow? | prototype | human | 2 |
-| D2 | Do the new lightweight task-flow skills share references (`skills/_shared/`) with `implement` / `review`, or stay separate and accept drift between two quality bars? | grilling | human | 2 |
 | D4 | Does a skill named `sdd-one` make bare `/sdd-one` work in a real Claude Code install, and is there any equivalent in Copilot CLI? | prototype | human | — |
 | D5 | How long does one ordinary task take through today's `quick` route, so the task flow's saving can be measured? | task | human | — |
 
@@ -64,6 +62,8 @@ A developer runs `/sdd-one:start`, describes any piece of work, approves a short
 - The pipeline document root becomes `agent-docs/` in its own step, shipped before step 1's implement → [ADR-0006](features/start/adr/0006-move-the-document-root-to-agent-docs-in-its-own-step.md)
 - Claude Code docs: a plugin skill is also invokable by its bare name unless another command claims it → [code.claude.com/docs/en/skills](https://code.claude.com/docs/en/skills) (confirmation tracked as D4)
 - `1.0.0` is released once all seven work types have their own released flow (steps 2–4 still to come; steps 5 and 6 don't block it); until then versions stay on `0.x`, restarted at `0.1.0` → owner decision, 2026-12-22
+- D1 resolved for the task flow: the `task` skill starts its agents itself and chains no skills; on a host without sub-agents it stops before review and hands over to a fresh session → [spec §1](features/task-flow/spec.md#1-context), [R6](features/task-flow/spec.md#r6-hosts-and-run-modes)
+- D2 resolved: the `task` skill links to `implement`'s test-loop and command-detection references instead of copying them → [spec §1](features/task-flow/spec.md#1-context)
 
 ## Dependency graph
 
@@ -87,10 +87,11 @@ bumps the validated "N atomic" skill count in `README.md` and the four plugin ma
 |:---:|---|---|---|
 | 1 | 0 | 0: every zone — `skills/`, `agents/`, `evals/`, `scripts/`, `README.md`, `docs/` → `agent-docs/` (runs alone: touches everything) | 1 |
 | 2 | 1 | 1: `skills/start/` (new) + the existing skills on the epic / feature / bug / new-project flows and `interview` (read + record) + `skills/_shared/` + `evals/` + `README.md` | 2, 5, 6 |
-| 3 | 2 | 2: `skills/task-*/` (new) + `skills/start/` routing entry + `README.md` | 3, 4 (after their recon) |
+| 3 | 2 | 2: `skills/task/` (new) + `skills/start/` routing entry + `skills/_shared/` + `evals/` + `README.md` | 3, 4 (after their recon) |
 
 ## Shipped
 
 | Step | Shipped | Link |
 |---|---|---|
 | 0 · Move pipeline documents to `agent-docs/` | 2026-12-16 | [changelog](features/agent-docs-root/changelog.md) |
+| 2 · Task flow | 2026-12-24 | [changelog](features/task-flow/changelog.md) |

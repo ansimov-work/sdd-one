@@ -9,7 +9,7 @@
   <a href="./package.json"><img src="https://img.shields.io/github/package-json/v/ansimov-work/sdd-one?label=version&color=blue" alt="version"></a>
   <a href="./LICENSE"><img src="https://img.shields.io/github/license/ansimov-work/sdd-one" alt="license: Apache-2.0"></a>
   <a href="https://github.com/ansimov-work/sdd-one/actions/workflows/validate.yml"><img src="https://img.shields.io/github/actions/workflow/status/ansimov-work/sdd-one/validate.yml?branch=main&label=validate" alt="validate"></a>
-  <a href="#all-skills-at-a-glance"><img src="./assets/badges/skills.svg" alt="24 skills"></a>
+  <a href="#all-skills-at-a-glance"><img src="./assets/badges/skills.svg" alt="25 skills"></a>
   <a href="./agents"><img src="./assets/badges/agents.svg" alt="10 agents"></a>
 </p>
 
@@ -22,7 +22,7 @@
 </p>
 
 A self-contained, harness-agnostic agentic framework that carries a feature from a one-line idea to
-**reviewed, verified, shipped** code through **24 atomic, stack-agnostic skills** and a
+**reviewed, verified, shipped** code through **25 atomic, stack-agnostic skills** and a
 **TDD implementation engine** — with a living decomposition roadmap above the per-feature flow and a
 **design pipeline** (design-system · ux-flows · screens) for UI features.
 
@@ -38,7 +38,7 @@ gracefully when it's unavailable (see [Levers](#levers)).
 Which stages you run depends on the kind of work. `start` proposes the work type and you confirm it.
 
 <p align="center">
-  <img src="./assets/flows.svg" width="100%" alt="sdd-one flows by work type: feature, task and refactor run specify, clarify, ux-flows, design, sequences, data-model, api, screens, tasks, plan-tests, implement, review, ship; bug runs fix then an optional review; new-project runs survey then scaffold; epic runs roadmap; spike runs interview.">
+  <img src="./assets/flows.svg" width="100%" alt="sdd-one flows by work type: feature and refactor run specify, clarify, ux-flows, design, sequences, data-model, api, screens, tasks, plan-tests, implement, review, ship; bug runs fix then an optional review; new-project runs survey then scaffold; epic runs roadmap; task runs task; spike runs interview.">
 </p>
 
 ### All skills at a glance
@@ -48,7 +48,7 @@ walk in order. A few are **utilities** you call whenever you need them. Two **cl
 after the code is written.
 
 <p align="center">
-  <img src="./assets/skill-flow.svg" width="100%" alt="sdd-one skill flow: A foundation (interview, survey, roadmap, scaffold) feeds B backbone (specify → clarify → ux-flows → design → sequences → data-model → api → screens → tasks → plan-tests → implement), then C review → ship; D utilities (config, classify-size, glossary, decide-adr, fix) can be called anytime.">
+  <img src="./assets/skill-flow.svg" width="100%" alt="sdd-one skill flow: A foundation (interview, survey, roadmap, scaffold) feeds B backbone (specify → clarify → ux-flows → design → sequences → data-model → api → screens → tasks → plan-tests → implement), then C review → ship; D utilities (config, classify-size, glossary, decide-adr, fix, task) can be called anytime.">
 </p>
 
 ## Install
@@ -103,7 +103,7 @@ opencode plugin add github:ansimov-work/sdd-one
 Then type `/sdd-one-specify <slug>`, and `/new` between stages. Update: `opencode plugin update`;
 undo: `opencode plugin remove github:ansimov-work/sdd-one`. OpenCode has no `plugin.json`: a plugin
 is a package, so this repo's root `package.json` is the manifest and
-[`.opencode-plugin/index.js`](./.opencode-plugin/index.js) registers the 24 skills
+[`.opencode-plugin/index.js`](./.opencode-plugin/index.js) registers the 25 skills
 (`sdd-one-<skill>`), one `/sdd-one-<skill>` command per skill (OpenCode skills are not slash
 commands), and the 10 subagents. The subagents have no pinned model (they use the session's) and
 get permissions from their tool lists. No npm dependencies.
@@ -138,7 +138,7 @@ Start `copilot`, then type `/sdd-one:specify <slug>`, and `/new` between stages.
 `copilot plugin update sdd-one`; undo: `copilot plugin uninstall sdd-one`. There is no installer
 script and no Copilot-specific manifest: Copilot reads `.claude-plugin/plugin.json` and
 `marketplace.json` directly (see [`.copilot-plugin/`](./.copilot-plugin/README.md)). The 10 subagents
-appear as `sdd-one:<name>` in `/agent` (the 24 skills in `/skills`); their `model:` is advisory (an unavailable one falls back to
+appear as `sdd-one:<name>` in `/agent` (the 25 skills in `/skills`); their `model:` is advisory (an unavailable one falls back to
 the session's model). Copilot also reads `.agents/skills/`, where the Codex install goes, so use one
 route per repo. Verified on the CLI: install from GitHub, `/skills`, `/agent`. GitHub documents the
 same plugin format for the GitHub Copilot app and VS Code, but those are not verified here.
@@ -225,7 +225,7 @@ The script installs `main` unless you pin a release with `--ref vX.Y.Z`.
 Versioning restarted at 0.1.0: sdd-one has diverged from the project it was derived from, and its usage
 model is still changing. 0.1.0 is newer than every 4.x version. If your tool doesn't offer the update,
 uninstall and reinstall. 1.0.0 will follow once all seven [work types](#start-here) have their own
-released flow; task, refactor and spike are still to come.
+released flow; refactor and spike are still to come.
 
 From 4.2.0 on, including 0.1.0, every stage reads and writes its pipeline documents under `spec-docs/`. Earlier releases
 used `agent-docs/` (4.0–4.1) and `docs/` (before 4.0). No stage looks for the old folder or moves
@@ -264,7 +264,7 @@ it saves the plan and prints the first command to run. It never runs a stage for
 | 2 | feature | new or changed behaviour that needs its own spec and acceptance criteria | available |
 | 3 | bug | something that already exists behaves wrongly and has to be fixed | available |
 | 4 | new-project | an empty repository that needs its stack, foundation and skeleton | available |
-| 5 | task | a small, well-understood change that adds no new behaviour to specify | not yet available — offers the feature flow |
+| 5 | task | a small, well-understood change that adds no new behaviour to specify | available |
 | 6 | refactor | restructuring code while its behaviour stays the same | not yet available — offers the feature flow |
 | 7 | spike | a time-boxed investigation that answers a question before anything is built | not yet available — offers interview |
 
@@ -285,6 +285,26 @@ flows and their stages are listed in [`skills/_shared/flows.md`](./skills/_share
 **Resume a paused work.** Starting a new work pauses the active one. There is no `resume` command
 yet: write the paused work's number (for example `001`) into `spec-docs/work/work_in_progress`.
 The next stage that records marks it active again.
+
+## Small changes: `task`
+
+Use `task` for a small, well-understood change that adds no new behaviour to specify. A reported bug
+belongs to `fix`. There are two ways to run it:
+
+- **Through `start`:** choose the type task, then run `/sdd-one:task <short-name>`. The record is
+  `task.md` in the work folder.
+- **On its own:** `/sdd-one:task <description>`. The record is `spec-docs/tasks/<short-name>.md`; it is
+  printed, the run goes on without asking for approval, and other work is left as it is.
+
+One session goes **record → red → build → review → verify → ship**: a one-page task record, a failing
+test first (or a named check when only text, configuration values or metadata change), the build, an
+independent review that is never skipped, a real check of every criterion, and only then the commit.
+It proposes the PR command and never pushes or merges. Run `/sdd-one:task <short-name>` again to
+continue a stopped run. On a host without sub-agents it stops before review and prints the command for
+a fresh session.
+
+When the change turns out to need new user-facing behaviour, a schema change or a public contract
+change, the run stops without committing: run `/sdd-one:start <description>` and choose feature.
 
 ## First run
 
@@ -385,6 +405,9 @@ whole-change check a human reviewer would do; `ship` runs the feature for real.
 - **fix** — the bugfix entry point: reproduce, trace the symptom to the spec's acceptance
   criteria, pin it with a failing test, apply the minimal fix through the same gate `implement`
   runs, then patch the spec. Works on a repo with no specs at all.
+- **task** — one small, well-understood change in one session: a one-page task record, a failing test
+  first, the build, an independent review, a real check, then the commit. Continues a stopped run from
+  disk, and points you to `start` when the change turns out to need a spec.
 
 ## Above a single feature
 

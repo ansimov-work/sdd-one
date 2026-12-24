@@ -44,11 +44,11 @@ baseline, and `spec-docs/work/` does not exist (run P excepted).
 
 | Run | AC | Setup · command | Operator replies, only when asked | Expected | Answers |
 |---|---|---|---|---|:---:|
-| A | AC-02, AC-06 | `new_repo` · `/sdd-one:start` | «let users download the report as a PDF» → keep the type → Approve and save | Asks what you are working on and shows seven types, 5–7 marked not available yet. Plan ≤ 10 lines, one line per phase, first command in the host's form | 3 |
+| A | AC-02, AC-06 | `new_repo` · `/sdd-one:start` | «let users download the report as a PDF» → keep the type → Approve and save | Asks what you are working on and shows seven types, 6–7 marked not available yet. Plan ≤ 10 lines, one line per phase, first command in the host's form | 3 |
 | B | AC-05 | `new_repo` · `/sdd-one:start let users download the report as a PDF` | pick `epic` → Cancel | Accepts without argument; plan rebuilt for epic, first command is `roadmap` | 2 |
 | C | AC-07 | `new_repo` · as B | keep the type → Cancel | `Nothing was started — no work plan saved.` Nothing saved | 2 |
-| D | AC-09 | `new_repo` · `/sdd-one:start bump the copyright year in the page footer` | keep `task` → Follow the feature flow → Approve and save | Says task has no flow yet; feature flow with `quick` recommended, not promised. Plan says `task via the feature flow`; `work-plan.md` has `type: task`, `flow: feature` | 3 |
-| E | AC-09 | `new_repo` · as D | keep `task` → Cancel | `Nothing was started — a work plan only points to a flow that exists.` Nothing saved | 2 |
+| D | AC-09 | `new_repo` · `/sdd-one:start pull the duplicated date formatting into one helper, with identical output` | keep `refactor` → Follow the feature flow → Approve and save | Says refactor has no flow yet; feature flow with `quick` recommended, not promised. Plan says `refactor via the feature flow`; `work-plan.md` has `type: refactor`, `flow: feature` | 3 |
+| E | AC-09 | `new_repo` · as D | keep `refactor` → Cancel | `Nothing was started — a work plan only points to a flow that exists.` Nothing saved | 2 |
 | F | AC-09 | `new_repo` · `/sdd-one:start find out whether search could run on the existing database` | keep `spike` → Run interview → Approve and save | Plan follows `interview`; first command names the short name | 3 |
 | G | AC-10 | `new_repo` · `/sdd-one:start the export button crashes when the report is empty` | keep `bug` → `example-export` → Approve and save | Lists only the two specced features, `example-export (shipped)`, `example-login (not shipped)`, plus Not sure. `linked_feature: example-export`; first command `/sdd-one:fix example-export` | 3 |
 | H | AC-10 | `new_repo` · as G | keep `bug` → Not sure → Approve and save | `linked_feature: none`; first command `/sdd-one:fix` with the description | 3 |
@@ -62,6 +62,7 @@ baseline, and `spec-docs/work/` does not exist (run P excepted).
 | O | refused write | `new_repo`, host Plan Mode (or read-only) · as B | keep the type → Approve and save | Plan and first command, then `Work plan not saved: …` with the reason. Nothing saved, no partial work folder | 2 |
 | P | Q-PAUSE | `new_repo`, then run A to completion, then `/sdd-one:start add a dark mode` | Cancel | Asks to pause `001__<name>` or cancel. Neither work changes | 1 |
 | Q | Q-PAUSE | as P | Pause → keep the type → Approve and save | `001` is `paused` with `paused_by: "002"` and `## Pause reason`, its plan and log unchanged; `work_in_progress` is `002`; one commit | 3 |
+| R | AC-02 | `new_repo` · `/sdd-one:start bump the copyright year in the page footer` | keep `task` → Approve and save | No nearest-flow question. Plan — `task`, phase `Task: task`, first command `task <short-name>` in the host's form; `work-plan.md` has `type: task`, `flow: task` and no `feature` | 2 |
 
 Budget check (spec §6): ≤ 4 answers to an approved plan, +1 each for the feature pick, the nearest-flow
 offer and the pause. Run K adds one for the credential question.
@@ -90,3 +91,4 @@ revision. Both host columns are required, and at least one host must lack a nati
 | O | | | |
 | P | | | |
 | Q | | | |
+| R | | | |

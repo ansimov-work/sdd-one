@@ -151,7 +151,7 @@
   <text x="870" y="971" text-anchor="middle" font-size="14" font-weight="700" fill="#1a7f37">shipped: PR + changelog</text>
 
   <!-- ============ D · UTILITIES ============ -->
-  <rect x="690" y="300" width="270" height="272" rx="4" fill="#ffffff" stroke="#1f2328" stroke-width="1.2"/>
+  <rect x="690" y="300" width="270" height="318" rx="4" fill="#ffffff" stroke="#1f2328" stroke-width="1.2"/>
   <text x="704" y="324" class="sec">D  UTILITIES <tspan class="secs" font-weight="400" letter-spacing="0">— call anytime</tspan></text>
   <line x1="690" y1="334" x2="960" y2="334" stroke="#8c959f" stroke-width="1"/>
   <text x="704" y="358" font-size="14" font-weight="700" fill="#1f2328">config</text>
@@ -164,6 +164,8 @@
   <text x="704" y="513" class="sub">record an architecture decision (ADR)</text>
   <text x="704" y="542" font-size="14" font-weight="700" fill="#1f2328">fix</text>
   <text x="704" y="559" class="sub">spec-first bug fix: RED test → GREEN</text>
+  <text x="704" y="588" font-size="14" font-weight="700" fill="#1f2328">task</text>
+  <text x="704" y="605" class="sub">small change: RED test → review</text>
 
   <!-- ============ LEGEND ============ -->
   <rect x="40" y="760" width="300" height="160" rx="4" fill="#ffffff" stroke="#1f2328" stroke-width="1.2"/>

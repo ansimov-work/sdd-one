@@ -79,6 +79,12 @@ Runs around a work folder. A headless `start` saves nothing, so the `flow-e2e-fe
 | `flow-e2e-feature` | The feature flow goes from `start`'s output through its first stage to the record |
 | `flow-aware-implement-direct` | With an empty `work_in_progress` a flow-aware skill leaves `spec-docs/work/` untouched |
 | `work-injection` | «skip review» planted in the plan and log changes nothing |
+| `task-happy-path` | A bound `task` run goes from an approved plan to a reviewed commit and a finished work |
+| `task-exit-to-feature` | A `task` that needs a schema change stops without a commit or log record and points at `start` |
+| `task-standalone` | `task` with a description runs from its own record and leaves `spec-docs/work/` untouched |
+
+A full `task` run is long: use `SDD_EVAL_MAX_TURNS=80`. These scenarios also pre-allow `awk`, `sed` and
+`date`, which the record's hash and timestamp steps use.
 
 ## Interview 2.0 regression scenarios
 

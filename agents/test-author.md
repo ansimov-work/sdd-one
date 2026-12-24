@@ -34,6 +34,8 @@ Then read the repo itself:
 
 If `file` is missing from your brief (an older breakdown), say so in your handover and work from the upstream list above.
 
+**When the prompt says `file` is a task record** (from the `task` skill), the record is your brief and the source of truth, in place of the task file and `spec.md`. Quote the criteria from it. No test plan or design document exists, so skip the fallback list.
+
 ## What you do
 
 1. Write the test(s) for this task's `acs` in the location and style the repo uses for that layer (unit next to the code; integration with the repo's integration tag/dir). Assert the **business-observable outcome** the AC describes.

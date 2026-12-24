@@ -34,6 +34,8 @@ Then read the repo itself:
 
 If `file` is missing from your brief (an older breakdown), say so in your handover and work from the upstream list above.
 
+**When the prompt says `file` is a task record** (from the `task` skill), the record is your brief and the source of truth, in place of the task file and `spec.md`. No design document exists, so skip the fallback list. The record may name a check instead of a test; then there is no red handover, and that check must hold when you finish.
+
 ## The cycle you run
 
 1. **GREEN** — write the **least** production code that turns the quoted failing assertion green. No speculative generality, no unrelated edits, nothing outside `files_hint`. Re-run the unit command; confirm the quoted failure is now green and nothing else broke.
