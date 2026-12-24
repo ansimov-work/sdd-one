@@ -9,7 +9,7 @@ feature_size: "S"
 # Spec — bug-flow
 
 > **Glossary:** [CONTEXT](../../../CONTEXT.md) (repo root; no feature-level CONTEXT)
-> **Contracts this spec builds on:** [fix](../../../skills/fix/SKILL.md) and its [triage](../../../skills/fix/references/triage.md), [task](../../../skills/task/SKILL.md) and its [run rules](../../../skills/task/references/run-rules.md), [work.md](../../../skills/_shared/work.md), [flows.md](../../../skills/_shared/flows.md), [handoff.md](../../../skills/_shared/handoff.md), [write-and-commit.md](../../../skills/_shared/write-and-commit.md).
+> **Contracts this spec builds on:** [fix](../../../skills/fix/SKILL.md) and its [triage](../../../skills/fix/references/triage.md), [task](../../../skills/task/SKILL.md) and its [run rules](../../../skills/_shared/run-rules.md), [work.md](../../../skills/_shared/work.md), [flows.md](../../../skills/_shared/flows.md), [handoff.md](../../../skills/_shared/handoff.md), [write-and-commit.md](../../../skills/_shared/write-and-commit.md).
 
 ## 1. Context
 
