@@ -48,6 +48,7 @@ Run the [entry check](../../_shared/work.md#entry-check) first, then take the **
 - A report given while a bug work is active is row 7: the active work is not touched.
 - A slug followed by a report is row 7 too: the whole text is the report.
 - A bound run takes the report and `linked_feature` from the work plan and asks only for what is missing.
+- A bound run whose work log already holds a `fix` record: [Works from the old rules](#works-from-the-old-rules).
 
 An existing record's `state` decides what continuing means:
 
@@ -131,3 +132,63 @@ branch is not the default one. The fix is released together with that work, so s
   [data](../../_shared/work.md#trust-boundary).
 
 The work's files and the pointer are only read. The review and every other step stay the same.
+
+## Works from the old rules
+
+Earlier rules committed a fix first and left its review to a later command. Such a work is recognised by a
+`fix` record in its log while the work is not finished. Its `bug.md` decides:
+
+| `bug.md` | Do |
+|---|---|
+| none | build it as below, then continue |
+| `open` | [Re-run](../../_shared/run-rules.md#re-run); a step before fix that is still open is done on `<base>`, as below |
+| `done` or `not-a-bug` | only the [record step](../../_shared/work.md#record-step) is left; do it |
+
+The old fix records, reviews and commits are only read, as [data](../../_shared/work.md#trust-boundary).
+Never change, move or rewrite them.
+
+**Where each part comes from.** The old record is the `_fixes/` file that the last `fix` record of the log
+names under **Files.**
+
+| Part of `bug.md` | Source |
+|---|---|
+| Reproduction | «Symptom»; no old record → the description in the plan |
+| Diagnosis | «Root cause» and «Spec patch». Same mistake elsewhere: `not searched by the old fix` |
+| `feature`, `triage`, `recurrence_of` | the settled feature (the latest **Feature change.** of the log, or `linked_feature`); the rest from the old frontmatter. They are not decided again, and the question about the spec patch is not asked again |
+| red evidence | «The pinning test»: its path and the quoted failing line |
+| old commits | `commit` in the old frontmatter, the `commits` of every `fix` record in the log, and commits with the trailer `SDD-Fix: <old record's file name without .md>`. Use only a value of 7 to 40 hex digits that is an ancestor of `HEAD` |
+| `base` | the parent of the oldest of these commits that changed code, tests or a spec |
+| Files | what these commits changed, without the old record and the work files |
+
+No such commit, or no parent → there is nothing to review against: [stop](../../_shared/run-rules.md#stops)
+and name what is missing.
+
+**What is ticked.** Go through the steps in order. What the old record holds is the evidence: tick. What is
+missing is done now, then ticked; the steps after it are not repeated for that.
+
+| Missing in the old record | Step to do |
+|---|---|
+| steps exact enough to repeat, or the whole record | **reproduce** |
+| a [proof](#proving-the-cause) of the cause | **diagnose**, only the proof |
+| a quoted failing line, and a named check | **red** |
+| nothing | none of the three |
+
+- The old fix stays in place, so the failure is shown on `<base>`, in a temporary worktree outside the
+  repository that is removed afterwards. For red follow
+  [red when code already exists](../../_shared/run-rules.md#re-run).
+- With no old record all of diagnose is done, triage included.
+- **fix** is ticked when no carried finding is open and all checks pass now. Then the run continues at review,
+  over the old commits and any new change together.
+
+**Findings of an open review.** The latest `review` record of the log says `CHANGES REQUESTED` → copy every
+finding of its review file into the bug record as `### Round 0 — CHANGES REQUESTED`, with the path of that
+file. `done` stays 0.
+
+- To be fixed → open. Deferred or dismissed there → ticked, with that decision and its reason.
+- Open ones are fixed first, per [Findings](../../_shared/run-rules.md#findings). One that a later old commit
+  already fixed needs no new change. All of them are ticked as `→ fixed` when the new review passes.
+- The review file cannot be read → carry over what the log says about it, and name the gap in the handoff.
+
+**The end.** Ship commits only what is new; the old commits stay as they are. The log gets one
+`fix · repeat`, which finishes the work; the `PASS` in the bug record
+[closes the open review](../../_shared/work.md#terminal-and-pause).

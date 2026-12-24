@@ -12,7 +12,7 @@
 | T2 | Run the task evals on the moved run rules | tests | ansimov-work | S | T1 | done | COMMIT |
 | T3 | Create the bug record template and check the shared record sections | domain | ansimov-work | S | T2 | done | COMMIT |
 | T4 | Write bug-rules.md with everything that differs from the shared run rules | domain | ansimov-work | M | T3 | done | COMMIT |
-| T5 | Add the rules for bug works that started before the new flow | domain | ansimov-work | S | T4, T7 | todo | — |
+| T5 | Add the rules for bug works that started before the new flow | domain | ansimov-work | S | T4, T7 | done | COMMIT |
 | T6 | Extend triage.md with new behaviour, full no-spec runs and all earlier records | domain | ansimov-work | S | T2 | done | COMMIT |
 | T7 | Make fix the only stage of the bug flow in flows.md, work.md and start | wiring | ansimov-work | M | T2 | done | COMMIT |
 | T8 | Give fix the task wording in handoff.md, the other shared contracts and the three agents | wiring | ansimov-work | M | T2 | done | COMMIT |

@@ -9,8 +9,8 @@ files_hint: ["skills/fix/references/bug-rules.md"]
 owner: "ansimov-work"
 estimate: "S"
 context_budget: "M"
-status: "todo"
-step: ""
+status: "done"
+step: "COMMIT"
 ---
 
 # T5 — Add the rules for bug works that started before the new flow
@@ -87,11 +87,11 @@ No DB changes.
 
 ## Checklist
 
-- [ ] Named check: `grep -n 'old rules' skills/fix/references/bug-rules.md` finds nothing before and the section after.
-- [ ] Write how such a work is recognised, and the three rows for its bug record — `skills/fix/references/bug-rules.md`.
-- [ ] Say where each part of the bug record comes from: symptom, root cause and pinning test of the old fix record, `commit` from its frontmatter, the start commit as the parent of the first commit with its `SDD-Fix` trailer, the files from those commits.
-- [ ] Write the owner decision above as a table: what is missing → the first step of the run.
-- [ ] Write how findings of the last `CHANGES REQUESTED` are carried over as open, fixed first and marked as settled after the `PASS`.
+- [x] Named check: `grep -n 'old rules' skills/fix/references/bug-rules.md` finds nothing before and the section after.
+- [x] Write how such a work is recognised, and the three rows for its bug record — `skills/fix/references/bug-rules.md`.
+- [x] Say where each part of the bug record comes from: symptom, root cause and pinning test of the old fix record, `commit` from its frontmatter, the start commit as the parent of the first commit with its `SDD-Fix` trailer, the files from those commits.
+- [x] Write the owner decision above as a table: what is missing → the first step of the run.
+- [x] Write how findings of the last `CHANGES REQUESTED` are carried over as open, fixed first and marked as settled after the `PASS`.
 
 ## Edge cases
 
@@ -104,7 +104,22 @@ No DB changes.
 
 ## Definition of Done
 
-- [ ] every row of the contract table and every case of the owner decision has a rule
-- [ ] `python3 scripts/validate_plugin.py` passes
-- [ ] the scenario `bug-old-work-open-review` (T10, run in T12) is named as the test of this section
-- [ ] every hard rule quoted above still holds
+- [x] every row of the contract table and every case of the owner decision has a rule
+- [x] `python3 scripts/validate_plugin.py` passes
+- [x] the scenario `bug-old-work-open-review` (T10, run in T12) is named as the test of this section
+- [x] every hard rule quoted above still holds
+
+## Evidence
+
+- **Red:** `grep -n 'old rules' skills/fix/references/bug-rules.md` found nothing. Now it finds the section and the link to it from «Which bug record».
+- **Validator:** `python3 scripts/validate_plugin.py` passes (510 checks). All 27 links and anchors of the file resolve.
+- **Git recipe:** tried in a throwaway repository: the trailer search finds the old commit, its parent is the start commit, and a temporary worktree there shows the state before the fix.
+- **Test of this section:** the headless scenario `bug-old-work-open-review`, written in T10 and run in T12.
+- **Walk-through** (by reading):
+
+| Criterion | Produced by |
+|---|---|
+| AC-15 | the bug record is built from the old record and commits, what it lacks is done on the start commit, and the run continues at review; the `repeat` record finishes the work |
+| AC-15b | «Findings of an open review»: Round 0 holds every old finding, ticked when the new review passes; the `PASS` closes the open review |
+
+- **Settled here:** the sources of the start commit also include the commits named in the work log, since a rebase or a missing old record hides the trailer; findings that the old review deferred or dismissed keep that decision; triage and the spec patch of the old record are not decided again; «same mistake elsewhere» is written as not searched.
