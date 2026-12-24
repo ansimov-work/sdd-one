@@ -1,0 +1,274 @@
+{
+  "slug": "bug-flow",
+  "tasks": [
+    {
+      "id": "T1",
+      "title": "Move the run rules shared by fix and task to skills/_shared/run-rules.md",
+      "layer": "domain",
+      "deps": [],
+      "acs": [
+        "AC-16"
+      ],
+      "dod": "`python3 scripts/validate_plugin.py` passes with a new check that no `## ` heading of `skills/_shared/run-rules.md` exists in a skill's own rules file; `skills/task/references/run-rules.md` is gone; the hash command prints the same hashes as before for a sample task record.",
+      "files_hint": [
+        "skills/_shared/run-rules.md",
+        "skills/task/SKILL.md",
+        "skills/task/references/",
+        "skills/_shared/tool-adapters.md",
+        "scripts/validate_plugin.py"
+      ],
+      "file": "spec-docs/features/bug-flow/tasks/t01-shared-run-rules.md",
+      "status": "todo"
+    },
+    {
+      "id": "T2",
+      "title": "Run the task evals on the moved run rules",
+      "layer": "tests",
+      "deps": [
+        "T1"
+      ],
+      "acs": [
+        "AC-16"
+      ],
+      "dod": "`task-happy-path`, `task-exit-to-feature` and `task-standalone` each have a `PASS` verdict on the text of T1, recorded with token counts in `evals/results/<date>-run-rules-move.md`.",
+      "files_hint": [
+        "evals/results/"
+      ],
+      "file": "spec-docs/features/bug-flow/tasks/t02-run-task-evals.md",
+      "status": "todo"
+    },
+    {
+      "id": "T3",
+      "title": "Create the bug record template and check the shared record sections",
+      "layer": "domain",
+      "deps": [
+        "T2"
+      ],
+      "acs": [
+        "AC-09"
+      ],
+      "dod": "`python3 scripts/validate_plugin.py` passes with a new check that `skills/fix/templates/bug.md` and `skills/task/templates/task.md` both have `## Files`, `## Steps` and `## Review rounds`; the hash command prints the lines `reproduction`, `diagnosis` and `check` for a record made from the template.",
+      "files_hint": [
+        "skills/fix/templates/bug.md",
+        "skills/_shared/run-rules.md",
+        "scripts/validate_plugin.py"
+      ],
+      "file": "spec-docs/features/bug-flow/tasks/t03-bug-record-template.md",
+      "status": "todo"
+    },
+    {
+      "id": "T4",
+      "title": "Write bug-rules.md with everything that differs from the shared run rules",
+      "layer": "domain",
+      "deps": [
+        "T3"
+      ],
+      "acs": [
+        "AC-09",
+        "AC-10",
+        "AC-12",
+        "AC-13",
+        "AC-14"
+      ],
+      "dod": "`skills/fix/references/bug-rules.md` has a section for each row of the SAD §5 table, the validator's heading check passes with it, and each of AC-09, AC-10, AC-12, AC-13 and AC-14 is answered by a named section, with the walk-through noted in the task's evidence.",
+      "files_hint": [
+        "skills/fix/references/bug-rules.md"
+      ],
+      "file": "spec-docs/features/bug-flow/tasks/t04-bug-rules.md",
+      "status": "todo"
+    },
+    {
+      "id": "T5",
+      "title": "Add the rules for bug works that started before the new flow",
+      "layer": "domain",
+      "deps": [
+        "T4",
+        "T7"
+      ],
+      "acs": [
+        "AC-15",
+        "AC-15b"
+      ],
+      "dod": "`bug-rules.md` has one section on works from the old rules that covers the three states of the bug record, carried findings and incomplete old fix records; the scenario `bug-old-work-open-review` of T10 is its test.",
+      "files_hint": [
+        "skills/fix/references/bug-rules.md"
+      ],
+      "file": "spec-docs/features/bug-flow/tasks/t05-old-bug-works.md",
+      "status": "todo"
+    },
+    {
+      "id": "T6",
+      "title": "Extend triage.md with new behaviour, full no-spec runs and all earlier records",
+      "layer": "domain",
+      "deps": [
+        "T2"
+      ],
+      "acs": [
+        "AC-06",
+        "AC-08",
+        "AC-11",
+        "AC-15c"
+      ],
+      "dod": "`skills/fix/references/triage.md` separates a gap from new behaviour, states the three answers to a spec patch, runs all seven steps without a spec and searches bug records and `_fixes/`; the walk-through of AC-06, AC-08, AC-11 and AC-15c is noted in the task's evidence.",
+      "files_hint": [
+        "skills/fix/references/triage.md"
+      ],
+      "file": "spec-docs/features/bug-flow/tasks/t06-triage.md",
+      "status": "todo"
+    },
+    {
+      "id": "T7",
+      "title": "Make fix the only stage of the bug flow in flows.md, work.md and start",
+      "layer": "wiring",
+      "deps": [
+        "T2"
+      ],
+      "acs": [
+        "AC-01",
+        "AC-15b"
+      ],
+      "dod": "`python3 scripts/validate_plugin.py` passes with one stage in the `bug` flow of `flows.md` and of `assets/flows.svg`; `work.md` no longer ties `review` to a bug work; `start` treats a name used by a bug record as taken.",
+      "files_hint": [
+        "skills/_shared/flows.md",
+        "skills/_shared/work.md",
+        "skills/start/SKILL.md",
+        "skills/start/templates/work-plan.md",
+        "assets/flows.svg",
+        "evals/interactive/start.md"
+      ],
+      "file": "spec-docs/features/bug-flow/tasks/t07-work-contracts.md",
+      "status": "todo"
+    },
+    {
+      "id": "T8",
+      "title": "Give fix the task wording in handoff.md, the other shared contracts and the three agents",
+      "layer": "wiring",
+      "deps": [
+        "T2"
+      ],
+      "acs": [
+        "AC-07",
+        "AC-13"
+      ],
+      "dod": "In the shared contracts `fix` commits only after a passed review and a repeated reproduction, has the terminal and the stopped handoff, and stops before review without sub-agents; the three agents accept a bug record as their brief; `python3 scripts/validate_plugin.py` passes.",
+      "files_hint": [
+        "skills/_shared/handoff.md",
+        "skills/_shared/write-and-commit.md",
+        "skills/_shared/self-check.md",
+        "skills/_shared/tool-adapters.md",
+        "skills/_shared/agent-roster.md",
+        "skills/_shared/settings-file.md",
+        "agents/test-author.md",
+        "agents/implementer.md",
+        "agents/reviewer.md"
+      ],
+      "file": "spec-docs/features/bug-flow/tasks/t08-handoff-and-agents.md",
+      "status": "todo"
+    },
+    {
+      "id": "T9",
+      "title": "Rewrite skills/fix/SKILL.md as the seven-step bug flow",
+      "layer": "app",
+      "deps": [
+        "T5",
+        "T6",
+        "T8"
+      ],
+      "acs": [
+        "AC-01",
+        "AC-02",
+        "AC-03",
+        "AC-04",
+        "AC-05",
+        "AC-06",
+        "AC-07",
+        "AC-17"
+      ],
+      "dod": "`skills/fix/SKILL.md` describes reproduce → diagnose → red → fix → review → verify → ship with a link to the rule for every rare case; `skills/fix/templates/fix-record.md` is removed; `python3 scripts/validate_plugin.py` passes; the scenarios of T10 are its behaviour tests.",
+      "files_hint": [
+        "skills/fix/SKILL.md",
+        "skills/fix/templates/fix-record.md"
+      ],
+      "file": "spec-docs/features/bug-flow/tasks/t09-fix-skill.md",
+      "status": "todo"
+    },
+    {
+      "id": "T10",
+      "title": "Write the bug eval scenarios and the operator script",
+      "layer": "tests",
+      "deps": [
+        "T5"
+      ],
+      "acs": [
+        "AC-01",
+        "AC-02",
+        "AC-06",
+        "AC-07",
+        "AC-08",
+        "AC-09",
+        "AC-10",
+        "AC-12",
+        "AC-14",
+        "AC-15",
+        "AC-15b",
+        "AC-15c",
+        "AC-17"
+      ],
+      "dod": "Six scenarios `bug-*` with fixture, prompt and rubric exist and are listed in `evals/README.md`; `prepare.sh` works in `run.sh`; `evals/interactive/fix.md` covers the three criteria that need a developer's answer; every fixture was set up once without a model and shows its bug.",
+      "files_hint": [
+        "evals/scenarios/",
+        "evals/run.sh",
+        "evals/README.md",
+        "evals/interactive/fix.md"
+      ],
+      "file": "spec-docs/features/bug-flow/tasks/t10-bug-eval-scenarios.md",
+      "status": "todo"
+    },
+    {
+      "id": "T11",
+      "title": "Describe the bug flow in the README",
+      "layer": "docs",
+      "deps": [
+        "T9"
+      ],
+      "acs": [
+        "AC-11",
+        "AC-13"
+      ],
+      "dod": "The README has a section on `fix` with the seven steps, the host forms, continuing and stopping; no text says that the review of a bug is optional; `python3 scripts/validate_plugin.py` passes.",
+      "files_hint": [
+        "README.md"
+      ],
+      "file": "spec-docs/features/bug-flow/tasks/t11-readme.md",
+      "status": "todo"
+    },
+    {
+      "id": "T12",
+      "title": "Run the bug evals and the regression evals",
+      "layer": "tests",
+      "deps": [
+        "T10",
+        "T11"
+      ],
+      "acs": [
+        "AC-01",
+        "AC-02",
+        "AC-06",
+        "AC-07",
+        "AC-09",
+        "AC-10",
+        "AC-12",
+        "AC-15",
+        "AC-15b",
+        "AC-16",
+        "AC-17"
+      ],
+      "dod": "Every `bug-*` scenario has a `PASS`, no `task-*`, `start-*`, `flow-*` or `work-injection` scenario that passed before fails, and verdicts with the tokens per bug run are in `evals/results/<date>-bug-flow.md`.",
+      "files_hint": [
+        "evals/results/"
+      ],
+      "file": "spec-docs/features/bug-flow/tasks/t12-run-bug-evals.md",
+      "status": "todo"
+    }
+  ]
+}
