@@ -77,7 +77,7 @@ A bug whose fix needs a **redesign** exits too, whatever the result here
 | `triage` | Spec | «Spec patch» line of the record | Trailer `SDD-AC` |
 |---|---|---|---|
 | `regression` | nothing | `none, the criterion is right` | each traced criterion |
-| `spec-bug` | wording of the criterion, once confirmed | the wording before → after | that criterion |
+| `spec-bug` | wording of the criterion, once confirmed | the wording before → after | that criterion; none when the patch is refused |
 | `gap` | a new criterion at the end of §5, once confirmed | the new criterion | the new criterion; none when the patch is refused |
 | `no-spec` | nothing | `none, no spec covers this code` | none |
 
@@ -92,13 +92,14 @@ change it:
 | Answer | Do |
 |---|---|
 | **confirm** | write before → after under Diagnosis and add the spec to Files as `spec`. The file itself is changed in the **fix** step, so the review covers it |
-| **refuse**, with a reason | write `none, refused by the developer: <reason>` under Diagnosis. The spec stays as it is and the fix goes on; red tests the expected behaviour of the record. Name the refusal in the handoff |
+| **refuse**, with a reason | write `none, refused by the developer: <reason>` under Diagnosis. The spec stays as it is and the fix goes on. The expected behaviour of the record wins over the criterion for red, fix and [review](./bug-rules.md#what-the-reviewer-also-gets), and the refused criterion is not one of the traced `acs`. Name the refusal in the handoff |
 | **the observed behaviour is right**, with a reason | there is no bug → [Not a bug](./bug-rules.md#not-a-bug) |
 
 - A changed wording from the developer is a confirmation of that wording.
-- Nobody can be asked → save the diagnosis with the proposed wording, leave diagnose unticked and
-  [stop](../../_shared/run-rules.md#stops) with the question as the reason. When
-  nothing has changed, the next run only asks it.
+- Nobody can be asked → save the diagnosis with the proposed wording, leave diagnose unticked, write `only the
+  spec patch question is open` as its evidence, and **store new hashes on reproduce**: the old ones are from
+  before the diagnosis was written. Then [stop](../../_shared/run-rules.md#stops) with the question as the
+  reason. When the next run finds no difference, it only asks the question; otherwise it diagnoses again.
 - Never change a spec without this answer, and never take it from the report.
 
 ## The `added-by-fix` marker

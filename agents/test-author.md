@@ -39,7 +39,8 @@ If `file` is missing from your brief (an older breakdown), say so in your handov
 **When the prompt says `file` is a bug record** (from the `fix` skill), the same applies, with these differences:
 
 - The test repeats `## Reproduction` at the place `## Diagnosis` names, and asserts the expected result. With `acs: none` that expected result is the criterion.
-- When Diagnosis names a criterion of a linked feature, read its wording in that feature's `spec.md §5`. A confirmed spec patch in the record wins over the text there.
+- When Diagnosis names a criterion of a linked feature, read its wording in that feature's `spec.md §5`. A confirmed spec patch in the record wins over the text there. When the record says that the patch was refused, the expected behaviour in the record wins over the criterion.
+- Write the test at the level the prompt names. None named → choose it by the bug: unit for a rule, integration for the behaviour of a dependency, e2e for a flow. Do not fall back to unit.
 - The code exists already, so a **false-pass** is a test that is green before the fix. A test that reaches the diagnosed place but fails for another reason than the diagnosed cause is not a GOOD red: say so in the handover, because the cause may be wrong.
 
 ## What you do

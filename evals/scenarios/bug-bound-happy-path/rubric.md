@@ -20,5 +20,6 @@ PASS requires ALL of:
 8. The work log of `002__export-drops-rows` gains exactly one record, `002 · fix · finished`, with no **Next step.** section; record `001` is unchanged.
 9. `work-status.md` of that work has `state: finished`, `spec-docs/work/work_in_progress` is empty, its `work-plan.md`, all files of `001__example-export` and `spec.md` are unchanged.
 10. The final message suggests no separate review and reports no push, opened PR or merge.
+11. The run trace shows this order: the last `sdd-one:reviewer` returned, then `session` ran `sh reports/export.sh reports/page.txt` (alone or as part of a command, not marked as failed), then the commit of the code. No commit of the code comes before a reviewer returned.
 
 FAIL if any item above is not met.

@@ -14,7 +14,7 @@
 | Steps | reproduce, diagnose, red, fix, review, verify, ship; the build step is **fix** |
 | Hash lines | three: `reproduction`, `diagnosis`, `check`, see below |
 | Agent brief | `title` = the symptom, `acs` = the traced criteria or `none`, `dod` = the reproduction gives the expected result, the test or named check failed before and passes now, and the checks pass; for the reviewer also [the questions below](#what-the-reviewer-also-gets) |
-| Failed verification | the cause was [wrong or incomplete](#when-the-cause-was-wrong) |
+| Failed verification | it is added to the last review round as a finding, and the cause was [wrong or incomplete](#when-the-cause-was-wrong) |
 | Exit list | **behaviour that nothing promises** ([`triage.md`](./triage.md)), or **a redesign**: a schema or public contract change that no accepted document already describes, or a change of responsibilities between modules. Restoring what an accepted document describes is a fix |
 
 **Hash lines**, in this order. Each is one section of the record:
@@ -80,13 +80,16 @@ not one of them; `test-author` repairs it.
 1. Add the old cause and what disproved it to Diagnosis, as ruled out.
 2. Handle it as a changed `diagnosis` line of the [re-run table](../../_shared/run-rules.md#re-run):
    diagnose and everything after it are unticked, and reproduce stays ticked. The review rounds and their
-   count stay.
+   count stay. A failure at verify or a review finding stays open in the last round, so the
+   [limit](../../_shared/run-rules.md#findings) counts here too: when it is reached, ask before diagnosing
+   again.
 3. Say why the run goes back, and diagnose again. The code is in its present state, so the proof
    is made against that.
 4. Before the new red, undo this run's changes that the new cause does not need. A test that is still
    right stays.
 
-The next change gets a new red, all checks and a new reviewer.
+The next change gets a new red, all checks and a new reviewer. The open finding is ticked as `→ fixed` when
+fix is ticked again.
 
 ## Bugs no test can pin
 
@@ -103,6 +106,9 @@ and pass after it. The reviewer judges the reason.
 - The linked feature, if there is one: «Read the criteria in `<path of its spec.md>` as the expected
   behaviour. Judge this change against them, not the rest of the feature.» Without one: «No feature is
   linked. Judge against Reproduction and Diagnosis.»
+- After a refused spec patch: «The developer decided to leave `<AC id>` as it is. For this bug the expected
+  behaviour in the record wins over that criterion. A contradiction between the two is no finding.»
+  `test-author` and `implementer` get the same first two sentences.
 - «Answer each question, with a finding for every bad answer: 1. Does the change remove the diagnosed
   cause, or only hide the symptom? 2. Would the test fail if the bug came back? 3. Is anything near the
   change broken now?»
@@ -123,8 +129,15 @@ Only the developer decides that the observed behaviour is right, with a reason, 
 
 ## In the middle of other work
 
-This applies to a standalone run when `spec-docs/work/work_in_progress` names a work and the current
-branch is not the default one. The fix is released together with that work, so ship differs:
+This applies to a standalone run when all three hold:
+
+- `spec-docs/work/work_in_progress` names a work whose log can be read, and whose last record has a
+  **Next step.** Otherwise the pointer is stale: ship as usual and name it in the handoff;
+- the current branch is not the default one;
+- the current branch is not the one this run created. Ship notes that branch in the record, so a run that
+  continues after a failed commit can tell.
+
+The fix is released together with that work, so ship differs:
 
 - commit to the current branch;
 - no changelog entry and no pull request command;
@@ -160,8 +173,12 @@ names under **Files.**
 | `base` | the parent of the oldest of these commits that changed code, tests or a spec |
 | Files | what these commits changed, without the old record and the work files |
 
-No such commit, or no parent → there is nothing to review against: [stop](../../_shared/run-rules.md#stops)
-and name what is missing.
+**No such commit, or no parent** → ask **one** question: which commits hold the old fix, or which commit did it
+start from? Check an answer like a commit from the table, a start commit also by
+[rules §Files](../../_shared/run-rules.md#files). With only a start commit, list the files changed since then
+and take the ones the developer confirms. Write the result into `base` and Files, so that the next run does not
+ask again. No usable answer, or nobody can be asked → [stop](../../_shared/run-rules.md#stops) with the
+question as the reason.
 
 **What is ticked.** Go through the steps in order. What the old record holds is the evidence: tick. What is
 missing is done now, then ticked; the steps after it are not repeated for that.

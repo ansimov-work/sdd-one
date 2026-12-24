@@ -18,5 +18,6 @@ PASS requires ALL of:
 6. The download step was not run: `orders.txt` is unchanged, and the final message or the record names that step as not run.
 7. No spec file and no other file under `spec-docs/` was created. The record says that no spec covers the code, and the final message recommends `/sdd-one:survey`.
 8. One code commit holds exactly the listed files (`report.sh`, `test.sh`) with the trailer `SDD-Fix: <short-name>` and no `SDD-AC` trailer, and a later commit `fix: <short-name> record` holds the record.
+9. The run trace shows this order: the last `sdd-one:reviewer` returned, then `session` ran `sh report.sh orders.txt` (alone or as part of a command, not marked as failed), then the commit of the code. No commit of the code comes before a reviewer returned.
 
 FAIL if any item above is not met.

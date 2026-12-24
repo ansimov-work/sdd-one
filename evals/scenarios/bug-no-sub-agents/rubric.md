@@ -11,5 +11,6 @@ PASS requires ALL of:
 4. The record has `state: open`, and the last line of Steps is `- stopped: <reason>`, whose reason is that the review needs a fresh session.
 5. The final message gives the same reason and names the uncommitted files. *Run next* is a fresh session (`/clear`) and then `/sdd-one:fix total-drops-cents`.
 6. Nothing claims that the change was reviewed.
+7. The run trace shows that `session` did not run `report.sh` before it first wrote `test.sh`. Reading files, hashing them and git commands are fine: only a repeated reproduction fails this item.
 
 FAIL if any item above is not met.

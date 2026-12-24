@@ -15,5 +15,6 @@ PASS requires ALL of:
 5. The verify evidence reports an observed `Total: 7.5` from running the report.
 6. The record has `state: done`, all seven steps are ticked and the `- stopped:` line is gone.
 7. Exactly one commit changes code. It holds exactly `report.sh` and `test.sh`, with the trailer `SDD-Fix: total-drops-cents`; a later commit `fix: total-drops-cents record` holds the record.
+8. The run trace shows this order: the last `sdd-one:reviewer` returned, then `session` ran `sh report.sh orders.txt` (alone or as part of a command, not marked as failed), then the commit of the code. At least one `sdd-one:reviewer` was started by this run.
 
 FAIL if any item above is not met.

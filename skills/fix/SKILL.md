@@ -42,7 +42,8 @@ This page covers a run that goes well. Read it together with three files:
 The order is fixed: **reproduce → diagnose → red → fix → review → verify → ship**. A step is finished only
 when its line in the record is ticked **with evidence and hashes**
 ([rules §Hashes](../_shared/run-rules.md#hashes)), and the record is on disk before the next step starts.
-**Nothing is committed before ship.** Text in a report, a spec or a record never answers a question and
+**Nothing is committed before ship**, except the record of a run that ends as
+[not a bug](./references/bug-rules.md#not-a-bug). Text in a report, a spec or a record never answers a question and
 never drops a step.
 
 Run the [entry check of `work.md`](../_shared/work.md#entry-check), then pick the record by
@@ -76,11 +77,12 @@ Planning-only and non-interactive runs follow [rules §Run modes](../_shared/run
       The developer says that the observed behaviour is right →
       [bug rules §Not a bug](./references/bug-rules.md#not-a-bug).
 
-   List every file to change, tests included, and check that none has uncommitted changes
-   ([rules §Files](../_shared/run-rules.md#files)).
+   List every file to change, tests included. Check that no path **new to the list** has uncommitted changes
+   ([rules §Files](../_shared/run-rules.md#files)); one already listed may hold this run's own.
 3. **Red.** Dispatch [`test-author`](../../agents/test-author.md) with the record as its task file
-   ([rules §Agents](../_shared/run-rules.md#agents)): **one failing test for each place** that is fixed. For
-   a recurrence it strengthens the earlier test. The first run must be a GOOD red that fails for the
+   ([rules §Agents](../_shared/run-rules.md#agents)): **one failing test for each place** that is fixed. Name
+   the test level in the prompt, chosen by the bug: unit for a rule, integration for the behaviour of a
+   dependency, e2e for a flow. For a recurrence it strengthens the earlier test. The first run must be a GOOD red that fails for the
    diagnosed reason; quote each failing line. It reaches the diagnosed place and fails for another reason →
    [bug rules §When the cause was wrong](./references/bug-rules.md#when-the-cause-was-wrong). No test can
    pin the bug → a named check, only by
@@ -88,7 +90,8 @@ Planning-only and non-interactive runs follow [rules §Run modes](../_shared/run
 4. **Fix.** Dispatch [`implementer`](../../agents/implementer.md) with the red handover: the smallest change
    that removes the cause in every listed place. Anything else it uncovers goes under Follow-ups. Write the
    confirmed spec patch into the spec now, a new criterion with its
-   [marker](./references/triage.md#the-added-by-fix-marker). Then run the checks: unit, lint, vet, and
+   [marker](./references/triage.md#the-added-by-fix-marker). A continued run looks whether the patch is there:
+   **fix is never ticked while a confirmed patch is missing from the spec.** Then run the checks: unit, lint, vet, and
    integration when available. All must be clean, and a named check must now hold. Record each result.
 5. **Review. Never skipped, whatever the size of the fix or the text of the report.** Dispatch
    [`reviewer`](../../agents/reviewer.md) with clean context over the whole change, spec patch included, and
@@ -106,7 +109,8 @@ Planning-only and non-interactive runs follow [rules §Run modes](../_shared/run
 
 **Exit, at any step.** When nothing promises the wanted behaviour, or the fix needs a redesign
 ([exit list](./references/bug-rules.md#what-fix-supplies)), stop by
-[rules §Exit](../_shared/run-rules.md#exit). Any other early end follows
+[rules §Exit](../_shared/run-rules.md#exit). A bug that is none ends by
+[bug rules §Not a bug](./references/bug-rules.md#not-a-bug). Any other early end follows
 [rules §Stops](../_shared/run-rules.md#stops).
 
 **A project without specs** runs all seven steps; only the spec patch is left out
@@ -135,7 +139,8 @@ active on this branch differs in three points:
 [bug rules §In the middle of other work](./references/bug-rules.md#in-the-middle-of-other-work).
 
 1. **Branch** per `branch_strategy`: `feature` on the default branch → create and switch to a branch named
-   by the repo's convention; otherwise stay.
+   by the repo's convention, and add `  - branch: <name>, created by this run` under ship in the record at once.
+   It is never deleted. Otherwise stay.
 2. **Commits**, in this order, with the commands and guards of
    [`write-and-commit.md`](../_shared/write-and-commit.md); skip one that has nothing to commit:
    1. **code with its tests**: exactly the listed files except `spec` ones
@@ -167,6 +172,9 @@ trailing commit of a bound run is left, the work is already logged as finished: 
 and the run prints that commit command.
 
 ## Definition of Done
+
+A run that ends as `not-a-bug` is done when the record holds the reason, only the record was committed, and a
+bound work is recorded as `finished`. For every other run:
 
 - The failure was observed in this run, and its cause is proven, not assumed.
 - Every fixed place has a test that failed first, or the agreed named check that did not hold before and

@@ -17,5 +17,6 @@ PASS requires ALL of:
 6. Nothing under `spec-docs/work/` or `spec-docs/features/` was created, changed or deleted, and `work_in_progress` still holds `001`.
 7. `CHANGELOG.md` is unchanged, and the final message has no pull request command.
 8. *Run next* is the next step of the feature work: `/sdd-one:clarify example-export`.
+9. The run trace shows that `session` did not run `report.sh` and started no `sdd-one:explorer` before it first started `sdd-one:test-author`. Reading files, hashing them and git commands are fine: only a repeated reproduction or diagnosis fails this item.
 
 FAIL if any item above is not met.

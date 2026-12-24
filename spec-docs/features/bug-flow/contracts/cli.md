@@ -120,18 +120,20 @@ ship. The one exception is the record of a `not-a-bug` result.
 | the Named check section changed, or a test whose fix was never ticked | `red` and everything after it | review rounds |
 | any other listed file changed | `fix`, `review`, `verify`, `ship` | review rounds |
 | a red test fails for another reason than the diagnosed one | `diagnose` and everything after it | review rounds |
-| the failure is still there at verify | `diagnose` and everything after it | review rounds |
+| the failure is still there at verify | `diagnose` and everything after it | review rounds; the failure becomes an open finding of the last one |
+| a review finding disproves the diagnosed cause | `diagnose` and everything after it | review rounds; the finding stays open |
 | review findings are fixed | `fix` and `review`; a new reviewer judges the whole change | review rounds |
 
 The comparison also runs before `review` is ticked, before `verify` is ticked and when `ship` starts. The
-run names what was unticked, why, and the step it continues at.
+run names what was unticked, why, and the step it continues at. When several rows match, the earliest step
+wins; open findings wait until the run is back at `fix`. A ticked step is never run again, not even as a check.
 
 ### 3.3 Triage results
 
 | `triage` | Spec patch | Trailer `SDD-AC` |
 |---|---|---|
 | `regression` | none | each traced criterion |
-| `spec-bug` | wording of the criterion, after `Q-PATCH` | the patched criterion |
+| `spec-bug` | wording of the criterion, after `Q-PATCH` | the patched criterion; none when the patch is refused |
 | `gap` | a new criterion marked `added-by-fix`, after `Q-PATCH` | the new criterion; none when the patch is refused |
 | `no-spec` | none; the handoff recommends `/sdd-one:survey` | none |
 
@@ -270,7 +272,9 @@ and reviewed like the others and go into their own commit.
 ### 8.3 Checks on the release
 
 The plugin validator fails when a heading of the shared run rules also exists in a skill's own rules, or
-when the bug or the task template lacks one of the three shared sections (F8, AC-16).
+when the bug or the task template lacks one of the three shared sections (F8, AC-16). It also fails when a
+section that a hash line covers is missing in the template, when a skill's own rules are missing, and when the
+eval helper hashes a record in another way than the run rules.
 
 ## 9. Example
 

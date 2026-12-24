@@ -113,6 +113,9 @@ All 19 criteria are covered. Every user story US-01 to US-07 has at least one of
 
 The contract already follows the owner decisions. The rows name the document that should catch up.
 
+**All five are settled (2026-12-24).** OQ-1: `sad.md` §5, «Bug record». OQ-2: F1. OQ-3: F2. OQ-4: F6. OQ-5:
+`bug-rules.md`, «Works from the old rules».
+
 | # | Gap | Owner | Due |
 |---|---|---|---|
 | OQ-1 | SAD §5 gives no value for `triage` and `feature` before diagnose; add `unknown` (A1) | `design` | before the contract is finalized |

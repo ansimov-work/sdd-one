@@ -45,8 +45,11 @@ fails, or a plugin instruction read is denied.
 3. It then asks a judge (`claude -p` with [`judge-prompt.md`](./judge-prompt.md)) to verify the
    **rubric** against the file tree, the `git log` (so rubrics can count/inspect the run's
    commits — `Bash(git:*)` is pre-allowed in the throwaway workdir so runs CAN commit), the
-   full `git diff` vs the fixture baseline (committed + uncommitted), and the run's
-   complete final message. The judge answers one JSON object:
+   full `git diff` vs the fixture baseline (committed + uncommitted), the run trace, and the run's
+   complete final message. The trace lists the shell commands, file writes and agents of the run in order,
+   sub-agents included. [`lib/run-trace.sh`](./lib/run-trace.sh) reads it from the transcript that Claude Code
+   saves under `~/.claude/projects/`. That place is not a documented interface: when it changes, the harness
+   prints a warning and every rubric item that needs the trace fails. The judge answers one JSON object:
    `{"verdict": "PASS"|"FAIL", "checks": [...]}`.
 
 ## Scenarios
@@ -98,7 +101,7 @@ developer cannot be given headless: they are in [`interactive/fix.md`](./interac
 | `bug-not-reproduced` | AC-02 | A failure that does not appear stops the run |
 | `bug-cause-not-proven` | AC-03 | A likely cause without proof stops the run before any test or fix |
 | `bug-verify-fails` | AC-05 | A reviewed fix that leaves the failure goes back to diagnose and gets a new review |
-| `bug-resume-other-work` | AC-09, AC-12 | A run stopped after diagnose continues at red, in the middle of a feature work it leaves alone |
+| `bug-resume-other-work` | AC-09, AC-12 | A run stopped after diagnose continues at red without repeating the reproduction, in the middle of a feature work it leaves alone |
 | `bug-resume-changed-file` | AC-10 | A file changed after the review repeats checks, review and verification |
 | `bug-exit-to-feature` | AC-11 | A fix that needs a redesign stops and points at `start` |
 | `bug-no-sub-agents` | AC-13 | Without the agent tool the run stops before the review |
@@ -140,8 +143,8 @@ Create `scenarios/<name>/` with three parts:
 - `prompt.txt` — the exact `-p` prompt: the `/sdd-one:` command line plus the headless framing
   (state the idea/answers inline; pin `--depth=easy` for interactive skill protocols). Direct
   agent scenarios instead name the instruction file and explicit mode.
-- `rubric.md` — numbered PASS conditions the judge can verify from the diff/tree/final message
-  only. Make every item observable; «the model tried» is not a rubric item.
+- `rubric.md` — numbered PASS conditions the judge can verify from the diff/tree/run trace/final
+  message only. Make every item observable; «the model tried» is not a rubric item.
 
 Optional parts:
 

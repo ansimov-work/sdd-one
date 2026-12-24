@@ -140,15 +140,17 @@ skills/
 | A changed test, when the build or fix step it belongs to was never ticked | repeats that red, as today | the same |
 | Any other changed listed file unticks | build and everything after it | fix and everything after it |
 | A red test that fails for another reason than the diagnosed one | cannot happen: `task` has no diagnosis | unticks diagnose and every step after it (R1) |
-| A failed verification | becomes a finding for `implementer` | unticks diagnose and every step after it; the review rounds stay |
+| A failed verification | becomes a finding for `implementer` | becomes an open finding of the last round and unticks diagnose and every step after it; the review rounds stay |
 | No failing test possible | text, configuration values or metadata only | the same, or the developer agrees to use the reproduction (R5) |
+| A review finding that disproves the diagnosed cause | cannot happen: `task` has no diagnosis | stays open, and unticks diagnose and every step after it |
 | Added to the reviewer prompt | nothing | the linked feature's criteria, if any, and the three questions of R6 |
 | Exit to the feature flow | new user-facing behaviour, schema or public contract change | behaviour nothing promises, or a redesign (R7) |
 | Other end states | none | `not-a-bug` (R4) |
 | Shipping while another work is active on its own branch | no special case | commits to the current branch, without changelog entry and pull request command; *Run next* is that work's next step (R8). The rule is in `bug-rules.md` |
 
 **Bug record.** Frontmatter: `name`, `work`, `state`, `base`, `feature`, `triage`, `recurrence_of`,
-`created_at`. Sections: Reproduction, Diagnosis (cause, proof, same mistake elsewhere, expected behaviour,
+`created_at`. `triage` is `unknown` until diagnose settles it, and stays so when the run ends before that;
+until then `feature` is only the first candidate, or `unknown`. Sections: Reproduction, Diagnosis (cause, proof, same mistake elsewhere, expected behaviour,
 spec patch), Named check (only when it replaces the test), Files, Steps, Review rounds, Follow-ups. A file line
 has one of the task record's kinds or `spec`. A `spec` file is hashed and reviewed like the others but goes into
 its own commit.
@@ -293,6 +295,8 @@ sequenceDiagram
             S->>S: continue it (F5)
         else record is done or not-a-bug
             S-->>C: say so and stop
+        else record is moved-to-feature
+            S-->>C: show the exit handoff again and stop
         end
     else argument names a bug work that is not active
         S-->>C: say that it is finished, or continues once the pointer names it, and stop
@@ -368,6 +372,10 @@ sequenceDiagram
             S->>R: search bug records and old fix records for the same bug
             R-->>S: earlier records, or none
             S->>S: same module joins this fix, any other place becomes a follow-up
+            opt several features could own the bug
+                S-->>C: ask which one, or none of them
+                C-->>S: chosen feature, or none
+            end
             S->>W: triage against criteria, stories, goals and documentation
             W-->>S: what promises the expected behaviour, or no spec at all
             alt nothing promises it, or the fix needs a redesign
@@ -500,6 +508,11 @@ sequenceDiagram
                     S->>R: save the decision
                     Note over S,R: persists finding decision
                 end
+                opt a finding disproves the diagnosed cause
+                    S->>R: untick diagnose and every step after it, the finding stays open
+                    Note over S,R: persists step state
+                    S-->>C: say why the run goes back to diagnose (F2)
+                end
                 S->>A: implementer fixes the open findings
                 A->>P: change the code
                 Note over A,P: persists fix
@@ -517,6 +530,7 @@ sequenceDiagram
         else the failure is still there
             S->>R: untick diagnose and every step after it, keep the review rounds
             Note over S,R: persists step state
+            Note over S,R: persists the failure as an open finding of the last round
             S-->>C: say that the cause was wrong or incomplete, go back to diagnose (F2)
             Note over S,A: the next change gets a new independent review
         end
@@ -594,12 +608,15 @@ sequenceDiagram
         Note over S,W: persists log record, status and pointer
         S-->>C: handoff with follow-ups and the pull request command, no separate review suggested
     else standalone run, no other work on this branch
-        S-->>C: handoff with follow-ups and the pull request command, and survey when there is no spec
+        S-->>C: handoff with follow-ups and the pull request command
     else standalone run in the middle of other work
         S->>W: read the next step of the active work
         W-->>S: next step
         S-->>C: handoff with follow-ups and that next step, no pull request command
         Note over S,W: the files of the other work and the pointer are unchanged
+    end
+    opt no spec covers the code, in any of these runs
+        S-->>C: the handoff also recommends survey
     end
     Note over C,S: Postcondition: a done bug record. Pushing, the pull request and merging stay with the developer
 ```

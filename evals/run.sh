@@ -20,6 +20,9 @@ ISOLATION_ARGS=(--setting-sources "project,local")
 # not retry outside the sandbox. The run refuses to start where no sandbox is available.
 SANDBOX_SETTINGS='{"sandbox":{"enabled":true,"autoAllowBashIfSandboxed":false,"allowUnsandboxedCommands":false,"failIfUnavailable":true}}'
 
+# shellcheck source=evals/lib/run-trace.sh
+. "$EVALS_DIR/lib/run-trace.sh"
+
 command -v claude >/dev/null 2>&1 || { echo "FATAL: claude CLI not found" >&2; exit 2; }
 command -v jq >/dev/null 2>&1 || { echo "FATAL: jq not found" >&2; exit 2; }
 
@@ -137,6 +140,11 @@ run_scenario() {
     work_commits="$(git -C "$work" log --format='%h %s' --name-only "$base..HEAD" || true)"
   fi
 
+  # What the run did, in order: the diff and the final message do not show it.
+  local trace
+  trace="$(run_trace "$out" | head -c 100000)" ||
+    { trace=""; echo "== $name: WARNING: no saved transcript found, the judge gets no run trace" >&2; }
+
   # 3. The judge — rubric + observed outcome → one JSON verdict.
   local jp="$meta/judge-prompt.md"
   # shellcheck disable=SC2016  # the backticks are literal markdown fences
@@ -156,6 +164,7 @@ run_scenario() {
       printf '\n## Work files diff vs the fixture baseline (complete)\n\n```\n%s\n```\n' "$work_diff"
       printf '\n## Files touched by each commit the run made (newest first)\n\n```\n%s\n```\n' "$work_commits"
     fi
+    printf '\n## Run trace (recorded by the harness: commands, file writes and agents in order)\n\n````\n%s\n````\n' "${trace:-not available}"
     printf '\n## The run'\''s final message\n\n```\n%s\n```\n' "$final_msg"
   } > "$jp"
 

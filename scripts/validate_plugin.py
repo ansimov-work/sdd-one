@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import json
 import re
+import subprocess
 import sys
 import tempfile
 from pathlib import Path
@@ -555,7 +556,6 @@ def main() -> int:
     # second ```yaml block there would silently produce an empty/wrong settings file. So run the
     # installer's OWN awk programs here and assert they still yield both pieces.
     print("== install.sh settings extraction ==")
-    import subprocess
     canon = ROOT / "skills" / "_shared" / "settings-file.md"
     installer_text = (ROOT / "install.sh").read_text()
     progs = re.findall(r"\$\(awk '([^']+)' \"\$canon\"\)", installer_text)
@@ -648,6 +648,25 @@ def main() -> int:
           "record template lacks a section the shared run rules read:\n"
           + "\n".join(f"       {hit}" for hit in missing))
 
+    wrong = hash_line_gaps_self_test()
+    check(not wrong, "hash-line scan catches a planted gap",
+          "hash-line scan self-test failed for: " + ", ".join(wrong))
+    gaps = hash_line_gaps()
+    check(not gaps, "every section a hash line covers is in the skill's record template",
+          "hash lines and record template disagree:\n" + "\n".join(f"       {hit}" for hit in gaps))
+
+    rules_file, helper_file = ROOT / SHARED_RULES, ROOT / EVAL_HASHES
+    if check(rules_file.is_file() and helper_file.is_file(), f"{EVAL_HASHES} exists",
+             f"missing {SHARED_RULES} or {EVAL_HASHES}"):
+        rules_text, helper_text = (f.read_text(encoding="utf-8") for f in (rules_file, helper_file))
+        lines = hash_lines(SKILL_RULES[1])
+        drift = eval_hash_drift(rules_text, helper_text, lines)
+        check(not drift, "the eval helper hashes a bug record like the run rules",
+              f"the eval helper and the run rules hash differently: {drift}")
+        check(bool(eval_hash_drift(rules_text, helper_text.replace("1,12", "1,10"), lines)),
+              "hash comparison catches a planted difference",
+              "hash comparison self-test failed: a shorter hash in the eval helper was not noticed")
+
     # --- pipeline documents live under spec-docs/: no old-root path left in plugin text ---
     print("== document root ==")
     wrong = old_root_self_test()
@@ -734,14 +753,16 @@ def old_root_self_test() -> list[str]:
     return wrong
 
 
-# The run rules shared by the short flows, and the file each skill keeps for its differences. A delta
-# file that does not exist yet is skipped.
+# The run rules shared by the short flows, and the file each skill keeps for its differences.
 SHARED_RULES = "skills/_shared/run-rules.md"
 SKILL_RULES = ("skills/task/references/task-rules.md", "skills/fix/references/bug-rules.md")
 
 
 def repeated_rules(root: Path = ROOT) -> list[str]:
-    """`file: heading` for every `## ` heading of the shared run rules that a skill's own rules repeat."""
+    """`file: heading` for every `## ` heading of the shared run rules that a skill's own rules repeat.
+
+    A missing file has no headings here; `hash_line_gaps` reports it.
+    """
     def headings(rel: str) -> list[str]:
         path = root / rel
         text = path.read_text(encoding="utf-8") if path.is_file() else ""
@@ -773,7 +794,8 @@ def repeated_rules_self_test() -> list[str]:
     return wrong
 
 
-# The record templates of the short flows, and the sections the shared run rules read in both.
+# The record templates of the short flows, in the order of SKILL_RULES, and the sections the shared run
+# rules read in both.
 RECORD_TEMPLATES = ("skills/task/templates/task.md", "skills/fix/templates/bug.md")
 RECORD_SECTIONS = ("## Files", "## Steps", "## Review rounds")
 
@@ -808,6 +830,115 @@ def missing_record_sections_self_test() -> list[str]:
             if missing_record_sections(Path(tmp)) != expected:
                 wrong.append(name)
     return wrong
+
+
+def hash_lines(rel: str, root: Path = ROOT) -> dict[str, str]:
+    """`<line>` -> `<sections>` of the hash command, as a skill's own rules state them; {} when unreadable."""
+    path = root / rel
+    text = path.read_text(encoding="utf-8") if path.is_file() else ""
+    table = re.search(r"^\*\*Hash lines\*\*.*?(?=^## |\Z)", text, re.M | re.S)
+    rows = re.findall(r"^\| `([a-z]+)` \| `([^`]+)` \|", table.group(0), re.M) if table else []
+    return dict(rows or re.findall(r"`<line>` is `([a-z]+)` and `<sections>` is\s+`([^`]+)`", text))
+
+
+def hash_line_gaps(root: Path = ROOT) -> list[str]:
+    """Rules files without hash lines, and hashed sections that the skill's record template lacks.
+
+    A renamed section would hash as empty input, so a changed record would look unchanged.
+    """
+    hits = []
+    for rules, template in zip(SKILL_RULES, RECORD_TEMPLATES):
+        lines = hash_lines(rules, root)
+        if not lines:
+            hits.append(f"{rules}: missing, or names no hash lines")
+        path = root / template
+        headings = path.read_text(encoding="utf-8").splitlines() if path.is_file() else []
+        hits += [f"{template}: ## {section} (hash line `{name}`)" for name, sections in lines.items()
+                 for section in sections.split("|") if f"## {section}" not in headings]
+    return hits
+
+
+def hash_line_gaps_self_test() -> list[str]:
+    """Plant rules and templates in a throwaway tree; return the cases the scan gets wrong."""
+    task, bug = RECORD_TEMPLATES
+    task_rules, bug_rules = SKILL_RULES
+    good = {
+        task_rules: "`<line>` is `record` and `<sections>` is\n`Goal|Criteria`.\n",
+        bug_rules: "**Hash lines**:\n\n| `<line>` | `<sections>` |\n|---|---|\n| `check` | `Named check` | red |\n",
+        task: "## Goal\n\n## Criteria\n",
+        bug: "## Named check\n",
+    }
+    cases = {  # name: (changed files, None = left out; expected hits)
+        "complete": ({}, []),
+        "renamed section": ({task: "## Goal\n\n## Criterion\n"}, [f"{task}: ## Criteria (hash line `record`)"]),
+        "no rules file": ({bug_rules: None}, [f"{bug_rules}: missing, or names no hash lines"]),
+        "no hash lines": ({bug_rules: "## Rules\n"}, [f"{bug_rules}: missing, or names no hash lines"]),
+    }
+    wrong = []
+    for name, (changes, expected) in cases.items():
+        with tempfile.TemporaryDirectory() as tmp:
+            for rel, content in {**good, **changes}.items():
+                if content is None:
+                    continue
+                path = Path(tmp) / rel
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text(content, encoding="utf-8")
+            if hash_line_gaps(Path(tmp)) != expected:
+                wrong.append(name)
+    return wrong
+
+
+# The eval fixtures compute the hashes of a placed bug record themselves. Both sides run on this record
+# and must print the same.
+EVAL_HASHES = "evals/lib/bug-record.sh"
+SAMPLE_RECORD = """# Bug: sample
+
+## Reproduction
+
+Doing X, expected Y, got Z.
+
+## Diagnosis
+
+- Cause: `a.sh:1`
+{named_check}
+## Files
+
+- `a b.sh` — code
+- `gone.sh` — test
+
+## Steps
+
+- [ ] reproduce
+"""
+
+
+def eval_hash_drift(rules_text: str, helper_text: str, lines: dict[str, str]) -> str:
+    """Why the eval helper and the hash command of the run rules disagree; "" when they agree."""
+    block = re.search(r"^```bash\nrecord=.*?\n(awk .*?\"<line>\"\}')\n(.*?)^```$", rules_text, re.M | re.S)
+    if not block:
+        return f"no hash command found in {SHARED_RULES}"
+    section_cmd, files_cmd = block.groups()
+    command = "\n".join([section_cmd.replace("<sections>", sections).replace("<line>", name)
+                         for name, sections in lines.items()] + [files_cmd])
+    for named_check in ("", "\n## Named check\n\n- Check: x\n"):
+        with tempfile.TemporaryDirectory() as tmp:
+            (Path(tmp) / "record.md").write_text(SAMPLE_RECORD.format(named_check=named_check), encoding="utf-8")
+            (Path(tmp) / "a b.sh").write_text("echo 1\n", encoding="utf-8")
+            (Path(tmp) / "helper.sh").write_text(helper_text, encoding="utf-8")
+            outputs = []
+            for script in (f"record=record.md\n{command}", ". ./helper.sh; record_hashes record.md"):
+                try:
+                    run = subprocess.run(["bash", "-c", script], cwd=tmp, capture_output=True, text=True)
+                except OSError as exc:
+                    return f"cannot run the hash command: {exc}"
+                outputs.append(run.stdout)
+                if run.returncode or run.stderr:
+                    return f"the hash command failed: {run.stderr.strip()}"
+            if len(outputs[0].splitlines()) != len(lines) + 2:
+                return f"{SHARED_RULES} prints an unexpected number of lines: {outputs[0]!r}"
+            if outputs[0] != outputs[1]:
+                return f"{SHARED_RULES} prints {outputs[0]!r}, {EVAL_HASHES} prints {outputs[1]!r}"
+    return ""
 
 
 def _block_keys(path: Path) -> set[str]:

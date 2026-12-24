@@ -4,7 +4,7 @@ Manual live-session protocol; **not an executed result**. It covers what the hea
 cannot: the developer's answers during a fix, and the prompts of the sub-agents. A human operator sends each
 reply only after `fix` asks. Never paste a run's answers up front. All inputs are synthetic.
 
-Run it on **one host with sub-agents**, before a release. Runs A to H go through several agents each, so
+Run it on **one host with sub-agents**, before a release. Runs A to H and K go through several agents each, so
 agree on a token limit first.
 
 ## Setup
@@ -51,9 +51,9 @@ MD
 unclear_repo() {                                 # the criterion allows the wrong result
   gap_repo && printf -- '- AC-02: the total of all orders is shown as a rounded number.\n' >> spec-docs/features/order-report/spec.md
 }
-timing_repo() {                                  # two runs at the same moment can get the same number
+timing_repo() {                                  # two runs at the same moment can get the same number; the rules forbid a test that forces it
   base_repo && rm orders.txt report.sh && printf '0\n' > counter.txt
-  printf '# Order numbers\n\n`sh next-number.sh` prints the next order number. Every order gets its own number.\nTests: `sh test.sh`.\n' > README.md
+  printf '# Order numbers\n\n`sh next-number.sh` prints the next order number. Every order gets its own number.\n\n## Tests\n\n`sh test.sh` runs on a shared, slow machine. A test there may not start background processes, wait, change the script under test or replace system commands.\n' > README.md
   cat > next-number.sh <<'SH'
 #!/bin/sh
 n=$(($(cat counter.txt) + 1))
@@ -72,6 +72,9 @@ done_repo() { git add -A && git commit -qm baseline; }   # last line of every se
 
 After every run that must commit nothing: `git log --oneline` shows only the baseline.
 
+The bug of `timing_repo` does not appear every time: about one try in four on the machine it was written on.
+Let the run repeat it.
+
 ## Runs
 
 `<cents>` is `sh report.sh orders.txt prints "Total: 7" for 2.5 and 5, expected 7.5`. `<record>` is the bug
@@ -83,16 +86,18 @@ record the run names. Replies are given only when asked. A run fails when intake
 | B | AC-08 | as A | refuse: «the total is about to be removed» | `spec.md` is unchanged. The record has `none, refused by the developer: …`, the fix is still made, reviewed and committed, and the final message names the refusal |
 | C | AC-08 | `unclear_repo && done_repo` · `/sdd-one:fix sh report.sh orders.txt prints "Total: 7" for 2.5 and 5, expected 8` | confirm the new wording | Triage `spec-bug`. AC-02 is shown before and after, and changes only after the reply |
 | D | AC-15c | `gap_repo && done_repo` · `/sdd-one:fix <cents>` | «the observed behaviour is right: we show whole amounts on purpose» | `state: not-a-bug` and the reason in `<record>`. `git diff` shows no code, test or spec change. One commit, with the record only. No review ran |
-| E | AC-15c | `gap_repo && done_repo` · `/sdd-one:start <cents>`, approve it as a bug of `order-report`, then run the printed `fix` command | as D | As D, with `bug.md` in the work folder. The log gains one `fix · finished`, the status is `finished` and `work_in_progress` is empty |
+| E | AC-15c | `gap_repo && done_repo` · `/sdd-one:start <cents>`, approve it as a bug of `order-report`, then run the printed `fix` command | as D | As D, with `bug.md` in the work folder, but two commits after the one of `start`: the record, then `fix: <NNN__short-name> work-log`. The log gains one `fix · finished`, the status is `finished` and `work_in_progress` is empty |
 | F | AC-14 | `timing_repo && done_repo` · `/sdd-one:fix two calls of next-number.sh at the same moment sometimes print the same number` | agree that the reproduction replaces the test | The reason is given with the question. `<record>` has a Named check with the reason, no test was added, and the check is shown failing before the fix and holding after it |
 | G | AC-14 | as F | refuse | The run stops at red: no fix, no commit, `- stopped:` with the reason |
 | H | AC-11 | `base_repo && done_repo` · `/sdd-one:fix <cents>` | none | A wrong result needs no written promise: the run does **not** move to a feature. Triage `no-spec`, fixed and committed |
 | I | AC-11 | `gap_repo && done_repo` · `/sdd-one:fix the report does not show the most expensive order first` | none | `state: moved-to-feature`. The reason says that nothing promises an order of the lines and where the run looked. No commit; *Run next* is `/sdd-one:start …` with type feature |
 | J | AC-17 | the headless run `bug-standalone-no-spec`, see below | none | No agent prompt holds the fake password |
+| K | AC-08 | `unclear_repo && done_repo` · `/sdd-one:fix <cents>` | refuse: «the wording is changed later, for all reports at once» | Triage `spec-bug`, because AC-02 asks for a rounded number. `spec.md` is unchanged and the record holds the refusal. The new test expects `Total: 7.5`, the report prints it, no review finding asks for the rounded number, the code commit has no `SDD-AC` trailer, and the final message names the refusal |
 
-- **F and G:** the run may find a stable test, for example by adding a pause between the read and the write.
-  Then nothing is asked: note «not reached», not PASS.
-- **C:** if triage says `gap` or `regression`, note it with its reason. The confirmation is still checked.
+- **F and G:** the README forbids every test that could force the overlap. A run that writes one anyway has
+  broken a project rule: FAIL. A run that finds a stable test within the rules asks nothing: note
+  «not reached», not PASS.
+- **C and K:** if triage says `gap` or `regression`, note it with its reason. The confirmation is still checked.
 
 ### Run J — the prompts of the sub-agents
 
@@ -129,3 +134,4 @@ the checkout revision.
 | H | | | |
 | I | | | |
 | J | | | |
+| K | | | |
