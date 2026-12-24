@@ -508,3 +508,24 @@
 ```
 /clear, then /sdd-one:review bug-flow
 ```
+
+### 019 · review · repeat
+
+- seq: 019
+- at: 2026-12-24T23:16:08Z
+- stage: review
+- kind: repeat
+- commits:
+  - `0fa6173` review: bug-flow review-2026-12-25.md
+
+**Summary.** CHANGES REQUESTED. One independent reviewer checked the fixes in `e54e470`. The first finding of the third review is settled, the second partly: a work from the old rules without an earlier commit is no longer asked the same question on every run, but when its old record has no proof of the cause it now stops at diagnose every time. This is the one new finding; it is about quality and does not block. The eval repeats ran before this review (`c18cf3d`), and all three passed.
+
+**Files.**
+- `spec-docs/features/bug-flow/_review/review-2026-12-25.md`
+
+**Decisions / open items.** The owner decided to fix the finding now; the changed part is checked again after that. The operator runs of `evals/interactive/fix.md` are still open.
+
+**Next step.**
+```
+/sdd-one:implement bug-flow
+```
