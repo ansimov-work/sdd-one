@@ -640,6 +640,14 @@ def main() -> int:
               "heading of the shared run rules repeated — write the rule once:\n"
               + "\n".join(f"       {hit}" for hit in repeated))
 
+    wrong = missing_record_sections_self_test()
+    check(not wrong, "record-section scan catches a planted gap",
+          "record-section scan self-test failed for: " + ", ".join(wrong))
+    missing = missing_record_sections()
+    check(not missing, "the bug and task record templates have the sections the run rules read",
+          "record template lacks a section the shared run rules read:\n"
+          + "\n".join(f"       {hit}" for hit in missing))
+
     # --- pipeline documents live under spec-docs/: no old-root path left in plugin text ---
     print("== document root ==")
     wrong = old_root_self_test()
@@ -761,6 +769,43 @@ def repeated_rules_self_test() -> list[str]:
                 path.parent.mkdir(parents=True, exist_ok=True)
                 path.write_text(content, encoding="utf-8")
             if repeated_rules(Path(tmp)) != expected:
+                wrong.append(name)
+    return wrong
+
+
+# The record templates of the short flows, and the sections the shared run rules read in both.
+RECORD_TEMPLATES = ("skills/task/templates/task.md", "skills/fix/templates/bug.md")
+RECORD_SECTIONS = ("## Files", "## Steps", "## Review rounds")
+
+
+def missing_record_sections(root: Path = ROOT) -> list[str]:
+    """`file: heading` for every shared section a record template lacks; a missing template lacks all."""
+    hits = []
+    for rel in RECORD_TEMPLATES:
+        path = root / rel
+        lines = path.read_text(encoding="utf-8").splitlines() if path.is_file() else []
+        hits += [f"{rel}: {heading}" for heading in RECORD_SECTIONS if heading not in lines]
+    return hits
+
+
+def missing_record_sections_self_test() -> list[str]:
+    """Plant record templates in a throwaway tree; return the cases the scan gets wrong."""
+    task, bug = RECORD_TEMPLATES
+    full = "# Record\n\n## Files\n\n## Steps\n\n## Review rounds\n"
+    cases = {  # name: (planted files, expected hits)
+        "complete": ({task: full, bug: full}, []),
+        "renamed section": ({task: full, bug: full.replace("## Steps", "## Steps taken")},
+                            [f"{bug}: ## Steps"]),
+        "no template": ({task: full}, [f"{bug}: {heading}" for heading in RECORD_SECTIONS]),
+    }
+    wrong = []
+    for name, (files, expected) in cases.items():
+        with tempfile.TemporaryDirectory() as tmp:
+            for rel, content in files.items():
+                path = Path(tmp) / rel
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text(content, encoding="utf-8")
+            if missing_record_sections(Path(tmp)) != expected:
                 wrong.append(name)
     return wrong
 

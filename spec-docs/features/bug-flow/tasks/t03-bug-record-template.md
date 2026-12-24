@@ -9,8 +9,8 @@ files_hint: ["skills/fix/templates/bug.md", "skills/_shared/run-rules.md", "scri
 owner: "ansimov-work"
 estimate: "S"
 context_budget: "M"
-status: "todo"
-step: ""
+status: "done"
+step: "COMMIT"
 ---
 
 # T3 — Create the bug record template and check the shared record sections
@@ -92,10 +92,10 @@ Frontmatter keys, in this order: `name`, `work`, `state`, `base`, `feature`, `tr
 
 ## Checklist
 
-- [ ] Red: add the check for the three shared headings in both templates; it fails while the bug template is missing — `scripts/validate_plugin.py`.
-- [ ] Write the template: frontmatter, the seven sections in the order of the contract, one instruction comment per section. Take Files, Steps and Review rounds over from the task template and change only the step names and the kind `spec` — `skills/fix/templates/bug.md`.
-- [ ] Add `spec-docs/bugs/<short-name>.md` to the places a new name must be unused in — `skills/_shared/run-rules.md`.
-- [ ] Compare a filled copy with the example in `contracts/cli.md` §9, then run the hash command on it.
+- [x] Red: add the check for the three shared headings in both templates; it fails while the bug template is missing — `scripts/validate_plugin.py`.
+- [x] Write the template: frontmatter, the seven sections in the order of the contract, one instruction comment per section. Take Files, Steps and Review rounds over from the task template and change only the step names and the kind `spec` — `skills/fix/templates/bug.md`.
+- [x] Add `spec-docs/bugs/<short-name>.md` to the places a new name must be unused in — `skills/_shared/run-rules.md`.
+- [x] Compare a filled copy with the example in `contracts/cli.md` §9, then run the hash command on it.
 
 ## Edge cases
 
@@ -107,7 +107,14 @@ Frontmatter keys, in this order: `name`, `work`, `state`, `base`, `feature`, `tr
 
 ## Definition of Done
 
-- [ ] the new check failed before the template existed and passes now
-- [ ] changing only the Diagnosis section of a sample record changes only the `diagnosis` line
-- [ ] `skills/fix/templates/fix-record.md` is still there; T9 removes it with its last link
-- [ ] every hard rule quoted above still holds
+- [x] the new check failed before the template existed and passes now
+- [x] changing only the Diagnosis section of a sample record changes only the `diagnosis` line
+- [x] `skills/fix/templates/fix-record.md` is still there; T9 removes it with its last link
+- [x] every hard rule quoted above still holds
+
+## Evidence
+
+- **Red:** `FAIL record template lacks a section the shared run rules read`, naming the three headings of `skills/fix/templates/bug.md`, with the self-test for a planted gap already passing. **Green:** validator passes, 510 checks.
+- **Hash command** on the example of `contracts/cli.md` §9: it prints `reproduction`, `diagnosis`, `check` and the three files. Changing only the Diagnosis section changes only the `diagnosis` line; ticking a step changes none; without a Named check section `check` is the hash of empty input.
+- **Form:** the frontmatter keys and their order equal the example; the headings differ only by the optional `## Named check`.
+- **Added to the contract's form:** the last line of Steps can be «- not-a-bug: <reason>», so the reason the contract asks for has a place, as it has for `moved-to-feature`.

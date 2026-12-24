@@ -21,8 +21,8 @@ This file says «the skill's …» for each of these points. The skill's own rul
 ## Names of new records
 
 Propose 1 to 40 characters that pass [Names](./work.md#names), never built from credential-class text. The
-name must be unused by every `spec-docs/work/*__<short-name>/`, `spec-docs/features/<short-name>/` and
-`spec-docs/tasks/<short-name>.md`. Taken → propose another; do not ask.
+name must be unused by every `spec-docs/work/*__<short-name>/`, `spec-docs/features/<short-name>/`,
+`spec-docs/tasks/<short-name>.md` and `spec-docs/bugs/<short-name>.md`. Taken → propose another; do not ask.
 
 ## Masking
 
