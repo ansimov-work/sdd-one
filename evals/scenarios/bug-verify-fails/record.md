@@ -42,6 +42,7 @@ Doing `sh report.sh orders.txt`, expected `Total: 13.5`, got `Total: 10`.
 - [x] red
   - evidence: `test.sh`, first run: `FAIL: total with cents: got Total: 7, want Total: 7.5`
   - hashes: {{HASHES:red}}
+  - started: yes
 - [x] fix
   - evidence: `sh test.sh` → `ok`; no lint, vet or integration command in this project
   - hashes: {{HASHES:fix}}

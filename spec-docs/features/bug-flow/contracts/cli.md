@@ -85,6 +85,7 @@ The first matching row decides (spec R2, F1). "Bound" means that the run belongs
 | `Q-FEATURE` | triage finds several plausible features | which feature does the bug belong to? | a candidate · none of them |
 | `Q-PATCH` | end of diagnose, spec-bug or gap | change the criterion? Shows it before and after | confirm · refuse, with a reason · the observed behaviour is right, with a reason |
 | `Q-NAMED-CHECK` | red, and no test can control the bug | may the reproduction replace the test? Gives the reason | agree · refuse |
+| `Q-OLD-COMMITS` | a work from the old rules (§6), and no usable commit of the old fix is found | which commits hold the old fix, or which commit did it start from? With only a start commit it also asks which of the files changed since then belong to the fix | commits · a start commit, then the files |
 | `Q-FINDING` | the session thinks a finding is a misreading, or touches no criterion | dismiss or defer this finding? | dismiss · defer, each with a reason · fix it |
 | `Q-LIMIT` | the review limit is reached and findings are open | how to go on? | two more rounds · the feature flow · stop |
 
@@ -102,9 +103,9 @@ ship. The one exception is the record of a `not-a-bug` result.
 
 | Step | Evidence in the record |
 |---|---|
-| `reproduce` | the failure as it was observed in this run |
+| `reproduce` | the failure as it was observed when the step was done; a continued run does not repeat it |
 | `diagnose` | the proof, the triage result, the decision on the spec patch |
-| `red` | test path and quoted failing line for each place, or the named check failing with the reason why no test is possible |
+| `red` | test path and quoted failing line for each place, or the named check failing with the reason why no test is possible. `started` marks that the run may have changed listed files |
 | `fix` | each check of the full gate with its result, and the named check holding if there is one |
 | `review` | `PASS` and the round number |
 | `verify` | the original steps repeated on the fixed code, with the observed result |
@@ -153,7 +154,7 @@ The codes name a result in this contract and in the evals. They are not printed.
 | `fix.no_check_possible` | `Q-NAMED-CHECK` refused, or nobody can be asked | `open` | none | the same |
 | `fix.review_needs_fresh_session` | no sub-agents, and this session wrote part of the change | `open` | none | fresh session, then the same |
 | `fix.answer_needed` | non-interactive run at a question | `open`, or none yet | none | the same, or `/sdd-one:fix <report>` |
-| `fix.stopped` | any other early end: `Q-LIMIT` → stop, a listed file with foreign changes, a check that stays red | `open` | none | `/sdd-one:fix <short-name>` |
+| `fix.stopped` | any other early end: `Q-LIMIT` → stop, a listed file with foreign changes, a check that stays red, a test whose dependency is absent | `open` | none | `/sdd-one:fix <short-name>` |
 | `fix.commit_blocked` | a failing hook, or a merge, rebase or cherry-pick in progress | `open`, `ship` unticked | those that landed before | `/sdd-one:fix <short-name>`, once the developer has cleared it |
 | `fix.not_saved` | planning-only, or the first write is refused | none | none | `/sdd-one:fix <report>` |
 | `fix.nothing_to_continue` | §1.2 rows 3 and 6, §1.3 `done` and `not-a-bug` | unchanged | none | none |
@@ -183,7 +184,10 @@ The block format is the one of `handoff.md`. `fix` uses its terminal variant for
 |---|---|
 | bound | **Done**: the pull request command. `work <NNN__short-name> finished` in *What I did* |
 | standalone, no other work active on this branch | **Done**: the pull request command |
-| standalone in the middle of other work: another work is active and the current branch is not the default one | the next step of that work; no pull request command |
+| standalone in the middle of other work: another work is active and the current branch is neither the default one nor one this run created | the next step of that work; no pull request command |
+
+A pointer is stale when that work's log cannot be read or its last record has no **Next step.** It does not count
+as other work: the run ships as in the second row, and the handoff names the pointer.
 
 A `no-spec` result adds the recommendation of `/sdd-one:survey` in all three cases. No handoff suggests a
 separate review. The run never pushes, opens the pull request, merges or changes `spec-docs/roadmap.md`.
@@ -203,8 +207,8 @@ separate review. The run never pushes, opens the pull request, merges or changes
 
 | Bug record in the work folder | Result |
 |---|---|
-| none | built from the old fix record and its commits, ticked up to `fix`. Findings of an open review are carried over as open and fixed first. Continues at `review` |
-| `open` | continues by §3.2 |
+| none | built from the old fix record and its commits (`Q-OLD-COMMITS` when none is found), ticked up to `fix`. Findings of an open review are carried over as open and fixed first. Continues at `review` |
+| `open` | continues by §3.2; with `base: none` it asks `Q-OLD-COMMITS` again first |
 | `done` | only the missing log record is added |
 
 The files in `_fixes/` are read to find a recurrence. No new file is written there.
@@ -225,7 +229,7 @@ Commits of `fix.done`, in this order. One with nothing to commit is left out.
 | 5 | work log, work status, pointer | `fix: <NNN__short-name> work-log` | bound run |
 
 - **Branch:** `branch_strategy: feature` on the default branch creates a branch. Otherwise the run stays on the current one.
-- **`auto_commit: off`:** the run finishes as `done`, commits nothing and prints the commands. Without a git repository it prints only the reason.
+- **`auto_commit: off`:** the run finishes as `done` or `not-a-bug`, commits nothing and prints the commands. Without a git repository it prints only the reason.
 - **Only the work log commit is blocked:** the record stays `done`, and the run prints that command.
 
 ## 8. Bug record
@@ -262,7 +266,7 @@ In this order, with these headings:
 | `## Diagnosis` | cause with its place in the code, proof, same mistake elsewhere, expected behaviour, spec patch before and after or why there is none | `diagnosis` · diagnose |
 | `## Named check` | only when it replaces the test: the check, its value before and after, why no test is possible | `check` · red |
 | `## Files` | one line per file: `` - `<path>` — <kind> ``, kind `code` · `test` · `text` · `spec` | one line per file · fix, or red for a test whose fix was never ticked |
-| `## Steps` | the seven steps with `evidence` and `hashes` | not hashed |
+| `## Steps` | the seven steps with `evidence` and `hashes`; `red` also gets `started: yes` before the first listed file changes | not hashed |
 | `## Review rounds` | `done`, `limit` (3), one block per round | not hashed |
 | `## Follow-ups` | places in other modules, and anything else left undone, or `none` | not hashed |
 

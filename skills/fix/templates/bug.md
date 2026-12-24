@@ -64,6 +64,7 @@ Doing <X>, expected <Y>, got <Z>.
      result, or the named check holding · review: PASS + round number · verify: the reproduction repeated
      and what was observed · ship: commit sha(s), or why nothing was committed.
      hashes — the output of the hash command, entries joined with « · ».
+     red also gets «- started: yes» before this run changes the first listed file; it is never removed.
      ship also gets «- branch: <name>, created by this run» when ship creates a branch.
      Last line, only when it applies: «- stopped: <reason>», «- not-a-bug: <reason>» or
      «- moved-to-feature: <reason>». -->

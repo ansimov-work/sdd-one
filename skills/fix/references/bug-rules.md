@@ -122,7 +122,8 @@ Only the developer decides that the observed behaviour is right, with a reason, 
 2. Set `state: not-a-bug` and add `- not-a-bug: <reason>` as the last line of Steps. Later steps stay
    unticked; no review runs, because no code is committed.
 3. Commit only the record, with the branch, settings and guards of [ship](../SKILL.md). When that commit is
-   blocked, set `state` back to `open` and stop.
+   blocked, set `state` back to `open` and stop. With `auto_commit: off` or without git nothing is committed
+   and `state` stays `not-a-bug`: print the commands before *Run next*, or without git only the reason.
 4. Bound run: the [record step](../../_shared/work.md#record-step) finishes the work, with this result in
    the **Summary.**
 5. Print the handoff in its terminal variant.
@@ -154,6 +155,7 @@ Earlier rules committed a fix first and left its review to a later command. Such
 | `bug.md` | Do |
 |---|---|
 | none | build it as below, then continue |
+| `open`, with `base: none` | the question about the old commits is still open: ask it again, as below, then continue |
 | `open` | [Re-run](../../_shared/run-rules.md#re-run); a step before fix that is still open is done on `<base>`, as below |
 | `done` or `not-a-bug` | only the [record step](../../_shared/work.md#record-step) is left; do it |
 
@@ -169,7 +171,7 @@ names under **Files.**
 | Diagnosis | «Root cause» and «Spec patch». Same mistake elsewhere: `not searched by the old fix` |
 | `feature`, `triage`, `recurrence_of` | the settled feature (the latest **Feature change.** of the log, or `linked_feature`); the rest from the old frontmatter. They are not decided again, and the question about the spec patch is not asked again |
 | red evidence | «The pinning test»: its path and the quoted failing line |
-| old commits | `commit` in the old frontmatter, the `commits` of every `fix` record in the log, and commits with the trailer `SDD-Fix: <old record's file name without .md>`. Use only a value of 7 to 40 hex digits that is an ancestor of `HEAD` |
+| old commits | `commit` in the old frontmatter, the `commits` of every `fix` record in the log, and commits with the trailer `SDD-Fix: <old record's file name without .md>`. Use only a value of 7 to 64 hex digits that is an ancestor of `HEAD` |
 | `base` | the parent of the oldest of these commits that changed code, tests or a spec |
 | Files | what these commits changed, without the old record and the work files |
 
@@ -177,11 +179,12 @@ names under **Files.**
 start from? Check an answer like a commit from the table, a start commit also by
 [rules §Files](../../_shared/run-rules.md#files). With only a start commit, list the files changed since then
 and take the ones the developer confirms. Write the result into `base` and Files, so that the next run does not
-ask again. No usable answer, or nobody can be asked → [stop](../../_shared/run-rules.md#stops) with the
-question as the reason.
+ask again. No usable answer, or nobody can be asked → save the record with `base: none`, no line under Files
+and no step ticked, and [stop](../../_shared/run-rules.md#stops) with the question as the reason.
 
 **What is ticked.** Go through the steps in order. What the old record holds is the evidence: tick. What is
-missing is done now, then ticked; the steps after it are not repeated for that.
+missing is done now, then ticked; the steps after it are not repeated for that. Red also gets
+`  - started: yes` when it is ticked from the old record.
 
 | Missing in the old record | Step to do |
 |---|---|

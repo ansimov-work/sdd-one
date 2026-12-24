@@ -45,6 +45,7 @@ bug record come from ADR-0002, SAD §5 and spec R2, which take the place of the 
 | `Q-FEATURE` | `skills/fix/references/triage.md`; A3 | medium: no flow draws it (OQ-3) |
 | `Q-PATCH`, three answers | spec R4, AC-08, AC-15c, F2 | high |
 | `Q-NAMED-CHECK` | spec R5, AC-14, F3 | high |
+| `Q-OLD-COMMITS` | review of 2026-12-24; `bug-rules.md` §Works from the old rules | medium: no flow draws it |
 | `Q-FINDING`, `Q-LIMIT` | spec R6, F4; `task` run rules §Findings | high |
 | steps and evidence | spec R1, F2–F6 | high |
 | going back | spec R1, F3–F5, SAD §5 table, ADR-0002 | high |

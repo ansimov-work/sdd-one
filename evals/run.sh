@@ -141,9 +141,12 @@ run_scenario() {
   fi
 
   # What the run did, in order: the diff and the final message do not show it.
-  local trace
-  trace="$(run_trace "$out" | head -c 100000)" ||
-    { trace=""; echo "== $name: WARNING: no saved transcript found, the judge gets no run trace" >&2; }
+  local trace=""
+  if run_trace "$out" > "$meta/trace.txt"; then
+    trace="$(cut_trace "$meta/trace.txt" 100000)"
+  else
+    echo "== $name: WARNING: no saved transcript found, the judge gets no run trace" >&2
+  fi
 
   # 3. The judge — rubric + observed outcome → one JSON verdict.
   local jp="$meta/judge-prompt.md"

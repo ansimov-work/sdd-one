@@ -77,13 +77,16 @@ Planning-only and non-interactive runs follow [rules §Run modes](../_shared/run
       The developer says that the observed behaviour is right →
       [bug rules §Not a bug](./references/bug-rules.md#not-a-bug).
 
-   List every file to change, tests included. Check that no path **new to the list** has uncommitted changes
-   ([rules §Files](../_shared/run-rules.md#files)); one already listed may hold this run's own.
-3. **Red.** Dispatch [`test-author`](../../agents/test-author.md) with the record as its task file
+   List every file to change, tests included. Check that **no listed path** has uncommitted changes
+   ([rules §Files](../_shared/run-rules.md#files)), paths from an earlier session included. Once red carries
+   `started`, check only paths new to the list: the others may hold this run's own changes.
+3. **Red.** The first time, repeat that check of the listed paths, then add `  - started: yes` under red
+   and save the record, before any listed file changes; that line stays when red is unticked. Dispatch [`test-author`](../../agents/test-author.md) with the record as its task file
    ([rules §Agents](../_shared/run-rules.md#agents)): **one failing test for each place** that is fixed. Name
    the test level in the prompt, chosen by the bug: unit for a rule, integration for the behaviour of a
    dependency, e2e for a flow. For a recurrence it strengthens the earlier test. The first run must be a GOOD red that fails for the
-   diagnosed reason; quote each failing line. It reaches the diagnosed place and fails for another reason →
+   diagnosed reason; quote each failing line. NON-red, because
+   a dependency of the test is absent → [stop](../_shared/run-rules.md#stops) and name it. It reaches the diagnosed place and fails for another reason →
    [bug rules §When the cause was wrong](./references/bug-rules.md#when-the-cause-was-wrong). No test can
    pin the bug → a named check, only by
    [bug rules §Bugs no test can pin](./references/bug-rules.md#bugs-no-test-can-pin).
@@ -173,10 +176,11 @@ and the run prints that commit command.
 
 ## Definition of Done
 
-A run that ends as `not-a-bug` is done when the record holds the reason, only the record was committed, and a
-bound work is recorded as `finished`. For every other run:
+A run that ends as `not-a-bug` is done when the record holds the reason, nothing but the record was committed
+(not even that with `auto_commit: off` or without git), and a bound work is recorded as `finished`. For every other run:
 
-- The failure was observed in this run, and its cause is proven, not assumed.
+- The record holds the failure as it was observed when reproduce was ticked, in this session or an earlier
+  one, and the cause is proven, not assumed.
 - Every fixed place has a test that failed first, or the agreed named check that did not hold before and
   holds now.
 - A reviewer that wrote none of the change passed exactly the content that was committed.
