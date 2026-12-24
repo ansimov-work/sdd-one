@@ -36,6 +36,12 @@ If `file` is missing from your brief (an older breakdown), say so in your handov
 
 **When the prompt says `file` is a task record** (from the `task` skill), the record is your brief and the source of truth, in place of the task file and `spec.md`. Quote the criteria from it. No test plan or design document exists, so skip the fallback list.
 
+**When the prompt says `file` is a bug record** (from the `fix` skill), the same applies, with these differences:
+
+- The test repeats `## Reproduction` at the place `## Diagnosis` names, and asserts the expected result. With `acs: none` that expected result is the criterion.
+- When Diagnosis names a criterion of a linked feature, read its wording in that feature's `spec.md §5`. A confirmed spec patch in the record wins over the text there.
+- The code exists already, so a **false-pass** is a test that is green before the fix. A test that reaches the diagnosed place but fails for another reason than the diagnosed cause is not a GOOD red: say so in the handover, because the cause may be wrong.
+
 ## What you do
 
 1. Write the test(s) for this task's `acs` in the location and style the repo uses for that layer (unit next to the code; integration with the repo's integration tag/dir). Assert the **business-observable outcome** the AC describes.

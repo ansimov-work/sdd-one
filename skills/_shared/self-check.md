@@ -41,8 +41,8 @@ unresolved item means zero commits — the files stay on disk, uncommitted, and 
 A skill that already runs a heavy verifier — the clean-context **critic** (`specify`, `design`),
 the **reviewer** agent (`review`), the **devil's-advocate** sweep (`clarify`), the bidirectional
 **drift check** (`api`), the **mermaid re-validation** + coverage table (`sequences`), the
-4-mandatory **self-check** (`data-model`, `tasks`), the per-task **GATE** (`implement`, `fix`),
-the clean checks + passed review + recorded verification (`task`) —
+4-mandatory **self-check** (`data-model`, `tasks`), the per-task **GATE** (`implement`),
+the clean checks + passed review + recorded verification (`task`, `fix`) —
 counts that verifier **as** its structural self-check. It does not bolt a second checklist on top;
 it adds **only the structural items the verifier doesn't cover** (e.g. «frontmatter stamped»,
 «file at the size-correct target») and still reports per step 5. The SKILL.md states the mapping

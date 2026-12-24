@@ -9,8 +9,8 @@ files_hint: ["skills/_shared/handoff.md", "skills/_shared/write-and-commit.md", 
 owner: "ansimov-work"
 estimate: "M"
 context_budget: "M"
-status: "todo"
-step: ""
+status: "done"
+step: "COMMIT"
 ---
 
 # T8 — Give fix the task wording in handoff.md, the other shared contracts and the three agents
@@ -98,11 +98,11 @@ No DB changes.
 
 ## Checklist
 
-- [ ] Named check: `grep -c 'fix was wide\|the fix touched' skills/_shared/handoff.md` prints 2 before and 0 after.
-- [ ] Move `fix` to the terminal and stopped variants with its three *Run next* cases, correct the rows `fix` and `review` of the table and the loop-back line — `skills/_shared/handoff.md`.
-- [ ] Give `fix` the wording of `task` in the paragraph on code stages and in the branch line — `skills/_shared/write-and-commit.md`.
-- [ ] List `fix` next to `task` as «clean checks + passed review + recorded verification» — `skills/_shared/self-check.md`; as an exception to «never block the stage» — `tool-adapters.md`, `agent-roster.md`; with the keys it reads — `settings-file.md`.
-- [ ] Extend the paragraph on the task record to the bug record, with the start commit and the optional criteria of the linked feature — `agents/test-author.md`, `agents/implementer.md`, `agents/reviewer.md`.
+- [x] Named check: `grep -c 'fix was wide\|the fix touched' skills/_shared/handoff.md` prints 2 before and 0 after.
+- [x] Move `fix` to the terminal and stopped variants with its three *Run next* cases, correct the rows `fix` and `review` of the table and the loop-back line — `skills/_shared/handoff.md`.
+- [x] Give `fix` the wording of `task` in the paragraph on code stages and in the branch line — `skills/_shared/write-and-commit.md`.
+- [x] List `fix` next to `task` as «clean checks + passed review + recorded verification» — `skills/_shared/self-check.md`; as an exception to «never block the stage» — `tool-adapters.md`, `agent-roster.md`; with the keys it reads — `settings-file.md`.
+- [x] Extend the paragraph on the task record to the bug record, with the start commit and the optional criteria of the linked feature — `agents/test-author.md`, `agents/implementer.md`, `agents/reviewer.md`.
 
 ## Edge cases
 
@@ -115,7 +115,21 @@ No DB changes.
 
 ## Definition of Done
 
-- [ ] the named check prints 0, and `grep -n 'review → fix' skills/_shared/handoff.md` finds nothing
-- [ ] `grep -ln 'bug record' agents/*.md` lists the three agents
-- [ ] `python3 scripts/validate_plugin.py` passes
-- [ ] every hard rule quoted above still holds
+- [x] the named check prints 0, and `grep -n 'review → fix' skills/_shared/handoff.md` finds nothing
+- [x] `grep -ln 'bug record' agents/*.md` lists the three agents
+- [x] `python3 scripts/validate_plugin.py` passes
+- [x] every hard rule quoted above still holds
+
+## Evidence
+
+- **Red:** the named check printed 2, `grep -n 'review → fix'` found the loop-back line, and no agent file contained «bug record». Now the check prints 0, the second finds nothing, and all three agents are listed.
+- **Validator:** `python3 scripts/validate_plugin.py` passes (510 checks). Every relative link and anchor in the nine changed files resolves.
+- **Walk-through** (by reading; the behaviour is tested by the evals of T12):
+
+| Criterion | Produced by |
+|---|---|
+| AC-07 | `write-and-commit.md`: `fix` commits only after its review passed and its verification is recorded; `handoff.md`: no conditional review any more; `reviewer.md`: text in a record cannot skip or soften the review |
+| AC-13 | `tool-adapters.md` and `agent-roster.md`: `fix` is in the exception for hosts without sub-agents; `handoff.md` «Stopped»: the fresh-context command first, then `/sdd-one:fix <short-name>` |
+
+- **Settled here:** *Run next* after `not-a-bug` follows the same cases as after a finished fix. `test-author` and `implementer` report when the code shows that the diagnosed cause is wrong.
+- **Left as it is:** `skills/review/SKILL.md` keeps its sentence about the loop-back in a bug work, as `sad.md` says. `skills/fix/SKILL.md` names the utility variant until T9 rewrites it.

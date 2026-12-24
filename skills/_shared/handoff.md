@@ -90,26 +90,30 @@ Rules for filling it:
   - **`full`** — normal forward handoff; **never** print an `↳ or` skip line.
   Missing `.route` → `standard`. The route steers handoffs only — a stage invoked directly always
   runs.
-- **Loop-back** (`review → implement` on `CHANGES REQUESTED`; `review → fix` in a bound bug work): **no `/clear`** — you stay in context
-  to iterate; *Run next* = `/sdd-one:implement <slug>` (in a bound bug work `/sdd-one:fix <slug>`), then re-review the changed surface.
+- **Loop-back** (`review → implement` on `CHANGES REQUESTED`): **no `/clear`** — you stay in context
+  to iterate; *Run next* = `/sdd-one:implement <slug>`, then re-review the changed surface.
 - **Terminal** (`ship`): there is no `/sdd-one` successor. *Run next* becomes **Done** — the PR command/URL
   + «merging to main is your call»; still print *What I did* + *Review* (the changelog + PR). Exception: a
   bound run with an [open review](./work.md#terminal-and-pause) prints no **Done** and no PR command;
   *Run next* = `/sdd-one:review <slug>`.
   `task` is terminal too: *Review* lists the changed files and the task record, *Run next* is the PR command,
   and *What I did* names no size or route, because a task has none.
-- **Stopped** (`task` only, when it ends before its last step): *What I did* gives the reason and the
-  uncommitted files. *Run next* = `/sdd-one:task <short-name>`, with no `/clear`. Three cases differ:
-  - a new standalone record was not saved → `/sdd-one:task <description>`;
+  `fix` is terminal in the same way, with the bug record in *Review*, after a finished fix and after the
+  result `not-a-bug`. Its flow includes the independent review, so it never suggests a separate one. *Run next*:
+  - bound, or standalone with no other work active on this branch → **Done**: the PR command;
+  - standalone [in the middle of other work](../fix/references/bug-rules.md#in-the-middle-of-other-work) →
+    the next step of that work, and no PR command;
+  - triage result `no-spec` → in both cases also the advice to run `/sdd-one:survey`.
+- **Stopped** (`task` and `fix`, when they end before their last step): *What I did* gives the reason and the
+  uncommitted files. *Run next* = `/sdd-one:task <short-name>` or `/sdd-one:fix <short-name>`, with no
+  `/clear`. Three cases differ:
+  - a new standalone record was not saved → `/sdd-one:task <description>` or `/sdd-one:fix <report>`;
   - it stopped before review on a host without sub-agents → the fresh-context command first (mandatory);
   - the change needs the feature flow → `/sdd-one:start <description>`, with the advice to choose type feature.
-- **Utility** (`interview`, `config`, `classify-size`, `glossary`, `decide-adr`, `roadmap`, `design-system`, `fix`): called ad-hoc, not a
+- **Utility** (`interview`, `config`, `classify-size`, `glossary`, `decide-adr`, `roadmap`, `design-system`): called ad-hoc, not a
   gate. `/clear` is **optional** (recommend it only if the context is large); *Run next* = «resume
   your backbone stage», naming the likely one (e.g. `/sdd-one:design <slug>`). Print *What I did* +
-  *Review* (the one file it wrote). One exception: `fix` alone adds a **conditional** recommendation —
-  when the fix touched >5 files or crossed a module boundary, *Run next* also offers
-  `/sdd-one:review <slug>` (a recommendation, never a gate; not offered in a bound bug work whose settled
-  feature is `none`).
+  *Review* (the one file it wrote).
 
 ## Canonical sequence (stage → review-files → next)
 
@@ -130,16 +134,16 @@ Rules for filling it:
 | `tasks` | `tasks/` + `tasks.json` | `/sdd-one:plan-tests <slug>` ↳ then `/sdd-one:implement <slug>` |
 | `plan-tests` | `test-plan.md` (or `spec.md` `## Test plan` for XS/S) | `/sdd-one:implement <slug>` |
 | `implement` | the committed diff (code + tests) + `tasks/tracker.md` / `tasks.json` statuses (+ `spec-docs/roadmap.md` `Status: building`) | `/sdd-one:review <slug>` |
-| `review` | `_review/review-<date>.md` (committed; + `spec.md` when a finding was deferred) | `/sdd-one:ship <slug>` (PASS) · `/sdd-one:implement <slug>`, or `/sdd-one:fix <slug>` in a bound bug work (CHANGES, no `/clear`) |
+| `review` | `_review/review-<date>.md` (committed; + `spec.md` when a finding was deferred) | `/sdd-one:ship <slug>` (PASS) · `/sdd-one:implement <slug>` (CHANGES, no `/clear`) |
 | `ship` | `CHANGELOG` + `spec-docs/roadmap.md` (each committed before the PR command) + the PR | **Done** — PR command/URL; merge is your call |
 | `task` | the changed files + the task record (`task.md` in the work folder, or `spec-docs/tasks/<short-name>.md`) | **Done** — PR command; pushing and merging are your call. Ended early → the *Stopped* variant |
+| `fix` | the changed files, the spec patch if any + the bug record (`bug.md` in the work folder, or `spec-docs/bugs/<short-name>.md`) | **Done** — PR command; pushing and merging are your call. In the middle of other work → the next step of that work. Ended early → the *Stopped* variant |
 | `config` | `.claude/sdd-one.local.md` (the settings file itself is gitignored — the `.gitignore` patch is the only thing to commit) | resume your backbone stage — e.g. `/sdd-one:specify <slug>` |
 | `classify-size` | `.size` + `.route` | resume — e.g. `/sdd-one:specify <slug>` |
 | `design-system` | `spec-docs/design-system.md` | resume — e.g. `/sdd-one:ux-flows <slug>` |
 | `glossary` | `CONTEXT.md` | resume — e.g. `/sdd-one:design <slug>` |
 | `decide-adr` | `adr/NNNN-<title>.md` | resume — `/sdd-one:tasks <slug>` or `/sdd-one:plan-tests <slug>` |
 | `roadmap` | `spec-docs/roadmap.md` | resume your backbone stage |
-| `fix` | `_fixes/<date>-<short>.md` + the diff (+ the spec patch if any) | resume — or `/sdd-one:review <slug>` when the fix was wide (>5 files / cross-module) |
 
 The `↳ or` cells above show the `standard`-route rendering; on `quick` the stage auto-skips (and
 the `↳ or` inverts), on `full` the `↳ or` line is dropped — per the *Route-resolved* variant.

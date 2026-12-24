@@ -40,7 +40,7 @@ generated copy) use it as written. Under the Copilot **file install** (`install.
 `sdd-one-<name>` (into `.codex/agents/` / `.cursor/agents/` / `.opencode/agents/` — OpenCode
 dispatches it with its `subagent` tool); dispatch that, or — when the host has no agent
 mechanism in reach — run the agent file's instructions **inline** in the current context. Same
-degrade-don't-block rule, its one exception (the `reviewer` of a `task` run) and the full mapping table: [`tool-adapters.md`](./tool-adapters.md).
+degrade-don't-block rule, its one exception (the `reviewer` of a `task` or `fix` run) and the full mapping table: [`tool-adapters.md`](./tool-adapters.md).
 
 ## Override precedence (highest wins)
 
