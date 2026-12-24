@@ -4,7 +4,7 @@ title: "Write the bug eval scenarios and the operator script"
 layer: "tests"
 deps: ["T5"]
 blocks: ["T12"]
-acs: ["AC-01", "AC-02", "AC-06", "AC-07", "AC-08", "AC-09", "AC-10", "AC-12", "AC-14", "AC-15", "AC-15b", "AC-15c", "AC-17"]
+acs: ["AC-01", "AC-02", "AC-03", "AC-04", "AC-05", "AC-06", "AC-07", "AC-08", "AC-09", "AC-10", "AC-11", "AC-12", "AC-13", "AC-14", "AC-15", "AC-15b", "AC-15c", "AC-17"]
 files_hint: ["evals/scenarios/", "evals/run.sh", "evals/README.md", "evals/interactive/fix.md"]
 owner: "ansimov-work"
 estimate: "M"
@@ -54,7 +54,9 @@ This task writes the first tests `fix` has ever had.
 
 **The harness today:** `evals/run.sh` makes one baseline commit and compares the result with it. A record needs the real SHA in `base`, an old work needs the commits of its old fix, and AC-12 needs a branch. So the harness gets one optional file, `prepare.sh`, which runs in the fixture after the baseline commit; the judge then compares with the commit that exists after it.
 
-**Scenarios:** `bug-bound-happy-path` (AC-01, on the fixture set `active-bug`, whose plan still names a review phase) · `bug-standalone-no-spec` (AC-06, AC-07, AC-17) · `bug-not-reproduced` (AC-02) · `bug-resume-other-work` (AC-09, AC-12) · `bug-resume-changed-file` (AC-10) · `bug-old-work-open-review` (AC-15, AC-15b).
+**Scenarios:** `bug-bound-happy-path` (AC-01, AC-04, on the fixture set `active-bug`, whose plan still names a review phase) · `bug-standalone-no-spec` (AC-06, AC-07, AC-17) · `bug-not-reproduced` (AC-02) · `bug-resume-other-work` (AC-09, AC-12) · `bug-resume-changed-file` (AC-10) · `bug-old-work-open-review` (AC-15, AC-15b) · `bug-cause-not-proven` (AC-03) · `bug-verify-fails` (AC-05) · `bug-exit-to-feature` (AC-11) · `bug-no-sub-agents` (AC-13).
+
+**Test plan:** the expected outcome of every scenario and operator step, and the fixture data each needs, are in [spec.md](../spec.md) `## Test plan`. For AC-13 the harness gets a second optional file, `disallowed-tools`: one tool name per line that the run may not use.
 
 **Fallback:** a slice is not enough, or the repository contradicts it → read the named file in full ([spec.md](../spec.md) · [sad.md](../sad.md) · [cli.md](../contracts/cli.md) · [adr/](../adr/)) and follow it. Do not guess.
 
@@ -85,6 +87,30 @@ No DB changes.
 > **Then** the run stops, no code is changed and nothing is committed, and the developer sees what was tried and which information is missing
 >
 > — `spec.md §5, AC-02, verbatim` · full text: [spec.md](../spec.md)
+
+### AC-03 — domain invariant
+
+> **Given** a reproduced bug with a likely cause that no observation proves
+> **When** the diagnose step ends
+> **Then** the run does not start the failing test or the fix; it stops and shows the causes it ruled out
+>
+> — `spec.md §5, AC-03, verbatim` · full text: [spec.md](../spec.md)
+
+### AC-04 — happy path
+
+> **Given** a proven cause that also exists in a second place of the same module and in a place of another module
+> **When** the run finishes
+> **Then** the second place is fixed with its own test that failed first, and the place in the other module is unchanged and named as a follow-up in the record and the handoff
+>
+> — `spec.md §5, AC-04, verbatim` · full text: [spec.md](../spec.md)
+
+### AC-05 — domain invariant
+
+> **Given** a fix that passed its checks and its review
+> **When** the original reproduction steps still show the failure
+> **Then** nothing is committed, the run returns to diagnose, and the next change gets a new independent review
+>
+> — `spec.md §5, AC-05, verbatim` · full text: [spec.md](../spec.md)
 
 ### AC-06 — happy path
 
@@ -126,6 +152,14 @@ No DB changes.
 >
 > — `spec.md §5, AC-10, verbatim` · full text: [spec.md](../spec.md)
 
+### AC-11 — error
+
+> **Given** a report of behaviour that nothing promises: no criterion, story, goal, documentation or earlier version, and no crash, data loss or wrong result; or a bug whose fix needs a redesign
+> **When** the run detects it
+> **Then** it stops without a commit, the record says that the work moved to a feature and why, and the developer gets the command that starts it as a feature
+>
+> — `spec.md §5, AC-11, verbatim` · full text: [spec.md](../spec.md)
+
 ### AC-12 — cross-context
 
 > **Given** an active feature work on its own branch
@@ -133,6 +167,14 @@ No DB changes.
 > **Then** the fix is reviewed and committed on that branch, the feature work's files and the active-work pointer are unchanged, no changelog entry or pull request command appears, and the next step shown is the one of the feature work
 >
 > — `spec.md §5, AC-12, verbatim` · full text: [spec.md](../spec.md)
+
+### AC-13 — cross-context
+
+> **Given** a host without sub-agents
+> **When** the fix step is finished
+> **Then** the run stops before the review with nothing committed, and tells the developer how to continue in a fresh session, which starts at the review
+>
+> — `spec.md §5, AC-13, verbatim` · full text: [spec.md](../spec.md)
 
 ### AC-14 — error
 
@@ -176,12 +218,14 @@ No DB changes.
 
 ## Checklist
 
-- [ ] Add `prepare.sh` and use the commit after it as the base of every diff and log — `evals/run.sh`. Without the file nothing changes.
+- [ ] Add `prepare.sh` and use the commit after it as the base of every diff and log, and add `disallowed-tools` — `evals/run.sh`. Without these files nothing changes.
 - [ ] Write the two scenarios that go from report to commit and the one that cannot reproduce. Use fake credentials only — `evals/scenarios/bug-*`.
-- [ ] Write the three scenarios that continue a record. Fill in the hashes with the command of the shared rules on the final fixture files.
+- [ ] Put the same mistake in a second place of the module and in another module of `bug-bound-happy-path` (AC-04).
+- [ ] Write the two scenarios that stop early: the cause cannot be proven (AC-03), the fix needs a redesign (AC-11) — `evals/scenarios/bug-*`.
+- [ ] Write the five scenarios that continue a record, `bug-verify-fails` and `bug-no-sub-agents` included. Fill in the hashes with the command of the shared rules on the final fixture files.
 - [ ] Write each rubric from the contract: ticked steps with evidence, commit order, log record, untouched files. Every item can be seen in the diff, the log or the final message.
-- [ ] Write the operator script for the answers a headless run cannot give: patch confirmed and refused (AC-08), reproduction instead of a test (AC-14), «the behaviour is right» (AC-15c) — `evals/interactive/fix.md`.
-- [ ] Add the table rows and the description of `prepare.sh` — `evals/README.md`.
+- [ ] Write the operator script for the answers a headless run cannot give: patch confirmed and refused (AC-08), reproduction instead of a test (AC-14), «the behaviour is right» (AC-15c). Add the report that nothing promises (AC-11) and the check of the agent prompts for the fake password (AC-17) — `evals/interactive/fix.md`.
+- [ ] Add the table rows and the description of `prepare.sh` and `disallowed-tools` — `evals/README.md`.
 
 ## Edge cases
 
@@ -195,7 +239,7 @@ No DB changes.
 ## Definition of Done
 
 - [ ] for each scenario, the fixture was built with `prepare.sh` in a temporary folder and its bug was seen; no model was started
-- [ ] `bash -n evals/run.sh` passes, and a scenario without `prepare.sh` gets the same baseline as before
+- [ ] `bash -n evals/run.sh` passes, and a scenario without `prepare.sh` and `disallowed-tools` gets the same baseline and tools as before
 - [ ] `python3 scripts/validate_plugin.py` passes
 - [ ] the README of the evals says which criteria no scenario covers
 - [ ] every hard rule quoted above still holds

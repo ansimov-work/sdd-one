@@ -61,7 +61,7 @@ See [tracker.md](./tracker.md) for status. Machine contract: [tasks.json](../tas
 - **Nothing is committed unreviewed.** No task may add a way around the review (spec R6, R8).
 - **`review`, `ship` and `implement` stay as they are** (spec §3).
 - **One release.** Between T3 and T9 the old page of `fix` stands next to new contracts. The branch is released only as a whole.
-- **Eval cost.** T2 needs about 5.5M tokens and T12 about 17–20M. Both ask the owner for a limit first.
+- **Eval cost.** T2 needs about 5.5M tokens and T12 about 23–26M. Both ask the owner for a limit first.
 
 ## Decisions made here
 
@@ -70,4 +70,4 @@ See [tracker.md](./tracker.md) for status. Machine contract: [tasks.json](../tas
 
 ## Criteria without a headless scenario
 
-AC-08, AC-14 and AC-15c need a developer's answer and are in the operator script of T10. AC-16 is checked by the validator. AC-03, AC-04, AC-05, AC-11 and AC-13 have no eval yet; `plan-tests` decides how they are tested.
+AC-08, AC-14 and AC-15c need a developer's answer and are in the operator script of T10. AC-16 is checked by the validator. AC-03, AC-04, AC-05, AC-11 and AC-13 got headless scenarios from `plan-tests`; the full map is in [spec.md](../spec.md) `## Test plan`.

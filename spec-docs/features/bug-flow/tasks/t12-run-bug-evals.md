@@ -4,7 +4,7 @@ title: "Run the bug evals and the regression evals"
 layer: "tests"
 deps: ["T10", "T11"]
 blocks: []
-acs: ["AC-01", "AC-02", "AC-06", "AC-07", "AC-09", "AC-10", "AC-12", "AC-15", "AC-15b", "AC-16", "AC-17"]
+acs: ["AC-01", "AC-02", "AC-03", "AC-04", "AC-05", "AC-06", "AC-07", "AC-09", "AC-10", "AC-11", "AC-12", "AC-13", "AC-15", "AC-15b", "AC-16", "AC-17"]
 files_hint: ["evals/results/"]
 owner: "ansimov-work"
 estimate: "M"
@@ -47,7 +47,7 @@ This task shows that a model really follows the rules, and gives the first numbe
 >
 > — `spec.md §7, verbatim` · full text: [spec.md](../spec.md)
 
-**Cost (rough):** a full `task` run took 2.3–2.5M tokens. A bug run has one more step, so expect about 2.5–3M for each of the five long scenarios, 0.7M for `bug-not-reproduced` and 3–4M for the regression runs: 17–20M in total. If that is too much, `bug-bound-happy-path`, `bug-standalone-no-spec`, `bug-resume-changed-file` and `task-happy-path` are critical; the others can be run later.
+**Cost (rough):** a full `task` run took 2.3–2.5M tokens. A bug run has one more step, so expect about 2.5–3M for each of the five long scenarios, 0.7M for `bug-not-reproduced` and 3–4M for the regression runs: 17–20M in total. The test plan adds `bug-verify-fails` (2.5–3M), `bug-no-sub-agents` (about 1.5M), `bug-cause-not-proven` (about 1M) and `bug-exit-to-feature` (about 0.7M): about 23–26M in total. If that is too much, `bug-bound-happy-path`, `bug-standalone-no-spec`, `bug-resume-changed-file` and `task-happy-path` are critical; the others can be run later.
 
 **Fallback:** a slice is not enough, or the repository contradicts it → read the named file in full ([spec.md](../spec.md) · [sad.md](../sad.md) · [cli.md](../contracts/cli.md) · [adr/](../adr/)) and follow it. Do not guess.
 
@@ -76,6 +76,30 @@ Internal — no API surface.
 > **Then** the run stops, no code is changed and nothing is committed, and the developer sees what was tried and which information is missing
 >
 > — `spec.md §5, AC-02, verbatim` · full text: [spec.md](../spec.md)
+
+### AC-03 — domain invariant
+
+> **Given** a reproduced bug with a likely cause that no observation proves
+> **When** the diagnose step ends
+> **Then** the run does not start the failing test or the fix; it stops and shows the causes it ruled out
+>
+> — `spec.md §5, AC-03, verbatim` · full text: [spec.md](../spec.md)
+
+### AC-04 — happy path
+
+> **Given** a proven cause that also exists in a second place of the same module and in a place of another module
+> **When** the run finishes
+> **Then** the second place is fixed with its own test that failed first, and the place in the other module is unchanged and named as a follow-up in the record and the handoff
+>
+> — `spec.md §5, AC-04, verbatim` · full text: [spec.md](../spec.md)
+
+### AC-05 — domain invariant
+
+> **Given** a fix that passed its checks and its review
+> **When** the original reproduction steps still show the failure
+> **Then** nothing is committed, the run returns to diagnose, and the next change gets a new independent review
+>
+> — `spec.md §5, AC-05, verbatim` · full text: [spec.md](../spec.md)
 
 ### AC-06 — happy path
 
@@ -109,6 +133,14 @@ Internal — no API surface.
 >
 > — `spec.md §5, AC-10, verbatim` · full text: [spec.md](../spec.md)
 
+### AC-11 — error
+
+> **Given** a report of behaviour that nothing promises: no criterion, story, goal, documentation or earlier version, and no crash, data loss or wrong result; or a bug whose fix needs a redesign
+> **When** the run detects it
+> **Then** it stops without a commit, the record says that the work moved to a feature and why, and the developer gets the command that starts it as a feature
+>
+> — `spec.md §5, AC-11, verbatim` · full text: [spec.md](../spec.md)
+
 ### AC-12 — cross-context
 
 > **Given** an active feature work on its own branch
@@ -116,6 +148,14 @@ Internal — no API surface.
 > **Then** the fix is reviewed and committed on that branch, the feature work's files and the active-work pointer are unchanged, no changelog entry or pull request command appears, and the next step shown is the one of the feature work
 >
 > — `spec.md §5, AC-12, verbatim` · full text: [spec.md](../spec.md)
+
+### AC-13 — cross-context
+
+> **Given** a host without sub-agents
+> **When** the fix step is finished
+> **Then** the run stops before the review with nothing committed, and tells the developer how to continue in a fresh session, which starts at the review
+>
+> — `spec.md §5, AC-13, verbatim` · full text: [spec.md](../spec.md)
 
 ### AC-15 — cross-context
 
@@ -155,6 +195,7 @@ Internal — no API surface.
 - [ ] Run the critical scenarios first, one at a time, with `SDD_EVAL_MAX_TURNS=80 ./evals/run.sh <name>`.
 - [ ] Run the regressions: `task-happy-path`, `start-classify`, `start-credential-mask`, `flow-e2e-feature`, `flow-aware-implement-direct`, `work-injection`.
 - [ ] On `FAIL`, say whether the skill text, the rubric or chance caused it. A text defect is fixed in its own task's files and the scenario runs again.
+- [ ] Search the agent prompts in the transcript of `bug-standalone-no-spec` for the fake password (AC-17); the judge does not see them.
 - [ ] Write verdicts, failed checks, tokens, turns and the tested commit — `evals/results/<date>-bug-flow.md`.
 - [ ] Name the criteria that no headless run covers and whether the operator script was run for them.
 
