@@ -1,12 +1,13 @@
 ---
 status: Living
-updated_at: "2026-12-23"
+updated_at: "2026-12-24"
 ---
 
 # Domain Context — sdd-one
 
 ## Glossary
 
+- bug record — the one on-disk record of one bug from its reproduction to its commit: the failure as observed, the proven cause, the triage result, and steps ticked with their evidence; it is `bug.md` in the work folder when the work was started through `start`, and `spec-docs/bugs/<short-name>.md` for a standalone run. NOT task record (one small change that is not a bug), NOT work log (the history of a work) and NOT an old fix record in a feature's `_fixes/` folder (written at the end of a fix by earlier versions, now only read).
 - developer — a person using sdd-one on any supported host to get a piece of work done, from a single task to a new project. NOT plugin maintainer (who changes sdd-one itself).
 - document root — the one folder in a developer's project that holds every pipeline document: `spec-docs/` from version 4.2.0 on; earlier releases used `agent-docs/` (4.0–4.1, roadmap step 0) and `docs/` before that (the previous document roots, never read or touched by a stage). NOT the project's own documentation folder, which the pipeline only reads and never writes to.
 - flow — the named sequence of steps that delivers one work type (e.g. the feature flow is specify → … → ship); a step may reuse an existing skill or be flow-specific. NOT stage (one step inside a flow, such as design) and NOT route (which optional stages a feature flow skips).
