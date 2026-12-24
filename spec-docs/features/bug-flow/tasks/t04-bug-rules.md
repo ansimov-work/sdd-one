@@ -9,8 +9,8 @@ files_hint: ["skills/fix/references/bug-rules.md"]
 owner: "ansimov-work"
 estimate: "M"
 context_budget: "M"
-status: "todo"
-step: ""
+status: "done"
+step: "COMMIT"
 ---
 
 # T4 — Write bug-rules.md with everything that differs from the shared run rules
@@ -145,13 +145,13 @@ What the argument means (first matching row) and what continuing means:
 
 ## Checklist
 
-- [ ] Named check: the file does not exist, so the heading check does not cover it yet. After this task the validator reports it as checked.
-- [ ] Write «Which bug record»: the seven rows, the four states, and the notes under the table in `contracts/cli.md` §1.2 — `skills/fix/references/bug-rules.md`.
-- [ ] Write the hash lines and the table of `contracts/cli.md` §3.2 as the skill's part of the shared re-run rule. Keep the review rounds in every row.
-- [ ] Write the rules for diagnose (temporary changes, causes ruled out) and for bugs no test can pin.
-- [ ] Write the additions to the reviewer prompt: the linked feature's criteria if there is one, and the three questions.
-- [ ] Write the exit list, the `not-a-bug` ending and shipping in the middle of other work.
-- [ ] Read the file against the shared rules and remove everything already written there.
+- [x] Named check: the file does not exist, so the heading check does not cover it yet. After this task the validator reports it as checked.
+- [x] Write «Which bug record»: the seven rows, the four states, and the notes under the table in `contracts/cli.md` §1.2 — `skills/fix/references/bug-rules.md`.
+- [x] Write the hash lines and the table of `contracts/cli.md` §3.2 as the skill's part of the shared re-run rule. Keep the review rounds in every row.
+- [x] Write the rules for diagnose (temporary changes, causes ruled out) and for bugs no test can pin.
+- [x] Write the additions to the reviewer prompt: the linked feature's criteria if there is one, and the three questions.
+- [x] Write the exit list, the `not-a-bug` ending and shipping in the middle of other work.
+- [x] Read the file against the shared rules and remove everything already written there.
 
 ## Edge cases
 
@@ -165,7 +165,24 @@ What the argument means (first matching row) and what continuing means:
 
 ## Definition of Done
 
-- [ ] `python3 scripts/validate_plugin.py` passes and no heading repeats one of the shared file
-- [ ] walk-through: for each criterion below, the section that produces the outcome is named
-- [ ] `grep -n 'content hash\|masking' skills/fix/references/bug-rules.md` shows links to the shared rules, not copies
-- [ ] every hard rule quoted above still holds
+- [x] `python3 scripts/validate_plugin.py` passes and no heading repeats one of the shared file
+- [x] walk-through: for each criterion below, the section that produces the outcome is named
+- [x] `grep -n 'content hash\|masking' skills/fix/references/bug-rules.md` shows links to the shared rules, not copies
+- [x] every hard rule quoted above still holds
+
+## Evidence
+
+- **Named check:** before, `bug-rules.md` did not exist and the heading check skipped it. Now the validator passes (510 checks), and a planted `## Masking` in the file makes it fail with the file and the heading.
+- **Links:** every link and anchor of the file resolves. The `grep` for copied rules finds nothing.
+- **Walk-through:**
+
+| Criterion | Produced by |
+|---|---|
+| AC-09 | «Which bug record» rows 1, 2 and 4, state `open` → shared Re-run, row «none»; «Hash lines»: nothing after diagnose changes `reproduction` or `diagnosis` |
+| AC-10 | shared Re-run, row «anything else», with fix as the build step («What fix supplies») |
+| AC-12 | «In the middle of other work» |
+| AC-13 | shared Hosts without sub-agents, with the command and steps of «What fix supplies» |
+| AC-14 | «Bugs no test can pin», second row |
+
+- **Settled here:** several changed hash lines → the earliest step wins. A wrong cause is handled as a changed `diagnosis` line, so red is repeated even when an earlier fix had passed. A review finding that disproves the cause goes the same way.
+- **Also changed:** the comment on Named check in `skills/fix/templates/bug.md`. `After` is the expected value, because an observed value written after red would change the `check` hash and untick red.

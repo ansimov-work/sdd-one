@@ -40,7 +40,8 @@ Doing <X>, expected <Y>, got <Z>.
 
 ## Named check
 
-<!-- Only when it replaces the test, otherwise delete the section. -->
+<!-- Only when it replaces the test, otherwise delete the section. Fill it before red is ticked: After is
+     the expected value, the observed one goes into the evidence of fix. -->
 
 - Check: <run / call / read this>
 - Before: <value>
