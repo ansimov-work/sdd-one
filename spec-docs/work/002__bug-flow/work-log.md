@@ -153,3 +153,47 @@
 /clear, then /sdd-one:api bug-flow
 ↳ or /sdd-one:data-model bug-flow to run the full path
 ```
+
+### 008 · screens · skipped
+
+- seq: 008
+- at: 2026-12-24T11:02:56Z
+- stage: screens
+- kind: skipped
+- commits: []
+- skip_reason: route-auto-skip — no UI surface declared
+
+**Summary.** Skipped by the quick route.
+
+**Files.**
+- none
+
+**Next step.**
+```
+/clear, then /sdd-one:tasks bug-flow
+↳ or /sdd-one:screens bug-flow to run the full path
+```
+
+### 009 · api · finished
+
+- seq: 009
+- at: 2026-12-24T11:02:56Z
+- stage: api
+- kind: finished
+- commits:
+  - `a8afe59` api: bug-flow cli.md
+  - `197ba5c` api: bug-flow api-sync-report.md
+
+**Summary.** Contract of the changed `/sdd-one:fix` command written: arguments, questions, going back, outcomes, handoff, work log, commits and the form of the bug record. The fields come from ADR-0002 and SAD §5, because data-model was skipped. The drift check passed, and all 19 acceptance criteria are covered.
+
+**Files.**
+- `spec-docs/features/bug-flow/contracts/cli.md`
+- `spec-docs/features/bug-flow/contracts/api-sync-report.md`
+
+**Decisions / open items.** The owner accepted five gap fillers: `triage` is `unknown` until diagnose, a `moved-to-feature` record prints the exit handoff again, the run asks when several features could own the bug, every `no-spec` run recommends `survey`, and the messages of the spec patch and record commits. Five open questions are in the report: OQ-1 for `design`, OQ-2 to OQ-4 for `sequences`, OQ-5 for `tasks`.
+
+**Next step.**
+```
+/clear, then /sdd-one:tasks bug-flow
+↳ or /sdd-one:screens bug-flow to run the full path
+```
