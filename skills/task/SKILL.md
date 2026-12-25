@@ -109,7 +109,8 @@ Clean checks, passed review and recorded verification = this skill's **structura
 2. **Commits**, in this order, with the commands and guards of
    [`write-and-commit.md`](../_shared/write-and-commit.md); skip one that has nothing to commit:
    1. **code**: exactly the listed files ([rules §Files](../_shared/run-rules.md#files)), in one commit.
-      Message in the repo's style, with `SDD-Task: <short-name>` and one `SDD-AC: AC-NN` per criterion;
+      Message in the repo's style, with `SDD-Task: <short-name>` and one `SDD-AC: AC-NN` per criterion.
+      All trailers, one the host adds included, are the last paragraph, with no blank line between them;
    2. **changelog**: only if the project already keeps one. It has other uncommitted changes → print the
       entry instead;
    3. **record**: tick ship with the SHAs, set `state: done`, commit as `task: <short-name> record`.

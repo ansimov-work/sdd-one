@@ -151,7 +151,8 @@ active on this branch differs in three points:
    1. **code with its tests**: exactly the listed files except `spec` ones
       ([rules §Files](../_shared/run-rules.md#files)), in one commit. Message in the repo's style, with
       `SDD-Fix: <short-name>` and one `SDD-AC: <id>` per
-      [traced criterion](./references/triage.md#what-each-result-changes);
+      [traced criterion](./references/triage.md#what-each-result-changes).
+      All trailers, one the host adds included, are the last paragraph, with no blank line between them;
    2. **spec patch**, if one was confirmed: `fix: <feature-slug> spec.md <AC id>`;
    3. **changelog**: only if the project already keeps one. It has other uncommitted changes → print the
       entry instead;
