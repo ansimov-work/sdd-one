@@ -184,7 +184,7 @@ Approve this plan? Options:
 |---|---|---|
 | interactive | a developer can answer | the dialogue, then [Save](#save) on approval |
 | planning-only | the host reports a planning or read-only mode, or the first write is refused | the dialogue runs; on approval print the plan and first command, then `Work plan not saved: <the host is in planning-only mode \| writing to <path> was refused>.` and stop. A refused write leaves no partial work folder behind |
-| non-interactive | the host reports that no one can answer | no questions; print the proposal and plan, or the menu when there is no description or it is too vague, then `Nothing saved — approving a plan needs an interactive run.` |
+| non-interactive | the host reports that no one can answer | no questions; print the proposal (a direct pick has none) and plan, or the menu when there is no description or it is too vague, then `Nothing saved — approving a plan needs an interactive run.` |
 
 When nothing is saved, a bug's first command is `/sdd-one:fix <linked_feature>` (or `/sdd-one:fix`)
 followed by the description, and a task's is `/sdd-one:task <description>`. In a non-interactive run every echo of the description is masked as

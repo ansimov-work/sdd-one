@@ -634,7 +634,19 @@ def main() -> int:
               f"work type '{row[1]}' has a skill of its name exactly when its flow is available",
               f"work type '{row[1]}' is «{row[3]}» but skills/{row[1]}/SKILL.md "
               f"{'exists' if has_skill else 'is missing'}")
+    start_by_name = (ROOT / "README.md").read_text(encoding="utf-8").partition("### Start by name\n")[2].partition("\n### ")[0]
+    direct_pick = re.search(r"^- \*\*Direct pick\*\*.*?(?=^- )",
+                            (ROOT / "skills/start/SKILL.md").read_text(encoding="utf-8"), re.M | re.S)
+    for row in (r for r in source if len(r) == 4 and r[3] == "available"):
+        check(f"| `/sdd-one:{row[1]} " in start_by_name, f"README «Start by name» lists '{row[1]}'",
+              f"README «Start by name» has no row for /sdd-one:{row[1]}")
+        check(row[1] in flow_names or f"- **Stages:** `{row[1]}`\n" in flows_text,
+              f"'{row[1]}' is in the «Flow names» table or is its flow's only stage",
+              f"'{row[1]}' is neither in the «Flow names» table of flows.md nor the only stage of its flow")
     for name, target in flow_names.items():
+        if target == "start":
+            check(bool(direct_pick) and f"`{name}`" in direct_pick.group(0), f"start takes '{name}' as a direct pick",
+                  f"skills/start/SKILL.md «Direct pick» does not name '{name}'")
         spec, target_spec = (ROOT / "skills" / n / "SKILL.md" for n in (name, target))
         if not check(spec.is_file() and target_spec.is_file(), f"flow name '{name}' and its skill '{target}' exist",
                      f"flow name '{name}' → '{target}': skills/{name}/SKILL.md or skills/{target}/SKILL.md is missing"):

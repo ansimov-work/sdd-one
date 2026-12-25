@@ -17,6 +17,26 @@ A skill lives in `skills/<name>/` and is the **source of truth** for its stage.
    the skill that produces it.
 5. **One level of `references/`.** No nested reference folders.
 
+## Every flow starts by its name
+
+**Rule, for the whole project and every release:** a work type whose flow is available can be started by
+typing its name, `/sdd-one:<work type>`, on every host. The short names live in the «Flow names» table of
+[`skills/_shared/flows.md`](./skills/_shared/flows.md). When you add a flow, or make one available:
+
+1. If the flow's only stage already has the name of the type (like `task`), nothing more is needed.
+2. Otherwise add `skills/<work type>/SKILL.md`, a flow name that only follows another skill. It follows the
+   stage itself when that stage takes free text and does the whole job in one session (`bug` → `fix`), and
+   `start` with the type already picked in every other case (`feature` → `start`). Copy the shape of
+   [`skills/bug/SKILL.md`](./skills/bug/SKILL.md) or [`skills/feature/SKILL.md`](./skills/feature/SKILL.md),
+   and the `model`, `effort` and `agents` of the skill it follows.
+3. For a name that opens `start`, add it to the **Direct pick** input of
+   [`skills/start/SKILL.md`](./skills/start/SKILL.md).
+4. Add its row to the «Flow names» table and to «Start by name» in the README.
+
+A type without a flow of its own gets no name. Renaming the plugin or a stage never drops a flow name. The
+validator checks all of this in every pull request, and the release workflow runs it again before it
+publishes. Flow names are not counted as skills in "N atomic skills".
+
 ## Subagents
 
 Engine subagents live in `agents/*.md` with `name` / `description` / `model` / `effort`
@@ -98,6 +118,7 @@ a fixed number.)
       detect what the repo uses, or name it «whatever your repo already uses».
 - [ ] **Every skill ends with the handoff block** ([`skills/_shared/handoff.md`](./skills/_shared/handoff.md))
       as its final step.
+- [ ] **Every available flow starts by its name** — see [the rule](#every-flow-starts-by-its-name).
 - [ ] **Invocation form is `/sdd-one:<name>`** — the namespaced form, never the hyphenated `/sdd-one-<name>`.
 - [ ] **Relative links resolve.** A `[text](./path.md)` target is a real file. The one exception is a
       template-runtime path (`../spec.md`, `../sad.md`, `../contracts/…`, …) that resolves only inside
