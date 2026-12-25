@@ -331,33 +331,5 @@ if not "%~2"=="" type "%~2" >>"%LIST%"
 exit /b 0
 
 :cleanup_tmp
-echo.
-echo installed sdd-one ^(copilot^):
-echo   skills  -^> %ROOT%\skills\sdd-one-*  ^(%N_SKILLS% skills, one folder each^)
-echo   agents  -^> %ROOT%\agents  ^(%N_AGENTS% agents, sdd-one-* prefixed^)
-echo   invoke  -^> type /sdd-one-... in Copilot chat, e.g. /sdd-one-specify ^<slug^>  ^(fresh context: a new chat^)
-echo   restart -^> restart the IDE ^(or open a new Copilot chat^) so it re-reads the skills
-echo   files   -^> %LIST%  ^(keep it: update and uninstall need it^)
-echo   remove  -^> install.cmd --uninstall ^(re-running install is also safe: it replaces its own files only^)
-exit /b 0
-
-:uninstalled
-echo uninstalled sdd-one from %ROOT% ^(copilot^)
-exit /b 0
-
-:fail
-rem a partial install must not stay behind
-call :remove_install
-call :cleanup_tmp
-exit /b 1
-
-:remove_install
-rem the older nested layout (skills\sdd-one) and every folder this script owns (all named sdd-one-*)
-if exist "%ROOT%\skills\sdd-one" rmdir /s /q "%ROOT%\skills\sdd-one"
-for /d %%D in ("%ROOT%\skills\sdd-one-*") do rmdir /s /q "%%D"
-if exist "%ROOT%\agents\sdd-one-*.agent.md" del /q "%ROOT%\agents\sdd-one-*.agent.md"
-exit /b 0
-
-:cleanup_tmp
 if defined TMPD if exist "%TMPD%" rmdir /s /q "%TMPD%"
 exit /b 0

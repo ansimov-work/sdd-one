@@ -12,6 +12,9 @@ set "WORK=%TEMP%\sdd-one-cmd-check-%RANDOM%%RANDOM%"
 mkdir "%WORK%\bundle" || exit /b 1
 mkdir "%WORK%\proj" || exit /b 1
 set "P=%WORK%\proj\.github"
+rem install.cmd works in %TEMP%: an own one shows whether it cleans up after itself
+set "TEMP=%WORK%\temp"
+mkdir "%TEMP%" || exit /b 1
 
 "%SystemRoot%\System32\tar.exe" -xf "%ZIP%" -C "%WORK%\bundle" || goto fail
 set /a WANT_SKILLS=0
@@ -31,7 +34,11 @@ call "%INSTALL%" --src "%WORK%\bundle" --prefix "%WORK%\proj" || goto fail
 call :assert_installed "%P%" || goto fail
 
 echo == 3. uninstall leaves nothing behind
-call "%INSTALL%" --uninstall --prefix "%WORK%\proj" || goto fail
+call "%INSTALL%" --uninstall --prefix "%WORK%\proj" >"%WORK%\out.txt" || goto fail
+type "%WORK%\out.txt"
+findstr /b /c:"installed" "%WORK%\out.txt" >nul
+if not errorlevel 1 echo FAIL: uninstall reports an install 1>&2
+if not errorlevel 1 goto fail
 call :assert_clean "%P%" || goto fail
 
 echo == 4. download path (curl.exe + tar.exe), bundle served from a file:// URL
@@ -143,6 +150,11 @@ del /q "%L%"
 call "%INSTALL%" --uninstall --prefix "%WORK%\proj" || goto fail
 call :assert_clean "%P%" || goto fail
 call "%INSTALL%" --uninstall --prefix "%WORK%\proj" || goto fail
+
+echo == 13. no temporary folder is left, after success or failure
+dir /b "%TEMP%" | findstr "sdd-one" >nul
+if not errorlevel 1 echo FAIL: install.cmd left temporary folders behind 1>&2
+if not errorlevel 1 goto fail
 
 rmdir /s /q "%WORK%"
 echo OK: install.cmd installs, updates, downloads and uninstalls under cmd.exe, and touches only its own files
