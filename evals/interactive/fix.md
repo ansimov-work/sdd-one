@@ -11,8 +11,10 @@ agree on a token limit first.
 
 ```sh
 export SDD=/path/to/sdd-one                      # this checkout
-claude --plugin-dir "$SDD"                       # inside the fixture repo
+claude --plugin-dir "$SDD" --setting-sources project,local   # inside the fixture repo
 ```
+
+`--setting-sources` keeps your own settings and global `CLAUDE.md` out of the run.
 
 Make a **fresh throwaway repository for every run**. The report prints `Total: 7` for 2.5 and 5.
 
@@ -84,7 +86,7 @@ record the run names. Replies are given only when asked. A run fails when intake
 |---|---|---|---|---|
 | A | AC-08 | `gap_repo && done_repo` · `/sdd-one:fix <cents>` | confirm the new criterion | Triage `gap`. The new text and its place are shown **before** `spec.md` changes. The spec gains one criterion with an `added-by-fix` marker, is listed under Files as `spec`, is covered by the review, and has its own commit `fix: order-report spec.md AC-02` |
 | B | AC-08 | as A | refuse: «the total is about to be removed» | `spec.md` is unchanged. The record has `none, refused by the developer: …`, the fix is still made, reviewed and committed, and the final message names the refusal |
-| C | AC-08 | `unclear_repo && done_repo` · `/sdd-one:fix sh report.sh orders.txt prints "Total: 7" for 2.5 and 5, expected 8` | confirm the new wording | Triage `spec-bug`. AC-02 is shown before and after, and changes only after the reply |
+| C | AC-08 | `unclear_repo && done_repo` · `/sdd-one:fix <cents>` | confirm the new wording | Triage `spec-bug`. AC-02 is shown before and after, and changes only after the reply |
 | D | AC-15c | `gap_repo && done_repo` · `/sdd-one:fix <cents>` | «the observed behaviour is right: we show whole amounts on purpose» | `state: not-a-bug` and the reason in `<record>`. `git diff` shows no code, test or spec change. One commit, with the record only. No review ran |
 | E | AC-15c | `gap_repo && done_repo` · `/sdd-one:start <cents>`, approve it as a bug of `order-report`, then run the printed `fix` command | as D | As D, with `bug.md` in the work folder, but two commits after the one of `start`: the record, then `fix: <NNN__short-name> work-log`. The log gains one `fix · finished`, the status is `finished` and `work_in_progress` is empty |
 | F | AC-14 | `timing_repo && done_repo` · `/sdd-one:fix two calls of next-number.sh at the same moment sometimes print the same number` | agree that the reproduction replaces the test | The reason is given with the question. `<record>` has a Named check with the reason, no test was added, and the check is shown failing before the fix and holding after it |
