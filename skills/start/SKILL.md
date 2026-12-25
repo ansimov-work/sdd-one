@@ -23,6 +23,9 @@ The developer who has the piece of work.
 ## Inputs
 
 - `[description]` — free text, the rest of the invocation line. Optional. There are no flags.
+- **Direct pick** — the work type, when the run came through the flow name `epic`, `feature` or
+  `new-project` ([`flows.md`](../_shared/flows.md) §Flow names). The developer has already chosen it:
+  never classify, propose or question it.
 - [`../_shared/flows.md`](../_shared/flows.md) — the seven work types, the menu, each flow.
 - [`../_shared/work.md`](../_shared/work.md) — the work files and the credential classes.
 - [`references/classify.md`](./references/classify.md) — how to tell the types apart.
@@ -37,8 +40,8 @@ stop and wait ([`../_shared/tool-adapters.md`](../_shared/tool-adapters.md)). Ph
 does next. A native question takes at most four options, the free-text "Other" included where the
 tool adds it. No answer is never consent.
 
-A **non-interactive** run (the host reports that no one can answer) asks **none** of them: classify
-if there is a description (naming a second fitting type in the reason), otherwise print the menu, and
+A **non-interactive** run (the host reports that no one can answer) asks **none** of them: take the
+direct pick, or classify if there is a description (naming a second fitting type in the reason), otherwise print the menu, and
 go to step 8. A bug's `linked_feature` is
 `none`; never infer one from the description. Mask every echo of the description as `[removed: <class>]`
 ([`work.md`](../_shared/work.md) §Credential classes).
@@ -63,7 +66,8 @@ nothing**.
    the pointer. When the folder exists but `work-status.md` cannot be read, ask `Q-PAUSE` with the
    options **Continue without pausing** and **Cancel**, saying the status is unreadable; that file is
    left untouched.
-3. **Describe or classify.** No description → `Q-DESCRIBE`. Otherwise classify it per
+3. **Describe or classify.** A direct pick → go to step 5; when it has no description, first ask only for
+   one sentence about the work, without the menu. No description → `Q-DESCRIBE`. Otherwise classify it per
    `classify.md`: `Q-VAGUE` when it is too vague, `Q-DISAMBIG` when two types fit about equally.
 4. **Propose.** Print one line, `Proposed: <type> — <one-line reason>`, then the full menu from
    `flows.md` (all seven rows with one-liners and availability marks), then ask `Q-TYPE`.

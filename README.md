@@ -37,7 +37,8 @@ gracefully when it's unavailable (see [Levers](#levers)).
 
 ## The flows
 
-Which stages you run depends on the kind of work. `start` proposes the work type and you confirm it.
+Which stages you run depends on the kind of work. `start` proposes the work type and you confirm it. If you
+already know the type, [start by its name](#start-by-name): `/sdd-one:bug`, `/sdd-one:feature`.
 
 <p align="center">
   <img src="./assets/flows.svg" width="100%" alt="sdd-one flows by work type: feature and refactor run specify, clarify, ux-flows, design, sequences, data-model, api, screens, tasks, plan-tests, implement, review, ship; bug runs fix, one session with the steps reproduce, diagnose, red, fix, review, verify, ship; new-project runs survey then scaffold; epic runs roadmap; task runs task, one session with the steps record, red, build, review, verify, ship; spike runs interview for now.">
@@ -105,8 +106,8 @@ opencode plugin add github:ansimov-work/sdd-one
 Then type `/sdd-one-specify <slug>`, and `/new` between stages. Update: `opencode plugin update`;
 undo: `opencode plugin remove github:ansimov-work/sdd-one`. OpenCode has no `plugin.json`: a plugin
 is a package, so this repo's root `package.json` is the manifest and
-[`.opencode-plugin/index.js`](./.opencode-plugin/index.js) registers the 25 skills
-(`sdd-one-<skill>`), one `/sdd-one-<skill>` command per skill (OpenCode skills are not slash
+[`.opencode-plugin/index.js`](./.opencode-plugin/index.js) registers the 25 skills and the
+4 [flow names](#start-by-name) (`sdd-one-<skill>`), one `/sdd-one-<skill>` command per skill (OpenCode skills are not slash
 commands), and the 10 subagents. The subagents have no pinned model (they use the session's) and
 get permissions from their tool lists. No npm dependencies.
 
@@ -140,7 +141,7 @@ Start `copilot`, then type `/sdd-one:specify <slug>`, and `/new` between stages.
 `copilot plugin update sdd-one`; undo: `copilot plugin uninstall sdd-one`. There is no installer
 script and no Copilot-specific manifest: Copilot reads `.claude-plugin/plugin.json` and
 `marketplace.json` directly (see [`.copilot-plugin/`](./.copilot-plugin/README.md)). The 10 subagents
-appear as `sdd-one:<name>` in `/agent` (the 25 skills in `/skills`); their `model:` is advisory (an unavailable one falls back to
+appear as `sdd-one:<name>` in `/agent` (the 25 skills and 4 [flow names](#start-by-name) in `/skills`); their `model:` is advisory (an unavailable one falls back to
 the session's model). Copilot also reads `.agents/skills/`, where the Codex install goes, so use one
 route per repo. Verified on the CLI: install from GitHub, `/skills`, `/agent`. GitHub documents the
 same plugin format for the GitHub Copilot app and VS Code, but those are not verified here.
@@ -277,6 +278,23 @@ it saves the plan and prints the first command to run. It never runs a stage for
 | 6 | refactor | restructuring code while its behaviour stays the same | not yet available — offers the feature flow |
 | 7 | spike | a time-boxed investigation that answers a question before anything is built | not yet available — offers interview |
 
+### Start by name
+
+If you already know the type, type its name instead of `start`:
+
+| Command | What happens |
+|---|---|
+| `/sdd-one:epic [description]` | `start` with the type already chosen: you approve a short plan, then run the first command it prints |
+| `/sdd-one:feature [description]` | the same, for a feature |
+| `/sdd-one:new-project [description]` | the same, for a new project |
+| `/sdd-one:bug [report or short-name]` | runs [`fix`](#bugs-fix) at once, without a plan |
+| `/sdd-one:task [description or short-name]` | runs [`task`](#small-changes-task) at once, without a plan |
+
+On other hosts the names change like every other command, for example `$sdd-one-bug` in Codex CLI. `refactor`
+and `spike` get a name when they have their own flow; until then use `start`.
+
+### Where the work is saved
+
 Each work has its own folder. Stages that belong to it read it and record what they did:
 
 ```text
@@ -354,8 +372,8 @@ to a reviewed commit, with or without a feature spec. There are two ways to run 
 
 - **Through `start`:** choose the type bug, then run `/sdd-one:fix <short-name>`. The record is
   `bug.md` in the work folder.
-- **On its own:** `/sdd-one:fix <report>`, where the report is a sentence, an error message or a failing
-  request. The record is `spec-docs/bugs/<short-name>.md`, and other work is left as it is.
+- **On its own:** `/sdd-one:fix <report>` or `/sdd-one:bug <report>`, which do the same. The report is a
+  sentence, an error message or a failing request. The record is `spec-docs/bugs/<short-name>.md`, and other work is left as it is.
 
 The run asks at most two questions about the report, prints the record and goes on without asking you to
 approve it. You can stop it at any time.
