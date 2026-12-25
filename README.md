@@ -40,7 +40,7 @@ gracefully when it's unavailable (see [Levers](#levers)).
 Which stages you run depends on the kind of work. `start` proposes the work type and you confirm it.
 
 <p align="center">
-  <img src="./assets/flows.svg" width="100%" alt="sdd-one flows by work type: feature and refactor run specify, clarify, ux-flows, design, sequences, data-model, api, screens, tasks, plan-tests, implement, review, ship; bug runs fix then an optional review; new-project runs survey then scaffold; epic runs roadmap; task runs task, one session with the steps record, red, build, review, verify, ship; spike runs interview for now.">
+  <img src="./assets/flows.svg" width="100%" alt="sdd-one flows by work type: feature and refactor run specify, clarify, ux-flows, design, sequences, data-model, api, screens, tasks, plan-tests, implement, review, ship; bug runs fix, one session with the steps reproduce, diagnose, red, fix, review, verify, ship; new-project runs survey then scaffold; epic runs roadmap; task runs task, one session with the steps record, red, build, review, verify, ship; spike runs interview for now.">
 </p>
 
 ### All skills at a glance
@@ -280,10 +280,11 @@ spec-docs/work/
     work-log.md             # one record per finished or skipped stage, append-only
     work-status.md          # where the work stands now
     task.md                 # only for type task: the task record
+    bug.md                  # only for type bug: the bug record
 ```
 
-A task run on its own, without `start`, keeps its record in `spec-docs/tasks/` instead
-(see [Small changes](#small-changes-task)).
+A task or a fix run on its own, without `start`, keeps its record in `spec-docs/tasks/` or
+`spec-docs/bugs/` instead (see [Small changes](#small-changes-task) and [Bugs](#bugs-fix)).
 
 A skill run that doesn't match the active work behaves as it always has and records nothing. The
 flows and their stages are listed in [`skills/_shared/flows.md`](./skills/_shared/flows.md).
@@ -295,7 +296,7 @@ The next stage that records marks it active again.
 ## Small changes: `task`
 
 Use `task` for a small, well-understood change that adds no new behaviour to specify. A reported bug
-belongs to `fix`. There are two ways to run it:
+belongs to [`fix`](#bugs-fix). There are two ways to run it:
 
 - **Through `start`:** choose the type task, then run `/sdd-one:task <short-name>`. The record is
   `task.md` in the work folder.
@@ -339,9 +340,69 @@ ship     code commit, record commit, PR command
 When the change turns out to need new user-facing behaviour, a schema change or a public contract
 change, the run stops without committing: run `/sdd-one:start <description>` and choose feature.
 
+## Bugs: `fix`
+
+Use `fix` when something that already exists behaves wrongly. One command takes the bug from the report
+to a reviewed commit, with or without a feature spec. There are two ways to run it:
+
+- **Through `start`:** choose the type bug, then run `/sdd-one:fix <short-name>`. The record is
+  `bug.md` in the work folder.
+- **On its own:** `/sdd-one:fix <report>`, where the report is a sentence, an error message or a failing
+  request. The record is `spec-docs/bugs/<short-name>.md`, and other work is left as it is.
+
+The run asks at most two questions about the report, prints the record and goes on without asking you to
+approve it. You can stop it at any time.
+
+| Host | Form |
+|---|---|
+| Claude Code | `/sdd-one:fix [report or short-name]` |
+| Codex CLI | `$sdd-one-fix [report or short-name]` |
+| Cursor | type `/`, pick `sdd-one-fix`, then the report or short name, if any |
+| OpenCode | `/sdd-one-fix [report or short-name]` |
+| GitHub Copilot (CLI · app) | `/sdd-one:fix [report or short-name]` (file install without the CLI: `/sdd-one-fix [report or short-name]`) |
+
+One session goes **reproduce → diagnose → red → fix → review → verify → ship**:
+
+- **reproduce:** the failure is seen for real, not only read about;
+- **diagnose:** the cause is proven, and the same mistake is looked for elsewhere: in the same module it
+  is fixed too, in other places it is named as a follow-up. The bug is traced to the acceptance
+  criterion it breaks. When the criterion is unclear or missing, you are shown the new wording and
+  decide whether the spec changes;
+- **red:** a failing test for each fixed place, or a named check when no test can show the bug;
+- **fix:** the smallest change that removes the cause, with all checks clean;
+- **review:** an independent review that is never skipped;
+- **verify:** the original steps are repeated on the fixed code;
+- **ship:** only now the commits. It proposes the PR command and never pushes or merges.
+
+**Continue a stopped run** with `/sdd-one:fix <short-name>`. Without an argument, `fix` continues the
+active bug work or, when there is none, the only open record in `spec-docs/bugs/`; if there are
+several, it asks which. On a host without sub-agents it stops before review and prints the command for
+a fresh session.
+
+What a run records, shortened:
+
+```text
+/sdd-one:fix discounts are applied twice when the user clicks pay twice fast
+
+reproduce  two quick requests: 2 discounts, expected 1
+diagnose   no check for an existing discount; breaks AC-04 of checkout-discounts
+red        got 2, want 1
+fix        checks clean
+review     PASS, round 1
+verify     the same two requests: 1 discount
+ship       code commit, record commit, PR command
+```
+
+When nothing promises the behaviour you want, or the fix needs a redesign, the run stops without
+committing: run `/sdd-one:start <description>` and choose feature.
+
+**From an earlier version.** A bug work that was started before and is not finished: run `/sdd-one:fix`
+again, and it finishes the work, review included. Old fix records in `_fixes/` stay where they are and are
+still searched for bugs that come back.
+
 ## First run
 
-This is the feature flow. For a small change use [`task`](#small-changes-task), for a bug use `fix`;
+This is the feature flow. For a small change use [`task`](#small-changes-task), for a bug use [`fix`](#bugs-fix);
 if you're not sure, [`start`](#start-here) picks the flow.
 
 The flow is a straight line: **each stage writes a file the next one reads**, and refuses to run
@@ -438,9 +499,9 @@ whole-change check a human reviewer would do; `ship` runs the feature for real.
   `design` and the spec read it.
 - **decide-adr** — write a standalone ADR after the fact, when `tasks` (or a review) flags a
   decision that needs recording but wasn't captured during `design`.
-- **fix** — the bugfix entry point: reproduce, trace the symptom to the spec's acceptance
-  criteria, pin it with a failing test, apply the minimal fix through the same gate `implement`
-  runs, then patch the spec. Works on a repo with no specs at all.
+- **fix** — one reported bug in one session: reproduce it, prove the cause, pin it with a failing test,
+  the smallest fix, an independent review, the original steps repeated, then the commit. Patches the spec
+  when you confirm it, continues a stopped run from disk, and works on a repo with no specs at all.
 - **task** — one small, well-understood change in one session: a one-page task record, a failing test
   first, the build, an independent review, a real check, then the commit. Continues a stopped run from
   disk, and points you to `start` when the change turns out to need a spec.
@@ -536,9 +597,9 @@ Grouped the way `/sdd-one:config` asks about them — one answer per group, seve
 | **Execution & commits** | `team_mode`, `workflow_mode`, `max_parallel_agents`, `isolation`, `auto_commit`, `branch_strategy` | `false` / `auto` / `3` / `worktree` / `per_task` / `feature` | sequential vs. agent team vs. dynamic workflow, how wide it fans out, and how finely the work commits (every document stage also commits its own documents, one commit per document; `auto_commit: off` turns that off too). `team_mode` / `workflow_mode` need Claude Code — on Codex CLI, Cursor and OpenCode they clamp to sequential |
 | **Commands** *(never asked)* | `cmd_test_unit`, `cmd_test_integration`, `cmd_lint`, `cmd_vet` | `""` | empty means autodetect, which beats a pinned command that goes stale. Fill one only for a repo the cascade can't read |
 
-**What `task` uses.** `task` reads this file but never creates it. It uses the commands, `gate_lint`,
+**What `task` and `fix` use.** They read this file but never create it. They use the commands, `gate_lint`,
 `gate_vet`, `require_integration`, `max_red_retries`, `auto_commit`, `branch_strategy`, and the model and
-effort keys. The other keys have no effect on it: `tdd: false` doesn't turn off its test-first step.
+effort keys. The other keys have no effect on them: `tdd: false` doesn't turn off their test-first step.
 
 Command detection (for the checks `implement`, `fix` and `task` run) is a stack-agnostic cascade: settings override →
 `test_cmd` / `lint_cmd` in `spec-docs/architecture-map.md` → Makefile → `package.json` scripts → language manifests → Docker probe for integration.
@@ -599,6 +660,15 @@ command to run next. The most common cases:
 | no unit test command is found | nothing can run the test the change needs | set `cmd_test_unit` with `/sdd-one:config` |
 | the change needs new user-facing behaviour, a schema change or a public contract change | it is a feature, not a small change; nothing is committed, and code already written stays in place | run `/sdd-one:start <description>` and choose feature |
 
+`fix` stops for the same reasons, except the last one, and for these:
+
+| `fix` stops because | What it means | What to do |
+|---|---|---|
+| the failure doesn't appear | the steps were run and the result was right; no code was changed. The record lists what was tried and what is missing | add the missing information to the record, then run `/sdd-one:fix <short-name>` |
+| the cause can't be proven | there is a likely cause, but nothing shows that it is the real one, so nothing is fixed. The record lists the causes that were ruled out | add what you know to the record, then run `/sdd-one:fix <short-name>` |
+| no test can show the bug, and you didn't agree to a check instead | without a test or a check nobody can tell whether the fix works | run `/sdd-one:fix <short-name>` again and accept the reproduction as the check, or make the code testable first |
+| nothing promises the behaviour, or the fix needs a redesign | it is a feature, not a bug; the record says why, nothing is committed, and code already written stays in place | run `/sdd-one:start <description>` and choose feature |
+
 ## Repository layout
 
 ```
@@ -612,7 +682,7 @@ package.json      OpenCode plugin manifest — `opencode plugin add github:ansim
 install.sh        Codex CLI / Cursor / OpenCode / Copilot installer — copies the subtree, prefixes skill names, generates functional agents (+ OpenCode commands)
 agents/           explorer, test-author, implementer, reviewer, critic, devils-advocate, researcher, strategist, analyst, pen-keeper
 scripts/          check_opencode_plugin.mjs (CI: what the OpenCode plugin registers) + check_copilot_plugin.sh (CI: Copilot CLI installs the plugin and finds every skill) + build_copilot_bundle.sh / check_install_cmd.cmd (the Windows bundle + its cmd.exe test) + validate_plugin.py (CI gate: manifests + skill/agent frontmatter + the consistency invariants — links resolve, /sdd-one: form, handoff block, single-source taxonomy, no _shared orphans)
-skills/_shared/   canonical agent-roster / ask-style / critic / diagram-presentation / flows / handoff / interview-depth / mermaid-check / self-check / settings-file / size-matrix / socratic-loop / surfaces / tool-adapters / work / write-and-commit (referenced, not duplicated)
+skills/_shared/   canonical agent-roster / ask-style / critic / diagram-presentation / flows / handoff / interview-depth / mermaid-check / run-rules / self-check / settings-file / size-matrix / socratic-loop / surfaces / tool-adapters / work / write-and-commit (referenced, not duplicated)
 skills/<name>/    SKILL.md spine + references/ (heavy detail) + templates/ (output scaffolds)
 ```
 

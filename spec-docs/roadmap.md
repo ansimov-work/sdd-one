@@ -1,6 +1,6 @@
 ---
 status: living
-updated_at: "2026-12-24"
+updated_at: "2026-12-25"
 ---
 
 # Roadmap — sdd-one
@@ -27,6 +27,7 @@ A developer runs `/sdd-one:start`, describes any piece of work, approves a short
 | 5 | Per-flow adaptation in existing skills → see [Not yet specified](#not-yet-specified) | owner correction ([spec §3](features/start/spec.md#3-non-goals)) | fog | idea |
 | 6 | `resume` command → see [Not yet specified](#not-yet-specified) | owner correction ([spec §3](features/start/spec.md#3-non-goals)) | fog | idea |
 | 7 | Rename the document root from `agent-docs/` to `spec-docs/` across every skill, agent, eval, diagram, the README, the glossary and the validator; move this repository's own documents (work in progress included); no detection or migration in developer projects, README upgrade note; version 4.2.0 → [spec](features/rename-docs-root/spec.md) | owner request, work 001 ([spec §1](features/rename-docs-root/spec.md#1-context)) | XS | shipped |
+| 8 | Bug flow — `fix` becomes the whole bug flow in one session (reproduce, diagnose, red, fix, independent review, verify, ship) with one resumable bug record on disk; works with or without a linked feature; the `bug` flow no longer uses `review`; the rules `fix` and `task` share are written once → [spec](features/bug-flow/spec.md) | owner request, work 002 ([spec §1](features/bug-flow/spec.md#1-context)) | S | shipped |
 
 ## Not yet specified
 
@@ -64,6 +65,7 @@ A developer runs `/sdd-one:start`, describes any piece of work, approves a short
 - `1.0.0` is released once all seven work types have their own released flow (steps 2–4 still to come; steps 5 and 6 don't block it); until then versions stay on `0.x`, restarted at `0.1.0` → owner decision, 2026-12-22
 - D1 resolved for the task flow: the `task` skill starts its agents itself and chains no skills; on a host without sub-agents it stops before review and hands over to a fresh session → [spec §1](features/task-flow/spec.md#1-context), [R6](features/task-flow/spec.md#r6-hosts-and-run-modes)
 - D2 resolved: the `task` skill links to `implement`'s test-loop and command-detection references instead of copying them → [spec §1](features/task-flow/spec.md#1-context)
+- `fix` is extended into the whole bug flow, with a review that is never skipped; for `fix` only, this replaces "existing skills unchanged" from brief §5 → [spec §1](features/bug-flow/spec.md#1-context)
 
 ## Dependency graph
 
@@ -75,6 +77,7 @@ flowchart LR
   s2 -->|reuses task record + work log| s4["4 · Spike flow (fog)"]
   s1 -->|adapts the flow-aware skills step 1 introduces| s5["5 · Per-flow adaptation (fog)"]
   s1 -->|reads work folders + work logs| s6["6 · resume command (fog)"]
+  s2 -->|reuses the task flow's run rules| s8["8 · Bug flow"]
 ```
 
 ## Execution path
@@ -88,6 +91,7 @@ bumps the validated "N atomic" skill count in `README.md` and the four plugin ma
 | 1 | 0 | 0: every zone — `skills/`, `agents/`, `evals/`, `scripts/`, `README.md`, `docs/` → `agent-docs/` (runs alone: touches everything) | 1 |
 | 2 | 1 | 1: `skills/start/` (new) + the existing skills on the epic / feature / bug / new-project flows and `interview` (read + record) + `skills/_shared/` + `evals/` + `README.md` | 2, 5, 6 |
 | 3 | 2 | 2: `skills/task/` (new) + `skills/start/` routing entry + `skills/_shared/` + `evals/` + `README.md` | 3, 4 (after their recon) |
+| 4 | 8 | 8: `skills/fix/` + the run rules shared with `skills/task/` + the bug parts of `skills/_shared/` and `skills/start/` + `evals/` + `README.md` | — |
 
 ## Shipped
 
@@ -96,3 +100,4 @@ bumps the validated "N atomic" skill count in `README.md` and the four plugin ma
 | 0 · Move pipeline documents to `agent-docs/` | 2026-12-16 | [changelog](features/agent-docs-root/changelog.md) |
 | 7 · Rename the document root to `spec-docs/` | 2026-12-20 | [PR #13](https://github.com/ansimov-work/sdd-one/pull/13) |
 | 2 · Task flow | 2026-12-24 | [changelog](features/task-flow/changelog.md) |
+| 8 · Bug flow | 2026-12-25 | [changelog](features/bug-flow/changelog.md) |

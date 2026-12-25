@@ -159,7 +159,8 @@ First command: <first command in host form>
 
 Propose one from the description: `^[a-z0-9]+(-[a-z0-9]+)*$`, 1 to 40 characters, never built from
 credential-class text. It must be unused by every `spec-docs/work/*__<short-name>/`, every
-`spec-docs/features/<slug>/` **and** every `spec-docs/tasks/<short-name>.md`, whether proposed or typed. Taken → print
+`spec-docs/features/<slug>/`, every `spec-docs/tasks/<short-name>.md` **and** every
+`spec-docs/bugs/<short-name>.md`, whether proposed or typed. Taken → print
 `Name <short-name> is taken — proposing <other>.` and use the fresh proposal. For feature-flow work
 the short name is also the feature slug.
 

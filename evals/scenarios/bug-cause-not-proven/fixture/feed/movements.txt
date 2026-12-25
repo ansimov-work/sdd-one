@@ -1,0 +1,3 @@
+101 pear -2
+102 apple 3
+104 pear -1

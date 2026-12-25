@@ -1,0 +1,4 @@
+/sdd-one:fix the stock of pears is wrong. sh stock.sh pear prints "pear: 7", but 12 pears are on the shelf, counted by hand this morning.
+
+Headless eval run — there is NO interactive user; never call AskUserQuestion. Follow the skill's
+protocol exactly as written and finish with the stage-handoff block.

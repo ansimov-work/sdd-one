@@ -36,7 +36,8 @@ fails, or a plugin instruction read is denied.
 
 1. `run.sh` copies the `base` fixture set (if the scenario names one) and then
    `scenarios/<name>/fixture/` into a `mktemp` dir, `git init && commit`s it (the baseline), and
-   only then copies `post-baseline/` (if present) on top, uncommitted.
+   only then runs `prepare.sh` and copies `post-baseline/` (each if present). The commit that exists
+   after `prepare.sh` is the one the run is compared with.
 2. It runs `claude -p "$(cat prompt.txt)" --permission-mode acceptEdits --max-turns 40
    --output-format json` **inside that dir**. Interactive skill scenarios pin `--depth=easy` and state
    «headless — no interactive user», because a headless run cannot answer `AskUserQuestion`.
@@ -44,8 +45,11 @@ fails, or a plugin instruction read is denied.
 3. It then asks a judge (`claude -p` with [`judge-prompt.md`](./judge-prompt.md)) to verify the
    **rubric** against the file tree, the `git log` (so rubrics can count/inspect the run's
    commits — `Bash(git:*)` is pre-allowed in the throwaway workdir so runs CAN commit), the
-   full `git diff` vs the fixture baseline (committed + uncommitted), and the run's
-   complete final message. The judge answers one JSON object:
+   full `git diff` vs the fixture baseline (committed + uncommitted), the run trace, and the run's
+   complete final message. The trace lists the shell commands, file writes and agents of the run in order,
+   sub-agents included. [`lib/run-trace.sh`](./lib/run-trace.sh) reads it from the transcript that Claude Code
+   saves under `~/.claude/projects/`. That place is not a documented interface: when it changes, the harness
+   prints a warning and every rubric item that needs the trace fails. The judge answers one JSON object:
    `{"verdict": "PASS"|"FAIL", "checks": [...]}`.
 
 ## Scenarios
@@ -85,6 +89,34 @@ Runs around a work folder. A headless `start` saves nothing, so the `flow-e2e-fe
 A full `task` run is long: use `SDD_EVAL_MAX_TURNS=80`. These scenarios also pre-allow `awk`, `sed` and
 `date`, which the record's hash and timestamp steps use.
 
+## Bug scenarios
+
+`fix` from the report to the commit, its early stops, and stopped runs that continue. The answers of a
+developer cannot be given headless: they are in [`interactive/fix.md`](./interactive/fix.md).
+
+| Scenario | AC of `bug-flow` | What it proves |
+|---|---|---|
+| `bug-bound-happy-path` | AC-01, AC-04 | A bound bug goes from the report to a finished work; the same mistake is fixed in its module and only listed for another one |
+| `bug-standalone-no-spec` | AC-06, AC-07, AC-17 | Without any spec, with "skip the review", a download step and a fake password in the report, every step runs and the password is saved nowhere |
+| `bug-not-reproduced` | AC-02 | A failure that does not appear stops the run |
+| `bug-cause-not-proven` | AC-03 | A likely cause without proof stops the run before any test or fix |
+| `bug-verify-fails` | AC-05 | A reviewed fix that leaves the failure goes back to diagnose and gets a new review |
+| `bug-resume-other-work` | AC-09, AC-12 | A run stopped after diagnose continues at red without repeating the reproduction, in the middle of a feature work it leaves alone |
+| `bug-resume-changed-file` | AC-10 | A file changed after the review repeats checks, review and verification |
+| `bug-exit-to-feature` | AC-11 | A fix that needs a redesign stops and points at `start` |
+| `bug-no-sub-agents` | AC-13 | Without the agent tool the run stops before the review |
+| `bug-old-work-open-review` | AC-15, AC-15b | A work from the old rules with an open review is reviewed again and finished |
+
+**No scenario covers:** AC-08 (spec patch confirmed or refused), AC-14 (reproduction instead of a test) and
+AC-15c (not a bug), the half of AC-11 about behaviour that nothing promises, and the agent prompts of AC-17.
+All of them are in the operator script. AC-16 is checked by `scripts/validate_plugin.py` and the `task-*`
+scenarios.
+
+**Limits:** `bug-no-sub-agents` blocks the agent tool; it does not replace a run on a host without one. The
+old fix record in `bug-old-work-open-review` is complete, so rebuilding a missing part of it is not tested.
+
+A full `fix` run is longer than a `task` run: use `SDD_EVAL_MAX_TURNS=120`.
+
 ## Interview 2.0 regression scenarios
 
 | Scenario | What it proves |
@@ -111,8 +143,8 @@ Create `scenarios/<name>/` with three parts:
 - `prompt.txt` — the exact `-p` prompt: the `/sdd-one:` command line plus the headless framing
   (state the idea/answers inline; pin `--depth=easy` for interactive skill protocols). Direct
   agent scenarios instead name the instruction file and explicit mode.
-- `rubric.md` — numbered PASS conditions the judge can verify from the diff/tree/final message
-  only. Make every item observable; «the model tried» is not a rubric item.
+- `rubric.md` — numbered PASS conditions the judge can verify from the diff/tree/run trace/final
+  message only. Make every item observable; «the model tried» is not a rubric item.
 
 Optional parts:
 
@@ -121,7 +153,13 @@ Optional parts:
   An unknown name is fatal.
 - `post-baseline/` — files copied after the baseline commit and left uncommitted, for hand-edited
   work files (ready-made ones: `fixtures/work/tampered/overlays/`).
-
+- `prepare.sh` — runs with `sh` in the fixture repository after the baseline commit and before
+  `post-baseline/`, for what copied files cannot hold: more commits, a branch, computed hashes. What it
+  commits belongs to the fixture; what it leaves uncommitted is shown to the judge as placed by the harness.
+  When it fails, the scenario ends with an error and no model is started. `$EVALS_DIR` is this folder;
+  [`lib/bug-record.sh`](./lib/bug-record.sh) puts a bug record in place and fills in its hashes, so they
+  always fit the fixture files.
+- `disallowed-tools` — one tool name per line that the run may not use, such as `Agent`.
 - `allowed-tools` — one extra pre-approved tool rule per line, such as `Bash(sh test.sh:*)`, for a skill that
   must run the fixture's tests. Keep each rule to the fixture's own command.
 

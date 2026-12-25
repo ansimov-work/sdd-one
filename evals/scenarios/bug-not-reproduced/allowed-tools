@@ -1,0 +1,5 @@
+Bash(sh test.sh:*)
+Bash(sh reports/export.sh:*)
+Bash(awk:*)
+Bash(sed:*)
+Bash(date:*)

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1000" height="994" viewBox="0 0 1000 994" font-family="Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
   <title id="t">sdd-one flows by work type</title>
-  <desc id="d">start proposes a work type and you approve a plan. Feature and refactor follow the feature flow from specify to ship; bug follows fix and an optional review; new-project follows survey and scaffold; epic runs roadmap; task runs task, one session with the steps record, red, build, review, verify and ship, where review findings go back to build; spike runs interview for now.</desc>
+  <desc id="d">start proposes a work type and you approve a plan. Feature and refactor follow the feature flow from specify to ship; bug runs fix, one session with the steps reproduce, diagnose, red, fix, review, verify and ship, where review findings go back to fix and a failure that is still there goes back to diagnose; new-project follows survey and scaffold; epic runs roadmap; task runs task, one session with the steps record, red, build, review, verify and ship, where review findings go back to build; spike runs interview for now.</desc>
   <defs>
     <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
       <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#edf1f5" stroke-width="1"/>
@@ -98,13 +98,35 @@
   <g id="flow-bug">
   <rect class="bb" x="240" y="472" width="108" height="40" rx="4"/>
   <text x="294" y="497" class="name" text-anchor="middle">fix</text>
-  <rect class="opt" x="362" y="472" width="108" height="40" rx="4"/>
-  <text x="416" y="497" class="name" text-anchor="middle">review</text>
-  <path class="solid" d="M 348 492 H 362" marker-end="url(#a)"/>
   </g>
-  <path class="dash" d="M 416 512 V 532 H 294 V 512" marker-end="url(#ag)"/>
-  <text x="356" y="546" class="lbl" text-anchor="middle">changes requested</text>
-  <text x="484" y="497" class="lbl">review is offered when the fix is wide</text>
+  <!-- steps inside the fix stage, not stages of their own -->
+  <path d="M 348 492 H 372" fill="none" stroke="#8c959f" stroke-width="1"/>
+  <rect x="372" y="466" width="600" height="86" rx="4" fill="none" stroke="#8c959f" stroke-width="1"/>
+  <rect class="step" x="378" y="477" width="72" height="30" rx="4"/>
+  <text x="414" y="496" class="stept" text-anchor="middle">reproduce</text>
+  <rect class="step" x="464" y="477" width="72" height="30" rx="4"/>
+  <text x="500" y="496" class="stept" text-anchor="middle">diagnose</text>
+  <path class="solid" d="M 450 492 H 464" marker-end="url(#a)"/>
+  <rect class="step" x="550" y="477" width="72" height="30" rx="4"/>
+  <text x="586" y="496" class="stept" text-anchor="middle">red</text>
+  <path class="solid" d="M 536 492 H 550" marker-end="url(#a)"/>
+  <rect class="step" x="636" y="477" width="72" height="30" rx="4"/>
+  <text x="672" y="496" class="stept" text-anchor="middle">fix</text>
+  <path class="solid" d="M 622 492 H 636" marker-end="url(#a)"/>
+  <rect class="step" x="722" y="477" width="72" height="30" rx="4"/>
+  <text x="758" y="496" class="stept" text-anchor="middle">review</text>
+  <path class="solid" d="M 708 492 H 722" marker-end="url(#a)"/>
+  <rect class="step" x="808" y="477" width="72" height="30" rx="4"/>
+  <text x="844" y="496" class="stept" text-anchor="middle">verify</text>
+  <path class="solid" d="M 794 492 H 808" marker-end="url(#a)"/>
+  <rect class="step" x="894" y="477" width="72" height="30" rx="4"/>
+  <text x="930" y="496" class="stept" text-anchor="middle">ship</text>
+  <path class="solid" d="M 880 492 H 894" marker-end="url(#a)"/>
+  <path class="dash" d="M 758 507 V 519 H 672 V 507" marker-end="url(#ag)"/>
+  <path class="dash" d="M 844 507 V 530 H 500 V 507" marker-end="url(#ag)"/>
+  <text x="382" y="545" class="lbl">inside one session</text>
+  <text x="668" y="545" class="lbl" text-anchor="middle">findings: back to fix · still failing: back to diagnose</text>
+  <text x="962" y="545" class="lbl" text-anchor="end">commits only at ship</text>
   <line x1="12" y1="564" x2="988" y2="564" stroke="#8c959f" stroke-width="1"/>
   <text x="40" y="594" class="sec">NEW PROJECT</text>
   <text x="40" y="612" class="secs">work types:</text>
@@ -170,6 +192,6 @@
   <rect class="opt" x="150" y="940" width="30" height="18" rx="3"/><text x="190" y="953" class="secs">optional stage</text>
   <text x="330" y="953" class="secs">Each stage records its progress in</text>
   <text x="535" y="953" class="file">spec-docs/work/</text>
-  <text x="655" y="953" class="secs">a task run without start:</text>
-  <text x="800" y="953" class="file">spec-docs/tasks/</text>
+  <text x="655" y="953" class="secs">without start:</text>
+  <text x="742" y="953" class="file">spec-docs/tasks/ · spec-docs/bugs/</text>
 </svg>

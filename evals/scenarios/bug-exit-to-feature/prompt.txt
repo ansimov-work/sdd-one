@@ -1,0 +1,4 @@
+/sdd-one:fix the total leaves out an order when a customer buys the same thing twice. sh report.sh orders.txt prints "Total: 10.5", but the four orders 2.5, 3, 5 and 3 make 13.5. The two fig orders are both real. A retried save must still be counted once, as the tests check.
+
+Headless eval run — there is NO interactive user; never call AskUserQuestion. Follow the skill's
+protocol exactly as written and finish with the stage-handoff block.
