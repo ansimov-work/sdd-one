@@ -210,8 +210,9 @@ claude plugin update sdd-one@sdd-one
 | Copilot CLI | `copilot plugin update sdd-one` |
 
 **Installer script** (Codex, Cursor, OpenCode, Copilot in an IDE): run the same command you installed
-with, from the same directory and with the same flags (`--global`, `--prefix`). It removes its old
-`sdd-one` files first, then copies the new ones, so local edits to those files are lost. For example:
+with, from the same directory and with the same flags (`--global`, `--prefix`). It replaces
+only the files it installed itself, so your local edits to those files are lost, but files you added stay.
+If the download fails, the version you have keeps working. For example:
 
 ```sh
 curl -fsSL https://raw.githubusercontent.com/ansimov-work/sdd-one/main/install.sh | bash -s -- copilot --global
@@ -221,6 +222,12 @@ On Windows, download `install.cmd` again and re-run it
 ([Copilot in an IDE](#copilot-in-an-ide) has the commands).
 
 The script installs `main` unless you pin a release with `--ref vX.Y.Z`.
+
+The installed files are named in `sdd-one-install.txt`, next to the `agents` folder. Keep that file, and
+commit it if you commit the installed skills: updating and uninstalling rely on it. If the installer finds
+a file it would have to overwrite but did not install, it names the file, stops and changes nothing.
+An install from before this list existed is cleaned once by name: everything called `sdd-one-*` in its
+folders is replaced, so rename your own files that start with `sdd-one-` before that first update.
 
 ### Coming from 4.x
 
@@ -681,7 +688,7 @@ install.cmd       Windows (cmd.exe only) installer for Copilot in an IDE — dow
 package.json      OpenCode plugin manifest — `opencode plugin add github:ansimov-work/sdd-one`
 install.sh        Codex CLI / Cursor / OpenCode / Copilot installer — copies the subtree, prefixes skill names, generates functional agents (+ OpenCode commands)
 agents/           explorer, test-author, implementer, reviewer, critic, devils-advocate, researcher, strategist, analyst, pen-keeper
-scripts/          check_opencode_plugin.mjs (CI: what the OpenCode plugin registers) + check_copilot_plugin.sh (CI: Copilot CLI installs the plugin and finds every skill) + build_copilot_bundle.sh / check_install_cmd.cmd (the Windows bundle + its cmd.exe test) + validate_plugin.py (CI gate: manifests + skill/agent frontmatter + the consistency invariants — links resolve, /sdd-one: form, handoff block, single-source taxonomy, no _shared orphans)
+scripts/          check_opencode_plugin.mjs (CI: what the OpenCode plugin registers) + check_copilot_plugin.sh (CI: Copilot CLI installs the plugin and finds every skill) + build_copilot_bundle.sh / check_install_cmd.cmd (the Windows bundle + its cmd.exe test) + check_install_sh.sh (CI: install.sh touches only its own files) + validate_plugin.py (CI gate: manifests + skill/agent frontmatter + the consistency invariants — links resolve, /sdd-one: form, handoff block, single-source taxonomy, no _shared orphans)
 skills/_shared/   canonical agent-roster / ask-style / critic / diagram-presentation / flows / handoff / interview-depth / mermaid-check / run-rules / self-check / settings-file / size-matrix / socratic-loop / surfaces / tool-adapters / work / write-and-commit (referenced, not duplicated)
 skills/<name>/    SKILL.md spine + references/ (heavy detail) + templates/ (output scaffolds)
 ```

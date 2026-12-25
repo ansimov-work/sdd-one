@@ -62,8 +62,90 @@ call "%INSTALL%" --bogus 2>nul
 if not errorlevel 1 echo FAIL: install.cmd accepted --bogus 1>&2
 if not errorlevel 1 goto fail
 
+rem The same rules scripts/check_install_sh.sh checks for install.sh: only our own files are touched.
+set "L=%P%\sdd-one-install.txt"
+
+echo == 8. other people's files survive install, update and uninstall
+mkdir "%P%\skills\sdd-one-mine" || goto fail
+if not exist "%P%\agents" mkdir "%P%\agents"
+>"%P%\skills\sdd-one-mine\notes.md" echo mine
+>"%P%\agents\sdd-one-mine.agent.md" echo mine
+call "%INSTALL%" --src "%WORK%\bundle" --prefix "%WORK%\proj" || goto fail
+call :assert_foreign || goto fail
+if not exist "%L%" echo FAIL: no file list 1>&2
+if not exist "%L%" goto fail
+findstr /x /l /c:"skills/sdd-one-specify/SKILL.md" "%L%" >nul || goto fail
+findstr /x /l /c:"agents/sdd-one-reviewer.agent.md" "%L%" >nul || goto fail
+>"%P%\skills\sdd-one-specify\my-notes.md" echo mine
+rem a file of an older version, named in the list but no longer in the bundle
+mkdir "%P%\skills\sdd-one-dropped"
+>"%P%\skills\sdd-one-dropped\SKILL.md" echo old
+>>"%L%" echo skills/sdd-one-dropped/SKILL.md
+call "%INSTALL%" --src "%WORK%\bundle" --prefix "%WORK%\proj" || goto fail
+call :assert_foreign || goto fail
+if not exist "%P%\skills\sdd-one-specify\my-notes.md" echo FAIL: a file added to our folder was deleted 1>&2
+if not exist "%P%\skills\sdd-one-specify\my-notes.md" goto fail
+if exist "%P%\skills\sdd-one-dropped" echo FAIL: a dropped skill stayed 1>&2
+if exist "%P%\skills\sdd-one-dropped" goto fail
+
+echo == 9. a failed update keeps the working install
+call "%INSTALL%" --src "%WORK%\empty" --prefix "%WORK%\proj"
+if not errorlevel 1 echo FAIL: install.cmd succeeded on a broken bundle 1>&2
+if not errorlevel 1 goto fail
+if not exist "%P%\skills\sdd-one-specify\SKILL.md" echo FAIL: the working install is gone 1>&2
+if not exist "%P%\skills\sdd-one-specify\SKILL.md" goto fail
+if not exist "%P%\agents\sdd-one-reviewer.agent.md" goto fail
+
+echo == 10. a tampered list deletes nothing outside skills and agents, and runs nothing
+>"%WORK%\victim.txt" echo keep
+>"%WORK%\proj\victim.txt" echo keep
+>"%P%\victim.txt" echo keep
+>>"%L%" echo %WORK%\victim.txt
+>>"%L%" echo ../victim.txt
+>>"%L%" echo victim.txt
+>>"%L%" echo skills/../victim.txt
+>>"%L%" echo skills/../../../victim.txt
+>>"%L%" echo skills/.
+>>"%L%" echo skills/
+>>"%L%" echo skills/*
+>>"%L%" echo skills/x" & del /q "%WORK%\victim.txt" & rem "
+call "%INSTALL%" --uninstall --prefix "%WORK%\proj" || goto fail
+for %%V in ("%WORK%\victim.txt" "%WORK%\proj\victim.txt" "%P%\victim.txt") do if not exist %%V echo FAIL: %%V was deleted 1>&2
+for %%V in ("%WORK%\victim.txt" "%WORK%\proj\victim.txt" "%P%\victim.txt") do if not exist %%V goto fail
+call :assert_foreign || goto fail
+if exist "%L%" echo FAIL: the list was not removed 1>&2
+if exist "%L%" goto fail
+if exist "%P%\skills\sdd-one-specify\SKILL.md" goto fail
+if exist "%P%\skills\sdd-one-shared" goto fail
+if exist "%P%\agents\sdd-one-reviewer.agent.md" goto fail
+rmdir /s /q "%P%"
+
+echo == 11. a foreign file is never overwritten
+mkdir "%P%\skills\sdd-one-design" || goto fail
+>"%P%\skills\sdd-one-design\SKILL.md" echo mine
+call "%INSTALL%" --src "%WORK%\bundle" --prefix "%WORK%\proj"
+if not errorlevel 1 echo FAIL: install.cmd did not stop at a foreign file 1>&2
+if not errorlevel 1 goto fail
+findstr /x /c:"mine" "%P%\skills\sdd-one-design\SKILL.md" >nul || goto fail
+if exist "%P%\skills\sdd-one-specify" echo FAIL: a refused install changed something 1>&2
+if exist "%P%\skills\sdd-one-specify" goto fail
+rmdir /s /q "%P%"
+
+echo == 12. an install from before the list existed is updated and removed
+call "%INSTALL%" --src "%WORK%\bundle" --prefix "%WORK%\proj" || goto fail
+del /q "%L%"
+mkdir "%P%\skills\sdd-one-dropped"
+>"%P%\skills\sdd-one-dropped\SKILL.md" echo old
+call "%INSTALL%" --src "%WORK%\bundle" --prefix "%WORK%\proj" || goto fail
+call :assert_installed "%P%" || goto fail
+if not exist "%L%" goto fail
+del /q "%L%"
+call "%INSTALL%" --uninstall --prefix "%WORK%\proj" || goto fail
+call :assert_clean "%P%" || goto fail
+call "%INSTALL%" --uninstall --prefix "%WORK%\proj" || goto fail
+
 rmdir /s /q "%WORK%"
-echo OK: install.cmd installs, re-runs, downloads, rolls back and uninstalls under cmd.exe
+echo OK: install.cmd installs, updates, downloads and uninstalls under cmd.exe, and touches only its own files
 exit /b 0
 
 :fail
@@ -99,4 +181,11 @@ if exist "%R%\skills\sdd-one-shared" echo FAIL: %R%\skills\sdd-one-shared still 
 if exist "%R%\skills\sdd-one-shared" exit /b 1
 if exist "%R%\agents\sdd-one-*.agent.md" echo FAIL: agents were not removed from %R% 1>&2
 if exist "%R%\agents\sdd-one-*.agent.md" exit /b 1
+exit /b 0
+
+:assert_foreign
+if not exist "%P%\skills\sdd-one-mine\notes.md" echo FAIL: a foreign skill was deleted 1>&2
+if not exist "%P%\skills\sdd-one-mine\notes.md" exit /b 1
+if not exist "%P%\agents\sdd-one-mine.agent.md" echo FAIL: a foreign agent was deleted 1>&2
+if not exist "%P%\agents\sdd-one-mine.agent.md" exit /b 1
 exit /b 0
