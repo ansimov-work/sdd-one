@@ -56,6 +56,15 @@ CRLF bytes and `raw.githubusercontent.com` serves them; `cmd` can miss `goto` la
 real `cmd.exe`; there is no way to run it on macOS / Linux, so a change to `install.cmd` is
 unverified until that job passes. Do not add PowerShell: blocked PowerShell is the reason it exists.
 
+**What the installers may touch.** `install.sh` and `install.cmd` delete and overwrite only files named in
+`sdd-one-install.txt`, the list they write next to the `agents` folder (one relative path per line, forward
+slashes, `#` comments, LF or CRLF; both scripts read each other's). Never delete by a name pattern in the
+target: count and search in the build folder or the bundle instead. The one exception is an install from
+before the list existed, cleaned once by the literal prefix `sdd-one-`; keep that literal if the prefix ever
+changes. The list can come with a cloned repo, so both scripts ignore entries that leave the skills /
+agents / commands folders. Run `scripts/check_install_sh.sh` after changing `install.sh`, and keep its cases
+and those of `scripts/check_install_cmd.cmd` in step.
+
 **Cross-skill links and OpenCode.** OpenCode uses a skill's directory as its ID, so `install.sh`
 renames every skill dir to `sdd-one-<name>` and rewrites relative links into skill dirs
 (`../<skill>/…`, `../../<skill>/…`, `skills/<skill>/…`). Write cross-skill references in one of those
