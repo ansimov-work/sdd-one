@@ -194,4 +194,5 @@
   <text x="535" y="953" class="file">spec-docs/work/</text>
   <text x="655" y="953" class="secs">without start:</text>
   <text x="742" y="953" class="file">spec-docs/tasks/ · spec-docs/bugs/</text>
+  <text x="40" y="973" class="secs">Left: the work type. Its name is also a command, for example <tspan class="file">/sdd-one:bug</tspan> (not yet for refactor and spike). Boxes: the skills that run.</text>
 </svg>

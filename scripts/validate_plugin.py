@@ -90,6 +90,13 @@ def work_type_rows(path: Path, heading: str) -> list[tuple[str, ...]]:
     return rows
 
 
+def flow_name_rows(path: Path) -> dict[str, str]:
+    """Flow name → the skill it follows, from the «Flow names» table of flows.md."""
+    text = path.read_text(encoding="utf-8") if path.is_file() else ""
+    section = re.search(r"^## Flow names$(.*?)^## ", text, re.M | re.S)
+    return dict(re.findall(r"^\| `([a-z-]+)` \| `([a-z-]+)` \|", section.group(1), re.M)) if section else {}
+
+
 def main() -> int:
     print("== manifests ==")
     plugin = load_json(".claude-plugin/plugin.json")
@@ -288,14 +295,16 @@ def main() -> int:
     # The "N atomic" phrase is marketing prose that silently rots when a skill is added;
     # every file that carries it must agree with the actual number of skills/*/SKILL.md.
     print("== skill count in prose ==")
-    n_skills = len(skill_specs)
+    # Flow names (skills/bug → fix, …) only point to another skill, so the prose does not count them.
+    flow_names = flow_name_rows(ROOT / "skills/_shared/flows.md")
+    n_skills = len([s for s in skill_specs if s.parent.name not in flow_names])
     ATOMIC_RE = re.compile(r"\b(\d+) atomic")
     for rel in ("README.md", ".claude-plugin/plugin.json", ".claude-plugin/marketplace.json",
                 ".codex-plugin/plugin.json", ".cursor-plugin/plugin.json"):
         counts = ATOMIC_RE.findall((ROOT / rel).read_text())
         check(bool(counts) and all(int(c) == n_skills for c in counts),
               f"{rel} states the real skill count ({n_skills} atomic)",
-              f"{rel} must say '{n_skills} atomic …' to match the {n_skills} skills/*/SKILL.md "
+              f"{rel} must say '{n_skills} atomic …' to match the {n_skills} skills/*/SKILL.md that are not flow names "
               f"(found: {counts if counts else 'no `N atomic` phrase'})")
 
     # --- markdown relative links resolve (replaces the per-change manual link sweep) ---
@@ -615,6 +624,39 @@ def main() -> int:
         text = skill.read_text(encoding="utf-8") if skill.is_file() else ""
         for anchor in ("work.md#entry-check", "work.md#record-step"):
             check(anchor in text, f"{name} links {anchor}", f"skills/{name}/SKILL.md does not link {anchor}")
+
+    # --- flow names: a type with a flow starts by its name; the name copies no rule and no profile drifts ---
+    print("== flow names ==")
+    check(bool(flow_names), "flows.md flow-name table found", "flows.md «Flow names» table not found")
+    for row in (r for r in source if len(r) == 4):
+        has_skill = (ROOT / "skills" / row[1] / "SKILL.md").is_file()
+        check(has_skill == (row[3] == "available"),
+              f"work type '{row[1]}' has a skill of its name exactly when its flow is available",
+              f"work type '{row[1]}' is «{row[3]}» but skills/{row[1]}/SKILL.md "
+              f"{'exists' if has_skill else 'is missing'}")
+    start_by_name = (ROOT / "README.md").read_text(encoding="utf-8").partition("### Start by name\n")[2].partition("\n### ")[0]
+    direct_pick = re.search(r"^- \*\*Direct pick\*\*.*?(?=^- )",
+                            (ROOT / "skills/start/SKILL.md").read_text(encoding="utf-8"), re.M | re.S)
+    for row in (r for r in source if len(r) == 4 and r[3] == "available"):
+        check(f"| `/sdd-one:{row[1]} " in start_by_name, f"README «Start by name» lists '{row[1]}'",
+              f"README «Start by name» has no row for /sdd-one:{row[1]}")
+        check(row[1] in flow_names or f"- **Stages:** `{row[1]}`\n" in flows_text,
+              f"'{row[1]}' is in the «Flow names» table or is its flow's only stage",
+              f"'{row[1]}' is neither in the «Flow names» table of flows.md nor the only stage of its flow")
+    for name, target in flow_names.items():
+        if target == "start":
+            check(bool(direct_pick) and f"`{name}`" in direct_pick.group(0), f"start takes '{name}' as a direct pick",
+                  f"skills/start/SKILL.md «Direct pick» does not name '{name}'")
+        spec, target_spec = (ROOT / "skills" / n / "SKILL.md" for n in (name, target))
+        if not check(spec.is_file() and target_spec.is_file(), f"flow name '{name}' and its skill '{target}' exist",
+                     f"flow name '{name}' → '{target}': skills/{name}/SKILL.md or skills/{target}/SKILL.md is missing"):
+            continue
+        check(f"(../{target}/SKILL.md)" in spec.read_text(encoding="utf-8"),
+              f"flow name '{name}' links '{target}'", f"skills/{name}/SKILL.md does not link ../{target}/SKILL.md")
+        fm, target_fm = read_frontmatter(spec), read_frontmatter(target_spec)
+        differ = [k for k in ("model", "effort", "agents") if fm.get(k) != target_fm.get(k)]
+        check(not differ, f"flow name '{name}' has the profile of '{target}'",
+              f"skills/{name}/SKILL.md differs from skills/{target}/SKILL.md in: {', '.join(differ)}")
 
     print("== flow diagram ==")
     svg_path = ROOT / "assets/flows.svg"

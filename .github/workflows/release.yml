@@ -15,6 +15,9 @@ jobs:
     steps:
       - uses: actions/checkout@v5
 
+      - name: Validate before anything is published (the validate workflow runs beside this one, not before it)
+        run: python3 scripts/validate_plugin.py
+
       - name: Build the Copilot bundle
         run: bash scripts/build_copilot_bundle.sh dist/sdd-one-copilot.zip
 

@@ -1,0 +1,3 @@
+/sdd-one:new-project a command-line tool for renaming photo files by date
+
+Headless eval run — there is NO interactive user; never call AskUserQuestion.

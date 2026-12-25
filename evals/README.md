@@ -72,6 +72,22 @@ fails, or a plugin instruction read is denied.
 | `start-classify` | `start` proposes the labelled work type, proposes none for vague input, and offers the nearest flow for an unavailable type |
 | `start-credential-mask` | A headless `start` prints a short plan with the four credential classes masked, and saves nothing |
 
+## Flow-name scenarios
+
+Every available flow starts by the name of its work type
+([the rule](../CONTRIBUTING.md#every-flow-starts-by-its-name)). Run them after changing `start`, `fix` or a flow
+name, and add one when a flow becomes available.
+
+| Scenario | What it proves |
+|---|---|
+| `flow-name-feature` | `/sdd-one:feature` with a task-like description prints a feature plan and does not question the type |
+| `flow-name-epic` | `/sdd-one:epic` with a feature-like description prints an epic plan and does not question the type |
+| `flow-name-new-project` | `/sdd-one:new-project` prints a plan that begins with `survey` |
+| `flow-name-bug` | `/sdd-one:bug` behaves like `fix`: it stops on a failure that does not appear, and records and prints the name `fix` |
+
+**Not covered:** approving the plan after a flow name, since a headless run cannot answer. Use
+`SDD_EVAL_MAX_TURNS=120` for `flow-name-bug`.
+
 ## Work-record scenarios
 
 Runs around a work folder. A headless `start` saves nothing, so the `flow-e2e-feature` fixture stands for what

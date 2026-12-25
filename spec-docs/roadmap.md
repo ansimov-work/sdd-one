@@ -65,6 +65,7 @@ A developer runs `/sdd-one:start`, describes any piece of work, approves a short
 - `1.0.0` is released once all seven work types have their own released flow (steps 2–4 still to come; steps 5 and 6 don't block it); until then versions stay on `0.x`, restarted at `0.1.0` → owner decision, 2026-12-22
 - D1 resolved for the task flow: the `task` skill starts its agents itself and chains no skills; on a host without sub-agents it stops before review and hands over to a fresh session → [spec §1](features/task-flow/spec.md#1-context), [R6](features/task-flow/spec.md#r6-hosts-and-run-modes)
 - D2 resolved: the `task` skill links to `implement`'s test-loop and command-detection references instead of copying them → [spec §1](features/task-flow/spec.md#1-context)
+- Every available flow starts by the name of its work type, `/sdd-one:<work type>`, in every release and on every host; steps 3 and 4 add `refactor` and `spike` when their flows ship → owner decision, 2026-12-25; rule in [`CONTRIBUTING.md`](../CONTRIBUTING.md#every-flow-starts-by-its-name)
 - `fix` is extended into the whole bug flow, with a review that is never skipped; for `fix` only, this replaces "existing skills unchanged" from brief §5 → [spec §1](features/bug-flow/spec.md#1-context)
 
 ## Dependency graph

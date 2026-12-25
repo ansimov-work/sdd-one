@@ -51,6 +51,22 @@ The work plan records `type` (what the developer chose) and `flow` (what is actu
 
 The `quick` route is a recommendation, never a promise: the feature flow confirms its own route.
 
+## Flow names
+
+A flow also starts by the name of its work type. A flow name is a short skill that follows another one and
+adds nothing. It has the same `model`, `effort` and `agents` as the skill it follows.
+
+| Flow name | Follows | What happens |
+|---|---|---|
+| `epic` | `start` | the plan, with the type already picked |
+| `feature` | `start` | the plan, with the type already picked |
+| `bug` | `fix` | the fix runs at once, without a plan |
+| `new-project` | `start` | the plan, with the type already picked |
+
+`task` needs no row: its only stage already has the name of the type. A type gets a flow name when its own
+flow becomes available, so `refactor` and `spike` have none. Flow names are not stages: they are never in a
+flow's **Stages**, a work plan or a work log.
+
 ## Flows
 
 Every phase is one line of a work plan. The **first stage** takes the description from the plan. The
