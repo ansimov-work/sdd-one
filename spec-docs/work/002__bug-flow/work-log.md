@@ -571,3 +571,29 @@
 ```
 /clear, then /sdd-one:ship bug-flow
 ```
+
+### 022 · ship · finished
+
+- seq: 022
+- at: 2026-12-25T12:19:33Z
+- stage: ship
+- kind: finished
+- commits:
+  - `60d33c7` chore: release bug flow as 0.3.0
+  - `b28ce5f` review: bug-flow review-2026-12-25.md
+  - `3712d2e` ship: bug-flow changelog
+  - `7010f93` ship: bug-flow roadmap.md shipped
+
+**Summary.** The bug flow is ready to merge as 0.3.0. The validator passes (518 checks), the plugin installs for Codex, Cursor, OpenCode and Copilot, and the results of two runs on `8a90b78` were checked again by hand. The operator runs are done: every case passes, run C on its repeat.
+
+**Files.**
+- `.claude-plugin/marketplace.json`
+- `.claude-plugin/plugin.json`
+- `.codex-plugin/plugin.json`
+- `.cursor-plugin/plugin.json`
+- `package.json`
+- `spec-docs/features/bug-flow/_review/review-2026-12-25.md`
+- `spec-docs/features/bug-flow/changelog.md`
+- `spec-docs/roadmap.md`
+
+**Decisions / open items.** Version 0.3.0. Follow-ups outside this work: the three points on `handoff.md` and `work.md` in `evals/results/2026-12-24-bug-flow.md`; the trailer rule is missing in `implement`; `install.sh opencode` fails when the source holds a `.DS_Store`, on `main` too.
