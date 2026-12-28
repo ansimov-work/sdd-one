@@ -1,22 +1,25 @@
 ---
 status: Living
-updated_at: "2026-12-25"
+updated_at: "2026-12-28"
 ---
 
 # Domain Context — sdd-one
 
 ## Glossary
 
+- behaviour check — a check in a refactor record that holds before and after the change and was seen to fail on deliberately broken code: a test, or a comparison of saved output. NOT goal check (which does not hold before) and NOT named check (which replaces a failing test in a task or bug record).
 - bug record — the one on-disk record of one bug from its reproduction to its commit: the failure as observed, the proven cause, the triage result, and steps ticked with their evidence; it is `bug.md` in the work folder when the work was started through `start`, and `spec-docs/bugs/<short-name>.md` for a standalone run. NOT task record (one small change that is not a bug), NOT work log (the history of a work) and NOT an old fix record in a feature's `_fixes/` folder (written at the end of a fix by earlier versions, now only read).
 - developer — a person using sdd-one on any supported host to get a piece of work done, from a single task to a new project. NOT plugin maintainer (who changes sdd-one itself).
 - document root — the one folder in a developer's project that holds every pipeline document: `spec-docs/` from version 4.2.0 on, including every release since the numbering restarted at 0.1.0; before 4.2.0, `agent-docs/` (4.0–4.1, roadmap step 0) and `docs/` before that (the previous document roots, never read or touched by a stage). NOT the project's own documentation folder, which the pipeline only reads and never writes to.
 - flow — the named sequence of steps that delivers one work type (e.g. the feature flow is specify → … → ship); a step may reuse an existing skill or be flow-specific. NOT stage (one step inside a flow, such as design) and NOT route (which optional stages a feature flow skips).
 - flow name — the name of a work type typed as a command to start its flow (e.g. `/sdd-one:bug`); every available flow has one, and unless the flow's only stage already has that name it is a short skill that only follows another skill. NOT stage (it is never recorded in a work) and NOT short name (which names one piece of work).
+- goal check — a check in a refactor record showing that the new structure is there: it does not hold before the change and holds after. NOT behaviour check (which holds before and after) and NOT acceptance criterion (which states what a feature must do).
 - phase — a named group of a flow's stages shown as one line of a work plan (e.g. "Spec: specify, clarify"), the same whichever route the flow later confirms. NOT stage (one step inside a flow) and NOT route (which optional stages a feature flow skips).
 - pipeline document — a document an sdd-one stage writes and later reads back: the roadmap, idea brief, architecture map, design system, foundational ADRs and everything in a feature folder or work folder. NOT a developer-authored document (e.g. a hand-written architecture doc), which the pipeline only reads and never moves.
 - paused work — a work whose work status is `paused` because `start` began another one; no stage records into it until it is made active again. NOT a finished work (whose flow is complete).
 - plugin maintainer — a person who changes sdd-one itself: its skills, agents, README and evals. NOT developer (who uses the plugin on their own project).
 - record — one immutable entry of a work log, with a sequence number, UTC time, stage, kind and the stage's commits. NOT work status (which is rewritten).
+- refactor record — the one on-disk record of one restructuring that keeps behaviour the same: the target structure, the behaviour checks and goal checks, the parts, and steps ticked with their evidence; it is `refactor.md` in the work folder when the work was started through `start`, and `spec-docs/refactors/<short-name>.md` for a standalone run. NOT task record (one small change that starts with a failing test or a named check) and NOT bug record (one bug).
 - stage — one step inside a flow, which may reuse an existing skill or be flow-specific (e.g. design in the feature flow). NOT flow (the whole named sequence that delivers one work type; a stage is one step inside it).
 - task record — the one-page on-disk record of one small change: goal, criteria, files, how to verify, and steps ticked with their evidence; it is `task.md` in the work folder when the work was started through `start`, and `spec-docs/tasks/<short-name>.md` for a standalone run. NOT work plan (the approved intent, written once), NOT work log (the history of a work) and NOT a feature's task files and `tasks.json` (the breakdown of a designed feature).
 - work folder — the folder `spec-docs/work/NNN__<short-name>/` of one piece of work: it holds the work plan, work log and work status, and cites the documents its flow produces (they stay where their stages write them); task work also keeps its task record there, as `task.md`. NOT a roadmap step (one step may lead to several pieces of work, each with its own work folder).

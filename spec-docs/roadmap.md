@@ -1,6 +1,6 @@
 ---
 status: living
-updated_at: "2026-12-25"
+updated_at: "2026-12-28"
 ---
 
 # Roadmap — sdd-one
@@ -22,7 +22,7 @@ A developer runs `/sdd-one:start`, describes any piece of work, approves a short
 | 0 | Move pipeline documents to `agent-docs/` — rename the document root from `docs/` to `agent-docs/` across every skill, agent, eval, the README and `scripts/validate_plugin.py`; move this repo's own documents; README instructions for moving an existing project's `docs/` by hand (no migration, [ADR-0005](features/agent-docs-root/adr/0005-no-migration-existing-projects-move-their-documents-by-hand.md)); version bump → [spec](features/agent-docs-root/spec.md) | [ADR-0006 §Decision outcome](features/start/adr/0006-move-the-document-root-to-agent-docs-in-its-own-step.md#decision-outcome) | L | shipped |
 | 1 | Start entry point + work folders — describe work (or be asked), get one of seven work types proposed with one-liners, approve a short plain-language plan saved as a work plan in a work folder with a step-by-step work log; epic / feature / bug / new project hand off to `roadmap` / `specify` / `fix` / `survey`+`scaffold`; existing skills on those flows become flow-aware (read the work plan, append to the work log; `fix` reads a linked feature's log); README "how to use" section for `start` → [spec](features/start/spec.md) | `spec-docs/idea-brief.md` §7 Recommendation + owner correction ([spec §1](features/start/spec.md#1-context)) | L | building |
 | 2 | Task flow — an approved task becomes an on-disk task record, then clean-context test-writing, implementation and independent review in one session, with the record holding the run's state; a run started through `start` adds one record to the work log introduced by step 1; `start` routes "task" to it; README section for the flow → [spec](features/task-flow/spec.md) | `spec-docs/idea-brief.md` §7 Recommendation | M | shipped |
-| 3 | Refactor flow → see [Not yet specified](#not-yet-specified) | `spec-docs/idea-brief.md` §7 Recommendation | fog | idea |
+| 3 | Refactor flow — a `refactor` skill takes one restructuring from a refactor record to a reviewed commit in one session: behaviour checks pass before and after and are proved to notice a change, goal checks show the new structure; too many parts are split into smaller refactors, a design decision goes to the feature flow; `start` routes refactor to it → [spec](features/refactor-flow/spec.md) | `spec-docs/idea-brief.md` §7 Recommendation, work 003 ([spec §1](features/refactor-flow/spec.md#1-context)) | S | spec'd |
 | 4 | Spike flow → see [Not yet specified](#not-yet-specified) | `spec-docs/idea-brief.md` §7 Recommendation | fog | idea |
 | 5 | Per-flow adaptation in existing skills → see [Not yet specified](#not-yet-specified) | owner correction ([spec §3](features/start/spec.md#3-non-goals)) | fog | idea |
 | 6 | `resume` command → see [Not yet specified](#not-yet-specified) | owner correction ([spec §3](features/start/spec.md#3-non-goals)) | fog | idea |
@@ -33,7 +33,6 @@ A developer runs `/sdd-one:start`, describes any piece of work, approves a short
 
 | Area | What we'd have to learn | Blocks | How it gets sharpened |
 |---|---|:---:|---|
-| Refactor flow shape | What a refactor run does that a task run doesn't (e.g. behaviour-pinning tests first, "no behaviour change" as the review bar), and where "small refactor" (one session) ends and a feature-sized refactor begins | 3 | Recon pass once the task flow exists: walk one real refactor through it and list what was missing |
 | Per-flow adaptation | Which existing skills should behave differently per flow, and how — none is named yet | 5 | Owner lists concrete adaptations once step 1 has run on real work; each becomes a spec item |
 | `resume` command | How unfinished work is listed and picked, and how finished work is reopened for changes or bugs from its work folder and work log | 6 | Short grilling with the owner after step 1 ships, reading real work logs |
 | Spike flow shape | What a spike produces (findings doc? throwaway code? an ADR draft?), what "done" and "reviewed" mean without shipped code, and how its result feeds the next flow | 4 | Short grilling with the owner on two past spikes, then a recon pass against the task flow |
@@ -67,6 +66,7 @@ A developer runs `/sdd-one:start`, describes any piece of work, approves a short
 - D2 resolved: the `task` skill links to `implement`'s test-loop and command-detection references instead of copying them → [spec §1](features/task-flow/spec.md#1-context)
 - Every available flow starts by the name of its work type, `/sdd-one:<work type>`, in every release and on every host; steps 3 and 4 add `refactor` and `spike` when their flows ship → owner decision, 2026-12-25; rule in [`CONTRIBUTING.md`](../CONTRIBUTING.md#every-flow-starts-by-its-name)
 - `fix` is extended into the whole bug flow, with a review that is never skipped; for `fix` only, this replaces "existing skills unchanged" from brief §5 → [spec §1](features/bug-flow/spec.md#1-context)
+- Refactor flow shape settled: a skill of its own; the limit is the need for design and at most 5 parts, not a number of files → [spec §4.1](features/refactor-flow/spec.md#41-rules)
 
 ## Dependency graph
 
@@ -74,7 +74,7 @@ A developer runs `/sdd-one:start`, describes any piece of work, approves a short
 flowchart LR
   s0["0 · Move to agent-docs/"] -->|start's SAD writes every path under agent-docs/, per ADR-0006| s1
   s1["1 · Start entry point"] -->|task flow starts from start's approved-plan handover| s2["2 · Task flow"]
-  s2 -->|reuses task record + work log| s3["3 · Refactor flow (fog)"]
+  s2 -->|reuses task record + work log| s3["3 · Refactor flow"]
   s2 -->|reuses task record + work log| s4["4 · Spike flow (fog)"]
   s1 -->|adapts the flow-aware skills step 1 introduces| s5["5 · Per-flow adaptation (fog)"]
   s1 -->|reads work folders + work logs| s6["6 · resume command (fog)"]
@@ -93,6 +93,7 @@ bumps the validated "N atomic" skill count in `README.md` and the four plugin ma
 | 2 | 1 | 1: `skills/start/` (new) + the existing skills on the epic / feature / bug / new-project flows and `interview` (read + record) + `skills/_shared/` + `evals/` + `README.md` | 2, 5, 6 |
 | 3 | 2 | 2: `skills/task/` (new) + `skills/start/` routing entry + `skills/_shared/` + `evals/` + `README.md` | 3, 4 (after their recon) |
 | 4 | 8 | 8: `skills/fix/` + the run rules shared with `skills/task/` + the bug parts of `skills/_shared/` and `skills/start/` + `evals/` + `README.md` | — |
+| 5 | 3 | 3: `skills/refactor/` (new) + `skills/start/` routing + `skills/_shared/` (run rules, flows) + `scripts/validate_plugin.py` + `evals/` + `README.md` + `assets/` | — |
 
 ## Shipped
 
