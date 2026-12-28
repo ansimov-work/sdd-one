@@ -11,7 +11,7 @@
 |---|---|
 | Record and input | a **bug record**; bound `spec-docs/work/<NNN>__<short-name>/bug.md`, standalone `spec-docs/bugs/<short-name>.md`; the input is the **report** |
 | Command | `/sdd-one:fix <short-name>` · `/sdd-one:fix <report>` |
-| Steps | reproduce, diagnose, red, fix, review, verify, ship; the build step is **fix** |
+| Steps | reproduce, diagnose, red, fix, review, verify, ship; the code step is **fix** |
 | Hash lines | three: `reproduction`, `diagnosis`, `check`, see below |
 | Own re-run rows | none |
 | Late check | it fails there, because the change is missing: quote the failing line of the test, or the value the named check finds |

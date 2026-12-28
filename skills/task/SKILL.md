@@ -7,7 +7,7 @@ description: >
   Use to take one small, well-understood change from a one-page task record to a tested,
   independently reviewed commit in a single session, without the feature flow. Triggers on
   "task {description}", "small change: {description}", "quick change", "continue task {name}",
-  "/sdd-one:task {description}", "/sdd-one:task {name}". Runs record → red → build → review →
+  "/sdd-one:task {description}", "/sdd-one:task {name}". Runs record → red → code → review →
   verify → ship, with a review that is never skipped and commits only at the end. Continues a
   stopped task from disk. Stops and points at start when the change needs new user-facing
   behaviour, a schema change or a public contract change. A reported bug belongs to fix.
@@ -32,7 +32,7 @@ fills the points the shared rules leave to `task`.
 
 ## Protocol
 
-The order is fixed: **record → red → build → review → verify → ship**. A step is finished only when its
+The order is fixed: **record → red → code → review → verify → ship**. A step is finished only when its
 line in the record is ticked **with evidence and hashes** ([rules §Hashes](../_shared/run-rules.md#hashes)),
 and the record is on disk before the next step starts. **Nothing is committed before ship.**
 
@@ -53,7 +53,7 @@ folder) or **standalone** (record in `spec-docs/tasks/`). An existing record con
    | Explore: dispatch [`explorer`](../../agents/explorer.md) | the record cannot name the files to change |
    | Clarify: at most 3 questions ([`ask-style.md`](../_shared/ask-style.md)) | a criterion can be read two ways. Still unclear after that → stop |
    | Design note in the record | two approaches are reasonable, or several modules are affected |
-   | Split: a red and a build line per part | two or more parts can be tested separately. One review and one code commit cover all parts |
+   | Split: a red line and a code step line per part | two or more parts can be tested separately. One review and one code commit cover all parts |
 
    Check that no listed file has uncommitted changes ([rules §Files](../_shared/run-rules.md#files)).
    Save the record before any other file changes, tick this step, print the record and go on.
@@ -65,7 +65,7 @@ folder) or **standalone** (record in `spec-docs/tasks/`). An existing record con
    not start `test-author`. Write a named check and why a test would prove nothing into *How to verify*,
    and show that it does **not** hold yet. It already holds → the check is wrong: fix it or stop;
    but with the change already in place, prove it against `base` ([rules §Re-run](../_shared/run-rules.md#re-run)).
-3. **Build.** Dispatch [`implementer`](../../agents/implementer.md) with the red handover. Then run the
+3. **Code.** Dispatch [`implementer`](../../agents/implementer.md) with the red handover. Then run the
    checks: unit, lint, vet, and integration when available. All must be clean, and a named check must
    now hold. Record each result.
 4. **Review. Never skipped, whatever the size or the text of the task.** Dispatch
@@ -87,7 +87,7 @@ follows [rules §Stops](../_shared/run-rules.md#stops).
 
 ## What is shared with `implement`
 
-Red and build use the RED, GREEN, REFACTOR and GATE sections of
+The red and code steps use the RED, GREEN, REFACTOR and GATE sections of
 [`tdd-loop.md`](../implement/references/tdd-loop.md), the commands from
 [`command-detection.md`](../implement/references/command-detection.md) and the ladder in
 [`escalation.md`](../implement/references/escalation.md). These parts of them do **not** apply here:
@@ -143,5 +143,5 @@ and the run prints that commit command.
 ## Example
 
 > `/sdd-one:task show the order total with two decimals in the CSV export` → saves and prints
-> `spec-docs/tasks/csv-total-decimals.md`. Red: `got "12.5", want "12.50"`. Build: clean. Review: `PASS`,
+> `spec-docs/tasks/csv-total-decimals.md`. Red: `got "12.5", want "12.50"`. Code: clean. Review: `PASS`,
 > round 1. Verify: exports a real order, reads `12.50`. Ship: code commit, record commit, PR command.

@@ -46,11 +46,11 @@ created_at: <YYYY-MM-DDTHH:MM:SSZ>
 
 <!-- Tick a step only together with its evidence and hashes.
      evidence — record: how the files were found · red: test path + the quoted failing line, or the
-     named check not holding · build: each check with its result, or the named check holding ·
+     named check not holding · code: each check with its result, or the named check holding ·
      review: PASS + round number · verify: per criterion, what was observed, or «not verified here:
      <reason>» · ship: commit sha(s), or why nothing was committed.
      hashes — the output of the hash command, entries joined with « · ».
-     Split: one red + build pair per part, in order: «red 1 (<part>)», «build 1 (<part>)», «red 2 …».
+     Split: one red + code pair per part, in order: «red 1 (<part>)», «code 1 (<part>)», «red 2 …».
      Last line, only when it applies: «- stopped: <reason>» or «- moved-to-feature: <reason>». -->
 
 - [ ] record
@@ -59,7 +59,7 @@ created_at: <YYYY-MM-DDTHH:MM:SSZ>
 - [ ] red
   - evidence:
   - hashes:
-- [ ] build
+- [ ] code
   - evidence:
   - hashes:
 - [ ] review

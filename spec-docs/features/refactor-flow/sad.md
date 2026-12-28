@@ -135,7 +135,7 @@ skills/
 |---|---|
 | Record and input | bound `refactor.md` in the work folder, standalone `spec-docs/refactors/<short-name>.md`; the input is the description |
 | Command | `/sdd-one:refactor <short-name>` · `/sdd-one:refactor <description>` |
-| Steps | record, pin, restructure (one line per part), review, verify, ship; the build step is **restructure** |
+| Steps | record, pin, restructure (one line per part), review, verify, ship; the code step is **restructure** |
 | Hash lines | one, `record`, over the goal, checks and parts; a difference unticks **pin** and everything after it |
 | Own re-run rows (new) | a behaviour check that differs from pin, apart from listed reference edits, unticks **pin** and everything after it |
 | Late check (new) | a goal check fails on `base`; a behaviour check passes on `base`, with its old references, and is then proved |

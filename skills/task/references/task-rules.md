@@ -10,7 +10,7 @@
 |---|---|
 | Record and input | a **task record**; bound `spec-docs/work/<NNN>__<short-name>/task.md`, standalone `spec-docs/tasks/<short-name>.md`; the input is the **description** |
 | Command | `/sdd-one:task <short-name>` · `/sdd-one:task <description>` |
-| Steps | record, red, build, review, verify, ship; the build step is **build** |
+| Steps | record, red, code, review, verify, ship; the code step is **code** |
 | Hash lines | one, `record`, see below |
 | Own re-run rows | none |
 | Late check | it fails there, because the change is missing: quote the failing line of the test, or the value the named check finds |
@@ -49,11 +49,18 @@ An existing record's `state` decides what continuing means:
 **Above a new record** print the active task work and every open standalone record, each with
 `/sdd-one:task <its short name>`.
 
+## Old step name
+
+Up to version 0.4.0 the code step was called `build`, or `build 1 (<part>)` in a split record. In an existing
+record such a line **is** the code step, and every rule about the code step applies to it. Keep its name, tick
+or untick it in place, and add no `code` line next to it. The name alone is never a difference and never a
+reason to untick a step.
+
 ## Split tasks
 
-A split record has one red and one build per part. For the shared rules this means:
+A split record has one red and one code step per part. For the shared rules this means:
 
-- Never-used paths are removed from the file list before the **last** build is ticked.
+- Never-used paths are removed from the file list before the **last** code step is ticked.
 - `test-author` and `implementer` get only the part's criteria and files.
-- A changed test repeats the red of its own part. Any other difference unticks **every** build.
-- A fix for a finding in one part unticks that part's build and every later one.
+- A changed test repeats the red of its own part. Any other difference unticks **every** code step.
+- A fix for a finding in one part unticks that part's code step and every later one.

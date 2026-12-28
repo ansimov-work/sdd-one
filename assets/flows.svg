@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1140" viewBox="0 0 1000 1140" font-family="Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
   <title id="t">sdd-one flows by work type</title>
-  <desc id="d">start proposes a work type and you approve a plan. Feature follows the feature flow from specify to ship, where implement uses test-driven development (TDD) for each task by default; bug runs fix, one test-driven session with the steps reproduce, diagnose, red, fix, review, verify and ship, where review findings go back to fix and a failure that is still there goes back to diagnose; new-project follows survey and scaffold; epic runs roadmap; task runs task, one test-driven session with the steps record, which sets the goal and the criteria, red, which adds a test that fails first, build, review, verify and ship, where review findings go back to build; refactor runs refactor, one session with the steps record, which checks the existing tests and finds the gaps, pin, which improves weak tests and adds missing ones, restructure in 1 to 5 parts, review, verify and ship, where review findings and a changed result go back to restructure; spike runs interview for now.</desc>
+  <desc id="d">start proposes a work type and you approve a plan. Feature follows the feature flow from specify to ship, where implement uses test-driven development (TDD) for each task by default; bug runs fix, one test-driven session with the steps reproduce, diagnose, red, fix, review, verify and ship, where review findings go back to fix and a failure that is still there goes back to diagnose; new-project follows survey and scaffold; epic runs roadmap; task runs task, one test-driven session with the steps record, which sets the goal and the criteria, red, which adds a test that fails first, code, review, verify and ship, where review findings go back to code; refactor runs refactor, one session with the steps record, which checks the existing tests and finds the gaps, pin, which improves weak tests and adds missing ones, restructure in 1 to 5 parts, review, verify and ship, where review findings and a changed result go back to restructure; spike runs interview for now.</desc>
   <defs>
     <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
       <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#edf1f5" stroke-width="1"/>
@@ -159,7 +159,7 @@
   <text x="521" y="772" class="stept" text-anchor="middle">red</text>
   <path class="solid" d="M 464 768 H 480" marker-end="url(#a)"/>
   <rect class="step" x="578" y="753" width="82" height="30" rx="4"/>
-  <text x="619" y="772" class="stept" text-anchor="middle">build</text>
+  <text x="619" y="772" class="stept" text-anchor="middle">code</text>
   <path class="solid" d="M 562 768 H 578" marker-end="url(#a)"/>
   <rect class="step" x="676" y="753" width="82" height="30" rx="4"/>
   <text x="717" y="772" class="stept" text-anchor="middle">review</text>

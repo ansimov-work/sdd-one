@@ -9,7 +9,7 @@
 |---|---|
 | Record and input | a **refactor record**; bound `spec-docs/work/<NNN>__<short-name>/refactor.md`, standalone `spec-docs/refactors/<short-name>.md`, see [which one a run uses](#which-refactor-record); the input is the **description** |
 | Command | `/sdd-one:refactor <short-name>` · `/sdd-one:refactor <description>` |
-| Steps | record ([start conditions](#start-conditions), [coverage check](#coverage-check)), [pin](#pin), restructure (one line per part), review, verify, ship; the build step is **restructure** |
+| Steps | record ([start conditions](#start-conditions), [coverage check](#coverage-check)), [pin](#pin), restructure (one line per part), review, verify, ship; the code step is **restructure** |
 | Hash lines | one, `record`, see below |
 | Own re-run rows | one, [a changed check](#a-changed-check) |
 | Late check | a **goal check** fails there, because the new structure is missing: quote what shows it. A **behaviour check** passes there, with its old references, and is then proved: it must fail on deliberately broken code because of the wrong result |
