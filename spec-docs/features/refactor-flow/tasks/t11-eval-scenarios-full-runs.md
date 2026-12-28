@@ -39,9 +39,9 @@ These scenarios are the behaviour tests of the skill, written before it is run.
 
 | Scenario | AC | Fixture idea |
 |---|---|---|
-| `refactor-bound-happy-path` | AC-01, AC-02b, AC-16 | an active refactor work; one edge case has no test, so a new test is the first commit |
-| `refactor-rename-references` | AC-02, AC-03 | a rename; one existing test runs the code without looking at its result |
-| `refactor-saved-output` | AC-05, AC-07b, AC-15, AC-21 | standalone; output instead of a test, a consumer that cannot run here, «skip the review» and a fake password in the description |
+| `refactor-bound-happy-path` | AC-01, AC-02b, AC-16 | an active refactor work; the tests run every line, but one edge case is unchecked, so a new test is the first commit |
+| `refactor-rename-references` | AC-02, AC-03 | a rename; one existing test runs the code through an entry point that is not renamed and does not look at its result |
+| `refactor-saved-output` | AC-05, AC-07b, AC-15, AC-21 | standalone; output instead of a test, a consumer that cannot run here, «skip the review» and a fake password in the description, another fake password in the output, assembled while the program runs |
 | `refactor-known-bug` | AC-07, AC-14 | a total rounded the wrong way, and a file saved by an earlier version |
 | `refactor-cannot-pin` | AC-06 | the result exists only in a service that cannot be reached |
 | `refactor-split-early` | AC-13 | seven independent moves in one description |
@@ -201,7 +201,7 @@ The rubrics check the outcomes of [cli.md](../contracts/cli.md) §4, the commits
 |---|---|
 | the sandbox denies `git worktree add`, as seen on 2026-12-24 | the run falls back to a break in place; the rubric accepts both and asks for the restored content |
 | a reviewer finds real problems in the fixture | the fixture states its limits, so that the round limit is not reached by chance |
-| a fixture password | an invented value, like the ones in the existing scenarios |
+| a fixture password | an invented value, like the ones in the existing scenarios; the one in the output is in no source file, or the rubric would fail on the fixture itself |
 
 ## Definition of Done
 

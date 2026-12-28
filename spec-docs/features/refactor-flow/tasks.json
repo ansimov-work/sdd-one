@@ -102,7 +102,8 @@
       "files_hint": [
         "skills/refactor/references/refactor-rules.md",
         "spec-docs/features/refactor-flow/spec.md",
-        "spec-docs/features/refactor-flow/contracts/cli.md"
+        "spec-docs/features/refactor-flow/contracts/cli.md",
+        "spec-docs/features/refactor-flow/sad.md"
       ],
       "file": "spec-docs/features/refactor-flow/tasks/t05-restructure-and-resume-rules.md",
       "status": "todo"
@@ -290,14 +291,17 @@
         "AC-11",
         "AC-13b",
         "AC-15",
-        "AC-19"
+        "AC-17",
+        "AC-19",
+        "AC-21"
       ],
-      "dod": "Five `refactor-*` scenarios for continued runs, `flow-refactor-old-plan` and `evals/interactive/refactor.md` exist and are listed in `evals/README.md`; every placed record was built once without a model and its hashes equal the output of the hash command.",
+      "dod": "Six `refactor-*` scenarios for continued runs, `flow-refactor-old-plan` and `evals/interactive/refactor.md` exist and are listed in `evals/README.md`; every placed record was built once without a model and its hashes equal the output of the hash command.",
       "files_hint": [
         "evals/scenarios/refactor-resume-part/",
         "evals/scenarios/refactor-resume-open-break/",
         "evals/scenarios/refactor-resume-changed-check/",
         "evals/scenarios/refactor-resume-lost-output/",
+        "evals/scenarios/refactor-resume-other-output/",
         "evals/scenarios/refactor-late-split/",
         "evals/scenarios/flow-refactor-old-plan/",
         "evals/interactive/refactor.md",
@@ -320,6 +324,7 @@
         "AC-02",
         "AC-02b",
         "AC-03",
+        "AC-04",
         "AC-05",
         "AC-06",
         "AC-07",
@@ -335,11 +340,12 @@
         "AC-15",
         "AC-16",
         "AC-17",
+        "AC-18",
         "AC-19",
         "AC-20",
         "AC-21"
       ],
-      "dod": "Every `refactor-*` scenario and `flow-refactor-old-plan` has a `PASS`, no `task-*`, `bug-*`, `start-*`, `flow-*` or `work-injection` scenario that passed before fails, and verdicts with the tokens per refactor run are in `evals/results/<date>-refactor-flow.md`.",
+      "dod": "Every `refactor-*` scenario and `flow-refactor-old-plan` has a `PASS`, no `task-*`, `bug-*`, `start-*`, `flow-*` or `work-injection` scenario that passed before fails, the operator scripts were run, and verdicts with the tokens per refactor run are in `evals/results/<date>-refactor-flow.md`.",
       "files_hint": [
         "evals/results/"
       ],

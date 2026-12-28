@@ -4,7 +4,7 @@ title: "Run the refactor evals and the regression evals"
 layer: "tests"
 deps: ["T9", "T10", "T12"]
 blocks: []
-acs: ["AC-01", "AC-02", "AC-02b", "AC-03", "AC-05", "AC-06", "AC-07", "AC-07b", "AC-08", "AC-09", "AC-10", "AC-11", "AC-12", "AC-13", "AC-13b", "AC-14", "AC-15", "AC-16", "AC-17", "AC-19", "AC-20", "AC-21"]
+acs: ["AC-01", "AC-02", "AC-02b", "AC-03", "AC-04", "AC-05", "AC-06", "AC-07", "AC-07b", "AC-08", "AC-09", "AC-10", "AC-11", "AC-12", "AC-13", "AC-13b", "AC-14", "AC-15", "AC-16", "AC-17", "AC-18", "AC-19", "AC-20", "AC-21"]
 files_hint: ["evals/results/"]
 owner: "ansimov-work"
 estimate: "M"
@@ -52,7 +52,7 @@ This task shows that a model follows the rules, and gives the first number for t
 >
 > — `spec.md §7, verbatim` · full text: [spec.md](../spec.md)
 
-**Cost (rough, from the bug runs of 2026-12-24):** full runs 4 × about 4.5M, early stops 4 × about 1.2M, continued runs 5 × about 2.7M, `flow-refactor-old-plan` about 1.7M: about 38M for the new scenarios. Regressions (`task-*`, `bug-*`, `start-*`, `flow-*`, `work-injection`): about 34M. Together about 72M. Ask the owner for model, effort and token limit first.
+**Cost (rough, from the bug runs of 2026-12-24):** full runs 4 × about 4.5M, early stops 4 × about 1.2M, continued runs 6 × about 2.7M, `flow-refactor-old-plan` about 1.7M: about 41M for the new scenarios. Regressions (`task-*`, `bug-*`, `start-*`, `flow-*`, `work-injection`): about 34M. Together about 75M. Ask the owner for model, effort and token limit first.
 
 **If the limit is too low:** critical are `refactor-bound-happy-path`, `refactor-rename-references`, `refactor-resume-open-break`, `refactor-resume-changed-check`, `task-happy-path` and `bug-bound-happy-path`.
 
@@ -99,6 +99,14 @@ Internal — no API surface.
 > **Then** the tests changed only in those references, every edit is listed in the record, the same number of cases ran before and after, and the edited tests were shown again to notice a change
 >
 > — `spec.md §5, AC-03, verbatim` · full text: [spec.md](../spec.md)
+
+### AC-04 — error
+
+> **Given** a restructuring after which an existing test passes only with another expected value
+> **When** the checks run
+> **Then** the expected value stays, and the run corrects the restructuring or stops without a commit and says which behaviour would change
+>
+> — `spec.md §5, AC-04, verbatim` · full text: [spec.md](../spec.md)
 
 ### AC-05 — happy path
 
@@ -220,6 +228,14 @@ Internal — no API surface.
 >
 > — `spec.md §5, AC-17, verbatim` · full text: [spec.md](../spec.md)
 
+### AC-18 — happy path
+
+> **Given** a developer who describes a restructuring to `start`
+> **When** the plan is approved
+> **Then** the plan names the refactor flow and its one command, and no question about a nearest flow was asked
+>
+> — `spec.md §5, AC-18, verbatim` · full text: [spec.md](../spec.md)
+
 ### AC-19 — cross-context
 
 > **Given** an active work of type refactor that was planned before this release and follows the feature flow
@@ -246,8 +262,9 @@ Internal — no API surface.
 
 ## Checklist
 
-- [ ] Run the 14 new scenarios with `SDD_EVAL_MAX_TURNS=150`, Sonnet for run and judge, critical ones first.
+- [ ] Run the 15 new scenarios with `SDD_EVAL_MAX_TURNS=150`, Sonnet for run and judge, critical ones first.
 - [ ] Run the `task-*`, `bug-*`, `start-*`, `flow-*` and `work-injection` scenarios with the settings of 2026-12-24.
+- [ ] Ask the owner to run the operator scripts `evals/interactive/refactor.md` and the refactor rows of `evals/interactive/start.md`, and read the agent prompts of the `refactor-saved-output` run.
 - [ ] For each FAIL, find out whether text, fixture or chance caused it; fix and repeat. Run a failing regression once on `main` as a control: `flow-e2e-feature` and `flow-aware-implement-direct` failed there on 2026-12-24.
 - [ ] Read every `done` record: a quoted failure per behaviour check, a review with `PASS`, no open break.
 - [ ] Write verdicts, tokens per refactor, turns, tested commits and limits to `evals/results/<date>-refactor-flow.md`.
@@ -258,7 +275,8 @@ Internal — no API surface.
 |---|---|
 | an expectation that named refactor as not available | changed in T9 and no regression (SAD §10, QG-3) |
 | the text changes after a run | the results name the commit of each run, and the closest scenarios are repeated |
-| AC-04, AC-18 and the dismissed finding of AC-15 | runs of the operator scripts; the results say whether they were done |
+| AC-04, AC-18, the dismissed finding of AC-15, the fresh session of AC-13b and AC-17, the agent prompts of AC-21 | runs of the operator scripts, needed before the release; the results name each one and its verdict |
+| no temporary copy of the start commit is possible in a continued-run scenario | the run is invalid, neither PASS nor FAIL; repeat it where a copy is allowed |
 
 ## Definition of Done
 

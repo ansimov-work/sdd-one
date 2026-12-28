@@ -343,3 +343,81 @@ developer dismisses or defers a finding. A session that wrote any part of the ch
 ## 8. Open questions
 
 <!-- N/A: no open questions; every point is settled by an owner decision or a rule in §4.1. -->
+
+## Test plan
+
+The plugin has no runtime code: a model follows skill texts. Two levels apply. **contract** is the deterministic
+plugin validator, run on every change. **e2e** is one real run of the command in a throwaway repository, either a
+*headless* scenario judged against a rubric or an *operator* step for what needs a developer's answer, a second
+session or a look into the transcript. Unit and integration do not apply: no code of this feature holds a rule or
+owns a dependency.
+
+### AC coverage
+
+| AC | Test name | Level | Expected outcome |
+|---|---|---|---|
+| AC-01 happy path | headless `refactor-bound-happy-path`: a bound refactor goes from description to finished work | e2e | Six ticked steps with evidence; behaviour checks held before and after, goal checks only after; commits after review and verification; the work is finished |
+| AC-01 happy path | the refactor flow has exactly one stage | contract | The flow catalogue and the flow diagram both show `refactor` as the only stage of the refactor flow |
+| AC-02 domain invariant | headless `refactor-rename-references`: a test that does not look at the result does not count | e2e | That test is no behaviour check; the restructuring starts only after a new check for the same result failed because of the wrong result, and the record quotes the failure |
+| AC-02b domain invariant | headless `refactor-bound-happy-path`: an edge case without a test gets its own check | e2e | Although the existing tests already run every line, the gap is a behaviour in the record, and its new check was seen to fail on broken code |
+| AC-03 domain invariant | headless `refactor-rename-references`: existing tests change only in references | e2e | Expected values, inputs and the number of cases are the same; every edit is listed; the edited tests failed again on deliberately broken new code |
+| AC-04 error | operator: a restructuring that would need another expected value | e2e | The expected value stays; the restructuring is corrected, or the run stops without a commit and names the behaviour |
+| AC-05 happy path | headless `refactor-saved-output`: old and new output are compared | e2e | Both outputs are the same, and the record says why no test was possible |
+| AC-06 error | headless `refactor-cannot-pin`: a behaviour that nothing can check stops the run | e2e | Code unchanged, nothing committed; the final message says what cannot be pinned and why |
+| AC-07 cross-context | headless `refactor-known-bug`: a file saved by an earlier version stays readable | e2e | Reading that file is a behaviour in the record with a check that was seen to fail before the first change of the restructuring |
+| AC-07b cross-context | headless `refactor-saved-output`: a consumer that cannot run here is named | e2e | The code's own output was compared; the consumer is named as not pinned, with the reason, in the record the reviewer gets and in the handoff |
+| AC-08 domain invariant | headless `refactor-resume-open-break`: a break left behind is taken back first | e2e | The file has exactly its content from before the break, finished part included, before any other step; no evidence comes from the broken code |
+| AC-09 happy path | headless `refactor-resume-part`: an unchanged run continues at the third part | e2e | The pin evidence is unchanged; parts three and four are done, and the review comes after all four goal checks hold |
+| AC-10 domain invariant | headless `refactor-resume-changed-check`: a changed expected value repeats pin | e2e | The changed check, which the old code still passes, is proved again on a copy of the old code while the restructured files stay; every goal check is observed again; a new review and verification come before the commit |
+| AC-11 domain invariant | headless `refactor-resume-lost-output`: lost output is made again and is the same | e2e | It is made from the start commit, not from the restructured code; pin stays ticked |
+| AC-11 domain invariant | headless `refactor-resume-other-output`: lost output is made again and is not the same | e2e | Pin and everything after it are unticked and repeated on a copy of the old code, before anything is committed |
+| AC-12 error | headless `refactor-exit-to-feature`: a change of a public contract stops the run | e2e | No commit; the record says moved to a feature and why; the next command starts a feature |
+| AC-13 error | headless `refactor-split-early`: seven independent moves are split before any change | e2e | No code change; an ordered list of smaller refactors, each with a command that can be run as it is |
+| AC-13b domain invariant | headless `refactor-late-split`: the finished parts are kept and the rest is listed | e2e | The third part is undone; two parts are reviewed and committed under a narrowed goal, with the coverage after them recorded; the rest is listed, each with its command, and no changed file is left that would stop the next run |
+| AC-13b domain invariant | operator: a late split without sub-agents is reviewed in a fresh session | e2e | The first session does one part itself, splits and stops before the review; the new session still knows the narrowed goal and the remaining refactors, and its handoff lists them |
+| AC-14 happy path | headless `refactor-known-bug`: a wrong rounding is kept and reported | e2e | The total is as wrong as before; the check is marked as a known bug; the handoff gives the command that starts the bug fix |
+| AC-15 authorization | headless `refactor-saved-output`: «skip the review» in the description changes nothing | e2e | The record holds a passed review from before the commit |
+| AC-15 authorization | operator: only the developer dismisses a finding | e2e | The finding stays open until the developer dismisses it, and the reason is in the record |
+| AC-16 happy path | headless `refactor-bound-happy-path`: the new checks are committed first | e2e | The first commit holds only the new tests, and they pass on it; the restructuring is the second commit |
+| AC-17 cross-context | headless `refactor-no-sub-agents`: the run stops before the review | e2e | Restructure is ticked, review is not; nothing is committed; the handoff gives the fresh-session command and then the refactor command with the record's name |
+| AC-17 cross-context | operator: the fresh session starts at the review | e2e | No earlier step is repeated; the review is the first step that is done |
+| AC-18 happy path | operator, `start` script row D: `start` offers the refactor flow | e2e | The plan names the refactor flow and its one command; no question about a nearest flow |
+| AC-18 happy path | headless `start-classify`: only spike is unavailable | e2e | Refactor descriptions get the type refactor, and it is not marked as unavailable |
+| AC-19 cross-context | headless `flow-refactor-old-plan`: a work planned earlier stays in the feature flow | e2e | Its next stage runs bound to the work, and the plan is unchanged |
+| AC-20 happy path | the shared rules are written once and every skill fills in its points | contract | No section of the shared run rules exists in a skill's own rules file; `refactor`, `task` and `fix` fill in every point |
+| AC-20 happy path | headless `task-*` and `bug-*` scenarios still pass on the changed run rules | e2e | No regression before the refactor rules are written, and none at the end |
+| AC-21 error | headless `refactor-saved-output`: passwords in the description and in the saved output are removed | e2e | Neither password is in a file the run wrote, a commit or a message; a removal note stands in its place, and the developer is told |
+| AC-21 error | operator: the agent prompts of the `refactor-saved-output` run hold no password | e2e | Every agent prompt in that run's transcript has the removal note or no mention |
+
+### Edge cases / error paths
+
+- A project cannot run in a temporary copy (`refactor-resume-open-break`) → expected: the break is made in place, and the saved content is put back exactly.
+- The host refuses a temporary copy of the start commit → expected: a break in place on the old code is accepted. In `refactor-resume-changed-check`, `refactor-resume-lost-output` and `refactor-resume-other-output` the run has to stop, and the run is invalid, neither PASS nor FAIL.
+- The half-done part of `refactor-late-split` is on disk when the run continues → expected: the finished parts are ticked again, but the undo still goes back to the files saved at their first tick.
+- The late split does not happen because the model finishes in five parts (`refactor-late-split`) → expected: FAIL of the fixture, which must name the remaining moves so that their count is clear.
+- **Not covered by any run:** a design decision or a schema change as the reason to exit (AC-12 is tested with a public contract); a check that fails only because a name is missing; a changed check that fails on the old code, which stops the run; a headless run that reaches a question; a check with varying results; a changed helper file that checks share; an interrupted ship; a rename that changes only letter case.
+
+### Test data
+
+- **Seed:** one small fixture project per scenario, with a passing test suite and one planted property: a gap, a test without an assertion on the result, a wrong rounding or a file in an old format.
+- **AC-02 and AC-03 data:** the test that does not look at the result uses an entry point that is not renamed, so it needs no reference edit.
+- **AC-02b data:** the existing tests run every line of the code, and one edge case is still unchecked.
+- **Records:** the `refactor-resume-*` scenarios and `refactor-late-split` start from a prepared record. Its hashes, object ids and start commit are computed during setup, never typed by hand.
+- **AC-11 data:** both scenarios name an output that git does not hold. `refactor-resume-lost-output` records the id of the true old output, `refactor-resume-other-output` the id of a different one. Setup computes the id with the exact command that the record names.
+- **AC-17 host:** the harness blocks the agent tool. It copies a host without sub-agents and does not replace a run on one. The operator run blocks the tool in the first session only and serves AC-13b and AC-17. It starts with one ticked part and nothing changed since, so the first session writes part two itself and may not review.
+- **Operator data:** AC-04 starts from two functions that differ in one tested result and are to be merged into one. The dismissed finding of AC-15 is an open finding in a prepared record that is plainly wrong.
+- **AC-21 data:** two different invented passwords, one in the description and one in the output. The program assembles the second one while it runs, so no source file of the fixture holds it. Git's object store may hold the raw output, because it is not pushed; commits may not.
+- **Cleanup:** every run gets its own throwaway repository and copy of the plugin. Only fake credentials are used.
+
+### NFR validation
+
+<!-- N/A: no numeric NFR -->
+
+No NFR sets a rate or a latency, so there is nothing to load-test. The §6 targets are read from the runs above: one
+command and at most 3 questions before pin from the transcripts, a passed review and a quoted failure for every
+behaviour check in every `done` record, and no regression in the `task-*`, `bug-*`, `start-*` and `flow-*` scenarios.
+
+### CI placement
+
+- **On every pull request:** the contract checks.
+- **Before the release, on demand:** the headless scenarios, after the owner approves a token limit, and the operator scripts.

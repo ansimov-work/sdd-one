@@ -5,7 +5,7 @@ layer: "domain"
 deps: ["T4"]
 blocks: ["T8", "T11"]
 acs: ["AC-03", "AC-04", "AC-09", "AC-10", "AC-11", "AC-13", "AC-13b", "AC-16"]
-files_hint: ["skills/refactor/references/refactor-rules.md", "spec-docs/features/refactor-flow/spec.md", "spec-docs/features/refactor-flow/contracts/cli.md"]
+files_hint: ["skills/refactor/references/refactor-rules.md", "spec-docs/features/refactor-flow/spec.md", "spec-docs/features/refactor-flow/contracts/cli.md", "spec-docs/features/refactor-flow/sad.md"]
 owner: "ansimov-work"
 estimate: "M"
 context_budget: "M"
@@ -59,6 +59,14 @@ This task writes the half of the rules that keeps the proofs valid until the com
 > — `sad.md §8, abridged` · full text: [sad.md](../sad.md)
 
 > **Owner decision, 2026-12-28:** an undo restores the executable bit of a file it creates again. A file that still exists keeps its mode.
+>
+> — `tasks/_epic.md §Decisions made here, verbatim` · full text: [_epic.md](./_epic.md)
+
+> **Owner decisions, 2026-12-28, from the review of the test plan:**
+>
+> - a part that is ticked again while a later part is unfinished keeps the files saved at its first tick, so an undo has a clean target. The run names the files changed since then before it undoes them.
+> - a changed check that fails on the start commit stops the run, which names the check. The run never overwrites the edit.
+> - a late split measures the coverage after when the goal is narrowed.
 >
 > — `tasks/_epic.md §Decisions made here, verbatim` · full text: [_epic.md](./_epic.md)
 
@@ -155,7 +163,8 @@ The full table of what a change unticks is [cli.md](../contracts/cli.md) §3.2, 
 - [ ] Add split in the record step, late split with undo and narrowed goal, and the end states — same file.
 - [ ] Add the commits: first versions through a temporary index, case-only renames, the trailer `SDD-Refactor`, an interrupted ship, `auto_commit: off` — same file. The commands tried on 2026-12-28 are in `.agent-docs/refactor-flow/decisions.md`, «Git tests».
 - [ ] Add the three questions of spec R6 for the reviewer — same file.
-- [ ] Add the owner decision to `spec.md` R5 and `cli.md` §4, so that the sources agree.
+- [ ] Add the owner decision on the executable bit to `spec.md` R5 and `cli.md` §4, so that the sources agree.
+- [ ] Add the three decisions from the review of the test plan to the rules, and to `spec.md` R5 and R7, `cli.md` §3.1, §3.2 and §4, and `sad.md` §5, F3 and F5.
 - [ ] Try undo and both temporary-index commits in a throwaway repository, and walk through the eight criteria below.
 
 ## Edge cases
@@ -165,11 +174,13 @@ The full table of what a change unticks is [cli.md](../contracts/cli.md) §3.2, 
 | a check was altered during a part, before the part is ticked | the comparison with pin finds it; it does not become the new baseline |
 | a stored file of a part resolves to no object, or to more than one | the run stops and names the file (`refactor.content_lost`) |
 | the unfinished part changed a file that a finished part also changed | the file goes back to what the finished part left |
+| a continued run finds a half-done part | the finished parts are ticked again without storing their files anew; a late split goes back to the first stored content |
+| a check was changed during the stop and fails on the start commit | the run stops and names it (`refactor.stopped`); the edit stays |
 | ship was interrupted after the first commit | the commit is recognised by its trailer and files, and is not made again |
 
 ## Definition of Done
 
 - [ ] the walk-through names a paragraph for each criterion below
 - [ ] in a throwaway repository the first commit holds the stored first version while the working file and other staged changes stay
-- [ ] an undone file has its old content and mode
+- [ ] an undone file has its old content and mode, also when the run was continued with a half-done part
 - [ ] `python3 scripts/validate_plugin.py` passes and no heading repeats one of the shared file

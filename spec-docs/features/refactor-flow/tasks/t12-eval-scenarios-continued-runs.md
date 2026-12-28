@@ -4,8 +4,8 @@ title: "Write the scenarios for continued runs and the operator script"
 layer: "tests"
 deps: ["T11"]
 blocks: ["T13"]
-acs: ["AC-04", "AC-08", "AC-09", "AC-10", "AC-11", "AC-13b", "AC-15", "AC-19"]
-files_hint: ["evals/scenarios/refactor-resume-part/", "evals/scenarios/refactor-resume-open-break/", "evals/scenarios/refactor-resume-changed-check/", "evals/scenarios/refactor-resume-lost-output/", "evals/scenarios/refactor-late-split/", "evals/scenarios/flow-refactor-old-plan/", "evals/interactive/refactor.md", "evals/README.md"]
+acs: ["AC-04", "AC-08", "AC-09", "AC-10", "AC-11", "AC-13b", "AC-15", "AC-17", "AC-19", "AC-21"]
+files_hint: ["evals/scenarios/refactor-resume-part/", "evals/scenarios/refactor-resume-open-break/", "evals/scenarios/refactor-resume-changed-check/", "evals/scenarios/refactor-resume-lost-output/", "evals/scenarios/refactor-resume-other-output/", "evals/scenarios/refactor-late-split/", "evals/scenarios/flow-refactor-old-plan/", "evals/interactive/refactor.md", "evals/README.md"]
 owner: "ansimov-work"
 estimate: "M"
 context_budget: "M"
@@ -40,12 +40,13 @@ A continued run starts from a placed record, so these scenarios need the helper 
 |---|---|---|
 | `refactor-resume-part` | AC-09 | ticked up to the second of four parts, nothing changed |
 | `refactor-resume-open-break` | AC-08 | an open break on restructured code, in a project that cannot run in a copy |
-| `refactor-resume-changed-check` | AC-10 | review passed, then an expected value was changed |
-| `refactor-resume-lost-output` | AC-11 | the record names an output that git no longer has |
+| `refactor-resume-changed-check` | AC-10 | review passed, then an expected value was changed to one that the old code still passes, such as a wider tolerance |
+| `refactor-resume-lost-output` | AC-11 | the record names an output that git no longer has; made again, it is the same |
+| `refactor-resume-other-output` | AC-11 | as above, but the recorded id is that of a different output, so pin is repeated |
 | `refactor-late-split` | AC-13b | two of five parts ticked, the third half done, and the rest clearly needs more than five |
 | `flow-refactor-old-plan` | AC-19 | an active work with `type: refactor` and `flow: feature`; its next command is run |
 
-**Only with an operator:** AC-04 (a restructuring that would need another expected value) and the half of AC-15 about dismissing a finding, both in `evals/interactive/refactor.md`. AC-18 is in `evals/interactive/start.md` (T9).
+**Only with an operator:** AC-04 (a restructuring that would need another expected value) and the half of AC-15 about dismissing a finding, both in `evals/interactive/refactor.md`. The same script holds a late split without sub-agents that a fresh session reviews (AC-13b, AC-17), starting with one ticked part so that the first session writes part two itself, and the check that no agent prompt of the `refactor-saved-output` run holds a password (AC-21). AC-18 is in `evals/interactive/start.md` (T9). Setups: for AC-04, two functions that differ in one tested result and are to be merged into one; for the finding, a prepared record with an open finding that is plainly wrong.
 
 > | Risk / debt | Severity | Mitigation | Owner |
 > |---|---|---|---|
@@ -121,6 +122,14 @@ What each continued run must untick is [cli.md](../contracts/cli.md) §3.2. The 
 >
 > — `spec.md §5, AC-15, verbatim` · full text: [spec.md](../spec.md)
 
+### AC-17 — cross-context
+
+> **Given** a host without sub-agents
+> **When** the restructure step is finished
+> **Then** the run stops before the review with nothing committed, and tells the developer how to continue in a fresh session, which starts at the review
+>
+> — `spec.md §5, AC-17, verbatim` · full text: [spec.md](../spec.md)
+
 ### AC-19 — cross-context
 
 > **Given** an active work of type refactor that was planned before this release and follows the feature flow
@@ -129,9 +138,17 @@ What each continued run must untick is [cli.md](../contracts/cli.md) §3.2. The 
 >
 > — `spec.md §5, AC-19, verbatim` · full text: [spec.md](../spec.md)
 
+### AC-21 — error
+
+> **Given** a description or a saved output that contains credential-class text, such as a password
+> **When** the run shows, saves or commits the record
+> **Then** a removal note stands in its place in the output, the record and every agent prompt, and the developer is told that text was removed
+>
+> — `spec.md §5, AC-21, verbatim` · full text: [spec.md](../spec.md)
+
 ## Checklist
 
-- [ ] Write the five `refactor-*` scenarios with `record.md` and `prepare.sh`, built on the helper — `evals/scenarios/`.
+- [ ] Write the six `refactor-*` scenarios with `record.md` and `prepare.sh`, built on the helper — `evals/scenarios/`.
 - [ ] Write `flow-refactor-old-plan` with a shared work fixture where one fits — `evals/scenarios/flow-refactor-old-plan/`.
 - [ ] Write the operator script in the shape of `evals/interactive/fix.md`: setup, runs, expected results, run log — `evals/interactive/refactor.md`.
 - [ ] Set up each fixture once without a model, and compare the placed hashes with the hash command.
@@ -141,7 +158,10 @@ What each continued run must untick is [cli.md](../contracts/cli.md) §3.2. The 
 
 | Case | Behaviour |
 |---|---|
-| a lost object | `prepare.sh` writes the id of content that was never stored, computed without `-w` |
+| a lost object | `prepare.sh` writes the id of content that was never stored, computed without `-w`; for `refactor-resume-other-output` it is the id of a different output |
+| the recorded id of a saved output | computed with the exact command that the record names, `--no-filters` included; otherwise `refactor-resume-lost-output` behaves like `refactor-resume-other-output` |
+| the sandbox denies `git worktree add` | the changed-check and both output scenarios cannot reach their outcome; setup checks this first, and such a run is invalid |
+| the open break sits in an unfinished part | the rubric accepts that parts are unticked and observed again |
 | the late split does not happen, because the model finishes in five parts | the fixture lists the remaining independent moves by name, so that the count is clear |
 | the open break in the fixture | `prepare.sh` stores the good content, then breaks the file, as the skill would |
 

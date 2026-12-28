@@ -63,19 +63,22 @@ See [tracker.md](./tracker.md) for status. Machine contract: [tasks.json](../tas
 - **Nothing is committed unreviewed.** No task may add a way around the review (spec R6, R8).
 - **`task` and `fix` keep their steps and results** (spec §3).
 - **One release.** Between T3 and T8 rules and contracts name a skill that does not exist yet. The branch is released only as a whole.
-- **Eval cost.** T2 needs about 29M tokens and T13 about 72M. Both ask the owner for a limit first.
+- **Eval cost.** T2 needs about 29M tokens and T13 about 75M. Both ask the owner for a limit first.
 
 ## Decisions made here
 
-Confirmed by the owner on 2026-12-28. T4 and T5 also write the first three into `spec.md` and `cli.md`.
+Confirmed by the owner on 2026-12-28. T4 and T5 also write all but the last into `spec.md` and `cli.md`.
 
 - a helper file that checks share is listed with kind `check`. A proof also holds the ids of the helper files its check uses, and a change to one of them means those checks are proved again.
 - every behaviour check runs twice on the old code before its proof. One whose result varies does not count until the varying part is removed or left out by name.
 - an undo restores the executable bit of a file it creates again. A file that still exists keeps its mode.
+- a part that is ticked again while a later part is unfinished keeps the files saved at its first tick, so an undo has a clean target. The run names the files changed since then before it undoes them.
+- a changed check that fails on the start commit stops the run, which names the check. The run never overwrites the edit.
+- a late split measures the coverage after when the goal is narrowed.
 - the gate runs all `task-*` and `bug-*` scenarios.
 
 **Known limits, without a rule:** submodules and Git LFS, a size limit for saved output, very many coverage gaps in one pin step, and a mistyped name of two or more words, which is read as a description.
 
 ## Criteria without a headless scenario
 
-AC-04, AC-18 and the half of AC-15 about dismissing a finding need a developer's answer and are in the operator scripts of T9 and T12. AC-20 is checked by the validator and by the `task-*` and `bug-*` evals.
+AC-04, AC-18 and the half of AC-15 about dismissing a finding need a developer's answer and are in the operator scripts of T9 and T12. So are the fresh session after a late split (AC-13b, AC-17) and the check of the agent prompts (AC-21). AC-20 is checked by the validator and by the `task-*` and `bug-*` evals.
