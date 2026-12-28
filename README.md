@@ -41,6 +41,12 @@ Which stages you run depends on the kind of work. `start` proposes the work type
 already know the type, [start by its name](#start-by-name): `/sdd-one:bug`, `/sdd-one:feature`.
 
 <p align="center">
+  <img src="./assets/start-flow.svg" width="100%" alt="sdd-one start: the steps describe, propose, choose, plan, approve and save, where nothing is saved before you approve. Then you run the first command of the work type: new-project (no code yet) survey; epic (several parts that ship one by one) roadmap; feature (new or changed behaviour that users notice) specify; task (a small, clear change with no new behaviour to specify) task; bug (something that exists behaves wrongly) fix; refactor (a new structure, the same behaviour) refactor; spike (a question to answer before anything is built) interview for now. If you already know the type, new-project, epic and feature skip propose and choose, and task, bug and refactor run at once without a plan.">
+</p>
+
+Each work type then follows its own flow:
+
+<p align="center">
   <img src="./assets/flows.svg" width="100%" alt="sdd-one flows by work type: new-project runs survey then scaffold; epic runs roadmap; feature runs specify, clarify, ux-flows, design, sequences, data-model, api, screens, tasks, plan-tests, implement (TDD for each task, on by default), review, ship; task runs task, one test-driven (TDD) session with the steps record (sets the goal and the criteria), red (adds a test that fails first), code, review, verify, ship; bug runs fix, one test-driven (TDD) session with the steps reproduce, diagnose, red, fix, review, verify, ship; refactor runs refactor, one session with the steps record (checks the existing tests and finds gaps), pin (improves weak tests and adds missing ones), restructure, review, verify, ship; spike runs interview for now.">
 </p>
 
@@ -274,10 +280,6 @@ Don't know which stage to run first? Describe the work and let `start` work it o
 
 `start` proposes a work type, you confirm or change it, and it shows a short plan. Once you approve,
 it saves the plan and prints the first command to run. It never runs a stage for you.
-
-<p align="center">
-  <img src="./assets/start-flow.svg" width="100%" alt="sdd-one start: the steps describe, propose, choose, plan, approve and save, where nothing is saved before you approve. Then you run the first command of the work type: new-project (no code yet) survey; epic (several parts that ship one by one) roadmap; feature (new or changed behaviour that users notice) specify; task (a small, clear change with no new behaviour to specify) task; bug (something that exists behaves wrongly) fix; refactor (a new structure, the same behaviour) refactor; spike (a question to answer before anything is built) interview for now. If you already know the type, new-project, epic and feature skip propose and choose, and task, bug and refactor run at once without a plan.">
-</p>
 
 | # | Work type | What it is for | Availability |
 |---|---|---|---|
