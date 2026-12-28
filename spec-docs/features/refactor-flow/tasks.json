@@ -1,0 +1,350 @@
+{
+  "slug": "refactor-flow",
+  "tasks": [
+    {
+      "id": "T1",
+      "title": "Add own re-run rows and the late check to the shared run rules",
+      "layer": "domain",
+      "deps": [],
+      "acs": [
+        "AC-20"
+      ],
+      "dod": "`python3 scripts/validate_plugin.py` passes with a new check, proved by a self-test, that `task-rules.md` and `bug-rules.md` fill in every point of the shared table, the two new ones included.",
+      "files_hint": [
+        "skills/_shared/run-rules.md",
+        "skills/task/references/task-rules.md",
+        "skills/fix/references/bug-rules.md",
+        "scripts/validate_plugin.py"
+      ],
+      "file": "spec-docs/features/refactor-flow/tasks/t01-shared-run-rules.md",
+      "status": "todo"
+    },
+    {
+      "id": "T2",
+      "title": "Run the task and bug evals on the changed run rules",
+      "layer": "tests",
+      "deps": [
+        "T1"
+      ],
+      "acs": [
+        "AC-20"
+      ],
+      "dod": "Each of the 3 `task-*` and 10 `bug-*` scenarios has a `PASS` on the text of T1, recorded with tokens and the tested commit in `evals/results/<date>-run-rules-refactor-points.md`.",
+      "files_hint": [
+        "evals/results/"
+      ],
+      "file": "spec-docs/features/refactor-flow/tasks/t02-run-task-and-bug-evals.md",
+      "status": "todo"
+    },
+    {
+      "id": "T3",
+      "title": "Create the refactor record template and state what refactor supplies",
+      "layer": "domain",
+      "deps": [
+        "T2"
+      ],
+      "acs": [
+        "AC-20"
+      ],
+      "dod": "`python3 scripts/validate_plugin.py` passes with `refactor` in its rules, template and hash-line checks, and the hash command prints one `record` line plus one line per file for a record made from `skills/refactor/templates/refactor.md`.",
+      "files_hint": [
+        "skills/refactor/templates/refactor.md",
+        "skills/refactor/references/refactor-rules.md",
+        "scripts/validate_plugin.py"
+      ],
+      "file": "spec-docs/features/refactor-flow/tasks/t03-refactor-record-template.md",
+      "status": "todo"
+    },
+    {
+      "id": "T4",
+      "title": "Write the rules for the record choice, the coverage check and pin",
+      "layer": "domain",
+      "deps": [
+        "T3"
+      ],
+      "acs": [
+        "AC-02",
+        "AC-02b",
+        "AC-05",
+        "AC-06",
+        "AC-07",
+        "AC-07b",
+        "AC-08",
+        "AC-14"
+      ],
+      "dod": "`refactor-rules.md` has sections on the record choice, the coverage check and pin; the validator passes; a walk-through in the evidence names the paragraph that answers each of AC-02, AC-02b, AC-05, AC-06, AC-07, AC-07b, AC-08 and AC-14; the git commands were run in a throwaway repository.",
+      "files_hint": [
+        "skills/refactor/references/refactor-rules.md",
+        "spec-docs/features/refactor-flow/spec.md",
+        "spec-docs/features/refactor-flow/contracts/cli.md"
+      ],
+      "file": "spec-docs/features/refactor-flow/tasks/t04-pin-rules.md",
+      "status": "todo"
+    },
+    {
+      "id": "T5",
+      "title": "Write the rules for parts, continued runs, late split and commits",
+      "layer": "domain",
+      "deps": [
+        "T4"
+      ],
+      "acs": [
+        "AC-03",
+        "AC-04",
+        "AC-09",
+        "AC-10",
+        "AC-11",
+        "AC-13",
+        "AC-13b",
+        "AC-16"
+      ],
+      "dod": "`refactor-rules.md` covers reference edits, continued runs, split, late split and the commits; a walk-through in the evidence names the paragraph for each of its eight criteria; undo (with the executable bit) and both temporary-index commits were run in a throwaway repository; the validator passes.",
+      "files_hint": [
+        "skills/refactor/references/refactor-rules.md",
+        "spec-docs/features/refactor-flow/spec.md",
+        "spec-docs/features/refactor-flow/contracts/cli.md"
+      ],
+      "file": "spec-docs/features/refactor-flow/tasks/t05-restructure-and-resume-rules.md",
+      "status": "todo"
+    },
+    {
+      "id": "T6",
+      "title": "Name refactor in the work, handoff and commit contracts",
+      "layer": "wiring",
+      "deps": [
+        "T2"
+      ],
+      "acs": [
+        "AC-12",
+        "AC-13",
+        "AC-17",
+        "AC-21"
+      ],
+      "dod": "Every place in the seven shared contracts that names `task` and `fix` together also covers `refactor` or is listed in the evidence as right without it, and `python3 scripts/validate_plugin.py` passes.",
+      "files_hint": [
+        "skills/_shared/work.md",
+        "skills/_shared/handoff.md",
+        "skills/_shared/write-and-commit.md",
+        "skills/_shared/self-check.md",
+        "skills/_shared/tool-adapters.md",
+        "skills/_shared/agent-roster.md",
+        "skills/_shared/settings-file.md"
+      ],
+      "file": "spec-docs/features/refactor-flow/tasks/t06-shared-contracts.md",
+      "status": "todo"
+    },
+    {
+      "id": "T7",
+      "title": "Teach the three agents to work from a refactor record",
+      "layer": "wiring",
+      "deps": [
+        "T2"
+      ],
+      "acs": [
+        "AC-03",
+        "AC-04",
+        "AC-07b",
+        "AC-15"
+      ],
+      "dod": "`test-author.md`, `implementer.md` and `reviewer.md` each have a paragraph for a refactor record that answers its criteria below, the paragraphs on task and bug records are unchanged in the diff, and the validator passes.",
+      "files_hint": [
+        "agents/test-author.md",
+        "agents/implementer.md",
+        "agents/reviewer.md"
+      ],
+      "file": "spec-docs/features/refactor-flow/tasks/t07-agent-briefs.md",
+      "status": "todo"
+    },
+    {
+      "id": "T8",
+      "title": "Write the refactor skill and make its flow available",
+      "layer": "app",
+      "deps": [
+        "T5",
+        "T6",
+        "T7"
+      ],
+      "acs": [
+        "AC-01",
+        "AC-12",
+        "AC-13",
+        "AC-15",
+        "AC-17",
+        "AC-21"
+      ],
+      "dod": "`skills/refactor/SKILL.md` describes the six steps with a link to the rule for every rare case; `python3 scripts/validate_plugin.py` passes with `refactor` available in `flows.md`, the README and `assets/flows.svg` and with 26 skills; the scenarios of T11 and T12 are its behaviour tests.",
+      "files_hint": [
+        "skills/refactor/SKILL.md",
+        "skills/refactor/references/refactor-rules.md",
+        "skills/_shared/flows.md",
+        "README.md",
+        "assets/flows.svg",
+        "assets/badges/skills.svg",
+        ".claude-plugin/plugin.json",
+        ".claude-plugin/marketplace.json",
+        ".codex-plugin/plugin.json",
+        ".cursor-plugin/plugin.json",
+        "package.json"
+      ],
+      "file": "spec-docs/features/refactor-flow/tasks/t08-refactor-skill.md",
+      "status": "todo"
+    },
+    {
+      "id": "T9",
+      "title": "Let start offer the refactor flow",
+      "layer": "wiring",
+      "deps": [
+        "T8"
+      ],
+      "acs": [
+        "AC-18",
+        "AC-19"
+      ],
+      "dod": "`grep -n refactor skills/start/SKILL.md` finds no nearest-flow offer for it, a name used in `spec-docs/refactors/` counts as taken, the expectations of `start-classify` and rows A, D and E of `evals/interactive/start.md` match, and the validator passes; `start-classify` runs in T13.",
+      "files_hint": [
+        "skills/start/SKILL.md",
+        "skills/start/references/classify.md",
+        "skills/start/templates/work-plan.md",
+        "evals/interactive/start.md",
+        "evals/scenarios/start-classify/"
+      ],
+      "file": "spec-docs/features/refactor-flow/tasks/t09-start-offers-refactor.md",
+      "status": "todo"
+    },
+    {
+      "id": "T10",
+      "title": "Describe the refactor flow in the README, the glossary and the skill diagram",
+      "layer": "docs",
+      "deps": [
+        "T8"
+      ],
+      "acs": [
+        "AC-12",
+        "AC-13",
+        "AC-14",
+        "AC-17"
+      ],
+      "dod": "The README has a section on `refactor` with the six steps, host forms, continuing and every way a run can stop; `CONTEXT.md` defines the six new terms; `python3 scripts/validate_plugin.py` passes.",
+      "files_hint": [
+        "README.md",
+        "CONTEXT.md",
+        "assets/skill-flow.svg"
+      ],
+      "file": "spec-docs/features/refactor-flow/tasks/t10-readme-glossary-diagram.md",
+      "status": "todo"
+    },
+    {
+      "id": "T11",
+      "title": "Write the eval helper and the scenarios for full runs and early stops",
+      "layer": "tests",
+      "deps": [
+        "T5"
+      ],
+      "acs": [
+        "AC-01",
+        "AC-02",
+        "AC-02b",
+        "AC-03",
+        "AC-05",
+        "AC-06",
+        "AC-07",
+        "AC-07b",
+        "AC-12",
+        "AC-13",
+        "AC-14",
+        "AC-15",
+        "AC-16",
+        "AC-17",
+        "AC-21"
+      ],
+      "dod": "Eight `refactor-*` scenarios with fixture, prompt and rubric exist and are listed in `evals/README.md`; the validator compares the record helper with the hash command; every fixture was set up once without a model and shows its planted property.",
+      "files_hint": [
+        "evals/lib/refactor-record.sh",
+        "evals/lib/bug-record.sh",
+        "evals/scenarios/refactor-bound-happy-path/",
+        "evals/scenarios/refactor-rename-references/",
+        "evals/scenarios/refactor-saved-output/",
+        "evals/scenarios/refactor-known-bug/",
+        "evals/scenarios/refactor-cannot-pin/",
+        "evals/scenarios/refactor-split-early/",
+        "evals/scenarios/refactor-exit-to-feature/",
+        "evals/scenarios/refactor-no-sub-agents/",
+        "evals/README.md",
+        "scripts/validate_plugin.py"
+      ],
+      "file": "spec-docs/features/refactor-flow/tasks/t11-eval-scenarios-full-runs.md",
+      "status": "todo"
+    },
+    {
+      "id": "T12",
+      "title": "Write the scenarios for continued runs and the operator script",
+      "layer": "tests",
+      "deps": [
+        "T11"
+      ],
+      "acs": [
+        "AC-04",
+        "AC-08",
+        "AC-09",
+        "AC-10",
+        "AC-11",
+        "AC-13b",
+        "AC-15",
+        "AC-19"
+      ],
+      "dod": "Five `refactor-*` scenarios for continued runs, `flow-refactor-old-plan` and `evals/interactive/refactor.md` exist and are listed in `evals/README.md`; every placed record was built once without a model and its hashes equal the output of the hash command.",
+      "files_hint": [
+        "evals/scenarios/refactor-resume-part/",
+        "evals/scenarios/refactor-resume-open-break/",
+        "evals/scenarios/refactor-resume-changed-check/",
+        "evals/scenarios/refactor-resume-lost-output/",
+        "evals/scenarios/refactor-late-split/",
+        "evals/scenarios/flow-refactor-old-plan/",
+        "evals/interactive/refactor.md",
+        "evals/README.md"
+      ],
+      "file": "spec-docs/features/refactor-flow/tasks/t12-eval-scenarios-continued-runs.md",
+      "status": "todo"
+    },
+    {
+      "id": "T13",
+      "title": "Run the refactor evals and the regression evals",
+      "layer": "tests",
+      "deps": [
+        "T9",
+        "T10",
+        "T12"
+      ],
+      "acs": [
+        "AC-01",
+        "AC-02",
+        "AC-02b",
+        "AC-03",
+        "AC-05",
+        "AC-06",
+        "AC-07",
+        "AC-07b",
+        "AC-08",
+        "AC-09",
+        "AC-10",
+        "AC-11",
+        "AC-12",
+        "AC-13",
+        "AC-13b",
+        "AC-14",
+        "AC-15",
+        "AC-16",
+        "AC-17",
+        "AC-19",
+        "AC-20",
+        "AC-21"
+      ],
+      "dod": "Every `refactor-*` scenario and `flow-refactor-old-plan` has a `PASS`, no `task-*`, `bug-*`, `start-*`, `flow-*` or `work-injection` scenario that passed before fails, and verdicts with the tokens per refactor run are in `evals/results/<date>-refactor-flow.md`.",
+      "files_hint": [
+        "evals/results/"
+      ],
+      "file": "spec-docs/features/refactor-flow/tasks/t13-run-refactor-evals.md",
+      "status": "todo"
+    }
+  ]
+}
