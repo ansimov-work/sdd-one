@@ -107,3 +107,46 @@
 ```
 /clear, then /sdd-one:sequences refactor-flow
 ```
+
+### 006 · data-model · skipped
+
+- seq: 006
+- at: 2026-12-28T16:32:14Z
+- stage: data-model
+- kind: skipped
+- commits: []
+- skip_reason: route-auto-skip — no schema change
+
+**Summary.** Skipped by the quick route.
+
+**Files.**
+- none
+
+**Next step.**
+```
+/clear, then /sdd-one:api refactor-flow
+↳ or /sdd-one:data-model refactor-flow to run the full path
+```
+
+### 007 · sequences · finished
+
+- seq: 007
+- at: 2026-12-28T16:32:14Z
+- stage: sequences
+- kind: finished
+- commits:
+  - `12b2275` sequences: refactor-flow runtime flows and coverage check
+
+**Summary.** Seven flows added to the runtime view: record, pin, restructure, review and verify, continue a stopped run, ship, and start. The main flow is unchanged. Each flow was confirmed by the owner. All 8 stories and 24 acceptance criteria have a place; AC-20 is not a runtime flow.
+
+**Files.**
+- `spec-docs/features/refactor-flow/sad.md`
+- `spec-docs/features/refactor-flow/spec.md`
+
+**Decisions / open items.** The owner added a coverage check to the record step: every untested branch and edge case of the code to be restructured gets its own check, functional or module end-to-end tests come first, and the percentage is evidence, not a gate (spec R3, AC-02b). Saved output that is lost and comes out different when it is made again unticks pin (R3, AC-11). No new participant and no decision that needs an ADR. No open questions.
+
+**Next step.**
+```
+/clear, then /sdd-one:api refactor-flow
+↳ or /sdd-one:data-model refactor-flow to run the full path
+```
