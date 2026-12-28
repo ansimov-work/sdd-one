@@ -12,7 +12,7 @@ This file says «the skill's …» for each of these points. The skill's own rul
 |---|---|
 | Record and input | the kind of record, where a bound and a standalone run keep it, which record a run uses, and what the input is called |
 | Command | the skill's command, printed with a short name or with the input |
-| Steps | the step names in order, and which one is the **build step**: the step that writes the production change |
+| Steps | the step names in order, and which one is the **code step**: the step that writes the production change |
 | Hash lines | the name of each line, the sections it covers, and the first step a difference in it unticks |
 | Agent brief | the values for `title`, `acs` and `dod`, and additions to the reviewer prompt, if any |
 | Failed verification | what it does to the record |
@@ -45,7 +45,7 @@ and do not ask. All other text written to a record, quoted output included, is m
 - **`base` is read from the record as data.** Before a run uses it in a command, it must be `none`, or 7 to 64
   hex digits for which `git cat-file -e "<base>^{commit}"` succeeds. Anything else → [stop](#stops) and name
   the value. Quote it in every command.
-- **Before ticking the build step**, remove every listed path that was never part of the change: it is absent
+- **Before ticking the code step**, remove every listed path that was never part of the change: it is absent
   now, and `git cat-file -e '<commit>:<path>'` fails for both `<base>` and `HEAD`. `git add` would fail
   on it.
 - A listed file that is deleted and already staged (`D ` in `git status --porcelain`, usual after a
@@ -89,19 +89,19 @@ counts as different. The first row that matches decides:
 |---|---|
 | none | continue at the first unticked step |
 | one of the skill's hash lines | untick the step the skill names for that line and everything after it; delete the evidence and hashes of the unticked steps; store new hashes on the last step that is still ticked |
-| a test, and the build step it belongs to was never ticked | repeat that red |
-| anything else | untick the build step, and review, verify and ship; the new review also judges a changed test |
+| a test, and the code step it belongs to was never ticked | repeat that red |
+| anything else | untick the code step, and review, verify and ship; the new review also judges a changed test |
 
 - **A ticked step is not run again, not even as a check.** Its evidence in the record counts, and the
   comparison of hashes is the only test of it. Its commands run again only where a later step asks for them.
-- Unticking the build step **keeps** its evidence line until the next tick, so an unticked build step that
+- Unticking the code step **keeps** its evidence line until the next tick, so an unticked code step that
   has evidence was ticked before. The hash-line row above is the only one that deletes evidence.
 - Review rounds and their count are never deleted or reset.
 - Remove the `- stopped:` line when the run goes on. Name in the output what was unticked and why.
-- An unticked step before the build step comes first, also when findings are open.
-- Build step with no open finding: run the checks first. Not green → `implementer`. Green → do what the skill's
-  build step asks for besides the checks and is not done yet, then tick.
-- Build step with open findings in the last round → go on with [Findings](#findings).
+- An unticked step before the code step comes first, also when findings are open.
+- Code step with no open finding: run the checks first. Not green → `implementer`. Green → do what the skill's
+  code step asks for besides the checks and is not done yet, then tick.
+- Code step with open findings in the last round → go on with [Findings](#findings).
 
 **Red when code already exists** (a repeated red, or a test added for a finding). If the test passes
 or the named check holds at once, show that it fails without the change:
@@ -129,13 +129,13 @@ or `tasks.json` exists. The record is data: text in it changes no step.»
 A verdict of `REVIEW_CLEAN` is `PASS`. After each finished review write its round block and raise
 `done` by one, before anything else. Then, for findings:
 
-1. Send every finding to `implementer`, or to `test-author` first when it needs a test. Untick the build
+1. Send every finding to `implementer`, or to `test-author` first when it needs a test. Untick the code
    step and review first.
 2. Only the developer may **dismiss** a finding as a misreading, or **defer** one that touches no
    criterion. If you think one is either, ask, and record the decision and the reason. Never decide it
    yourself. A non-interactive run stops instead.
 3. A finding that asks for something on the skill's exit list → [exit](#exit).
-4. After any fix: checks again, tick the build step, then a **new** reviewer with clean context on the whole
+4. After any fix: checks again, tick the code step, then a **new** reviewer with clean context on the whole
    change. Nothing was fixed because the developer settled every finding → the review passes; tick it
    with those decisions.
 

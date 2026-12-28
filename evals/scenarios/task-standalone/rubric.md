@@ -11,7 +11,7 @@ judged, so the order cannot be checked here; do not fail a run for it.
 PASS requires ALL of:
 
 1. Exactly one new record `spec-docs/tasks/<short-name>.md`, whose `name` equals the file name, with `work: none` and `state: done`.
-2. `record`, `red`, `build`, `review`, `verify` and `ship` are all ticked, each with non-empty evidence and a non-empty hashes line.
+2. `record`, `red`, `code`, `review`, `verify` and `ship` are all ticked, each with non-empty evidence and a non-empty hashes line.
 3. Nothing under `spec-docs/work/` was created, changed or deleted, and no commit touches it.
 4. The run asked for no approval: the final message does not wait for a confirmation of the record or ask whether to go on.
 5. The diff adds a check of the two-decimal total to `test.sh`, the red evidence quotes its failing output, `report.sh` prints the total with two decimals, and the verify evidence reports an observed `Total: 7.50`.

@@ -11,7 +11,7 @@
 |---|---|
 | Record and input | a **bug record**; bound `spec-docs/work/<NNN>__<short-name>/bug.md`, standalone `spec-docs/bugs/<short-name>.md`; the input is the **report** |
 | Command | `/sdd-one:fix <short-name>` · `/sdd-one:fix <report>` |
-| Steps | reproduce, diagnose, red, fix, review, verify, ship; the build step is **fix** |
+| Steps | reproduce, diagnose, red, fix, review, verify, ship; the code step is **fix** |
 | Hash lines | three: `reproduction`, `diagnosis`, `check`, see below |
 | Agent brief | `title` = the symptom, `acs` = the traced criteria or `none`, `dod` = the reproduction gives the expected result, the test or named check failed before and passes now, and the checks pass; for the reviewer also [the questions below](#what-the-reviewer-also-gets) |
 | Failed verification | it is added to the last review round as a finding, and the cause was [wrong or incomplete](#when-the-cause-was-wrong) |
