@@ -694,7 +694,7 @@ def main() -> int:
     check(not wrong, "record-section scan catches a planted gap",
           "record-section scan self-test failed for: " + ", ".join(wrong))
     missing = missing_record_sections()
-    check(not missing, "the bug and task record templates have the sections the run rules read",
+    check(not missing, "the task, bug and refactor record templates have the sections the run rules read",
           "record template lacks a section the shared run rules read:\n"
           + "\n".join(f"       {hit}" for hit in missing))
 
@@ -805,7 +805,8 @@ def old_root_self_test() -> list[str]:
 
 # The run rules shared by the short flows, and the file each skill keeps for its differences.
 SHARED_RULES = "skills/_shared/run-rules.md"
-SKILL_RULES = ("skills/task/references/task-rules.md", "skills/fix/references/bug-rules.md")
+SKILL_RULES = ("skills/task/references/task-rules.md", "skills/fix/references/bug-rules.md",
+               "skills/refactor/references/refactor-rules.md")
 
 
 def repeated_rules(root: Path = ROOT) -> list[str]:
@@ -825,11 +826,14 @@ def repeated_rules(root: Path = ROOT) -> list[str]:
 def repeated_rules_self_test() -> list[str]:
     """Plant a repeated heading in a throwaway tree; return the cases the scan gets wrong."""
     shared = "# Rules\n\n## Masking\n\n## Hashes\n\n### Detail\n"
-    task, fix = SKILL_RULES
+    task, fix, refactor = SKILL_RULES
     cases = {  # name: (planted files, expected hits)
         "repeat": ({SHARED_RULES: shared, task: "## Splits\n\n## Hashes\n", fix: "## Masking\n"},
                    [f"{task}: Hashes", f"{fix}: Masking"]),
-        "own headings only": ({SHARED_RULES: shared, task: "## Splits\n\n### Detail\n"}, []),
+        "repeat in refactor": ({SHARED_RULES: shared, refactor: "## Parts\n\n## Masking\n"},
+                               [f"{refactor}: Masking"]),
+        "own headings only": ({SHARED_RULES: shared, task: "## Splits\n\n### Detail\n",
+                               refactor: "## Parts\n"}, []),
         "no delta file": ({SHARED_RULES: shared}, []),
     }
     wrong = []
@@ -867,12 +871,14 @@ def unfilled_points(root: Path = ROOT) -> list[str]:
 
 def unfilled_points_self_test() -> list[str]:
     """Plant tables of points in a throwaway tree; return the cases the scan gets wrong."""
-    task, fix = SKILL_RULES
+    task, fix, refactor = SKILL_RULES
     good = {
         SHARED_RULES: "## What the skill supplies\n\n| Point | What it is |\n|---|---|\n"
                       "| Command | how it starts |\n| Late check | on `base` |\n\n## Names\n",
         task: "## What task supplies\n\n| Point | Value |\n|---|---|\n| Command | `a` |\n| Late check | fails |\n",
         fix: "## What fix supplies\n\n| Point | Value |\n|---|---|\n| Command | `b` |\n| Late check | fails |\n",
+        refactor: "## What refactor supplies\n\n| Point | Value |\n|---|---|\n| Command | `c` |\n"
+                  "| Late check | fails |\n",
     }
     row = "| Late check | fails |\n"
     cases = {  # name: (changed files, None = left out; expected hits)
@@ -881,6 +887,8 @@ def unfilled_points_self_test() -> list[str]:
         "empty value": ({fix: good[fix].replace(row, "| Late check | |\n")}, [f"{fix}: Late check"]),
         "row in another section": ({task: good[task].replace(row, "\n## Other\n\n" + row)}, [f"{task}: Late check"]),
         "no rules file": ({fix: None}, [f"{fix}: Command", f"{fix}: Late check"]),
+        "missing row in refactor": ({refactor: good[refactor].replace(row, "")}, [f"{refactor}: Late check"]),
+        "no refactor rules file": ({refactor: None}, [f"{refactor}: Command", f"{refactor}: Late check"]),
         "no shared table": ({SHARED_RULES: "## Names\n"}, [f"{SHARED_RULES}: no table of points"]),
     }
     wrong = []
@@ -898,8 +906,9 @@ def unfilled_points_self_test() -> list[str]:
 
 
 # The record templates of the short flows, in the order of SKILL_RULES, and the sections the shared run
-# rules read in both.
-RECORD_TEMPLATES = ("skills/task/templates/task.md", "skills/fix/templates/bug.md")
+# rules read in all of them.
+RECORD_TEMPLATES = ("skills/task/templates/task.md", "skills/fix/templates/bug.md",
+                    "skills/refactor/templates/refactor.md")
 RECORD_SECTIONS = ("## Files", "## Steps", "## Review rounds")
 
 
@@ -915,13 +924,18 @@ def missing_record_sections(root: Path = ROOT) -> list[str]:
 
 def missing_record_sections_self_test() -> list[str]:
     """Plant record templates in a throwaway tree; return the cases the scan gets wrong."""
-    task, bug = RECORD_TEMPLATES
+    task, bug, refactor = RECORD_TEMPLATES
     full = "# Record\n\n## Files\n\n## Steps\n\n## Review rounds\n"
     cases = {  # name: (planted files, expected hits)
-        "complete": ({task: full, bug: full}, []),
-        "renamed section": ({task: full, bug: full.replace("## Steps", "## Steps taken")},
+        "complete": ({task: full, bug: full, refactor: full}, []),
+        "renamed section": ({task: full, bug: full.replace("## Steps", "## Steps taken"), refactor: full},
                             [f"{bug}: ## Steps"]),
-        "no template": ({task: full}, [f"{bug}: {heading}" for heading in RECORD_SECTIONS]),
+        "no template": ({task: full, refactor: full}, [f"{bug}: {heading}" for heading in RECORD_SECTIONS]),
+        "renamed section in refactor": ({task: full, bug: full,
+                                         refactor: full.replace("## Files", "## Changed files")},
+                                        [f"{refactor}: ## Files"]),
+        "no refactor template": ({task: full, bug: full},
+                                 [f"{refactor}: {heading}" for heading in RECORD_SECTIONS]),
     }
     wrong = []
     for name, (files, expected) in cases.items():
@@ -963,19 +977,27 @@ def hash_line_gaps(root: Path = ROOT) -> list[str]:
 
 def hash_line_gaps_self_test() -> list[str]:
     """Plant rules and templates in a throwaway tree; return the cases the scan gets wrong."""
-    task, bug = RECORD_TEMPLATES
-    task_rules, bug_rules = SKILL_RULES
+    task, bug, refactor = RECORD_TEMPLATES
+    task_rules, bug_rules, refactor_rules = SKILL_RULES
     good = {
         task_rules: "`<line>` is `record` and `<sections>` is\n`Goal|Criteria`.\n",
         bug_rules: "**Hash lines**:\n\n| `<line>` | `<sections>` |\n|---|---|\n| `check` | `Named check` | red |\n",
         task: "## Goal\n\n## Criteria\n",
         bug: "## Named check\n",
+        refactor_rules: "`<line>` is `record` and `<sections>` is\n`Goal|Parts`.\n",
+        refactor: "## Goal\n\n## Parts\n",
     }
     cases = {  # name: (changed files, None = left out; expected hits)
         "complete": ({}, []),
         "renamed section": ({task: "## Goal\n\n## Criterion\n"}, [f"{task}: ## Criteria (hash line `record`)"]),
         "no rules file": ({bug_rules: None}, [f"{bug_rules}: missing, or names no hash lines"]),
         "no hash lines": ({bug_rules: "## Rules\n"}, [f"{bug_rules}: missing, or names no hash lines"]),
+        "renamed section in refactor": ({refactor: "## Goal\n\n## Part\n"},
+                                        [f"{refactor}: ## Parts (hash line `record`)"]),
+        "no refactor rules file": ({refactor_rules: None},
+                                   [f"{refactor_rules}: missing, or names no hash lines"]),
+        "no refactor template": ({refactor: None}, [f"{refactor}: ## Goal (hash line `record`)",
+                                                    f"{refactor}: ## Parts (hash line `record`)"]),
     }
     wrong = []
     for name, (changes, expected) in cases.items():

@@ -9,8 +9,8 @@ files_hint: ["skills/refactor/templates/refactor.md", "skills/refactor/reference
 owner: "ansimov-work"
 estimate: "S"
 context_budget: "M"
-status: "todo"
-step: ""
+status: "done"
+step: "COMMIT"
 ---
 
 # T3 — Create the refactor record template and state what refactor supplies
@@ -99,10 +99,10 @@ The record is read by later runs, so its form is part of the contract:
 
 ## Checklist
 
-- [ ] Red: add the two new files to `SKILL_RULES` and `RECORD_TEMPLATES`, and change the self-tests that unpack exactly two entries — `scripts/validate_plugin.py`. The missing files are reported.
-- [ ] Write the template with the ten sections, the frontmatter, `limit: 3`, and comments as instructions, in the shape of `skills/task/templates/task.md` — `skills/refactor/templates/refactor.md`.
-- [ ] Start the rules file with «What refactor supplies», with the hash line in the form the validator reads: `<line>` is `record` and `<sections>` is `Goal|Behaviour checks|Parts|Not pinned` — `skills/refactor/references/refactor-rules.md`.
-- [ ] Do not link `../SKILL.md` yet: it does not exist before T8, and the link check would fail.
+- [x] Red: add the two new files to `SKILL_RULES` and `RECORD_TEMPLATES`, and change the self-tests that unpack exactly two entries — `scripts/validate_plugin.py`. The missing files are reported.
+- [x] Write the template with the ten sections, the frontmatter, `limit: 3`, and comments as instructions, in the shape of `skills/task/templates/task.md` — `skills/refactor/templates/refactor.md`.
+- [x] Start the rules file with «What refactor supplies», with the hash line in the form the validator reads: `<line>` is `record` and `<sections>` is `Goal|Behaviour checks|Parts|Not pinned` — `skills/refactor/references/refactor-rules.md`.
+- [x] Do not link `../SKILL.md` yet: it does not exist before T8, and the link check would fail.
 
 ## Edge cases
 
@@ -114,5 +114,5 @@ The record is read by later runs, so its form is part of the contract:
 
 ## Definition of Done
 
-- [ ] the three checks reported the missing files before they existed and pass now
-- [ ] the hash command was run on a sample record, with its output in the evidence
+- [x] the three checks reported the missing files before they existed and pass now
+- [x] the hash command was run on a sample record, with its output in the evidence

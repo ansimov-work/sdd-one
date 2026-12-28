@@ -53,7 +53,7 @@
         "scripts/validate_plugin.py"
       ],
       "file": "spec-docs/features/refactor-flow/tasks/t03-refactor-record-template.md",
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "T4",
