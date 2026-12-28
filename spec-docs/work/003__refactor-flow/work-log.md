@@ -150,3 +150,49 @@
 /clear, then /sdd-one:api refactor-flow
 ↳ or /sdd-one:data-model refactor-flow to run the full path
 ```
+
+### 008 · screens · skipped
+
+- seq: 008
+- at: 2026-12-28T16:41:48Z
+- stage: screens
+- kind: skipped
+- commits: []
+- skip_reason: route-auto-skip — no UI surface declared
+
+**Summary.** Skipped by the quick route.
+
+**Files.**
+- none
+
+**Next step.**
+```
+/clear, then /sdd-one:tasks refactor-flow
+↳ or /sdd-one:screens refactor-flow to run the full path
+```
+
+### 009 · api · finished
+
+- seq: 009
+- at: 2026-12-28T16:41:48Z
+- stage: api
+- kind: finished
+- commits:
+  - `ec98357` api: refactor-flow command contract and drift fixes
+
+**Summary.** The contract of the new command is written: arguments, questions, steps, 15 outcomes, handoff, commits and the refactor record with an example. The drift check found three mismatches with the spec and the architecture document; all are fixed in the sources. All 24 acceptance criteria are covered.
+
+**Files.**
+- `spec-docs/features/refactor-flow/contracts/cli.md`
+- `spec-docs/features/refactor-flow/contracts/api-sync-report.md`
+- `spec-docs/features/refactor-flow/spec.md`
+- `spec-docs/features/refactor-flow/sad.md`
+- `spec-docs/features/refactor-flow/adr/0003-tick-each-part-as-its-own-step.md`
+
+**Decisions / open items.** The commits of a refactor carry `SDD-Refactor` and no `SDD-AC`. A run stopped inside pin keeps the proofs of unchanged checks. Hashes of a tick keep 12 characters, other object ids are complete. For `tasks`: a helper file that several checks use can change while pin is stopped, and the id of the check does not show it.
+
+**Next step.**
+```
+/clear, then /sdd-one:tasks refactor-flow
+↳ or /sdd-one:screens refactor-flow to run the full path
+```
