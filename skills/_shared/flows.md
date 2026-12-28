@@ -13,11 +13,11 @@ print them in the running host's form ([`tool-adapters.md`](./tool-adapters.md))
 
 | # | Work type | What it is for | Availability |
 |---|---|---|---|
-| 1 | epic | a large goal to break down into ordered steps before building any of them | available |
-| 2 | feature | new or changed behaviour that needs its own spec and acceptance criteria | available |
-| 3 | bug | something that already exists behaves wrongly and has to be fixed | available |
-| 4 | new-project | an empty repository that needs its stack, foundation and skeleton | available |
-| 5 | task | a small, well-understood change that adds no new behaviour to specify | available |
+| 1 | new-project | an empty repository that needs its stack, foundation and skeleton | available |
+| 2 | epic | a large goal to break down into ordered steps before building any of them | available |
+| 3 | feature | new or changed behaviour that needs its own spec and acceptance criteria | available |
+| 4 | task | a small, well-understood change that adds no new behaviour to specify | available |
+| 5 | bug | something that already exists behaves wrongly and has to be fixed | available |
 | 6 | refactor | restructuring code while its behaviour stays the same | not yet available — offers the feature flow |
 | 7 | spike | a time-boxed investigation that answers a question before anything is built | not yet available — offers interview |
 
@@ -26,11 +26,11 @@ print them in the running host's form ([`tool-adapters.md`](./tool-adapters.md))
 Always all seven rows, in this order and numbering:
 
 ```
-1. epic — a large goal to break down into ordered steps before building any of them
-2. feature — new or changed behaviour that needs its own spec and acceptance criteria
-3. bug — something that already exists behaves wrongly and has to be fixed
-4. new-project — an empty repository that needs its stack, foundation and skeleton
-5. task — a small, well-understood change that adds no new behaviour to specify
+1. new-project — an empty repository that needs its stack, foundation and skeleton
+2. epic — a large goal to break down into ordered steps before building any of them
+3. feature — new or changed behaviour that needs its own spec and acceptance criteria
+4. task — a small, well-understood change that adds no new behaviour to specify
+5. bug — something that already exists behaves wrongly and has to be fixed
 6. refactor — restructuring code while its behaviour stays the same (not yet available — offers the feature flow)
 7. spike — a time-boxed investigation that answers a question before anything is built (not yet available — offers interview)
 ```

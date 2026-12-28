@@ -41,7 +41,7 @@ Which stages you run depends on the kind of work. `start` proposes the work type
 already know the type, [start by its name](#start-by-name): `/sdd-one:bug`, `/sdd-one:feature`.
 
 <p align="center">
-  <img src="./assets/flows.svg" width="100%" alt="sdd-one flows by work type: feature runs specify, clarify, ux-flows, design, sequences, data-model, api, screens, tasks, plan-tests, implement (TDD for each task, on by default), review, ship; bug runs fix, one test-driven (TDD) session with the steps reproduce, diagnose, red, fix, review, verify, ship; new-project runs survey then scaffold; epic runs roadmap; task runs task, one test-driven (TDD) session with the steps record (sets the goal and the criteria), red (adds a test that fails first), code, review, verify, ship; refactor runs refactor, one session with the steps record (checks the existing tests and finds gaps), pin (improves weak tests and adds missing ones), restructure, review, verify, ship; spike runs interview for now.">
+  <img src="./assets/flows.svg" width="100%" alt="sdd-one flows by work type: new-project runs survey then scaffold; epic runs roadmap; feature runs specify, clarify, ux-flows, design, sequences, data-model, api, screens, tasks, plan-tests, implement (TDD for each task, on by default), review, ship; task runs task, one test-driven (TDD) session with the steps record (sets the goal and the criteria), red (adds a test that fails first), code, review, verify, ship; bug runs fix, one test-driven (TDD) session with the steps reproduce, diagnose, red, fix, review, verify, ship; refactor runs refactor, one session with the steps record (checks the existing tests and finds gaps), pin (improves weak tests and adds missing ones), restructure, review, verify, ship; spike runs interview for now.">
 </p>
 
 **Features, bugs and tasks are built test first (TDD).** A test has to fail before the code is written, and
@@ -277,11 +277,11 @@ it saves the plan and prints the first command to run. It never runs a stage for
 
 | # | Work type | What it is for | Availability |
 |---|---|---|---|
-| 1 | epic | a large goal to break down into ordered steps before building any of them | available |
-| 2 | feature | new or changed behaviour that needs its own spec and acceptance criteria | available |
-| 3 | bug | something that already exists behaves wrongly and has to be fixed | available |
-| 4 | new-project | an empty repository that needs its stack, foundation and skeleton | available |
-| 5 | task | a small, well-understood change that adds no new behaviour to specify | available |
+| 1 | new-project | an empty repository that needs its stack, foundation and skeleton | available |
+| 2 | epic | a large goal to break down into ordered steps before building any of them | available |
+| 3 | feature | new or changed behaviour that needs its own spec and acceptance criteria | available |
+| 4 | task | a small, well-understood change that adds no new behaviour to specify | available |
+| 5 | bug | something that already exists behaves wrongly and has to be fixed | available |
 | 6 | refactor | restructuring code while its behaviour stays the same | not yet available — offers the feature flow |
 | 7 | spike | a time-boxed investigation that answers a question before anything is built | not yet available — offers interview |
 
@@ -291,11 +291,11 @@ If you already know the type, type its name instead of `start`:
 
 | Command | What happens |
 |---|---|
-| `/sdd-one:epic [description]` | `start` with the type already chosen: you approve a short plan, then run the first command it prints |
+| `/sdd-one:new-project [description]` | `start` with the type already chosen: you approve a short plan, then run the first command it prints |
+| `/sdd-one:epic [description]` | the same, for an epic |
 | `/sdd-one:feature [description]` | the same, for a feature |
-| `/sdd-one:new-project [description]` | the same, for a new project |
-| `/sdd-one:bug [report or short-name]` | runs [`fix`](#bugs-fix) at once, without a plan |
 | `/sdd-one:task [description or short-name]` | runs [`task`](#small-changes-task) at once, without a plan |
+| `/sdd-one:bug [report or short-name]` | runs [`fix`](#bugs-fix) at once, without a plan |
 
 On other hosts the names change like every other command, for example `$sdd-one-bug` in Codex CLI. `refactor`
 and `spike` get a name when they have their own flow; until then use `start`.

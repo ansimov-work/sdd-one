@@ -179,11 +179,11 @@ from `flows.md`; the README "Start here" table uses the **same** one-liner and m
 the CI validator compares them).
 
 ```
-1. epic — <one-liner>
-2. feature — <one-liner>
-3. bug — <one-liner>
-4. new-project — <one-liner>
-5. task — <one-liner> (not yet available — offers the feature flow)
+1. new-project — <one-liner>
+2. epic — <one-liner>
+3. feature — <one-liner>
+4. task — <one-liner> (not yet available — offers the feature flow)
+5. bug — <one-liner>
 6. refactor — <one-liner> (not yet available — offers the feature flow)
 7. spike — <one-liner> (not yet available — offers interview)
 ```
