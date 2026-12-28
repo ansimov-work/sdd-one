@@ -12,6 +12,8 @@
 | Command | `/sdd-one:task <short-name>` · `/sdd-one:task <description>` |
 | Steps | record, red, build, review, verify, ship; the build step is **build** |
 | Hash lines | one, `record`, see below |
+| Own re-run rows | none |
+| Late check | it fails there, because the change is missing: quote the failing line of the test, or the value the named check finds |
 | Agent brief | `title` = goal, `acs` = the `AC-NN` ids, `dod` = the criteria hold and the checks pass; nothing is added to the reviewer prompt |
 | Failed verification | it is added to the last review round as a finding |
 | Exit list | **new user-facing behaviour, a schema change or a public contract change** |

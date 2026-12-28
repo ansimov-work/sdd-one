@@ -9,8 +9,8 @@ files_hint: ["skills/_shared/run-rules.md", "skills/task/references/task-rules.m
 owner: "ansimov-work"
 estimate: "S"
 context_budget: "M"
-status: "todo"
-step: ""
+status: "done"
+step: "COMMIT"
 ---
 
 # T1 — Add own re-run rows and the late check to the shared run rules
@@ -81,11 +81,11 @@ The validator learns one of the checks of the contract:
 
 ## Checklist
 
-- [ ] Red: add a check that every point of the table under «What the skill supplies» is a row of the table in each skill's own rules file, with a self-test that plants a missing row — `scripts/validate_plugin.py`. Add the two points to the shared table first, so that the check fails for `task` and `fix`.
-- [ ] Describe the two points in the table, add one row to the re-run table directly after the row for the hash lines, and let «Red when code already exists» ask the skill's late check instead of always demanding a failure — `skills/_shared/run-rules.md`.
-- [ ] Name `spec-docs/refactors/<short-name>.md` in the check for a free name — same file.
-- [ ] Fill in the two points with today's behaviour: no own rows; a late check fails on `base` — `skills/task/references/task-rules.md`, `skills/fix/references/bug-rules.md`.
-- [ ] Read the old and the new shared text next to each other and note in the evidence that no rule of `task` or `fix` changed.
+- [x] Red: add a check that every point of the table under «What the skill supplies» is a row of the table in each skill's own rules file, with a self-test that plants a missing row — `scripts/validate_plugin.py`. Add the two points to the shared table first, so that the check fails for `task` and `fix`.
+- [x] Describe the two points in the table, add one row to the re-run table directly after the row for the hash lines, and let «Red when code already exists» ask the skill's late check instead of always demanding a failure — `skills/_shared/run-rules.md`.
+- [x] Name `spec-docs/refactors/<short-name>.md` in the check for a free name — same file.
+- [x] Fill in the two points with today's behaviour: no own rows; a late check fails on `base` — `skills/task/references/task-rules.md`, `skills/fix/references/bug-rules.md`.
+- [x] Read the old and the new shared text next to each other and note in the evidence that no rule of `task` or `fix` changed.
 
 ## Edge cases
 
@@ -97,6 +97,6 @@ The validator learns one of the checks of the contract:
 
 ## Definition of Done
 
-- [ ] the new check failed before the two skills filled in the points and passes now; its self-test reports the planted gap
-- [ ] the hash command in `run-rules.md` is unchanged
-- [ ] every hard rule quoted above still holds
+- [x] the new check failed before the two skills filled in the points and passes now; its self-test reports the planted gap
+- [x] the hash command in `run-rules.md` is unchanged
+- [x] every hard rule quoted above still holds

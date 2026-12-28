@@ -13,6 +13,8 @@
 | Command | `/sdd-one:fix <short-name>` · `/sdd-one:fix <report>` |
 | Steps | reproduce, diagnose, red, fix, review, verify, ship; the build step is **fix** |
 | Hash lines | three: `reproduction`, `diagnosis`, `check`, see below |
+| Own re-run rows | none |
+| Late check | it fails there, because the change is missing: quote the failing line of the test, or the value the named check finds |
 | Agent brief | `title` = the symptom, `acs` = the traced criteria or `none`, `dod` = the reproduction gives the expected result, the test or named check failed before and passes now, and the checks pass; for the reviewer also [the questions below](#what-the-reviewer-also-gets) |
 | Failed verification | it is added to the last review round as a finding, and the cause was [wrong or incomplete](#when-the-cause-was-wrong) |
 | Exit list | **behaviour that nothing promises** ([`triage.md`](./triage.md)), or **a redesign**: a schema or public contract change that no accepted document already describes, or a change of responsibilities between modules. Restoring what an accepted document describes is a fix |

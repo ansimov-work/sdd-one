@@ -682,6 +682,14 @@ def main() -> int:
               "heading of the shared run rules repeated — write the rule once:\n"
               + "\n".join(f"       {hit}" for hit in repeated))
 
+    wrong = unfilled_points_self_test()
+    check(not wrong, "supplied-point scan catches a planted gap",
+          "supplied-point scan self-test failed for: " + ", ".join(wrong))
+    unfilled = unfilled_points()
+    check(not unfilled, "every skill fills in every point of the shared run rules",
+          "a point the shared run rules leave to the skill is not filled in:\n"
+          + "\n".join(f"       {hit}" for hit in unfilled))
+
     wrong = missing_record_sections_self_test()
     check(not wrong, "record-section scan catches a planted gap",
           "record-section scan self-test failed for: " + ", ".join(wrong))
@@ -832,6 +840,59 @@ def repeated_rules_self_test() -> list[str]:
                 path.parent.mkdir(parents=True, exist_ok=True)
                 path.write_text(content, encoding="utf-8")
             if repeated_rules(Path(tmp)) != expected:
+                wrong.append(name)
+    return wrong
+
+
+def supplied_points(rel: str, heading: str, root: Path = ROOT) -> dict[str, str]:
+    """Point -> text of the two-column table in the first section whose heading matches; {} when there is none."""
+    path = root / rel
+    text = path.read_text(encoding="utf-8") if path.is_file() else ""
+    section = re.search(rf"^## {heading}$(.*?)(?=^## |\Z)", text, re.M | re.S)
+    rows = re.findall(r"^\|([^|\n]+)\|(.*)\|[ \t]*$", section.group(1), re.M) if section else []
+    return {point.strip(): value.strip() for point, value in rows[2:]}  # without the header and its rule
+
+
+def unfilled_points(root: Path = ROOT) -> list[str]:
+    """`file: point` for every point of the shared table that a skill's own rules leave out or leave empty."""
+    points = supplied_points(SHARED_RULES, "What the skill supplies", root)
+    if not points:
+        return [f"{SHARED_RULES}: no table of points"]
+    hits = []
+    for rel in SKILL_RULES:
+        values = supplied_points(rel, r"What [a-z-]+ supplies", root)
+        hits += [f"{rel}: {point}" for point in points if not values.get(point)]
+    return hits
+
+
+def unfilled_points_self_test() -> list[str]:
+    """Plant tables of points in a throwaway tree; return the cases the scan gets wrong."""
+    task, fix = SKILL_RULES
+    good = {
+        SHARED_RULES: "## What the skill supplies\n\n| Point | What it is |\n|---|---|\n"
+                      "| Command | how it starts |\n| Late check | on `base` |\n\n## Names\n",
+        task: "## What task supplies\n\n| Point | Value |\n|---|---|\n| Command | `a` |\n| Late check | fails |\n",
+        fix: "## What fix supplies\n\n| Point | Value |\n|---|---|\n| Command | `b` |\n| Late check | fails |\n",
+    }
+    row = "| Late check | fails |\n"
+    cases = {  # name: (changed files, None = left out; expected hits)
+        "complete": ({}, []),
+        "missing row": ({task: good[task].replace(row, "")}, [f"{task}: Late check"]),
+        "empty value": ({fix: good[fix].replace(row, "| Late check | |\n")}, [f"{fix}: Late check"]),
+        "row in another section": ({task: good[task].replace(row, "\n## Other\n\n" + row)}, [f"{task}: Late check"]),
+        "no rules file": ({fix: None}, [f"{fix}: Command", f"{fix}: Late check"]),
+        "no shared table": ({SHARED_RULES: "## Names\n"}, [f"{SHARED_RULES}: no table of points"]),
+    }
+    wrong = []
+    for name, (changes, expected) in cases.items():
+        with tempfile.TemporaryDirectory() as tmp:
+            for rel, content in {**good, **changes}.items():
+                if content is None:
+                    continue
+                path = Path(tmp) / rel
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text(content, encoding="utf-8")
+            if unfilled_points(Path(tmp)) != expected:
                 wrong.append(name)
     return wrong
 

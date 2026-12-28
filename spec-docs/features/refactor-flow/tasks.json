@@ -17,7 +17,7 @@
         "scripts/validate_plugin.py"
       ],
       "file": "spec-docs/features/refactor-flow/tasks/t01-shared-run-rules.md",
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "T2",

@@ -14,6 +14,8 @@ This file says «the skill's …» for each of these points. The skill's own rul
 | Command | the skill's command, printed with a short name or with the input |
 | Steps | the step names in order, and which one is the **build step**: the step that writes the production change |
 | Hash lines | the name of each line, the sections it covers, and the first step a difference in it unticks |
+| Own re-run rows | differences that only this skill handles in its own way, each with what to do, or `none` |
+| Late check | what a test or named check added when the code already exists must show on `base` |
 | Agent brief | the values for `title`, `acs` and `dod`, and additions to the reviewer prompt, if any |
 | Failed verification | what it does to the record |
 | Exit list | what sends the change to the feature flow |
@@ -22,7 +24,8 @@ This file says «the skill's …» for each of these points. The skill's own rul
 
 Propose 1 to 40 characters that pass [Names](./work.md#names), never built from credential-class text. The
 name must be unused by every `spec-docs/work/*__<short-name>/`, `spec-docs/features/<short-name>/`,
-`spec-docs/tasks/<short-name>.md` and `spec-docs/bugs/<short-name>.md`. Taken → propose another; do not ask.
+`spec-docs/tasks/<short-name>.md`, `spec-docs/bugs/<short-name>.md` and
+`spec-docs/refactors/<short-name>.md`. Taken → propose another; do not ask.
 
 ## Masking
 
@@ -89,6 +92,7 @@ counts as different. The first row that matches decides:
 |---|---|
 | none | continue at the first unticked step |
 | one of the skill's hash lines | untick the step the skill names for that line and everything after it; delete the evidence and hashes of the unticked steps; store new hashes on the last step that is still ticked |
+| one of the skill's own re-run rows | what that row says |
 | a test, and the build step it belongs to was never ticked | repeat that red |
 | anything else | untick the build step, and review, verify and ship; the new review also judges a changed test |
 
@@ -104,9 +108,9 @@ counts as different. The first row that matches decides:
 - Build step with open findings in the last round → go on with [Findings](#findings).
 
 **Red when code already exists** (a repeated red, or a test added for a finding). If the test passes
-or the named check holds at once, show that it fails without the change:
+or the named check holds at once, show on `base` what the skill's late check asks for:
 `git worktree add --detach "<temporary folder>" "<base>"`, copy only the tests there and run them, or run
-the named check there, quote the failing line or the value found, then
+the named check there, quote the line or the value that shows it, then
 `git worktree remove --force "<temporary folder>"`. Not possible → write that in the evidence for the
 reviewer to judge.
 
