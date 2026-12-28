@@ -160,11 +160,11 @@ skills/
 | Review rounds | as in the other two records |
 | Remaining refactors | after a late split: the smaller refactors in order, each with its command |
 
-The `record` hash line covers Goal, Behaviour checks, Parts and Not pinned. Three changes by the run itself store
-new hashes and untick nothing (ADR-0003): a narrowed goal, a late check, and a listed reference edit in the
-command of a check, which is then proved again. Saved content and Reference edits are outside the hash
-line, because they grow while the run goes on. An object id proves its own content, and the reviewer judges
-every reference edit.
+The `record` hash line covers Goal, Behaviour checks, Parts and Not pinned. Four changes by the run itself store
+new hashes and untick nothing (ADR-0003): what pin adds to the behaviour checks, such as a known-bug mark, a
+narrowed goal, a late check, and a listed reference edit in the command of a check, which is then proved again.
+Saved content and Reference edits are outside the hash line, because they grow while the run goes on. An object id
+proves its own content, and the reviewer judges every reference edit.
 
 **How a run tells the files apart.** A listed file of kind `check` is always compared with its content at pin, or at
 the proof of a late check, never with the last ticked part. Any difference that is not a listed reference edit
@@ -418,7 +418,7 @@ sequenceDiagram
                 S->>A: test-author strengthens it, otherwise it does not count and the behaviour has no check
             end
         end
-        S->>R: quote the failing line
+        S->>R: quote the failing line with the id of the check's content, store new hashes
         Note over S,R: persists proof
     end
     S->>P: observe every goal check
@@ -660,6 +660,9 @@ sequenceDiagram
     else nothing changed
         S->>S: go on at the first unticked step, no ticked step is repeated
     end
+    opt the run stopped inside pin
+        S->>S: keep the proof of every check whose content has the id saved with it, prove the others (F2)
+    end
     S-->>C: name what was unticked and why, and the step the run continues at
     Note over C,S: Postcondition: no proof comes from broken or restructured code. Review and verify are repeated when anything before them was unticked
 ```
@@ -818,7 +821,7 @@ the new skill needs no installer change.
 | Concept | Convention | Where defined |
 |---|---|---|
 | Evidence | a step is ticked only with evidence and hashes, and the record is on disk before the next step | `skills/_shared/run-rules.md` |
-| Saved content | stored with `git hash-object -w --no-filters`, read with `git cat-file blob <id>`; the full id is in the record and is checked before use | `skills/refactor/references/refactor-rules.md`, ADR-0001 |
+| Saved content | stored with `git hash-object -w --no-filters`, read with `git cat-file blob <id>`; the full id is in the record and is checked before use. Exception: the listed files as a part left them are named by the 12-character hashes of its tick; git must resolve each to exactly one object before use | `skills/refactor/references/refactor-rules.md`, ADR-0001 |
 | Comparison of output | one command prints the result, its error output and its exit code, without the named varying parts; the same command on the new code, apart from listed reference edits, must give the same id | `refactor-rules.md` |
 | Coverage check | in the record step, on the code to be restructured only: the project's own coverage tool, or reading the branches when there is none; nothing is installed. Files the tool writes stay outside the repository or are removed. Every gap becomes a behaviour check; the percentage is evidence, not a gate | `refactor-rules.md`, spec R3 |
 | Deliberate break | in a temporary git worktree of the start commit; for a check edited later, with the listed files of the present state copied into it. In place only when the project cannot run there: first the content is stored and the open break is in the record, then the file is changed | `refactor-rules.md` |

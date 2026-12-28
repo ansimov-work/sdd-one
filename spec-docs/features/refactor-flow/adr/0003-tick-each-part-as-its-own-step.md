@@ -35,8 +35,8 @@ to the developer's repository, so later versions must keep reading its form.
 
 **Chosen:** Option 1. The form is known from split tasks, and the shared rules read it unchanged. A difference
 in the `record` line unticks pin and everything after it. The run's own changes to these sections are not a
-difference: when it narrows the goal, adds a check or makes a listed reference edit in the command of a check, it
-stores new hashes and unticks nothing. An edited check is proved again on the new code (spec R4). A second hash
+difference: when pin adds to the behaviour checks, or when the run narrows the goal, adds a check or makes a
+listed reference edit in the command of a check, it stores new hashes and unticks nothing. An edited check is proved again on the new code (spec R4). A second hash
 line would repeat less after a manual edit of the goal, but would cut pin into two halves for a rare case.
 
 ## Consequences

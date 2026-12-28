@@ -147,6 +147,7 @@ developer dismisses or defers a finding. A session that wrote any part of the ch
 - **Which record a run uses** follows the table of `task`, with the `refactor` flow and command.
 - **Shared rules.** Names, masking, file list, hashes, re-runs, findings and stops follow the shared run rules. A moved file is listed with its old and its new path.
 - **A changed check.** When a check differs from its state at the pin step, apart from the listed reference edits, pin and everything after it are unticked, and pin is repeated on the old code (R3). Any other changed file unticks the restructure step with all its parts, and everything after it. The run then observes the goal check of each part again: one that holds is ticked with new evidence, one that does not is done again.
+- **A stop inside pin** keeps the proofs already made. Each proof holds the id of its check's content; a check with the same content is not proved again, the others are.
 - **A stop inside restructure** continues at the first part that is not ticked. Passing behaviour checks never count as proof that a part is done.
 
 ### R8. Ship
@@ -154,7 +155,8 @@ developer dismisses or defers a finding. A session that wrote any part of the ch
 - **Order.** Nothing is committed before the review passed and verify is recorded. Then come: the new checks, as they passed on the old code; the restructuring with the reference edits; a changelog entry, only if the project already keeps a changelog; the record; and, on a bound run, the usual work log commit. No new check → no first commit.
 - **First commit.** A new check that later needed a reference edit exists in two versions. The version that passed on the old code is kept until ship, with its hash in the record, and the reviewer sees it. The first commit holds exactly that version. When it is lost, pin is unticked.
 - **Interrupted ship.** When only some commits landed, the next run makes the missing ones and repeats nothing.
-- **Trailers, branch, guards, `auto_commit: off` and the pull request command** are as in `task`.
+- **Trailer.** The commit with the new checks and the commit with the restructuring carry `SDD-Refactor: <short-name>`. There is no `SDD-AC`: a refactor has no acceptance criteria.
+- **Branch, guards, `auto_commit: off` and the pull request command** are as in `task`.
 
 ### R9. Flow, routing and plugin parts
 
