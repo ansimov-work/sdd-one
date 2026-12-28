@@ -17,3 +17,69 @@
 ```
 /clear, then /sdd-one:specify refactor-flow
 ```
+
+### 002 · clarify · skipped
+
+- seq: 002
+- at: 2026-12-28T14:42:21Z
+- stage: clarify
+- kind: skipped
+- commits: []
+- skip_reason: route-auto-skip — zero §8 open questions and no AC flagged ambiguous
+
+**Summary.** Skipped by the quick route.
+
+**Files.**
+- none
+
+**Next step.**
+```
+/clear, then /sdd-one:design refactor-flow
+↳ or /sdd-one:clarify refactor-flow to run the full path
+```
+
+### 003 · ux-flows · skipped
+
+- seq: 003
+- at: 2026-12-28T14:42:21Z
+- stage: ux-flows
+- kind: skipped
+- commits: []
+- skip_reason: route-auto-skip — no human-facing UI
+
+**Summary.** Skipped by the quick route.
+
+**Files.**
+- none
+
+**Next step.**
+```
+/clear, then /sdd-one:design refactor-flow
+↳ or /sdd-one:clarify refactor-flow to run the full path
+```
+
+### 004 · specify · finished
+
+- seq: 004
+- at: 2026-12-28T14:42:21Z
+- stage: specify
+- kind: finished
+- commits:
+  - `42f098a` specify: refactor-flow spec
+
+**Summary.** Spec written: a new `refactor` skill takes one restructuring from a refactor record to a reviewed commit in six steps (record, pin, restructure, review, verify, ship). Size S, route quick, depth medium. The clean-context critic returned 6 findings; all were fixed in the spec and accepted by the owner.
+
+**Files.**
+- `spec-docs/features/refactor-flow/spec.md`
+- `spec-docs/features/refactor-flow/.size`
+- `spec-docs/features/refactor-flow/.route`
+- `CONTEXT.md`
+- `spec-docs/roadmap.md`
+
+**Decisions / open items.** The limit of a small refactor is the need for design and at most 5 parts; too many parts are split into smaller refactors instead of going to `start`, which narrows the work plan. A behaviour check counts only after it failed on deliberately broken code. Existing checks change only in references. Design decides where the first version of an edited check and the saved output are kept, and how the shared run rules take the new points. No open questions.
+
+**Next step.**
+```
+/clear, then /sdd-one:design refactor-flow
+↳ or /sdd-one:clarify refactor-flow to run the full path
+```
