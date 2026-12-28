@@ -118,7 +118,7 @@ starts. When that content cannot be found again, the run ends as `refactor.conte
 | Trigger | Unticked | Then |
 |---|---|---|
 | nothing changed since the last ticked step | nothing | continues at the first unticked step; inside restructure this is the first unticked part |
-| the run stopped inside pin | nothing | a check whose content has the id saved with its proof keeps the proof; the others are proved |
+| the run stopped inside pin | nothing | a check keeps its proof when its content and the helper files it uses have the ids saved with that proof; the others are proved |
 | a saved output is gone, and made again from the start commit it has the same id | nothing | the same |
 | a saved output made again from the start commit has another id | `pin` and everything after it | pin again on the old code |
 | the first version of a new check is gone | `pin` and everything after it | the same |
@@ -129,6 +129,7 @@ starts. When that content cannot be found again, the run ends as `refactor.conte
 | old and new code give different results at verify | every part and `review` | the difference becomes an open finding of the last round |
 | pin adds to the behaviour checks, such as a known-bug mark, or the run narrows the goal, adds a late check, or makes a listed reference edit in the command of a check | nothing | stores new hashes; a late or edited check is proved on its own |
 
+- A helper file that checks share is listed with kind `check`, so a change to it is a changed check. The checks that use it are proved again.
 - When several rows match, the earliest step wins. Review rounds are always kept.
 - **Pin again on the old code** runs in a temporary copy of the start commit when a part was already begun; the restructured files stay as they are. No such copy can run → `refactor.old_code_not_runnable`.
 - A part whose goal check still holds is ticked again after all behaviour checks and the gate passed. The others are done again.
@@ -142,6 +143,8 @@ starts. When that content cannot be found again, the run ends as `refactor.conte
 | goal check | does not hold | holds | when it is wrong, before pin is ticked |
 
 - A behaviour check is a test, or a command whose saved output must have the same id before and after.
+- Every behaviour check runs twice on the old code before its proof. One whose result varies does not count until the varying part is removed or left out by name.
+- A proof holds the id of the check's content and the ids of the helper files it uses.
 - A late behaviour check passes on the start commit, with the old references, and is then proved. A late goal check fails there.
 
 ## 4. Outcomes

@@ -79,7 +79,7 @@
         "spec-docs/features/refactor-flow/contracts/cli.md"
       ],
       "file": "spec-docs/features/refactor-flow/tasks/t04-pin-rules.md",
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "T5",

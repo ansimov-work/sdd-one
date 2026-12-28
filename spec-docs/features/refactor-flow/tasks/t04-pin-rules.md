@@ -9,8 +9,8 @@ files_hint: ["skills/refactor/references/refactor-rules.md", "spec-docs/features
 owner: "ansimov-work"
 estimate: "M"
 context_budget: "M"
-status: "todo"
-step: ""
+status: "done"
+step: "COMMIT"
 ---
 
 # T4 — Write the rules for the record choice, the coverage check and pin
@@ -146,12 +146,12 @@ Which record a run uses and what its state means are the tables of [cli.md](../c
 
 ## Checklist
 
-- [ ] Add «Which refactor record» from `cli.md` §1.2 and §1.3 — `skills/refactor/references/refactor-rules.md`.
-- [ ] Add the coverage check: which tool, what a gap is, where files of the tool go, what is evidence — same file.
-- [ ] Add pin: level and entry point of a new test, saved output with its exact commands, the proof, the deliberate break, known bugs, when to stop — same file.
-- [ ] Add the two owner decisions there, and to `spec.md` R3 and `cli.md` §3.2 and §3.3, so that the sources agree.
-- [ ] Try every git command of the text in a throwaway repository and note the output.
-- [ ] Walk through the eight criteria below: name the paragraph that gives each outcome.
+- [x] Add «Which refactor record» from `cli.md` §1.2 and §1.3 — `skills/refactor/references/refactor-rules.md`.
+- [x] Add the coverage check: which tool, what a gap is, where files of the tool go, what is evidence — same file.
+- [x] Add pin: level and entry point of a new test, saved output with its exact commands, the proof, the deliberate break, known bugs, when to stop — same file.
+- [x] Add the two owner decisions there, and to `spec.md` R3 and `cli.md` §3.2 and §3.3, so that the sources agree.
+- [x] Try every git command of the text in a throwaway repository and note the output.
+- [x] Walk through the eight criteria below: name the paragraph that gives each outcome.
 
 ## Edge cases
 
@@ -165,7 +165,7 @@ Which record a run uses and what its state means are the tables of [cli.md](../c
 
 ## Definition of Done
 
-- [ ] the walk-through names a paragraph for each criterion below
-- [ ] storing, breaking and restoring a file gives the same object id before and after, shown in a throwaway repository
-- [ ] `spec.md` and `cli.md` state the two owner decisions
-- [ ] `python3 scripts/validate_plugin.py` passes
+- [x] the walk-through names a paragraph for each criterion below
+- [x] storing, breaking and restoring a file gives the same object id before and after, shown in a throwaway repository
+- [x] `spec.md` and `cli.md` state the two owner decisions
+- [x] `python3 scripts/validate_plugin.py` passes

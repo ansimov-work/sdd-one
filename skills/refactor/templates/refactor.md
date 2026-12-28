@@ -72,16 +72,16 @@ none
 <!-- One restructure line per part, up to 5, in the order of Parts: «restructure 1 (<part>)»,
      «restructure 2 (<part>)» …
      Tick a step only together with its evidence and hashes, and never while a break is open.
-     evidence — record: how the users of the code were found, also where it is named as text; the
-     coverage tool or the branches read, the coverage before, the gaps found, code that can never run
-     and why · pin: per behaviour check, that it passes on the old code, the quoted line with which it
-     failed on the broken code and the object id of the check's content, written as soon as it is
-     proved; per goal check, what shows that it does not hold yet · restructure: the goal check holding,
-     all behaviour checks passing, each check of the full gate; per check with edited references, the
-     quoted failure on the new code and the number of cases before and after; in the last part also the
-     coverage after · review: PASS + round number · verify: the program or command used for real on the
-     old and on the new code, with both results, or «not verified here: <reason>»; every goal check as
-     observed · ship: commit sha(s), or why nothing was committed.
+     evidence — record: how the users of the code were found, also where it is named as text; the coverage
+     tool or the branches read, the coverage before, the gaps found, code that can never run and why ·
+     pin: per behaviour check, that it passes on the old code, the quoted line with which it failed on the
+     broken code and the object ids of the check's content and of the helper files it uses, written as
+     soon as it is proved; per goal check, what shows that it does not hold yet · restructure: the goal
+     check holding, all behaviour checks passing, each check of the full gate; per check with edited
+     references, the quoted failure on the new code and the number of cases before and after; in the last
+     part also the coverage after · review: PASS + round number · verify: the program or command used for
+     real on the old and on the new code, with both results, or «not verified here: <reason>»; every goal
+     check as observed · ship: commit sha(s), or why nothing was committed.
      hashes — the output of the hash command, entries joined with « · ».
      Before a break is made in place, add «- open break: `<path>` <object id>» with the id of the
      content to put back; remove the line once that content is back.
