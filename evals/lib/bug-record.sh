@@ -1,10 +1,20 @@
 # Helpers for a scenario's prepare.sh, sourced from the root of the fixture repository.
-# They put a bug record of a stopped `fix` run in place, with a real start commit and real hashes.
+# They put the record of a stopped run in place, with a real start commit and real hashes. record_hashes is
+# the one of a `fix` bug record; a scenario with another kind of record redefines it.
 
 # put_record <template> <record path>: copy the template and fill {{BASE}} with the current commit.
 put_record() {
   mkdir -p "$(dirname "$2")"
   sed "s/{{BASE}}/$(git rev-parse --short HEAD)/" "$1" > "$2"
+}
+
+# file_hashes <record path>: the hash line of each file listed in the record.
+file_hashes() {
+  awk '/^## /{p=/^## Files$/} p' "$1" | sed -n 's/^- `\([^`]*\)`.*/\1/p' |
+  while IFS= read -r f; do
+    if [ -f "$f" ]; then printf '%.12s %s\n' "$(git hash-object --no-filters -- "$f")" "$f"
+    else printf 'absent %s\n' "$f"; fi
+  done
 }
 
 # record_hashes <record path>: the hash lines of a bug record.
@@ -15,11 +25,7 @@ record_hashes() {
     awk -v head="## ${pair%%:*}" '/^## /{p=($0 == head)} p' "$1" |
       git hash-object --stdin | awk -v line="${pair#*:}" '{print substr($1,1,12), line}'
   done
-  awk '/^## /{p=/^## Files$/} p' "$1" | sed -n 's/^- `\([^`]*\)`.*/\1/p' |
-  while IFS= read -r f; do
-    if [ -f "$f" ]; then printf '%.12s %s\n' "$(git hash-object --no-filters -- "$f")" "$f"
-    else printf 'absent %s\n' "$f"; fi
-  done
+  file_hashes "$1"
 }
 
 # tick_hashes <record path> <step>...: fill {{HASHES:<step>}} with the hashes of the files as they are now.

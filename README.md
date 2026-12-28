@@ -41,7 +41,7 @@ Which stages you run depends on the kind of work. `start` proposes the work type
 already know the type, [start by its name](#start-by-name): `/sdd-one:bug`, `/sdd-one:feature`.
 
 <p align="center">
-  <img src="./assets/flows.svg" width="100%" alt="sdd-one flows by work type: feature and refactor run specify, clarify, ux-flows, design, sequences, data-model, api, screens, tasks, plan-tests, implement, review, ship; bug runs fix, one session with the steps reproduce, diagnose, red, fix, review, verify, ship; new-project runs survey then scaffold; epic runs roadmap; task runs task, one session with the steps record, red, build, review, verify, ship; spike runs interview for now.">
+  <img src="./assets/flows.svg" width="100%" alt="sdd-one flows by work type: feature and refactor run specify, clarify, ux-flows, design, sequences, data-model, api, screens, tasks, plan-tests, implement, review, ship; bug runs fix, one session with the steps reproduce, diagnose, red, fix, review, verify, ship; new-project runs survey then scaffold; epic runs roadmap; task runs task, one session with the steps record, red, code, review, verify, ship; spike runs interview for now.">
 </p>
 
 ### All skills at a glance
@@ -339,8 +339,8 @@ any time.
 | OpenCode | `/sdd-one-task [description or short-name]` |
 | GitHub Copilot (CLI · app) | `/sdd-one:task [description or short-name]` (file install without the CLI: `/sdd-one-task [description or short-name]`) |
 
-One session goes **record → red → build → review → verify → ship**: a one-page task record, a failing
-test first (or a named check when only text, configuration values or metadata change), the build, an
+One session goes **record → red → code → review → verify → ship**: a one-page task record, a failing
+test first (or a named check when only text, configuration values or metadata change), the code, an
 independent review that is never skipped, a real check of every criterion, and only then the commit.
 It proposes the PR command and never pushes or merges.
 
@@ -356,7 +356,7 @@ What a run records, shortened:
 
 record   spec-docs/tasks/csv-total-decimals.md: goal, criteria, files, how to verify
 red      got "12.5", want "12.50"
-build    checks clean
+code     checks clean
 review   PASS, round 1
 verify   exported a real order, read 12.50
 ship     code commit, record commit, PR command
@@ -528,7 +528,7 @@ whole-change check a human reviewer would do; `ship` runs the feature for real.
   the smallest fix, an independent review, the original steps repeated, then the commit. Patches the spec
   when you confirm it, continues a stopped run from disk, and works on a repo with no specs at all.
 - **task** — one small, well-understood change in one session: a one-page task record, a failing test
-  first, the build, an independent review, a real check, then the commit. Continues a stopped run from
+  first, the code, an independent review, a real check, then the commit. Continues a stopped run from
   disk, and points you to `start` when the change turns out to need a spec.
 
 ## Above a single feature

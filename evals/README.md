@@ -101,6 +101,7 @@ Runs around a work folder. A headless `start` saves nothing, so the `flow-e2e-fe
 | `task-happy-path` | A bound `task` run goes from an approved plan to a reviewed commit and a finished work |
 | `task-exit-to-feature` | A `task` that needs a schema change stops without a commit or log record and points at `start` |
 | `task-standalone` | `task` with a description runs from its own record and leaves `spec-docs/work/` untouched |
+| `task-resume-old-step-name` | A stopped split record with the old step names continues at `build 2`, which is ticked in place; no line is renamed or duplicated |
 
 A full `task` run is long: use `SDD_EVAL_MAX_TURNS=80`. These scenarios also pre-allow `awk`, `sed` and
 `date`, which the record's hash and timestamp steps use.
