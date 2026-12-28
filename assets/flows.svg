@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="994" viewBox="0 0 1000 994" font-family="Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1140" viewBox="0 0 1000 1140" font-family="Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
   <title id="t">sdd-one flows by work type</title>
-  <desc id="d">start proposes a work type and you approve a plan. Feature and refactor follow the feature flow from specify to ship; bug runs fix, one session with the steps reproduce, diagnose, red, fix, review, verify and ship, where review findings go back to fix and a failure that is still there goes back to diagnose; new-project follows survey and scaffold; epic runs roadmap; task runs task, one session with the steps record, red, build, review, verify and ship, where review findings go back to build; spike runs interview for now.</desc>
+  <desc id="d">start proposes a work type and you approve a plan. Feature follows the feature flow from specify to ship, where implement uses test-driven development (TDD) for each task by default; bug runs fix, one test-driven session with the steps reproduce, diagnose, red, fix, review, verify and ship, where review findings go back to fix and a failure that is still there goes back to diagnose; new-project follows survey and scaffold; epic runs roadmap; task runs task, one test-driven session with the steps record, which sets the goal and the criteria, red, which adds a test that fails first, build, review, verify and ship, where review findings go back to build; refactor runs refactor, one session with the steps record, which checks the existing tests and finds the gaps, pin, which improves weak tests and adds missing ones, restructure in 1 to 5 parts, review, verify and ship, where review findings and a changed result go back to restructure; spike runs interview for now.</desc>
   <defs>
     <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
       <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#edf1f5" stroke-width="1"/>
@@ -21,6 +21,7 @@
       .sec   { font-size: 13px; font-weight: 700; fill: #1f2328; letter-spacing: 0.6px; }
       .secs  { font-size: 12px; fill: #57606a; }
       .lbl   { font-size: 11px; fill: #57606a; font-style: italic; }
+      .note  { font-size: 11px; font-weight: 700; fill: #0b5cad; }
       .solid { fill: none; stroke: #1f2328; stroke-width: 1.4; }
       .dash  { fill: none; stroke: #57606a; stroke-width: 1.4; stroke-dasharray: 5 4; }
       .tag   { fill: #fff8e1; stroke: #9a6700; stroke-width: 1; }
@@ -31,9 +32,9 @@
     </style>
   </defs>
 
-  <rect width="1000" height="994" fill="#ffffff"/>
-  <rect width="1000" height="994" fill="url(#grid)"/>
-  <rect x="12" y="12" width="976" height="970" fill="none" stroke="#1f2328" stroke-width="1.5"/>
+  <rect width="1000" height="1140" fill="#ffffff"/>
+  <rect width="1000" height="1140" fill="url(#grid)"/>
+  <rect x="12" y="12" width="976" height="1116" fill="none" stroke="#1f2328" stroke-width="1.5"/>
   <text x="40" y="50" font-size="22" font-weight="700" fill="#1f2328">sdd-one · Flows by work type</text>
   <text x="960" y="50" text-anchor="end" class="secs">describe the work → approve a plan → follow its flow</text>
   <line x1="12" y1="64" x2="988" y2="64" stroke="#1f2328" stroke-width="1"/>
@@ -43,17 +44,15 @@
   <text x="500" y="130" text-anchor="middle" class="sub">proposes a work type · you approve the plan · it picks the flow</text>
   <line x1="12" y1="168" x2="988" y2="168" stroke="#8c959f" stroke-width="1"/>
   <text x="40" y="198" class="sec">FEATURE</text>
-  <text x="40" y="216" class="secs">work types:</text>
-  <text x="40" y="231" class="secs">feature</text>
-  <text x="40" y="246" class="secs">refactor (for now)</text>
+  <text x="40" y="216" class="file">/sdd-one:feature</text>
   <g id="flow-feature">
-  <text x="160" y="213" class="num">Spec</text>
+  <text x="182" y="213" class="num">Spec</text>
   <rect class="bb" x="240" y="188" width="108" height="40" rx="4"/>
   <text x="294" y="213" class="name" text-anchor="middle">specify</text>
   <rect class="opt" x="362" y="188" width="108" height="40" rx="4"/>
   <text x="416" y="213" class="name" text-anchor="middle">clarify</text>
   <path class="solid" d="M 348 208 H 362" marker-end="url(#a)"/>
-  <text x="160" y="279" class="num">Design</text>
+  <text x="182" y="279" class="num">Design</text>
   <rect class="opt" x="240" y="254" width="108" height="40" rx="4"/>
   <text x="294" y="279" class="name" text-anchor="middle">ux-flows</text>
   <rect class="bb" x="362" y="254" width="108" height="40" rx="4"/>
@@ -72,7 +71,7 @@
   <text x="904" y="279" class="name" text-anchor="middle">screens</text>
   <path class="solid" d="M 836 274 H 850" marker-end="url(#a)"/>
   <path class="solid" d="M 416 228 V 241 H 294 V 254" marker-end="url(#a)"/>
-  <text x="160" y="345" class="num">Build</text>
+  <text x="182" y="345" class="num">Build</text>
   <rect class="bb" x="240" y="320" width="108" height="40" rx="4"/>
   <text x="294" y="345" class="name" text-anchor="middle">tasks</text>
   <rect class="opt" x="362" y="320" width="108" height="40" rx="4"/>
@@ -82,7 +81,7 @@
   <text x="538" y="345" class="name" text-anchor="middle">implement</text>
   <path class="solid" d="M 470 340 H 484" marker-end="url(#a)"/>
   <path class="solid" d="M 904 294 V 307 H 294 V 320" marker-end="url(#a)"/>
-  <text x="160" y="411" class="num">Release</text>
+  <text x="182" y="411" class="num">Release</text>
   <rect class="bb" x="240" y="386" width="108" height="40" rx="4"/>
   <text x="294" y="411" class="name" text-anchor="middle">review</text>
   <rect class="bb" x="362" y="386" width="108" height="40" rx="4"/>
@@ -90,11 +89,11 @@
   <path class="solid" d="M 348 406 H 362" marker-end="url(#a)"/>
   <path class="solid" d="M 538 360 V 373 H 294 V 386" marker-end="url(#a)"/>
   </g>
+  <text x="606" y="345" class="lbl"><tspan class="note">TDD for each task</tspan>, on by default</text>
   <text x="484" y="411" class="lbl">review asks for changes → back to implement</text>
   <line x1="12" y1="452" x2="988" y2="452" stroke="#8c959f" stroke-width="1"/>
   <text x="40" y="482" class="sec">BUG</text>
-  <text x="40" y="500" class="secs">work types:</text>
-  <text x="40" y="515" class="secs">bug</text>
+  <text x="40" y="500" class="file">/sdd-one:bug</text>
   <g id="flow-bug">
   <rect class="bb" x="240" y="472" width="108" height="40" rx="4"/>
   <text x="294" y="497" class="name" text-anchor="middle">fix</text>
@@ -125,12 +124,11 @@
   <path class="dash" d="M 758 507 V 519 H 672 V 507" marker-end="url(#ag)"/>
   <path class="dash" d="M 844 507 V 530 H 500 V 507" marker-end="url(#ag)"/>
   <text x="382" y="545" class="lbl">inside one session</text>
-  <text x="668" y="545" class="lbl" text-anchor="middle">findings: back to fix · still failing: back to diagnose</text>
+  <text x="668" y="545" class="lbl" text-anchor="middle"><tspan class="note">TDD</tspan> · findings: back to fix · still failing: back to diagnose</text>
   <text x="962" y="545" class="lbl" text-anchor="end">commits only at ship</text>
   <line x1="12" y1="564" x2="988" y2="564" stroke="#8c959f" stroke-width="1"/>
   <text x="40" y="594" class="sec">NEW PROJECT</text>
-  <text x="40" y="612" class="secs">work types:</text>
-  <text x="40" y="627" class="secs">new-project</text>
+  <text x="40" y="612" class="file">/sdd-one:new-project</text>
   <g id="flow-new-project">
   <rect class="bb" x="240" y="584" width="108" height="40" rx="4"/>
   <text x="294" y="609" class="name" text-anchor="middle">survey</text>
@@ -140,23 +138,21 @@
   </g>
   <line x1="12" y1="646" x2="988" y2="646" stroke="#8c959f" stroke-width="1"/>
   <text x="40" y="676" class="sec">EPIC</text>
-  <text x="40" y="694" class="secs">work types:</text>
-  <text x="40" y="709" class="secs">epic</text>
+  <text x="40" y="694" class="file">/sdd-one:epic</text>
   <g id="flow-epic">
   <rect class="bb" x="240" y="666" width="108" height="40" rx="4"/>
   <text x="294" y="691" class="name" text-anchor="middle">roadmap</text>
   </g>
   <line x1="12" y1="728" x2="988" y2="728" stroke="#8c959f" stroke-width="1"/>
   <text x="40" y="758" class="sec">TASK</text>
-  <text x="40" y="776" class="secs">work types:</text>
-  <text x="40" y="791" class="secs">task</text>
+  <text x="40" y="776" class="file">/sdd-one:task</text>
   <g id="flow-task">
   <rect class="bb" x="240" y="748" width="108" height="40" rx="4"/>
   <text x="294" y="773" class="name" text-anchor="middle">task</text>
   </g>
   <!-- steps inside the task stage, not stages of their own -->
   <path d="M 348 768 H 372" fill="none" stroke="#8c959f" stroke-width="1"/>
-  <rect x="372" y="742" width="600" height="86" rx="4" fill="none" stroke="#8c959f" stroke-width="1"/>
+  <rect x="372" y="742" width="600" height="102" rx="4" fill="none" stroke="#8c959f" stroke-width="1"/>
   <rect class="step" x="382" y="753" width="82" height="30" rx="4"/>
   <text x="423" y="772" class="stept" text-anchor="middle">record</text>
   <rect class="step" x="480" y="753" width="82" height="30" rx="4"/>
@@ -174,25 +170,64 @@
   <rect class="step" x="872" y="753" width="82" height="30" rx="4"/>
   <text x="913" y="772" class="stept" text-anchor="middle">ship</text>
   <path class="solid" d="M 856 768 H 872" marker-end="url(#a)"/>
+  <text x="423" y="798" class="note" text-anchor="middle">sets goal,</text>
+  <text x="423" y="812" class="note" text-anchor="middle">criteria</text>
+  <text x="521" y="798" class="note" text-anchor="middle">adds a test that</text>
+  <text x="521" y="812" class="note" text-anchor="middle">fails first</text>
   <path class="dash" d="M 717 783 V 800 H 619 V 783" marker-end="url(#ag)"/>
-  <text x="668" y="816" class="lbl" text-anchor="middle">findings: fix, review again</text>
-  <text x="382" y="816" class="lbl">inside one session</text>
-  <text x="954" y="816" class="lbl" text-anchor="end">commits only at ship</text>
-  <line x1="12" y1="842" x2="988" y2="842" stroke="#8c959f" stroke-width="1"/>
-  <text x="40" y="872" class="sec">SPIKE</text>
-  <text x="40" y="890" class="secs">work types:</text>
-  <text x="40" y="905" class="secs">spike</text>
-  <g id="flow-interview">
-  <rect class="bb" x="240" y="862" width="108" height="40" rx="4"/>
-  <text x="294" y="887" class="name" text-anchor="middle">interview</text>
+  <text x="668" y="832" class="lbl" text-anchor="middle"><tspan class="note">TDD: test first, then code</tspan> · findings: fix, review again</text>
+  <text x="382" y="832" class="lbl">inside one session</text>
+  <text x="954" y="832" class="lbl" text-anchor="end">commits only at ship</text>
+  <line x1="12" y1="858" x2="988" y2="858" stroke="#8c959f" stroke-width="1"/>
+  <text x="40" y="888" class="sec">REFACTOR</text>
+  <text x="40" y="906" class="file">/sdd-one:refactor</text>
+  <g id="flow-refactor">
+  <rect class="bb" x="240" y="878" width="108" height="40" rx="4"/>
+  <text x="294" y="903" class="name" text-anchor="middle">refactor</text>
   </g>
-  <text x="362" y="887" class="lbl">for now: spike has no flow of its own yet, and neither has refactor</text>
-  <line x1="12" y1="924" x2="988" y2="924" stroke="#8c959f" stroke-width="1"/>
-  <rect class="bb" x="40" y="940" width="30" height="18" rx="3"/><text x="80" y="953" class="secs">stage</text>
-  <rect class="opt" x="150" y="940" width="30" height="18" rx="3"/><text x="190" y="953" class="secs">optional stage</text>
-  <text x="330" y="953" class="secs">Each stage records its progress in</text>
-  <text x="535" y="953" class="file">spec-docs/work/</text>
-  <text x="655" y="953" class="secs">without start:</text>
-  <text x="742" y="953" class="file">spec-docs/tasks/ · spec-docs/bugs/</text>
-  <text x="40" y="973" class="secs">Left: the work type. Its name is also a command, for example <tspan class="file">/sdd-one:bug</tspan> (not yet for refactor and spike). Boxes: the skills that run.</text>
+  <!-- steps inside the refactor stage, not stages of their own -->
+  <path d="M 348 898 H 372" fill="none" stroke="#8c959f" stroke-width="1"/>
+  <rect x="372" y="872" width="600" height="102" rx="4" fill="none" stroke="#8c959f" stroke-width="1"/>
+  <rect class="step" x="382" y="883" width="82" height="30" rx="4"/>
+  <text x="423" y="902" class="stept" text-anchor="middle">record</text>
+  <rect class="step" x="480" y="883" width="82" height="30" rx="4"/>
+  <text x="521" y="902" class="stept" text-anchor="middle">pin</text>
+  <path class="solid" d="M 464 898 H 480" marker-end="url(#a)"/>
+  <rect class="step" x="578" y="883" width="82" height="30" rx="4"/>
+  <text x="619" y="902" class="stept" text-anchor="middle">restructure</text>
+  <path class="solid" d="M 562 898 H 578" marker-end="url(#a)"/>
+  <rect class="step" x="676" y="883" width="82" height="30" rx="4"/>
+  <text x="717" y="902" class="stept" text-anchor="middle">review</text>
+  <path class="solid" d="M 660 898 H 676" marker-end="url(#a)"/>
+  <rect class="step" x="774" y="883" width="82" height="30" rx="4"/>
+  <text x="815" y="902" class="stept" text-anchor="middle">verify</text>
+  <path class="solid" d="M 758 898 H 774" marker-end="url(#a)"/>
+  <rect class="step" x="872" y="883" width="82" height="30" rx="4"/>
+  <text x="913" y="902" class="stept" text-anchor="middle">ship</text>
+  <path class="solid" d="M 856 898 H 872" marker-end="url(#a)"/>
+  <text x="423" y="928" class="note" text-anchor="middle">checks tests,</text>
+  <text x="423" y="942" class="note" text-anchor="middle">finds gaps</text>
+  <text x="521" y="928" class="note" text-anchor="middle">improves weak tests,</text>
+  <text x="521" y="942" class="note" text-anchor="middle">adds missing ones</text>
+  <path class="dash" d="M 717 913 V 925 H 629 V 913" marker-end="url(#ag)"/>
+  <path class="dash" d="M 815 913 V 936 H 609 V 913" marker-end="url(#ag)"/>
+  <text x="382" y="967" class="lbl">inside one session</text>
+  <text x="668" y="967" class="lbl" text-anchor="middle">1 to 5 parts · findings or a changed result: back to restructure</text>
+  <text x="954" y="967" class="lbl" text-anchor="end">commits only at ship</text>
+  <line x1="12" y1="988" x2="988" y2="988" stroke="#8c959f" stroke-width="1"/>
+  <text x="40" y="1018" class="sec">SPIKE</text>
+  <text x="40" y="1036" class="secs">no command yet</text>
+  <g id="flow-interview">
+  <rect class="bb" x="240" y="1008" width="108" height="40" rx="4"/>
+  <text x="294" y="1033" class="name" text-anchor="middle">interview</text>
+  </g>
+  <text x="362" y="1033" class="lbl">for now: spike has no flow of its own yet</text>
+  <line x1="12" y1="1070" x2="988" y2="1070" stroke="#8c959f" stroke-width="1"/>
+  <rect class="bb" x="40" y="1086" width="30" height="18" rx="3"/><text x="80" y="1099" class="secs">stage</text>
+  <rect class="opt" x="150" y="1086" width="30" height="18" rx="3"/><text x="190" y="1099" class="secs">optional stage</text>
+  <text x="330" y="1099" class="secs">Each stage records its progress in</text>
+  <text x="535" y="1099" class="file">spec-docs/work/</text>
+  <text x="655" y="1099" class="secs">without start:</text>
+  <text x="742" y="1099" class="file">spec-docs/{tasks,bugs,refactors}/</text>
+  <text x="40" y="1119" class="secs">Left: the work type and its command. Boxes: the skills that run.</text>
 </svg>

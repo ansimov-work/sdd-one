@@ -41,8 +41,15 @@ Which stages you run depends on the kind of work. `start` proposes the work type
 already know the type, [start by its name](#start-by-name): `/sdd-one:bug`, `/sdd-one:feature`.
 
 <p align="center">
-  <img src="./assets/flows.svg" width="100%" alt="sdd-one flows by work type: feature and refactor run specify, clarify, ux-flows, design, sequences, data-model, api, screens, tasks, plan-tests, implement, review, ship; bug runs fix, one session with the steps reproduce, diagnose, red, fix, review, verify, ship; new-project runs survey then scaffold; epic runs roadmap; task runs task, one session with the steps record, red, build, review, verify, ship; spike runs interview for now.">
+  <img src="./assets/flows.svg" width="100%" alt="sdd-one flows by work type: feature runs specify, clarify, ux-flows, design, sequences, data-model, api, screens, tasks, plan-tests, implement (TDD for each task, on by default), review, ship; bug runs fix, one test-driven (TDD) session with the steps reproduce, diagnose, red, fix, review, verify, ship; new-project runs survey then scaffold; epic runs roadmap; task runs task, one test-driven (TDD) session with the steps record (sets the goal and the criteria), red (adds a test that fails first), build, review, verify, ship; refactor runs refactor, one session with the steps record (checks the existing tests and finds gaps), pin (improves weak tests and adds missing ones), restructure, review, verify, ship; spike runs interview for now.">
 </p>
+
+**Features, bugs and tasks are built test first (TDD).** A test has to fail before the code is written, and
+pass after it.
+
+**A refactor starts with the tests.** Before any code is restructured, `refactor` checks the existing tests,
+improves the weak ones and adds the missing ones, functional and end-to-end tests first. Each test has to fail
+on deliberately broken code, so you know that it would notice a change in behaviour.
 
 ### All skills at a glance
 
