@@ -196,3 +196,39 @@
 /clear, then /sdd-one:tasks refactor-flow
 ↳ or /sdd-one:screens refactor-flow to run the full path
 ```
+
+### 010 · tasks · finished
+
+- seq: 010
+- at: 2026-12-28T16:48:54Z
+- stage: tasks
+- kind: finished
+- commits:
+  - `bed671c` tasks: refactor-flow breakdown + tasks.json
+
+**Summary.** The feature is broken into 13 tasks in 8 waves, about 9 person-days, with `tasks.json` for the build. The shared run rules change first, and the `task-*` and `bug-*` evals gate everything that follows. All 24 acceptance criteria are covered.
+
+**Files.**
+- `spec-docs/features/refactor-flow/tasks.json`
+- `spec-docs/features/refactor-flow/tasks/_epic.md`
+- `spec-docs/features/refactor-flow/tasks/t01-shared-run-rules.md`
+- `spec-docs/features/refactor-flow/tasks/t02-run-task-and-bug-evals.md`
+- `spec-docs/features/refactor-flow/tasks/t03-refactor-record-template.md`
+- `spec-docs/features/refactor-flow/tasks/t04-pin-rules.md`
+- `spec-docs/features/refactor-flow/tasks/t05-restructure-and-resume-rules.md`
+- `spec-docs/features/refactor-flow/tasks/t06-shared-contracts.md`
+- `spec-docs/features/refactor-flow/tasks/t07-agent-briefs.md`
+- `spec-docs/features/refactor-flow/tasks/t08-refactor-skill.md`
+- `spec-docs/features/refactor-flow/tasks/t09-start-offers-refactor.md`
+- `spec-docs/features/refactor-flow/tasks/t10-readme-glossary-diagram.md`
+- `spec-docs/features/refactor-flow/tasks/t11-eval-scenarios-full-runs.md`
+- `spec-docs/features/refactor-flow/tasks/t12-eval-scenarios-continued-runs.md`
+- `spec-docs/features/refactor-flow/tasks/t13-run-refactor-evals.md`
+- `spec-docs/features/refactor-flow/tasks/tracker.md`
+
+**Decisions / open items.** The owner closed three gaps in the pin rules: helper files that checks share are listed as checks, every check runs twice on the old code, and an undo restores the executable bit. T4 and T5 also write these into the spec and the contract. T2 runs all 13 `task-*` and `bug-*` scenarios. Submodules, Git LFS, very large output and mistyped names of two or more words stay known limits. T2 (about 29M tokens) and T13 (about 72M) each need a token limit from the owner.
+
+**Next step.**
+```
+/clear, then /sdd-one:plan-tests refactor-flow
+```
