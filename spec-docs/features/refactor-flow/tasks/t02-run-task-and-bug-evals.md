@@ -9,8 +9,8 @@ files_hint: ["evals/results/"]
 owner: "ansimov-work"
 estimate: "M"
 context_budget: "S"
-status: "todo"
-step: ""
+status: "done"
+step: "COMMIT"
 ---
 
 # T2 — Run the task and bug evals on the changed run rules
@@ -69,10 +69,10 @@ Internal — no API surface.
 
 ## Checklist
 
-- [ ] Commit T1 first, so that the results name one tested commit.
-- [ ] Run `SDD_EVAL_MAX_TURNS=120 ./evals/run.sh <scenario>` for `task-exit-to-feature`, `task-happy-path`, `task-standalone` and the ten `bug-*` scenarios, with the settings of 2026-12-24: Sonnet for run and judge.
-- [ ] Compare each verdict with the last one in `evals/results/`. For a FAIL, find out whether the changed text, the fixture or chance caused it, and repeat it once.
-- [ ] Write verdict, tokens, turns and the tested commit per scenario to `evals/results/<date>-run-rules-refactor-points.md`.
+- [x] Commit T1 first, so that the results name one tested commit.
+- [x] Run `SDD_EVAL_MAX_TURNS=120 ./evals/run.sh <scenario>` for `task-exit-to-feature`, `task-happy-path`, `task-standalone` and the ten `bug-*` scenarios, with the settings of 2026-12-24: Sonnet for run and judge.
+- [x] Compare each verdict with the last one in `evals/results/`. For a FAIL, find out whether the changed text, the fixture or chance caused it, and repeat it once.
+- [x] Write verdict, tokens, turns and the tested commit per scenario to `evals/results/<date>-run-rules-refactor-points.md`.
 
 ## Edge cases
 
@@ -84,6 +84,6 @@ Internal — no API surface.
 
 ## Definition of Done
 
-- [ ] 13 verdicts are in the results file, each with tokens and the tested commit
-- [ ] every scenario that passed before passes again
-- [ ] every hard rule quoted above still holds
+- [x] 13 verdicts are in the results file, each with tokens and the tested commit
+- [x] every scenario that passed before passes again
+- [x] every hard rule quoted above still holds

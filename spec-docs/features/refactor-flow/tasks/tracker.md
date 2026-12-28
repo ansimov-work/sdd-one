@@ -9,7 +9,7 @@
 | # | Task | Layer | Owner | Estimate | Blocked by | Status | Step |
 |---|---|---|---|---|---|---|---|
 | T1 | Add own re-run rows and the late check to the shared run rules | domain | ansimov-work | S | — | done | COMMIT |
-| T2 | Run the task and bug evals on the changed run rules | tests | ansimov-work | M | T1 | todo | — |
+| T2 | Run the task and bug evals on the changed run rules | tests | ansimov-work | M | T1 | done | COMMIT |
 | T3 | Create the refactor record template and state what refactor supplies | domain | ansimov-work | S | T2 | todo | — |
 | T4 | Write the rules for the record choice, the coverage check and pin | domain | ansimov-work | M | T3 | todo | — |
 | T5 | Write the rules for parts, continued runs, late split and commits | domain | ansimov-work | M | T4 | todo | — |
