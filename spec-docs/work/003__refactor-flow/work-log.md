@@ -232,3 +232,30 @@
 ```
 /clear, then /sdd-one:plan-tests refactor-flow
 ```
+
+### 011 · plan-tests · finished
+
+- seq: 011
+- at: 2026-12-28T17:00:13Z
+- stage: plan-tests
+- kind: finished
+- commits:
+  - `14eea2c` plan-tests: refactor-flow test plan and task fixes
+
+**Summary.** The test plan is inline in the spec: 32 tests for all 24 acceptance criteria, as validator checks, 15 new headless scenarios and operator runs. A clean-context critic found 13 problems, and all are fixed in the plan and the tasks.
+
+**Files.**
+- `spec-docs/features/refactor-flow/spec.md`
+- `spec-docs/features/refactor-flow/tasks.json`
+- `spec-docs/features/refactor-flow/tasks/_epic.md`
+- `spec-docs/features/refactor-flow/tasks/t05-restructure-and-resume-rules.md`
+- `spec-docs/features/refactor-flow/tasks/t11-eval-scenarios-full-runs.md`
+- `spec-docs/features/refactor-flow/tasks/t12-eval-scenarios-continued-runs.md`
+- `spec-docs/features/refactor-flow/tasks/t13-run-refactor-evals.md`
+
+**Decisions / open items.** The owner added a second scenario for lost output, a password in the saved output, an operator run with a fresh session, and a look at the agent prompts. Three rules are new and are steps of T5: a part ticked again keeps its first saved files, a changed check that fails on the old code stops the run, and a late split measures the coverage again. T13 now needs about 75M tokens. The plan names what no run covers.
+
+**Next step.**
+```
+/clear, then /sdd-one:implement refactor-flow
+```
