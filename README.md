@@ -275,6 +275,10 @@ Don't know which stage to run first? Describe the work and let `start` work it o
 `start` proposes a work type, you confirm or change it, and it shows a short plan. Once you approve,
 it saves the plan and prints the first command to run. It never runs a stage for you.
 
+<p align="center">
+  <img src="./assets/start-flow.svg" width="100%" alt="sdd-one start: the steps describe, propose, choose, plan, approve and save, where nothing is saved before you approve. Then you run the first command of the work type: new-project (no code yet) survey; epic (several parts that ship one by one) roadmap; feature (new or changed behaviour that users notice) specify; task (a small, clear change with no new behaviour to specify) task; bug (something that exists behaves wrongly) fix; refactor (a new structure, the same behaviour) refactor; spike (a question to answer before anything is built) interview for now. If you already know the type, new-project, epic and feature skip propose and choose, and task, bug and refactor run at once without a plan.">
+</p>
+
 | # | Work type | What it is for | Availability |
 |---|---|---|---|
 | 1 | new-project | an empty repository that needs its stack, foundation and skeleton | available |

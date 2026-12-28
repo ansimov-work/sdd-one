@@ -27,35 +27,35 @@ other type that also fits in the reason.
 
 ## Types
 
-### 1 · epic
-
-**Signals:** several capabilities or deliverables; "platform", "system", "all of", a list of features; it would take many separately shippable steps.
-**Not this when:** one capability with one set of acceptance criteria.
-**Example:** "add billing: plans, invoices, payment retries and an admin view".
-
-### 2 · feature
-
-**Signals:** new or changed behaviour someone can observe; "add", "let users", "support"; it needs acceptance criteria to say when it is right.
-**Not this when:** existing behaviour is broken, or the change alters no behaviour.
-**Example:** "let a reviewer export their comments as a PDF".
-
-### 3 · bug
-
-**Signals:** something existing misbehaves: "crashes", "fails", "wrong", "broken", "no longer", "should … but".
-**Not this when:** the wished-for behaviour never existed.
-**Example:** "the export button crashes when the report is empty".
-
-### 4 · new-project
+### 1 · new-project
 
 **Signals:** there is no code yet: "new service", "from scratch", "start an app"; stack or structure still to choose.
 **Not this when:** the work goes into an existing codebase, even as a large new module.
 **Example:** "start a new command-line tool for renaming photo files".
 
-### 5 · task
+### 2 · epic
+
+**Signals:** several capabilities or deliverables; "platform", "system", "all of", a list of features; it would take many separately shippable steps.
+**Not this when:** one capability with one set of acceptance criteria.
+**Example:** "add billing: plans, invoices, payment retries and an admin view".
+
+### 3 · feature
+
+**Signals:** new or changed behaviour someone can observe; "add", "let users", "support"; it needs acceptance criteria to say when it is right.
+**Not this when:** existing behaviour is broken, or the change alters no behaviour.
+**Example:** "let a reviewer export their comments as a PDF".
+
+### 4 · task
 
 **Signals:** a small, fully understood change with no new behaviour to specify: bump a version, rename a label, update a config value or a text.
 **Not this when:** someone has to decide how it should behave.
 **Example:** "raise the upload size limit in the config to 20 MB".
+
+### 5 · bug
+
+**Signals:** something existing misbehaves: "crashes", "fails", "wrong", "broken", "no longer", "should … but".
+**Not this when:** the wished-for behaviour never existed.
+**Example:** "the export button crashes when the report is empty".
 
 ### 6 · refactor
 
