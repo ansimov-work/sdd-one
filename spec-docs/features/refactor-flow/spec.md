@@ -78,7 +78,7 @@ The order is fixed: **record → pin → restructure → review → verify → s
 
 | Step | Finished when the record holds |
 |---|---|
-| Record | the goal, the target structure in a few lines, the behaviours that must stay (R2), the behaviour checks and goal checks, the parts (R5) and the file list |
+| Record | the goal, the target structure in a few lines, the behaviours that must stay (R2), the result of the coverage check (R3), the behaviour checks and goal checks, the parts (R5) and the file list |
 | Pin | for each behaviour check, its result on the old code and the proof that it notices a change (R3); for each goal check, the observation that it does not hold yet |
 | Restructure | every part done, with its goal check holding, all behaviour checks passing and the full gate clean after it |
 | Review | `PASS` from a reviewer with clean context (R6) |
@@ -100,10 +100,12 @@ pin step, and a failed verification becomes a finding of the last review.
 
 ### R3. Pin
 
+- **Coverage check, in the record step.** Before any code changes, the run looks for behaviour of the code to be restructured that no test checks. It runs the existing tests with the project's own coverage tool, or reads the branches when there is none; it installs nothing. It also looks at what the tests check: edge cases such as empty input, limits, errors and order. Every gap becomes a behaviour with its own check. Code that can never run is named with the reason, and the reviewer judges it. The coverage before and after is recorded for the reviewer, but no percentage decides anything: a test can run a line without checking its result.
+- **Level of a new test.** A functional or module end-to-end test comes first. A unit test is used where the interface of the unit stays.
 - **Tests first.** Existing tests are used where they cover a behaviour; missing ones are written by `test-author`. They go through an entry point that the refactor does not move, wherever one exists.
 - **Saved output.** When no useful test is possible, the code runs before the change, the output is saved, and the same run afterwards must give the same output. The record says why no test is possible, and the reviewer judges the reason. Parts that differ on every run, such as a time, are named and left out of the comparison. For text that is only moved, the comparison of the text itself is such a check.
 - **Neither works** for something the restructured code itself does → the run stops before any code change and names what cannot be pinned.
-- **The old result comes from the old code only.** The record holds a hash of the saved output. When the output is missing or differs, it is made again from the start commit, never from the current code. Without a start commit the run stops. Saved output is never committed, and is masked wherever it is quoted.
+- **The old result comes from the old code only.** The record holds a hash of the saved output. When the output is missing or differs, it is made again from the start commit, never from the current code. When the new output is not the same as the recorded one, pin and everything after it are unticked, and pin is repeated on the old code. Without a start commit the run stops. Saved output is never committed, and is masked wherever it is quoted.
 - **Proof.** For each behaviour check, existing tests included, the code is changed for a moment so that this behaviour is wrong. The check must fail because of the wrong result; a missing name or a compile error proves nothing. The failing line is quoted. A check that does not fail is strengthened, or does not count.
 - **No break stays behind.** A break is made in a temporary copy outside the repository. When the project cannot run there, it is made in place, only after the file's present content is saved and the record names the file with the hash of that content. Taking a break back means putting exactly that content back, on the old code and on restructured code alike. No step or part is ticked while a named break is open, and a continued run restores it before it does anything else.
 - **Pin on the old code.** The first pin is ticked only when the production code equals the start commit. A pin repeated after the restructuring began runs in a temporary copy of the start commit, and the restructured files stay as they are. When no such copy can run, the run stops and says so.
@@ -175,6 +177,12 @@ developer dismisses or defers a finding. A session that wrote any part of the ch
 **When** the pin step breaks that result for a moment
 **Then** the test does not count as a behaviour check; the restructuring starts only after a check has failed because of the wrong result, and the record quotes that failure
 
+### AC-02b (US-02, US-03) — domain invariant
+
+**Given** code to be restructured with a branch or an edge case that no existing test checks
+**When** the record and pin steps end
+**Then** the gap is listed in the record as a behaviour and has a check of its own that was seen to fail, or the run stopped with the code unchanged; a high coverage percentage alone never closes a gap
+
 ### AC-03 (US-02) — domain invariant
 
 **Given** a refactor that renames something existing tests refer to
@@ -233,7 +241,7 @@ developer dismisses or defers a finding. A session that wrote any part of the ch
 
 **Given** a stopped run whose saved output of the old code is missing
 **When** the run continues
-**Then** the output is made again from the code as it was before the refactor, never from the restructured code
+**Then** the output is made again from the code as it was before the refactor, never from the restructured code; when it is not the same as the recorded one, pin and everything after it are repeated
 
 ### AC-12 (US-05) — error
 
