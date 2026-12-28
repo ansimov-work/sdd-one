@@ -83,3 +83,27 @@
 /clear, then /sdd-one:design refactor-flow
 ↳ or /sdd-one:clarify refactor-flow to run the full path
 ```
+
+### 005 · design · finished
+
+- seq: 005
+- at: 2026-12-28T15:05:11Z
+- stage: design
+- kind: finished
+- commits:
+  - `77d5673` design: refactor-flow sad.md and ADRs 0001-0003
+
+**Summary.** Architecture document written for the new `refactor` skill, target surface `cli`, with three ADRs. Depth easy: the owner decided the three hard-to-reverse points and accepted seven listed assumptions. The clean-context critic returned 3 findings; all were fixed and accepted by the owner.
+
+**Files.**
+- `spec-docs/features/refactor-flow/sad.md`
+- `spec-docs/features/refactor-flow/adr/0001-keep-saved-content-as-git-objects.md`
+- `spec-docs/features/refactor-flow/adr/0002-let-each-skill-supply-re-run-rows-and-the-late-check-rule.md`
+- `spec-docs/features/refactor-flow/adr/0003-tick-each-part-as-its-own-step.md`
+
+**Decisions / open items.** Saved content is kept as git objects named in the record. The shared run rules get two more points that each skill fills in. Each part is a step of its own under one record hash. The flow needs a git repository with a commit. The first commit, when a new check was edited later, and renames of letter case only are committed through a temporary index. No open questions.
+
+**Next step.**
+```
+/clear, then /sdd-one:sequences refactor-flow
+```
