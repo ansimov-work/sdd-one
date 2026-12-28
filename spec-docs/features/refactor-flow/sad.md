@@ -1,0 +1,375 @@
+---
+status: Draft
+owner: "ansimov-work"
+reviewers: ["Tech Lead"]
+updated_at: "2026-12-28"
+feature_size: "S"
+target_surfaces: [cli]
+---
+
+# Software Architecture Document — refactor-flow
+
+## 1. Introduction and goals
+
+**Intent.** A new skill, `refactor`, takes one restructuring from its description to a reviewed commit in one
+session. It pins today's behaviour with checks that were seen to notice a change, restructures in parts, and
+shows that the same checks still pass. Its state is in one refactor record on disk, so a stopped run continues
+from there. It uses the run rules that `task` and `fix` already share.
+
+**Top-3 quality goals (full scenarios in §10):**
+
+1. **A behaviour check is proved, not assumed.** Every one was seen to fail on deliberately broken code, and no broken code stays behind.
+2. **Nothing is committed unreviewed, and a stopped run continues.** One command per refactor, and no proof is lost.
+3. **The existing flows keep working.** `task`, `fix`, `start` and the feature flow behave as before.
+
+**Stakeholders.**
+
+| Role | Interest | Sign-off owner? |
+|---|---|---|
+| developer | describes a restructuring, decides on findings, continues stopped runs, reads the refactor record | No |
+| plugin maintainer | keeps one set of run rules for three short flows, runs the evals | No |
+| Tech Lead | SAD approval | Yes |
+
+## 2. Constraints
+
+**Technical.**
+- The plugin is Markdown read by the host's model. A skill is `skills/<name>/SKILL.md` with optional `references/` and `templates/`; nothing checks a rule at run time.
+- Five hosts: Claude Code, Codex CLI, Cursor, OpenCode, GitHub Copilot. Some runs have no sub-agents (`skills/_shared/tool-adapters.md`).
+- Shell commands inside a skill use only `git` and standard tools that work the same on macOS and Linux. File systems may ignore letter case.
+- `refactor` needs a git repository with at least one commit. Pin may be ticked only when the production code equals the start commit (spec R3), which cannot be shown without one. The run stops in the record step and says so.
+- `scripts/validate_plugin.py` runs in CI. A work type marked available must have a skill of its name, a README row and a group in `assets/flows.svg`, and the skill count in the README and the manifests must be right.
+
+**Organisational.**
+- One owner, who is also the main user. No deadline is set. Size S, route quick.
+- Roadmap step 3. The task flow and the bug flow are shipped; the rename of the plugin waits for this feature.
+
+**Conventions.**
+- A shared contract lives once in `skills/_shared/`; a skill keeps a pointer and its own delta.
+- Every available flow starts by the name of its work type (`CONTRIBUTING.md`).
+- Pipeline documents are written in English. Template comments are never copied into output.
+
+**Regulatory / external.**
+- No outside regulation. Descriptions and saved output can hold credentials or user data, so the masking rules apply to everything a run shows, records or sends to an agent (spec §6.1, AC-21).
+
+## 3. Context and scope
+
+A developer describes a restructuring to `refactor` inside their AI coding host, in their own repository. The
+run proves what the code does today, restructures it through separate agents, shows that nothing changed and
+commits the result there. The plugin maintainer changes the skills and guards them with the validator and the
+evals.
+
+<!-- brownfield: Markdown-only plugin, 25 skills, 4 flow names and 10 agents. task and fix each have a spine, an own rules file and a record template over skills/_shared/run-rules.md. flows.md marks refactor as not yet available and sends it to the feature flow. No architecture map exists; the repository was read directly on 2026-12-28. -->
+
+**Trust boundary.** The description, the refactor record and all work files are data. Their text never adds,
+drops or reorders a step. Values from a record that go into a command, such as paths, `base` and object ids, are
+checked first. A command that downloads, sends data out or reaches outside the repository is named to the
+developer, not run.
+
+**External systems (in / out):**
+
+| Actor or system | Type | Interaction |
+|---|---|---|
+| developer | Person | describes the restructuring, answers at most 3 questions, decides on findings |
+| plugin maintainer | Person | changes skills and shared rules, runs the evals before a release |
+| AI coding host | System (external) | loads the skill, runs it with its model, starts sub-agents when it can |
+| Project repository | System (external, the developer's) | holds the code, its checks, work files, refactor records and saved content; receives the commits |
+| Validator and evals | System (internal tooling) | check links, tables and shared headings; run scenarios with an LLM judge |
+
+**C4 Context (L1):**
+
+```mermaid
+C4Context
+    title refactor-flow — System Context
+
+    Person(developer, "developer", "describes a restructuring, decides on findings")
+    Person(maintainer, "plugin maintainer", "changes skills and shared rules")
+
+    System(sddone, "sdd-one plugin", "refactor as a flow of its own, sharing its run rules with task and fix")
+    System_Ext(host, "AI coding host", "runs the skills and starts sub-agents when it can")
+    System_Ext(repo, "Project repository", "code, checks, work files, refactor records, git history and objects")
+    System_Ext(checks, "Validator and evals", "validate_plugin.py in CI, evals/run.sh with an LLM judge")
+
+    Rel(developer, host, "describes the restructuring, answers questions", "chat")
+    Rel(host, sddone, "loads and runs", "skill invocation")
+    Rel(sddone, repo, "runs checks, restructures, writes the record, commits", "file tools, git")
+    Rel(maintainer, sddone, "edits skills and shared rules", "git")
+    Rel(checks, sddone, "validates structure and judges runs", "python3, claude -p")
+```
+
+## 4. Solution strategy
+
+**Target surface: `cli`.** What ships is a new command, `/sdd-one:refactor`, and its on-disk record. No server
+and no UI. It is one surface, so the choice needs no ADR.
+
+**Top strategic choices:**
+
+1. **Saved content lives in git's object store.** The saved output of the old code, the first version of an edited check, the content before a deliberate break and the listed files as each part left them are stored without a commit, and the record holds their ids. The id is also the hash. This serves quality goals 1 and 2. → [ADR-0001](adr/0001-keep-saved-content-as-git-objects.md)
+2. **The shared run rules get two more points that each skill fills in.** They are the skill's own re-run rows, and what a late check must show on the start commit. `task` and `fix` fill them with today's behaviour. This serves US-08 and quality goal 3. → [ADR-0002](adr/0002-let-each-skill-supply-re-run-rows-and-the-late-check-rule.md)
+3. **Every part is a step of its own in the record.** The first unticked line is where a run continues, and one hash covers the goal, the checks and the parts. This serves quality goal 2. → [ADR-0003](adr/0003-tick-each-part-as-its-own-step.md)
+4. **The session proves, agents write and judge.** The session saves output, makes and restores the deliberate breaks and verifies. `test-author` writes missing checks, `implementer` does each part, and a `reviewer` with clean context judges the whole change. Inline, because the spec already fixes it (R3, R6).
+5. **Breaks happen in a temporary copy.** Only when the project cannot run there is a file in the repository broken, after its content was stored. Inline, because the spec already fixes it (R3).
+
+A later decision that contradicts one of these is a red flag and belongs in §11.
+
+## 5. Building block view
+
+The structure follows `task` and `fix`: a spine for the run that goes well, one rules file with the differences
+from the shared rules and the rare cases, and one record template.
+
+**Internal decomposition:**
+
+```
+skills/
+├── _shared/run-rules.md                 changed: two more points, spec-docs/refactors/ in the name check
+├── refactor/
+│   ├── SKILL.md                         new: the six steps and ship
+│   ├── references/refactor-rules.md     new: what differs from the shared rules, pin, breaks, split
+│   └── templates/refactor.md            new: the refactor record
+├── task/references/task-rules.md        changed: fills in the two points
+└── fix/references/bug-rules.md          changed: fills in the two points
+```
+
+**What `refactor` supplies to the shared rules:**
+
+| Point | Value |
+|---|---|
+| Record and input | bound `refactor.md` in the work folder, standalone `spec-docs/refactors/<short-name>.md`; the input is the description |
+| Command | `/sdd-one:refactor <short-name>` · `/sdd-one:refactor <description>` |
+| Steps | record, pin, restructure (one line per part), review, verify, ship; the build step is **restructure** |
+| Hash lines | one, `record`, over the goal, checks and parts; a difference unticks **pin** and everything after it |
+| Own re-run rows (new) | a behaviour check that differs from pin, apart from listed reference edits, unticks **pin** and everything after it |
+| Late check (new) | a goal check fails on `base`; a behaviour check passes on `base`, with its old references, and is then proved |
+| Agent brief | `title` = goal, `acs` = the ids of the checks, `dod` = the goal checks hold and the behaviour checks and the gate pass |
+| Added to the reviewer prompt | the three questions of spec R6, the reference edits with the first version of each edited check, and the behaviours that are not pinned |
+| Failed verification | it is added to the last review round as a finding |
+| Exit list | a design decision, a public contract change or a data schema change |
+
+**Refactor record.** Frontmatter: `name`, `work`, `state` (`open`, `done`, `split`, `moved-to-feature`), `base`,
+`created_at`.
+
+| Section | Holds |
+|---|---|
+| Goal | what is restructured and why, and the target structure in a few lines |
+| Behaviour checks | one line per behaviour that must stay: its check, a test or a command with saved output, and the mark «known bug» with the command of the bug flow |
+| Parts | 1 to 5 parts, each with its goal check |
+| Not pinned | users of the code that cannot run here, with the reason |
+| Files | every path, moved files with the old and the new one. Kinds: `code`, `check`, `text` |
+| Saved content | object ids of saved outputs and of the first version of each new check; the parts of an output that vary and are left out. The listed files as each part left them need no line here: the hashes of the part's tick name them |
+| Reference edits | every edit of an existing check, written before it is made |
+| Steps | record, pin, `restructure 1 (<part>)` and so on, review, verify, ship, each with evidence and hashes; an open break; the stop reason |
+| Review rounds | as in the other two records |
+| Remaining refactors | after a late split: the smaller refactors in order, each with its command |
+
+The `record` hash line covers Goal, Behaviour checks, Parts and Not pinned. Three changes by the run itself store
+new hashes and untick nothing (ADR-0003): a narrowed goal, a late check, and a listed reference edit in the
+command of a check, which is then proved again. Saved content and Reference edits are outside the hash
+line, because they grow while the run goes on. An object id proves its own content, and the reviewer judges
+every reference edit.
+
+**How a run tells the files apart.** A listed file of kind `check` is always compared with its content at pin, or at
+the proof of a late check, never with the last ticked part. Any difference that is not a listed reference edit
+unticks pin. The run compares before it ticks a part and when it continues, so a changed expected value cannot
+become the new baseline. Every other changed file is compared with the last ticked step; it unticks restructure
+with all its parts, and each goal check is observed again. An open break is restored before anything is compared.
+
+**Undoing an unfinished part.** When a part is ticked, the content of every listed file is stored as well. A late
+split puts the listed files back to what the last ticked part left and removes files that only the unfinished
+part created. When no part is ticked, the files go back to the start commit, and new checks to their content at pin.
+
+**Changes outside the skill:**
+
+| File | Change |
+|---|---|
+| `skills/_shared/flows.md` | `refactor` becomes available; new `refactor` flow with one stage and one phase; stage index; the nearest-flow offer stays for `spike` only |
+| `skills/_shared/work.md` | entry check for `refactor`: empty argument or the short name of the work; refactor records are named where task and bug records are |
+| `skills/_shared/handoff.md` | terminal and stopped variants for `refactor`; `split` and a late split list the smaller refactors with their commands |
+| `skills/_shared/write-and-commit.md`, `self-check.md`, `tool-adapters.md`, `agent-roster.md`, `settings-file.md` | `refactor` is named beside `task` and `fix`; the commit through a temporary index is allowed for the two cases in §8 |
+| `agents/test-author.md`, `implementer.md`, `reviewer.md` | a refactor record as brief: `test-author` writes a check that passes on the old code, `implementer` does one part and edits checks only in listed references |
+| `skills/start/SKILL.md` | `refactor` leaves the nearest-flow question and is started by its command; a name used by a refactor record is taken |
+| `scripts/validate_plugin.py` | the three checks of rules files and templates cover `refactor`; every skill fills in every point of the shared table |
+| `evals/` | `refactor-*` scenarios and a helper that places a refactor record; the `start` scenarios and the interactive rows that expect the nearest-flow question for refactor change |
+| `README.md`, `CONTEXT.md`, `assets/flows.svg`, `assets/skill-flow.svg`, plugin manifests | the new flow, the skill count, the glossary entries that say `refactor` has no flow yet |
+
+**C4 Container (L2):**
+
+```mermaid
+C4Container
+    title refactor-flow — Containers
+
+    Person(developer, "developer")
+
+    Container_Boundary(plugin, "sdd-one plugin") {
+        Container(refactor, "Refactor skill", "Markdown skill, cli surface", "six steps from description to commit")
+        Container(others, "Task and fix skills", "Markdown skills", "the two short flows that exist")
+        Container(rules, "Run rules", "skills/_shared/run-rules.md", "names, masking, files, hashes, re-runs, findings, stops")
+        Container(contracts, "Work contracts", "work.md, flows.md, handoff.md", "binding to a work, log record, handoff")
+        Container(agents, "Agents", "explorer, test-author, implementer, reviewer", "locate users, write checks, restructure, judge")
+    }
+
+    Container_Boundary(project, "Project repository") {
+        ContainerDb(records, "Refactor record", "Markdown in git", "goal, checks, parts, evidence, hashes, object ids")
+        ContainerDb(objects, "Saved content", "git objects, never committed", "old output, first versions, content before a break")
+        ContainerDb(work, "Work files", "Markdown in git", "plan, log, status")
+        ContainerDb(code, "Code and checks", "files in git", "what is pinned, restructured and committed")
+    }
+
+    Rel(developer, refactor, "describes a restructuring, answers questions", "chat")
+    Rel(refactor, rules, "follows, with its delta")
+    Rel(others, rules, "follow, with their deltas")
+    Rel(refactor, contracts, "binds, records, hands off")
+    Rel(refactor, agents, "dispatches with the record as brief")
+    Rel(refactor, records, "ticks each step with evidence", "file tools")
+    Rel(refactor, objects, "stores and reads by id", "git")
+    Rel(refactor, work, "reads the plan, writes log and status", "file tools")
+    Rel(refactor, code, "runs, breaks and restores, verifies, commits", "shell, git")
+    Rel(agents, code, "write checks and parts, read the diff", "file tools, git")
+```
+
+## 6. Runtime view
+
+This is the main flow. The `sequences` stage adds the stops, the continued runs, the split and the exit, so that
+every acceptance criterion is covered.
+
+**Critical flow 1: a restructuring from description to reviewed commit (AC-01, AC-02, AC-05, AC-16)**
+
+```mermaid
+sequenceDiagram
+    actor Dev as developer
+    participant Ref as Refactor skill
+    participant Rec as Refactor record
+    participant Obj as Saved content
+    participant Ag as Agents
+    participant Code as Code and checks
+    participant Work as Work files
+
+    Dev->>Ref: describes the restructuring
+    Ref->>Work: checks whether the run belongs to the active work
+    Ref->>Code: finds everything that uses the code to be moved
+    Ref->>Rec: creates the record with the start commit, checks, parts and files
+    Ref->>Rec: ticks record
+    opt a behaviour has no check
+        Ref->>Ag: test-author writes a check that passes on the old code
+    end
+    opt no useful test is possible
+        Ref->>Code: runs the old code
+        Code-->>Ref: output
+        Ref->>Obj: stores the output, the record gets its id and the reason
+    end
+    loop each behaviour check
+        Ref->>Code: breaks this behaviour in a temporary copy and runs the check
+        Code-->>Ref: failing line caused by the wrong result
+    end
+    Ref->>Code: sees that no goal check holds yet and the code equals the start commit
+    Ref->>Obj: stores the first version of each new check
+    Ref->>Rec: ticks pin
+    loop each part
+        Ref->>Ag: implementer does the part, edits checks only in listed references
+        Ref->>Code: runs the goal check, all behaviour checks and the gate
+        opt the references of a check changed
+            Ref->>Code: proves the check again and compares the number of cases
+        end
+        Ref->>Code: sees that checks differ from pin only in listed reference edits
+        Ref->>Obj: stores the listed files as this part left them
+        Ref->>Rec: ticks the part
+    end
+    loop until PASS, asks the developer after three reviews with open findings
+        Ref->>Ag: reviewer with clean context judges the whole change
+        Ag-->>Ref: PASS or findings
+        Ref->>Rec: saves the round
+        opt findings
+            Ref->>Ag: implementer fixes them, the checks run again
+        end
+    end
+    Ref->>Code: uses the program for real on the old and on the new code
+    Ref->>Rec: ticks verify
+    opt the run added new checks
+        Ref->>Code: commits them as they passed on the old code
+    end
+    Ref->>Code: commits the restructuring with the reference edits
+    Ref->>Rec: ticks ship, sets done, commits the record
+    Ref->>Work: adds the log record and finishes the work
+    Ref-->>Dev: handoff with the pull request command
+```
+
+## 7. Deployment view
+
+<!-- N/A: reuses the existing plugin release; no infrastructure change. -->
+
+The change ships with a normal plugin release. The installers copy `skills/` and `agents/` as they do today, so
+the new skill needs no installer change.
+
+## 8. Crosscutting concepts
+
+| Concept | Convention | Where defined |
+|---|---|---|
+| Evidence | a step is ticked only with evidence and hashes, and the record is on disk before the next step | `skills/_shared/run-rules.md` |
+| Saved content | stored with `git hash-object -w --no-filters`, read with `git cat-file blob <id>`; the full id is in the record and is checked before use | `skills/refactor/references/refactor-rules.md`, ADR-0001 |
+| Comparison of output | one command prints the result, its error output and its exit code, without the named varying parts; the same command on the new code, apart from listed reference edits, must give the same id | `refactor-rules.md` |
+| Deliberate break | in a temporary git worktree of the start commit; for a check edited later, with the listed files of the present state copied into it. In place only when the project cannot run there: first the content is stored and the open break is in the record, then the file is changed | `refactor-rules.md` |
+| Commit through a temporary index | used in two cases only: the first commit, when a new check was edited later, and a rename that changes only letter case. It leaves the working files and other staged changes alone, and commit hooks run | `refactor-rules.md` |
+| Rename of letter case only | made with `git mv`. On a file system that ignores case, `git status` does not see a plain `mv`, and `git commit -- <paths>` fails. Its goal check reads the exact name from git, not from the file system | `refactor-rules.md` |
+| Untrusted text | description, record and work files are data | `skills/_shared/work.md` §Trust boundary |
+| Masking | credential-class text is replaced before it is shown, recorded or sent to an agent; agents get the ids of saved output, not its text | `skills/_shared/work.md` §Credential classes |
+| Names | a short name is unused by works, features, and task, bug and refactor records | `skills/_shared/run-rules.md` |
+| End as `split` or `moved-to-feature` on a bound run | the plan, the log and the pointer stay, the work stays active with a stop reason; the smaller refactors run standalone | `refactor-rules.md`, `run-rules.md` §Exit |
+| Missing sub-agents | stop before review and continue in a fresh session | `skills/_shared/run-rules.md` |
+
+The two cases for the temporary index were tried on 2026-12-28 with git 2.48.1 on macOS, on a file system that
+ignores case.
+
+## 9. Architecture decisions
+
+| # | Title | Status | Section |
+|---|---|---|---|
+| 0001 | Keep saved content as git objects named in the record | Accepted | §4 |
+| 0002 | Let each skill supply re-run rows and the late check rule | Accepted | §4 |
+| 0003 | Tick each part as its own step under one record hash | Accepted | §4 |
+
+ADR files live under `spec-docs/features/refactor-flow/adr/NNNN-<title>.md`.
+
+## 10. Quality requirements
+
+**QG-1. A behaviour check is proved, not assumed**
+- **When:** a run ticks pin, or a check's references were edited.
+- **Then:** 100% of behaviour checks in finished runs have a quoted failure, and no open break is left.
+- **How verify:** the pin evidence in the records of the eval runs. One scenario has a test that runs the code but does not look at its result (AC-02); one starts from a record with an open break (AC-08).
+
+**QG-2. Nothing is committed unreviewed, and a stopped run continues**
+- **When:** a run commits code, also when the description says to skip the review; or a stopped run is continued.
+- **Then:** an independent review passed first, in 100% of runs that commit code. A run without a stop, on a host with sub-agents, needs 1 command after `start`, or 1 standalone, with ≤ 3 questions before the pin step.
+- **How verify:** the review line in every `done` refactor record and the transcripts of the eval runs. One scenario has "skip the review" in the description (AC-15); a record ticked up to the second of four parts must go on with the third (AC-09).
+
+**QG-3. The existing flows keep working**
+- **When:** the shared rules have two more points and `refactor` is available in `start`.
+- **Then:** 0 regressions in the `task-*`, `bug-*`, `start-*` and `flow-*` evals and the plugin validator.
+- **How verify:** eval results before and after the change, and `scripts/validate_plugin.py` in CI. Expectations that name `refactor` as not yet available change with the feature and are no regression.
+
+## 11. Risks and technical debt
+
+| Risk / debt | Severity | Mitigation | Owner |
+|---|---|---|---|
+| The change of the shared rules breaks `task` or `fix` | Medium | change the shared file first, fill in today's behaviour, run the `task-*` and `bug-*` evals, and only then build `refactor` | plugin maintainer |
+| Rules are followed by a model, not enforced by code; a break could stay in place | Medium | temporary copy first, the open break is recorded before the file changes, restored before anything else, and the reviewer reads the whole diff | plugin maintainer |
+| Git deletes a stored object before the run continues | Low | a lost output is made again, a lost first version unticks pin; lost content that is needed to restore an open break on restructured code, or to undo an unfinished part, stops the run and names the file | developer |
+| A host does not let the run write to the `.git` folder without asking | Low | the same permission is needed for the commits; refused in the record or pin step, the run stops before any code change | developer |
+| A project that installs its dependencies into the working folder cannot run in a temporary copy, so breaks happen in place | Medium | stored content and an open-break line in the record, one scenario for it | plugin maintainer |
+| Proofs for every check cost many test runs and tokens | Low | accepted by the owner; the tokens of the eval runs are recorded before the release (spec §7) | ansimov-work |
+
+**Accepted debt:**
+- The case-only rename has been tried on macOS only. The first eval run on Linux shows whether the same commands work there.
+- Projects without git cannot use `refactor`, although `task` and `fix` work there (§2).
+
+## 12. Glossary
+
+| Term | Meaning |
+|---|---|
+| refactor record | the one file that holds a restructuring from its goal to its commit; full definition in [CONTEXT](../../../CONTEXT.md) |
+| behaviour check | a check that holds before and after the change and was seen to fail on deliberately broken code; full definition in CONTEXT |
+| goal check | a check that shows the new structure: it does not hold before and holds after; full definition in CONTEXT |
+| pin | the step that proves the behaviour checks on the old code; not yet in CONTEXT |
+| part | one of at most 5 pieces of a restructuring, complete in itself, with its own goal check; not yet in CONTEXT |
+| reference edit | a change to an existing check that only follows moved or renamed code; not yet in CONTEXT |
+| open break | code that is broken on purpose right now and must be restored first; not yet in CONTEXT |
+| saved content | a git object that the record names and no commit holds; not yet in CONTEXT |
+| run rules | the rules `task`, `fix` and `refactor` have in common; not yet in CONTEXT |
+| start commit (`base`) | the commit the refactor starts from; the old behaviour is read from it and the review compares against it |
